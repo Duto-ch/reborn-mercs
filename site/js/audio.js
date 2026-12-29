@@ -134,6 +134,13 @@ class Chiptune {
     return this.sfxVol;
   }
 
+  /** 게임 화면을 벗어난 동안 소리를 끈다. 게임은 계속 도니 멈추지(suspend) 않는다: 멈추면 밀린 소리가 돌아올 때 한꺼번에 난다 */
+  hush(on) {
+    if (this.quiet === on) return;
+    this.quiet = on;
+    this.out?.gain.setTargetAtTime(on ? 0 : OUT, this.ctx.currentTime, on ? .02 : .15);
+  }
+
   /** 사용자 입력 시 호출 — 오디오 컨텍스트 생성/재개 */
   init() {
     if (this.ctx) {
@@ -146,7 +153,7 @@ class Chiptune {
     this.master = ctx.createGain();
     this.master.gain.value = this.muted ? 0 : 0.9;
     const comp = ctx.createDynamicsCompressor();
-    const out = ctx.createGain(); out.gain.value = OUT; this.master.connect(comp).connect(out).connect(ctx.destination);
+    const out = ctx.createGain(); out.gain.value = this.quiet ? 0 : OUT; this.out = out; this.master.connect(comp).connect(out).connect(ctx.destination);
     // 배경음·일반 효과음은 덕(duck) 게인을 거친다 — 궁극기가 울리는 동안 잠깐 낮춰 궁극기가 묻히지 않게 (2026-11-22)
     this.duck = ctx.createGain();
     this.duck.connect(this.master);

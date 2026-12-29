@@ -16,7 +16,10 @@ const poly = (g, P, c) => { g.fillStyle = c; let a = 1e9, b = -1e9; for (const p
 const cut = (g, x0, y0, x1, y1, w, c, m = .5) => { const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L * w, ny = dx / L * w, mx = lerp(x0, x1, m), my = lerp(y0, y1, m); poly(g, [[x0, y0], [mx + nx, my + ny], [x1, y1], [mx - nx, my - ny]], c); };
 
 let ART = null;
-export const loadUlt = async () => { const [m, im] = await Promise.all([fetch('./art/ult.json').then((r) => r.json()), loadImg('./art/ult.webp')]); ART = { ...m, im }; };
+export const loadUlt = async () => { const [m, im] = await Promise.all([fetch('./art/ult.json').then((r) => r.json()), loadImg('./art/ult.webp')]); ART = { ...m, im, neon: neon(im, m.sky) }; };
+/** 잔상이 나올 때 바뀌는 형광 하늘. 밝기만 남기고 색을 새로 입힌다: 달은 연두, 구름은 청록 */
+const NEON = [['#0c7a4a', '#22c04a', '#8cf04a', '#dcff8c', '#fbffe0'], ['#04343c', '#0a6660', '#12a884', '#5cecb4', '#dcfff0']];
+const neon = (im, AT) => mk(Math.max(...AT.map((a) => a[0] + a[2])), Math.max(...AT.map((a) => a[1] + a[3])), (x, w, h) => { x.drawImage(im, 0, 0); const e = x.getImageData(0, 0, w, h), D = e.data, C = NEON.map((r) => r.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)))), my = AT[0][1] + AT[0][3]; for (let i = 0; i < D.length; i += 4) { if (!D[i + 3]) continue; const P = C[i / 4 / w < my ? 0 : 1], v = cl((D[i] * .3 + D[i + 1] * .59 + D[i + 2] * .11 - 18) / 190) * 3.999, k = Math.floor(v); for (let q = 0; q < 3; q++) D[i + q] = lerp(P[k][q], P[k + 1][q], v - k); } x.putImageData(e, 0, 0); });
 
 /** hs의 X, Y와 표적 X, Y는 화면 도트 */
 export function ult(ui, field, W, hs, X, Y) {
@@ -33,17 +36,19 @@ export function ult(ui, field, W, hs, X, Y) {
   const spark = (g, t, n, at, col, v = 150) => { if (t < 0 || t > .7) return; for (let i = 0; i < n; i++) { const [x, y] = at(rnd(i + 3)), a = rnd(i + 17) * 6.28, d = eo(cl(t / .6)) * v * (.3 + rnd(i + 31) * .8), e = Math.max(0, d - 16 * (1 - t / .7)), k = 1 - seg(t, .2, .3 + rnd(i) * .4); if (k <= 0) continue; const G = t * t * 120, q = (u) => [R(x + Math.cos(a) * u), R(y + Math.sin(a) * u * .75 + G)], [x0, y0] = q(e), [x1, y1] = q(d), st = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0))); for (let u = 0; u <= st; u++) { g.fillStyle = col[Math.min(col.length - 1, Math.floor((1 - u / st) * col.length))]; const z = k > .5 && u > st * .5 ? 2 : 1; g.fillRect(R(lerp(x0, x1, u / st)), R(lerp(y0, y1, u / st)), z, z); } } };
   const GY = Y + 14;
   /** 카메라 높이 c: 땅 0 → 하늘 1. 층마다 y = 자리 - (1 - c) × 깊이, 가까울수록 빨리 지나간다. 퇴장 o(0~1)는 첫 용병이 꽂힐 때 시작해 대폭발 전에 끝난다 */
-  const io = (k) => k * k * (3 - 2 * k), SK = ['#0b0a24', '#1a1440', '#33205a', '#5a3068', '#94506a'], GL = '255,200,96', im = ART.im, AT = ART.sky;
-  const grad = mk(W, H, (x) => { const e = x.createImageData(W, H), D = e.data, C = SK.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))); for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { const b = BAY[(y & 3) * 4 + (i & 3)], u = Math.min(C.length - 1, Math.floor(y / H * (C.length - .6) + b * .9)), m = (y * W + i) * 4; for (let q = 0; q < 3; q++) D[m + q] = C[u][q]; D[m + 3] = 255; } x.putImageData(e, 0, 0); });
-  const cam = (T) => eo(seg(T, .03, .5)); let ux = 0, uy = 0; const out = (o, z) => W * .9 * z * o ** 1.5, late = (o, d) => seg(o, d, d + .55); // late: 조각마다 d만큼 늦게 떠난다. 하늘이 잔상과 같은 방향(ux, uy)으로 빠진다. 가까운 층일수록 빨리
+  const io = (k) => k * k * (3 - 2 * k), SK = [['#0b0a24', '#1a1440', '#33205a', '#5a3068', '#94506a'], ['#4fe03a', '#1fe65c', '#10ea86', '#16dcae', '#3accd0']], AT = ART.sky;
+  const grads = SK.map((SK) => mk(W, H, (x) => { const e = x.createImageData(W, H), D = e.data, C = SK.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))); for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { const b = BAY[(y & 3) * 4 + (i & 3)], u = Math.min(C.length - 1, Math.floor(y / H * (C.length - .6) + b * .9)), m = (y * W + i) * 4; for (let q = 0; q < 3; q++) D[m + q] = C[u][q]; D[m + 3] = 255; } x.putImageData(e, 0, 0); }));
+  let im, grad, GL; const dye = (n) => { im = n ? ART.neon : ART.im; grad = grads[n]; GL = n ? '236,255,150' : '255,200,96'; }; dye(0);
+  const cam = (T) => eo(seg(T, .03, .5)); let ux = 0, uy = 0; const out = (o, z) => W * .9 * z * o ** 1.5, late = (o, d) => seg(o, d, Math.min(1, d + .55)); // late: 조각마다 d만큼 늦게 떠난다. 하늘이 잔상과 같은 방향(ux, uy)으로 빠진다. 가까운 층일수록 빨리
   const part = (g, i, x, y, fl) => { const [sx, sy, w, h] = AT[i]; if (y > H || y + h < 0) return; g.save(); g.translate(R(x) + (fl ? w : 0), R(y)); if (fl) g.scale(-1, 1); g.drawImage(im, sx, sy, w, h, 0, 0, w, h); g.restore(); };
   /** [그림, 가운데 x, 가운데 y, 깊이, 흐르는 속도, 뒤집기, 늦게 떠나는 만큼] */
   const puff = (g, T, c, u, L) => { for (const [i, x, y, z, v, f, d = 0] of L) { const o = late(u, d); g.globalAlpha = 1 - io(o); part(g, i, W * x - AT[i][2] / 2 + v * T + ux * out(o, z), H * (y - (1 - c) * z) - AT[i][3] / 2 + uy * out(o, z), f); } g.globalAlpha = 1; };
-  const band = (g, T, y, v, u) => { const o = late(u, .45); g.globalAlpha = 1 - io(o); for (let x = -60 + v * T + ux * out(o, 1.5); x < W; x += 396) part(g, 5, x, y + uy * out(o, 1.5), 0); g.globalAlpha = 1; };
+  const band = (g, T, y, v, u) => { const o = late(u, .56); g.globalAlpha = 1 - io(o); for (let x = -60 + v * T + ux * out(o, 1.5); x < W; x += 396) part(g, 5, x, y + uy * out(o, 1.5), 0); g.globalAlpha = 1; };
   const buf = mk(W, H).getContext('2d');
   /** 겹친 층이 서로 비치지 않게 따로 그린 뒤 한꺼번에 흐리게 한다 */
-  const sky = (G, T, c, o) => {
-    const a = seg(T, .02, .2) * (1 - io(seg(o, .35, 1))), g = buf; if (a <= 0) return;
+  const sky = (G, T, c, o) => { const k = seg(T, G0, G0 + .12); if (k < 1) { dye(0); paint(G, T, c, o, 1); } if (k > 0) { dye(1); paint(G, T, c, o, k); } };
+  const paint = (G, T, c, o, k) => {
+    const a = k * seg(T, .02, .2) * (1 - io(seg(o, .64, 1))), g = buf; if (a <= 0) return;
     g.drawImage(grad, 0, 0);
     for (let i = 0; i < 54; i++) { const x = R(rnd(i) * W + ux * out(o, .3)), y = R(H * (rnd(i + 60) * 1.1 - (1 - c) * (.3 + rnd(i + 9) * .25)) + uy * out(o, .3)), b = Math.sin(T * (3 + rnd(i + 4) * 6) + i); if (y < 0 || y > H * .62 || b < -.55) continue; g.fillStyle = b > .7 ? '#ffffff' : `rgba(${GL},.75)`; g.fillRect(x, y, 1, 1); if (i % 9 === 0 && b > .3) { g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); } }
     const q = late(o, .1), [, , w, mh] = AT[0], mx = W * .5 + ux * out(q, .7), my = H * (.38 - (1 - c) * .78) - T * 2 + uy * out(q, .7); g.globalAlpha = 1 - io(q); for (const [r, k] of [[40, .05], [31, .06], [22, .07], [14, .09], [7, .13]]) { const e = w / 2 + r + Math.sin(T * 5) * 1.5; poly(g, Array.from({ length: 40 }, (_, i) => [mx + Math.cos(i / 20 * Math.PI) * e, my + Math.sin(i / 20 * Math.PI) * e]), `rgba(${GL},${k})`); }
@@ -51,7 +56,7 @@ export function ult(ui, field, W, hs, X, Y) {
     puff(g, T, c, o, [[1, .14, .22, .95, 9, 0, 0], [3, .84, .53, 1.1, -8, 0, .28]]); puff(g, T, c, o, [[2, -.02, .66, 1.3, 7, 0, .19], [4, 1.02, .72, 1.5, -6, 1, .37]]); band(g, T, H * (.78 - (1 - c) * 1.5), -16, o); G.globalAlpha = a; G.drawImage(buf.canvas, 0, 0); G.globalAlpha = 1; };
   const ghost = (i, f, c) => M('g' + i + f + c, () => mk(64, 56, (x) => { x.drawImage(body(i, f), 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = .55; x.fillStyle = c; x.fillRect(0, 0, 64, 56); x.globalCompositeOperation = 'destination-over'; x.globalAlpha = 1; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) x.drawImage(bs(i, f, INK), a, b); }));
   const show = (g, T) => { const th = HIT, up = .42, mx = W * .44; veil(g, seg(T, 0, .16) * (1 - seg(T, th, th + .12)));
-    const gap = N > 5 ? 22 : 26, d0 = th - DV - GAP * (N - 1); const c = cam(T), o = seg(T, th - .8, th - .06); 
+    const gap = N > 5 ? 22 : 26, d0 = th - DV - GAP * (N - 1); const c = cam(T), o = seg(T, th - .8, th); 
     const dive = (i) => d0 + i * GAP, aim = (i) => Math.max(X + (i - (N - 1) / 2) * 10, spot(i)[0] + 27) /* 적이 가까워도 늘 왼쪽 위에서 오른쪽 아래로 */, spot = (i) => { const j = i - (N - 1) / 2; return [mx + j * gap, H * .41 + Math.abs(j) * 6]; };
     { const [x, y] = spot((N - 1) / 2), dx = x - aim((N - 1) / 2), dy = y - Y - 8, l = Math.hypot(dx, dy); ux = dx / l; uy = dy / l; } sky(g, T, c, o);
     for (let i = 0; i < N; i++) { const t = T - (d0 + i * GAP + DV - .01); if (t >= 0 && T < th + .06) fx(g, 'pop', t + .134, aim(i) + (rnd(i) - .5) * 24, GY - 4 + (rnd(i + 3) - .5) * 14, i % 2); }

@@ -1,6 +1,44 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "orc",
+  "g": "몬스터",
+  "name": "오크 원본",
+  "open": 1,
+  "rec": "a",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 750,
+    "h": 600,
+    "img": "img/orc-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "도끼 전사 (GPT)",
+    "w": 750,
+    "h": 600,
+    "img": "img/orc-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "철갑 중보병 (제미나이)",
+    "w": 750,
+    "h": 600,
+    "img": "img/orc-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "쌍칼 광전사 (피그마)",
+    "w": 750,
+    "h": 600,
+    "img": "img/orc-c.webp"
+   }
+  ]
+ },
+ {
   "id": "castlemon2",
   "g": "몬스터",
   "name": "마왕의 성 새 몬스터 2차",

@@ -49,4 +49,5 @@ if __name__=='__main__':
     for n,c,h in zip(['b_slime','b_scorpion','b_lava','b_dragon','b_lich','b_demon'],cells('boss1.png',3,2),[66,70,74,72,76,76]): Image.fromarray(shrink(c,h,24)).save(O/f'{n}.png')
     for n,c,h in zip(['b_abyss','b_treant','goblin_gold','chest','chest_open'],cells('boss2.png',3,2)[1:],[76,78,30,24,32]): Image.fromarray(shrink(c,h,24)).save(O/f'{n}.png')
     Image.open(A/'b_lion.png').save(O/'b_lion.png') # 천사 보스 자리를 대신한 구름사자
+    Image.open(A/'hound.png').save(O/'hound.png') # GPT + Perfect Pixel. 만든 방법은 art/drafts/monsters/sky1/
     Image.open(A/'b_dragon_clean.png').save(O/'b_dragon.png') # 브레스를 지운 빙룡. 걷고 때리는 그림도 이 그림에서 나왔다

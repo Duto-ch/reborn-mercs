@@ -4,8 +4,7 @@ export default [
   "id": "skymon",
   "g": "몬스터",
   "name": "천공 성소 새 몬스터",
-  "open": 1,
-  "game": "now",
+  "game": "c",
   "o": [
    {
     "k": "now",

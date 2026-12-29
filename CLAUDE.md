@@ -41,7 +41,7 @@
 
 ## 새 몬스터 그림 뽑기
 
-기준: 왼쪽을 보는 옆모습, 높이 27~33도트, 어두운 보라 외곽선 1도트(`#2b1d2f`), 색 15개 안팎, 큰 머리와 단순한 실루엣. GPT에 지금 몬스터 여덟을 참고 그림으로 주고 뽑은 뒤, [Perfect Pixel](https://github.com/theamusing/perfectPixel)(`pip install perfect-pixel`, MIT)로 게임 격자에 바로 맞춥니다(사용자 요청). 방법과 지시문은 `art/drafts/monsters/sky1/`(`make.py`, `*.txt`). 제미나이는 연결된 키가 무료 등급이라 그림을 못 뽑습니다(2026-12-29).
+기준: 왼쪽을 보는 옆모습, 높이 27~33도트, 어두운 보라 외곽선 1도트(`#2b1d2f`), 색 15개 안팎, 큰 머리와 단순한 실루엣. GPT에 지금 몬스터 여덟을 참고 그림으로 주고 뽑은 뒤, [Perfect Pixel](https://github.com/theamusing/perfectPixel)(`pip install perfect-pixel`, MIT)로 게임 격자에 바로 맞춥니다(사용자 요청). 방법과 지시문은 `art/drafts/monsters/sky1/`(`make.py`, `*.txt`). 고른 것은 게임 크기 그림을 `art/figma/<이름>.png`에 두고 `sprites.py`에 한 줄, 걷고 때리는 그림은 56도트 칸(발밑 6도트 비움)에 놓고 PixelLab `animate_image`(8칸, 첫 칸과 끝 칸을 같은 그림으로)로 뽑아 `motion/bake.py`로 굽고, `data.js`의 지역 `mons`와 이름 `MN`에 적은 뒤 `atlas.py`를 돌립니다. 첫 번째로 고른 것은 천공 성소의 대리석 수호견 `hound`입니다(2026-12-29). 제미나이는 연결된 키가 무료 등급이라 그림을 못 뽑습니다(2026-12-29).
 
 ## 스킬 연출 보기 페이지
 

@@ -12,7 +12,7 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; GA = D + 'ui/gacha/'
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='houndwalk2', g=MON, name='수호견 걷기: 다리 리페인트', open=1, game='now', o=[('now', '픽셀랩 (지금 게임)'), ('c', '고관절까지 + 양감 (새로)'), ('b', '고관절까지'), ('a', '다리만 다시 그림')], src=each(*[D + f'monsters/sky1/motion/gpt/show_walk_{k}.webp' for k in ('pl', 'repaint3', 'repaint2', 'repaint')])),
+  dict(id='houndwalk2', g=MON, name='수호견 걷기: 다리 리페인트', open=1, game='now', o=[('now', '픽셀랩 (지금 게임)'), ('d', '빛과 그늘 두 영역 (새로)'), ('c', '고관절까지 + 양감'), ('b', '고관절까지'), ('a', '다리만 다시 그림')], src=each(*[D + f'monsters/sky1/motion/gpt/show_walk_{k}.webp' for k in ('pl', 'repaint4', 'repaint3', 'repaint2', 'repaint')])),
   dict(id='houndatk', g=MON, name='수호견 공격: 픽셀랩과 GPT', game='now', o=[('now', '픽셀랩 (지금 게임)'), ('a', 'GPT 시트')], src=each(*[D + f'monsters/sky1/motion/gpt/show_atk_{k}.webp' for k in ('pl', 'gpt')])),
   dict(id='houndwalk', g=MON, name='수호견 걷기: 픽셀랩과 GPT', game='now', o=[('now', '픽셀랩 (지금 게임)'), ('a', 'GPT 시트')], src=each(*[D + f'monsters/sky1/motion/gpt/show_walk_{k}.webp' for k in ('pl', 'gpt')])),
   dict(id='skymon', g=MON, name='천공 성소 새 몬스터', game='c', o=abc('지금', '구름 양', '새끼 그리핀', '대리석 수호견'), src=each(*[D + f'monsters/sky1/card_{k}.png' for k in ('now', 'a', 'b', 'c')])),

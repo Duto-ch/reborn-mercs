@@ -1,4 +1,4 @@
-"""수호견 걷기 리페인트 3차(양감): 어깨와 허벅지(고관절)까지 통째로 움직인다. python3 art/drafts/monsters/sky1/motion/repaint/walk.py
+"""수호견 걷기 리페인트 4차(빛과 그늘 두 영역): 어깨와 허벅지(고관절)까지 통째로 움직인다. python3 art/drafts/monsters/sky1/motion/repaint/walk.py
 원화에서 머리, 목걸이, 등, 꼬리만 쓰고 배와 다리 넷은 새로 그린다. 외곽선 규칙: 바깥은 어두운 1도트, 겹친 모서리는 지운다, 안쪽 경계는 색 선"""
 import os, math, numpy as np
 from PIL import Image
@@ -6,7 +6,7 @@ from scipy import ndimage as nd
 H=os.path.dirname(os.path.abspath(__file__))+'/';G=H+'../../../../../../'
 o=np.array(Image.open(G+'art/figma/hound.png').convert('RGBA'));c=lambda h:np.array(tuple(bytes.fromhex(h))+(255,),'uint8')
 OUT,IN,MID=c('2b1d2f'),c('392036'),c('5b424c');E,A,B8,B7,B6=map(c,('f1e3c4','c5b79f','ab9c8c','98877f','826e6f'))
-NEAR=(E,A,B8,MID);FAR=(B8,B7,B6,MID);C4=nd.generate_binary_structure(2,1);X0,Y0=8,17;GY=Y0+31;Q=4
+NEAR=(E,B8,B8,MID);FAR=(B7,B6,B6,MID);C4=nd.generate_binary_structure(2,1);X0,Y0=8,17;GY=Y0+31;Q=4
 sy,sx=np.mgrid[0:56*Q,0:56*Q];sy=(sy+.5)/Q-.5;sx=(sx+.5)/Q-.5
 DUTY,REACH,LIFT=.6,5.6,2.5
 #          고관절     디딘 발 가운데 윗다리 아랫다리 시작 색
@@ -19,10 +19,6 @@ def cap(a,b,ra,rb):
     vx,vy=b[0]-a[0],b[1]-a[1];t=np.clip(((sx-a[0])*vx+(sy-a[1])*vy)/(vx*vx+vy*vy+1e-6),0,1);d=np.hypot(sx-a[0]-t*vx,sy-a[1]-t*vy);r=ra+(rb-ra)*t
     return d/r,(sx-a[0]-t*vx)/r,(sy-a[1]-t*vy)/r,r  # 가운데서 떨어진 정도, 면의 방향, 굵기
 def lit(nx,ny): return -.5*nx-.62*ny+.6*np.sqrt(np.clip(1-nx*nx-ny*ny,0,1))  # 왼쪽 위 앞에서 오는 빛
-def tone(v,ramp,cuts):  # 밝기를 색 단계로
-    f=np.zeros((56,56,4),'uint8');f[:]=ramp[-1]
-    for c_,t_ in list(zip(ramp,cuts))[::-1]: f[v>t_]=c_
-    return f
 def down(m): return m.reshape(56,Q,56,Q).mean((1,3))
 def leg(k,ph,bob):
     (hx,hy),fx,L1,L2,st,pal=LEGS[k];hind=k[1]=='h';dx,up=foot(ph-st+1);h=(X0+hx+dx*.14,Y0+hy+bob);px,py=round(X0+fx+dx),round(GY-up)  # 고관절도 다리를 따라 조금 돈다
@@ -34,8 +30,13 @@ def leg(k,ph,bob):
     v=down(np.where(np.min([q[0] for q in P],0)<=1,lit(pick(1),pick(2)),0))/np.maximum(down((np.min([q[0] for q in P],0)<=1)*1.),.01)
     Yy,Xx=np.mgrid[0:56,0:56];paw=(Yy<=py)&(Yy>=py-2)&(Xx>=px-3)&(Xx<=px+3);paw&=~((Yy==py-2)&(Xx<px-1));s=(s&(Yy<=py))|paw
     s=nd.binary_opening(s,C4)|paw;s=((nd.convolve(s.astype(int),np.ones((3,3),int),mode='constant')>=5)&(Yy<=py))|paw;s&=Yy>=Y0+19+bob;  # 튀어나온 한 칸을 깎고 등선 위로는 넘지 않는다
-    v=v-.018*np.clip(Yy-h[1]-2,0,8)  # 배 밑으로 갈수록 그늘
-    f=tone(v,(E,c('dacbb1'),A,B8,B7),(.5,.36,.12,-.14)) if pal is NEAR else tone(v,(B8,B7,B6,c('5b424c')),(.42,.08,-.3))
+    # 양감은 외곽선이 맡는다. 면은 빛받는 곳과 그늘 둘로만 끊고, 그늘은 대비 있는 한 색
+    sh=(v<(.2 if pal is NEAR else .3))&s;n=nd.convolve(sh.astype(int),np.ones((3,3),int),mode='constant');sh=((sh&(n>=4))|(n>=6))&s  # 외톨이 도트 정리
+    f=np.zeros((56,56,4),'uint8');f[s]=pal[0];f[sh]=pal[1]
+    if pal is NEAR:  # 원화의 대리석 무늬: 빛받는 면에만, 고관절에 붙어 같이 움직인다
+        for x,y in ((-2,1),(-1,1),(1,3)) if hind else ((-3,1),(-2,1),(0,3),(1,3)):
+            q=(round(h[1]+y),round(h[0]+x))
+            if s[q] and not sh[q]: f[q]=A
     f[~s]=0
     f[paw]=pal[0];f[paw&(Xx>=px+2)]=pal[1];f[paw&(Yy==py)&((Xx==px-2)|(Xx==px))]=pal[3];f[paw&(Yy==py-2)&(Xx>=px+2)]=pal[2]
     return s,f,h
@@ -49,7 +50,7 @@ def torso(bob,i):
     for x in range(13,34):  # 배: 가슴은 깊고 뒤로 갈수록 올라간다
         end=25 if x<20 else 24 if x<28 else 23 if x<31 else 22 if x<33 else 20
         for y in range(19,end+1):
-            if t[Y0+y+bob,X0+x,3]==0: t[Y0+y+bob,X0+x]=E if y<end-3 else A if y<end-1 else B8 if y<end else B7
+            if t[Y0+y+bob,X0+x,3]==0: t[Y0+y+bob,X0+x]=E if y<end-2 else B8
     t[Y0+19+bob,X0+23]=IN;return t
 GOLD={tuple(bytes.fromhex(h)) for h in('80522b','b27c2b','cf9a30','e8b53a','f8d456')}|{tuple(OUT[:3]),tuple(IN[:3])}
 def frame(i):

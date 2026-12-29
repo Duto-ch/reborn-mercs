@@ -15,8 +15,15 @@ export default [
     "img": "img/houndwalk2-now.webp"
    },
    {
+    "k": "d",
+    "n": "빛과 그늘 두 영역 (새로)",
+    "w": 720,
+    "h": 432,
+    "img": "img/houndwalk2-d.webp"
+   },
+   {
     "k": "c",
-    "n": "고관절까지 + 양감 (새로)",
+    "n": "고관절까지 + 양감",
     "w": 720,
     "h": 432,
     "img": "img/houndwalk2-c.webp"

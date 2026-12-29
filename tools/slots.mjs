@@ -8,6 +8,10 @@ for (const [a, b] of [[3, 3], [10, 10], [20, 20], [21, 21], [22, 23], [26, 27], 
 assert.equal(D.QUESTS.length, 29);
 // 여섯 명이 이으면 6 CHAIN에서 총공격
 const st = at(41); for (const i of Object.keys(art.chars).slice(0, 9)) st.s.mercs[i] = { s: 1, c: 0 }; st.s.party = st.best5(); assert.equal(st.s.party.length, 6); st.s.train.hp = 900; st.s.cur = st.s.best = 41; st.s.farm = 1; st.calc();
-const top = []; let all = 0; const B = new Battle(st, { chain: (n) => top.push(n) }); const ao = B.allAttack.bind(B); B.allAttack = () => { all++; ao(); }; for (let i = 0; i < 400 && B.phase !== 'fight'; i++) B.step(1 / 30);
+const top = []; let all = 0; const B = new Battle(st, { chain: (n) => top.push(n), all: () => all++ }); for (let i = 0; i < 400 && B.phase !== 'fight'; i++) B.step(1 / 30);
 for (const h of B.h) h.cd = 0; for (let k = 0; k < 6; k++) { let ok = 0; for (let i = 0; i < 60 && !ok; i++) { ok = B.cast(k, true); B.step(1 / 60); B.flush(); } assert(ok, `${k + 1}번 스킬이 안 나감`); assert.equal(all, 0); }
-for (let i = 0; i < 90; i++) { B.step(1 / 60); B.flush(); } assert.equal(Math.max(...top), 6); assert.equal(all, 1); console.log('OK   slots');
+const run = (n) => { for (let i = 0; i < n; i++) { B.step(1 / 60); B.flush(); } };
+run(600); assert.equal(Math.max(...top), 6); assert.equal(all, 1);
+// 잇자마자 적이 다 죽어도 총공격은 사라지지 않고 다음 적에게 한 번 나간다
+for (let k = 0; k < 9 && !(B.phase === 'fight' && B.alive().length); k++) run(60);
+for (const m of B.m) m.hp = 0; B.allAttack(); assert.equal(all, 1); let w = 0; while (all < 2 && w++ < 900) run(1); assert.equal(all, 2); assert.equal(B.phase, 'fight'); assert(B.alive().length); run(300); assert.equal(all, 2); console.log('OK   slots');

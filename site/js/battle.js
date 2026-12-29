@@ -57,6 +57,7 @@ export class Battle {
     for (const p of this.pj) this.shot(p, dt); this.pj = this.pj.filter((p) => !p.end);
     if (this.st.s.opt.auto && this.phase === 'fight' && L.length && !this.ram && this.t - this.chainT > .45) { if (this.ramLv > 1 && (this.boss || L.length > 1)) this.charge(false); const h = this.h.find((q) => !q.dead && q.cd <= 0); if (h && !(h.c.sk.buff && L.length < 2 && !this.boss)) this.cast(this.h.indexOf(h), false); }
     if (this.chain && this.t - this.chainT > 2.8) { this.chain = 0; this.fx.chain?.(0); }
+    if (this.due && this.phase === 'fight') this.allAttack();
     this.goblin(dt); this.heatStep(dt);
   }
   buff(h, k) { let v = 0; for (const b of h.buf) v += b[k] || 0; return v; }
@@ -125,7 +126,8 @@ export class Battle {
     });
     if (man && this.chain >= Math.max(3, this.h.filter((q) => !q.dead).length)) { this.chain = 0; this.chainT = -9; this.later(.85, () => this.allAttack()); } return true;
   }
-  allAttack() { const L = this.alive(); if (!L.length) { this.fx.chain?.(0); return; } this.fx.all?.(L); this.later(.55, () => { const a = this.h.filter((h) => !h.dead); for (const m of this.alive()) for (const h of a) this.hurt(m, h.atk * 13 * this.st.m.all, h, { skill: 1, kind: 'all' }); }); this.st.count('all'); }
+  /** 때릴 적이 없으면(무리 사이, 스테이지가 넘어갈 때) 들고 있다가 다음 적과 마주치는 순간 터뜨린다 */
+  allAttack() { const L = this.alive(); this.due = this.phase !== 'fight' || !L.length; if (this.due) return; this.fx.all?.(L); this.later(.55, () => { const a = this.h.filter((h) => !h.dead); for (const m of this.alive()) for (const h of a) this.hurt(m, h.atk * 13 * this.st.m.all, h, { skill: 1, kind: 'all' }); }); this.st.count('all'); }
   later(t, f) { (this.q ||= []).push([this.t + t, f]); } flush() { if (!this.q?.length) return; const r = this.q.filter((e) => e[0] <= this.t); this.q = this.q.filter((e) => e[0] > this.t); for (const e of r) e[1](); }
   // ── 콤보·피버 ──
   addCombo(ram) { if (ram) this.ram && this.ram.n++; else { this.combo += this.fevT > 0 ? 2 : 1; this.comboT = this.t; } this.heat(ram ? D.FEVER.ram : D.FEVER.hit); }

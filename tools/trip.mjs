@@ -3,9 +3,9 @@ import fs from 'fs'; import assert from 'assert'; import { State } from '../site
 const art = JSON.parse(fs.readFileSync(new URL('../site/art/art.json', import.meta.url))), C = art.chars; globalThis.localStorage = { getItem() { return null; }, setItem() {} };
 const strong = () => { const st = new State(art), s = st.s; s.top = s.best = s.cur = 60; for (const i in C) s.mercs[i] = { s: 5, c: 0 }; for (const k of ['atk', 'hp']) s.train[k] = 330; s.party = st.best5(); st.week(); st.calc(); return st; };
 const run = (B, until, max = 400) => { let t = 0; while (t < max && !until()) { B.step(1 / 30); B.flush(); t += 1 / 30; } return t; };
-{ // 1. 던전: 이기면 다음 층과 장비, 지면 앞 층을 되풀이, 본편 진행은 그대로
+{ // 1. 던전: 이기면 다음 층과 장비, 지면 본편으로(다시 들어가면 앞 층부터), 본편 진행은 그대로
   const st = strong(), s = st.s, B = new Battle(st, {}); let w = 0; B.fx = { won: (m, r) => { w++; assert(r.item && r.gem); } }; assert(B.enter('dun')); assert.equal(B.bio.id, 'dungeon1'); run(B, () => w); assert.equal(s.dun.best, 2); assert.equal(Object.keys(s.items).length, 1); assert.deepEqual([s.best, s.cur, s.picks.length], [60, 60, 0]);
-  B.md.f = s.dun.best = s.dun.cur = 60; B.begin(); run(B, () => s.dun.farm); assert.deepEqual([s.dun.cur, B.md.f], [59, 59]); B.challenge(); assert.deepEqual([B.md.f, s.dun.farm], [60, 0]); B.leave(); assert.equal(B.n, 60); assert.equal(st.mp, null); }
+  B.md.f = s.dun.best = s.dun.cur = 60; B.begin(); run(B, () => s.dun.farm); assert.deepEqual([s.dun.cur, B.md], [59, null]); assert(B.enter('dun')); assert.equal(B.md.f, 59); B.challenge(); assert.deepEqual([B.md.f, s.dun.farm], [60, 0]); B.leave(); assert.equal(B.n, 60); assert.equal(st.mp, null); }
 { // 2. 탑: 막힌 속성은 편성에 없고, 이번 주에 정해진 재료를 준다. 세 탑의 재료는 서로 다르다
   const st = strong(), s = st.s, B = new Battle(st, {}); for (let i = 0; i < 3; i++) { const ban = D.TOWER[i].ban; s.teams['tow' + i] = Object.keys(C).slice(0, 6); let r = 0; B.fx = { won: (m, q) => r = q }; assert(B.enter('tow', i)); assert(st.party.length && st.party.every((k) => C[k].at !== ban)); assert.equal(B.waves, 2); run(B, () => r); assert.equal(r.mat[0], D.towPair(i, s.wk.w)); assert(s.mats[r.mat[0]] >= 4); assert.equal(s.wk.tow[i], 2); B.leave(); }
   for (let w = 2900; w < 3000; w++) assert.equal(new Set([0, 1, 2].map((i) => D.towPair(i, w))).size, 3); assert(new Set(Array.from({ length: 20 }, (_, w) => D.towPair(0, 2974 + w))).size === 3); }

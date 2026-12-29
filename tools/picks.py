@@ -55,17 +55,17 @@ def bjorn(L,p):
         put(L,i,ax-p[0],32); o.append(c)
     return o,(ax,ay)
 def tall(L,p):
-    """기둥을 위로만 두 배(폭과 바닥은 그대로). 떨어져 나온 불씨와 연기는 늘이지 않고 두 배 높이로 옮긴다"""
+    """기둥을 위로만 U배(폭과 바닥은 그대로). 떨어져 나온 불씨와 연기는 늘이지 않고 U배 높이로 옮긴다"""
     from scipy.ndimage import label,find_objects
-    w,h=L[0].size; b=p[1]-8; o=[]   # b: 여기부터 아래는 바닥
+    U=2.6; w,h=L[0].size; b=p[1]-8; B=round(b*U); o=[]; at=((np.arange(B)+.5)*4*b/B).astype(int)   # b: 여기부터 아래는 바닥
     for f in L:
         A=np.array(f); T=A[:b]; S=T.copy(); M=[]; n,_=label(T[...,3]>128,np.ones((3,3)))
         for i,(y,x) in enumerate(find_objects(n),1):
             if y.stop-y.start<30 and y.stop<b: m=n==i; M.append((y,m)); S[m]=0
-        c=np.zeros((h+b,w,4),'uint8'); c[:b*2]=epx(S)[:,::2]; c[b*2:]=A[b:]
-        for y,m in M: d=(y.start+y.stop)//2; ys,xs=np.nonzero(m); c[ys+d,xs]=T[ys,xs]
+        c=np.zeros((h+B-b,w,4),'uint8'); c[:B]=epx(epx(S))[at][:,::4]; c[B:]=A[b:]
+        for y,m in M: d=round((y.start+y.stop)/2*(U-1)); ys,xs=np.nonzero(m); c[ys+d,xs]=T[ys,xs]
         o.append(Image.fromarray(c))
-    return o,(p[0],p[1]+b)
+    return o,(p[0],p[1]+B-b)
 if __name__=='__main__':
     J=json.loads((O/'fx.json').read_text()); hit={}
     def save(i,L,p,ms,**m):
@@ -79,7 +79,7 @@ if __name__=='__main__':
         kind='cast' if k=='fire/fire-breath' else ('party' if w>=90 else 'ally') if AR[i].get('buff') or not a else 'target' if a in('single','multi') or w<92 else 'front' if f['std'] else 'area'   # skills/index.html 의 how 와 같다
         L=[grow(q,s) for q in L]; p=(round(p[0]*s),round(p[1]*s))
         if i=='bjorn': L,p=bjorn(L,p); save(i,L,p,ms,kind='front',pk=f['pk']); continue
-        if i=='ragnar': L,p=tall(L,p)   # 사용자 메모: 불기둥을 위로 2배
+        if i=='ragnar': L,p=tall(L,p)   # 사용자 메모: 불기둥을 위로 2배, 다시 30% 더(2.6배)
         save(i,L,p,ms,kind=kind,pk=f['pk'],up=round(f['up']*s),gap=0 if a=='single' else max(40,round(w*s*.6)),fl=f['fl'])
     L,p,ms=solveig(); save('solveig',L,p,ms,kind='front',pk=.5)
     (O/'fx.json').write_text(json.dumps(J,ensure_ascii=False,indent=1)); hit['thorsten_3']=.98; print(len(PICK)+1,'개'); print('SKILL_HIT = {',', '.join(f'{k}: {v}' for k,v in sorted(hit.items())),'}')

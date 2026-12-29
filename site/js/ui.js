@@ -46,7 +46,7 @@ export class UI {
   toast(t, i) { const o = $('#toasts'); while (o.children.length > 2) o.firstChild.remove(); const e = el(`<div class="ts dark">${i ? i[0] === '<' ? i : this.img(i, 2) : ''}<span></span></div>`); e.lastChild.textContent = t; o.append(e); setTimeout(() => e.remove(), 2600); }
   // ── 전투 알림 ──
   stage(n) {
-    const m = this.B.md; $('#out').hidden = !m; if (!m) return this.main(n); const d = this.st.s.dun, W = this.B.waves, o = $('#where'); $('#tip').textContent = '';
+    const m = this.B.md; $('#out').hidden = !m; $('#field').classList.toggle('md', !!m); if (!m) return this.main(n); const d = this.st.s.dun, W = this.B.waves, o = $('#where'); $('#tip').textContent = '';
     o.innerHTML = `<b>${m.k === 'col' ? `콜로세움 ${m.f}라운드` : `${this.B.bio.n} ${m.f}층`}</b><span>${Array.from({ length: W }, (_, i) => `<i class="${i === W - 1 && this.B.hasB ? 'bs' : ''}"></i>`).join('')}</span>`; o.hidden = false; $('#bossbar').hidden = true; const c = $('#chal'); c.hidden = m.k !== 'dun' || !d.farm; this.stages(0); this.chal(this.B.bio, true, `${d.best}층`); this.wmark = -1;
   }
   main(n) { $('#tip').textContent = ''; const w = $('#where'), b = STG.bio(n), lp = STG.loop(n); const nm = `<b>${lp ? '악몽 ' : ''}${b.n} ${STG.name(n)}</b>`; w.innerHTML = `${this.st.s.best > 1 ? `<button data-a="stages" aria-label="스테이지 고르기">${nm}<i></i></button>` : nm}<span>${[1, 2, 3].map((i) => `<i class="${i === 3 && STG.boss(n) ? 'bs' : ''}"></i>`).join('')}</span>`; w.hidden = false; $('#bossbar').hidden = true; this.wave(0); const c = $('#chal'), s = this.st.s; c.hidden = !s.farm; this.chal(STG.bio(s.best), STG.boss(s.best), STG.name(s.best)); if (!$('#stg').hidden) this.stages(1); this.wmark = -1; }

@@ -21,15 +21,15 @@ def cap(a,b,ra,rb):
 def lit(nx,ny): return -.5*nx-.62*ny+.6*np.sqrt(np.clip(1-nx*nx-ny*ny,0,1))  # 왼쪽 위 앞에서 오는 빛
 def down(m): return m.reshape(56,Q,56,Q).mean((1,3))
 def leg(k,ph,bob):
-    (hx,hy),fx,L1,L2,st,pal=LEGS[k];hind=k[1]=='h';dx,up=foot(ph-st+1);h=(X0+hx+dx*.14,Y0+hy+bob);px,py=round(X0+fx+dx),round(GY-up)  # 고관절도 다리를 따라 조금 돈다
-    an=(px+(1.9 if hind else .9)+(up*.35),py-(4 if hind else 2.8));d=math.hypot(an[0]-h[0],an[1]-h[1]);m=min(d,L1+L2-.05)
-    t=math.atan2(an[1]-h[1],an[0]-h[0]);b=math.acos(max(-1,min(1,(L1*L1+m*m-L2*L2)/(2*L1*m))))*(1 if hind else -1);kn=(h[0]+L1*math.cos(t+b),h[1]+L1*math.sin(t+b))
-    P=[cap(h,kn,(4.7 if hind else 3.9)-(pal is FAR)*.7,2.8 if hind else 2.5),cap(kn,an,2.5 if hind else 2.4,1.6 if hind else 1.8),cap(an,(px+.3,py-1),1.6 if hind else 1.8,1.8)]
+    (hx,hy),fx,L1,L2,st,pal=LEGS[k];hind=k[1]=='h';dx,up=foot(ph-st+1);slim=k=='fh' and dx>0;h=(X0+hx+dx*.14,Y0+hy+bob);px,py=round(X0+fx+dx),round(GY-up)  # 고관절도 다리를 따라 조금 돈다
+    an=(px+(2.4 if slim else 1.9 if hind else .9)+(up*.35),py-(4 if hind else 2.8));L1,L2=(4.6,4.4) if slim else (L1,L2);d=math.hypot(an[0]-h[0],an[1]-h[1]);m=min(d,L1+L2-.05)
+    t=math.atan2(an[1]-h[1],an[0]-h[0]);b=math.acos(max(-1,min(1,(L1*L1+m*m-L2*L2)/(2*L1*m))))*(1 if hind and not slim else -1);kn=(h[0]+L1*math.cos(t+b),h[1]+L1*math.sin(t+b))
+    P=[cap(h,kn,2.6 if slim else (4.7 if hind else 3.9)-(pal is FAR)*.7,1.7 if slim else 2.8 if hind else 2.5),cap(kn,an,1.7 if slim else 2.5 if hind else 2.4,1.3 if slim else 1.6 if hind else 1.8),cap(an,(px+(1.6 if slim else .3),py-1),1.3 if slim else 1.6 if hind else 1.8,1.3 if slim else 1.8)]  # 먼 뒷다리는 뒤로 뻗을 때 정강이만 보이므로 발목을 잘록하게
     s=down(np.min([q[0] for q in P],0)<=1)>=.5;z=[np.where(q[0]<=1,q[3]*np.sqrt(np.clip(1-q[0]**2,0,1)),-1) for q in P];i=np.argmax(z,0)[None]  # 가장 앞으로 나온 덩어리의 면을 쓴다
     pick=lambda n:np.take_along_axis(np.array([q[n] for q in P]),i,0)[0]
     v=down(np.where(np.min([q[0] for q in P],0)<=1,lit(pick(1),pick(2)),0))/np.maximum(down((np.min([q[0] for q in P],0)<=1)*1.),.01)
-    Yy,Xx=np.mgrid[0:56,0:56];paw=(Yy<=py)&(Yy>=py-2)&(Xx>=px-3)&(Xx<=px+3);paw&=~((Yy==py-2)&(Xx<px-1));s=(s&(Yy<=py))|paw
-    s=nd.binary_opening(s,C4)|paw;s=((nd.convolve(s.astype(int),np.ones((3,3),int),mode='constant')>=5)&(Yy<=py))|paw;s&=Yy>=Y0+19+bob;  # 튀어나온 한 칸을 깎고 등선 위로는 넘지 않는다
+    Yy,Xx=np.mgrid[0:56,0:56];paw=(Yy<=py)&(Yy>=py-2)&(Xx>=px-3)&(Xx<=px+3);paw&=~((Yy==py-2)&(Xx<px-1+2*slim));s=(s&(Yy<=py))|paw
+    s=nd.binary_opening(s,C4)|paw;s=((nd.convolve(s.astype(int),np.ones((3,3),int),mode='constant')>=(4 if slim else 5))&(Yy<=py))|paw;s&=Yy>=Y0+19+bob;  # 튀어나온 한 칸을 깎고 등선 위로는 넘지 않는다
     # 양감은 외곽선이 맡는다. 면은 빛받는 곳과 그늘 둘로만 끊고, 그늘은 대비 있는 한 색
     sh=(v<(.2 if pal is NEAR else .3))&s;n=nd.convolve(sh.astype(int),np.ones((3,3),int),mode='constant');sh=((sh&(n>=4))|(n>=6))&s  # 외톨이 도트 정리
     f=np.zeros((56,56,4),'uint8');f[s]=pal[0];f[sh]=pal[1]
@@ -68,6 +68,11 @@ def frame(i):
     # 겹친 모서리(더블 픽셀): 색 칸과 맞닿지 않는 바깥 어두운 도트는 지운다
     d=(im[...,3]>0)&((im[...,:3]==OUT[:3]).all(2)|(im[...,:3]==IN[:3]).all(2));fill=(im[...,3]>0)&~d;e=(im[...,3]==0)
     d&=yy>Y0+18;im[d&nd.binary_dilation(e,C4)&~nd.binary_dilation(fill,C4)]=0
+    l,n=nd.label(im[...,3]==0)
+    for j in range(1,n+1):
+        if (l==j).sum()<3 and np.where(l==j)[0].min()>=Y0+25: im[l==j]=OUT  # 다리 사이의 한두 칸짜리 구멍
+    # 꼬리 밑에서 몸과 먼 다리의 선이 뭉친 곳은 먼 다리 색으로 푼다
+    d=(im[...,3]>0)&(im[...,:3].astype(int).sum(2)<170);e=nd.binary_dilation(im[...,3]==0,C4);q=d&~e&(nd.convolve(d.astype(int),np.ones((3,3),int),mode='constant')>=7);q[:Y0+19]=0;q[Y0+28:]=0;q[:,:X0+24]=0;im[q]=B6
     return im
 S=np.concatenate([frame(i) for i in range(8)],1);[Image.fromarray(S).save(p) for p in (H+'walk.png',G+'art/walk/hound.png')]  # 게임에 쓰는 걷기
 if __name__=='__main__':

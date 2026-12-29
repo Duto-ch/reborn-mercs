@@ -111,7 +111,7 @@ export const fameFor = (n) => n < 15 ? 0 : Math.floor(BAL.f0 * BAL.f ** (n - 15)
 // ── 모집: 기획표 07_Gacha 의 확률(2/18/80)과 비용 ──
 export const GACHA = { one: 300, ten: 2700, first: 1350, u: .02, r: .18, pity: 200 };
 export const IDLE_MAX = 12 * 3600; // 기획표 06_IdleReward 기본 12시간
-export const START = ['kaira', 'elin', 'agnes'];
+export const START = ['helga', 'colin', 'stein'];
 /** 편성 자리: 4, 5, 6번째는 이 스테이지의 보스를 잡으면 열린다 */
 export const SLOTS = [10, 25, 40];
 // ── 길잡이 임무 ──

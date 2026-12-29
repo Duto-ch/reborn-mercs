@@ -187,5 +187,7 @@ export class Battle {
   lose(time) { if (this.md) return this.lost(time); const s = this.st.s; this.combo = 0; this.fails = (this.fails || 0) + (s.farm ? 0 : 1); this.fx.lose?.(time, STG.boss(s.cur)); s.farm = +(s.best > 1); s.cur = Math.max(1, s.cur - 1); if (STG.boss(s.cur)) s.cur--; this.begin(); }
   /** 원정에서 졌을 때. 던전은 앞 층을 되풀이하고, 콜로세움과 탑은 본편으로 돌아간다 */
   lost(time) { const m = this.md, d = this.st.s.dun; this.combo = 0; this.fx.lost?.({ ...m }, time); if (m.k !== 'dun' || m.f < 2) return this.leave(); d.farm = 1; d.cur = m.f = m.f - 1; this.begin(); }
+  /** 이미 깬 칸으로 가서 되풀이한다. 아직 못 깬 칸이면 도전 */
+  goto(n) { const s = this.st.s; if (this.md || !(n >= 1 && n <= s.best)) return false; s.farm = +(n < s.best); s.cur = n; this.begin(); return true; }
   challenge() { if (this.md) { const d = this.st.s.dun; d.farm = 0; this.md.f = d.cur = d.best; return this.begin(); } const s = this.st.s; s.farm = 0; s.cur = s.best; this.begin(); }
 }

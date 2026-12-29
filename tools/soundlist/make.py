@@ -24,6 +24,11 @@ S2 = [('불과 폭발', 'tm_fireball_1 화염구 1|tm_fireball_2 화염구 2|tm_
  ('회복과 신호', 'heart_collect 하트 얻기|gem_collect 보석 얻기|jingle_bells_1 방울|music_box_chime_quick 오르골, 짧게|music_box_chime_positive 오르골, 밝게|harpsichord_chime_quick 하프시코드, 짧게|harpsichord_chime_positive 하프시코드, 밝게|vibraphone_chime_quick 비브라폰, 짧게|vibraphone_chime_positive 비브라폰, 밝게|brass_chime_quick 나팔, 짧게|brass_chime_positive 나팔, 밝게|brass_level_start 나팔, 시작'),
  ('저주와 신비', 'music_box_mystery 오르골, 신비|brass_mystery 나팔, 신비|harpsichord_mystery 하프시코드, 신비|horror_sting 섬뜩함|power_down 힘 빠짐|wobble 전자음 울렁|squelching_1 질척 1|squelching_2 질척 2|glass_ping_small 유리 핑, 작게')]   # 스킬을 쓰는 순간
 H2 = [('크게 맞는 소리', 'explosion_large 큰 폭발|stone_rumble 돌 우르르|water_splashing 물 첨벙|tm_rock_meteor_throw_1 바위 던지기 1|tm_rock_meteor_throw_2 바위 던지기 2|tm_rock_wall_1 바위 벽 1|tm_rock_wall_2 바위 벽 2|tm_torch_attack_strike_1 횃불 휘두르기 1|tm_torch_attack_strike_2 횃불 휘두르기 2|tm_wave_attack_1 파도 1')] + H   # 스킬이 맞는 순간
+U = [('바람을 가르며 솟구침', 'whoosh_1 바람 가르기 1|whoosh_2 바람 가르기 2|air_burst 바람 터짐|sweep_slow_1 느리게 쓸기 1|sweep_slow_2 느리게 쓸기 2|sweep_quick_1 빠르게 쓸기 1|sweep_quick_2 빠르게 쓸기 2|sweep_quick_3 빠르게 쓸기 3|swipe 낮은 휙|tm_sword_attack_1 검 휘두르기 1|tm_sword_attack_2 검 휘두르기 2|tm_sword_attack_3 검 휘두르기 3'),
+ ('땅을 박차고 뜀', 'tm_dirt_jump 흙에서 점프|tm_dirt_chain_jump 흙에서 점프, 갑옷|tm_stone_jump 돌에서 점프|tm_stone_chain_jump 돌에서 점프, 갑옷|tm_wood_jump 나무에서 점프|tm_wood_chain_jump 나무에서 점프, 갑옷|tm_water_jump 물에서 점프|tm_water_chain_jump 물에서 점프, 갑옷'),
+ ('불을 뿜으며 솟구침', 'tm_firebuff_1 불길 일기 1|tm_firebuff_2 불길 일기 2|tm_firespray_1 불 뿜기 1|tm_firespray_2 불 뿜기 2|tm_fireball_1 화염구 1|tm_fireball_2 화염구 2|tm_fireball_3 화염구 3|tm_torch_attack_strike_1 횃불 휘두르기 1|tm_torch_attack_strike_2 횃불 휘두르기 2|fire_lighting 불붙음|explosion_quick 짧은 폭발|explosion_small 작은 폭발'),
+ ('파도, 바위, 얼음', 'tm_wave_attack_1 파도 1|tm_wave_attack_2 파도 2|tm_waterspray_1 물 뿜기 1|tm_waterspray_2 물 뿜기 2|tm_rock_meteor_throw_1 바위 던지기 1|tm_rock_meteor_throw_2 바위 던지기 2|tm_rock_wall_1 바위 벽 1|tm_rock_wall_2 바위 벽 2|tm_ice_throw_1 얼음 던지기 1|tm_ice_throw_2 얼음 던지기 2'),
+ ('기계와 전자음', 'hydraulic_up 유압 장치 올라감|zipper_up 지퍼 올리기|power_up 힘 오름 1|power_up_2 힘 오름 2|jump 전자음 점프|jump_square 전자음 점프, 각진 소리|jump_short 전자음 짧은 점프|throw 전자음 던짐')]   # 총공격에서 다 함께 솟구치는 순간
 # 스킬 종류는 게임의 data.js SKILL_KIND 를 그대로 쓴다. 70명이 빠짐없이 한 번씩 들어간다
 KIND = json.loads(subprocess.run(['node', '--input-type=module', '-e', f"import('{ROOT}/site/js/data.js').then((d) => console.log(JSON.stringify(d.SKILL_KIND)))"], capture_output=True, check=True).stdout)
 C = {c['sk']['id'].split('_')[0]: c for c in json.load(open(ROOT + '/site/art/art.json'))['chars'].values()}
@@ -36,7 +41,7 @@ for z in sys.argv[1:4]:
         b = os.path.basename(n)
         if b.endswith('.wav') and not b.startswith('._') and '__MACOSX' not in n and not (tm and '/SFX/' not in n): raw['tm_' + b[:-4].lower().replace(' ', '_') if tm else ('retro_' if os.path.dirname(n).endswith('Retro') and b == 'punch.wav' else '') + b[:-4]] = f.read(n)
 os.makedirs(OUT, exist_ok=True); out, tab, t = [np.zeros(SR // 10, 'f4')], {}, .1; low = {}; late = {}
-for n in dict.fromkeys([x.split(' ', 1)[0] for _, l in S + H + S2 + H2 for x in l.split('|')]):
+for n in dict.fromkeys([x.split(' ', 1)[0] for _, l in S + H + S2 + H2 + U for x in l.split('|')]):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], input=raw[n], capture_output=True, check=True).stdout, '<f4')
     on = np.nonzero(abs(x) > abs(x).max() * .02)[0]; x = x[max(0, on[0] - 40):on[-1] + 400][:SR * 4].copy(); w = SR // 20
     x *= min(.16 / np.sqrt(np.convolve(x * x, np.ones(w) / w, 'same').max()), .9 / abs(x).max()); k = min(len(x), 1300); x[-k:] *= np.linspace(1, 0, k)
@@ -44,7 +49,7 @@ for n in dict.fromkeys([x.split(' ', 1)[0] for _, l in S + H + S2 + H2 for x in 
     tab[n] = [round(t, 4), round(len(x) / SR, 3)]; x = np.concatenate([x, np.zeros(int(SR * .08), 'f4')]); out.append(x); t += len(x) / SR
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', OUT + 'pack.mp3'], input=np.concatenate(out).tobytes(), check=True)
 lst = lambda T: json.dumps([dict(g=g, l=[dict(k=(q := x.split(' ', 1))[0], n=q[1], low=int(low[q[0]]), late=int(late[q[0]])) for x in l.split('|')]) for g, l in T], ensure_ascii=False)
-open(OUT + 'list.js', 'w').write(f'export const LIST = {{ s: {lst(S)}, h: {lst(H)}, S: {lst(S2)}, H: {lst(H2)} }};\nexport const WHO = {json.dumps({k: [[C[i]['n'], C[i]['at']] for i in v.split()] for k, v in KIND.items()}, ensure_ascii=False)};\nexport const AT = {json.dumps(tab)};\n')
+open(OUT + 'list.js', 'w').write(f'export const LIST = {{ s: {lst(S)}, h: {lst(H)}, S: {lst(S2)}, H: {lst(H2)}, U: {lst(U)} }};\nexport const WHO = {json.dumps({k: [[C[i]['n'], C[i]['at']] for i in v.split()] for k, v in KIND.items()}, ensure_ascii=False)};\nexport const AT = {json.dumps(tab)};\n')
 shutil.copy(HERE + '/index.html', OUT)
 for a, d in (('site/font/sunflower-kr.woff2', 'font'), ('site/font/sunflower-la.woff2', 'font'), ('site/ui/sage.png', 'ui'), ('site/ui/honey.png', 'ui'), ('site/ui/grey.png', 'ui'), ('site/ui/sky.png', 'ui')): os.makedirs(OUT + d, exist_ok=True); shutil.copy(f'{ROOT}/{a}', OUT + d)
-print(*[sum(l.count('|') + 1 for _, l in T) for T in (S, H, S2, H2)], '개', round(t, 1), '초', os.path.getsize(OUT + 'pack.mp3') // 1024, 'KB, 저음뿐:', [n for n in low if low[n]], '늦음:', [n for n in late if late[n]])
+print(*[sum(l.count('|') + 1 for _, l in T) for T in (S, H, S2, H2, U)], '개', round(t, 1), '초', os.path.getsize(OUT + 'pack.mp3') // 1024, 'KB, 저음뿐:', [n for n in low if low[n]], '늦음:', [n for n in late if late[n]])

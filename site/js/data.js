@@ -72,8 +72,7 @@ export const TRAIN = {
 // 초월 치명: 치명타가 터졌을 때 한 번 더 굴린다. need 는 열리는 데 필요한 치명 확률 단계
 export const MILE = 25; // 25단계마다 돌파 ×1.7
 export const trainPow = (l) => (1 + l * .09) * 1.7 ** Math.floor(l / MILE);
-// 뒤의 곱은 초반(레벨 30쯤까지)만 천천히 오르게 하는 몫. 레벨 1에서 약 5배, 30에서 1.4배, 50에서 1.1배
-export const lvNeed = (l) => Math.floor((18 * 1.17 ** (l - 1) + l * 6) * (1 + 4.5 * Math.exp(-l / 12)));
+export const lvNeed = (l) => Math.floor(18 * 1.17 ** (l - 1) + l * 165);   // 165: 5분에 8레벨
 export const starNeed = (s) => [0, 1, 2, 4, 7, 12, 20, 32, 50, 80][s] ?? 160;
 export const starMul = (s) => 1.38 ** (s - 1);
 export const MAX_STAR = 10;

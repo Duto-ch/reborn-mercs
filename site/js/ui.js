@@ -223,8 +223,8 @@ ${row(this.img('i/r_golden_grail', 2.4), '환생', s.best < 15 ? '3-5까지 가�
   // ── 모집 ──
   /** 계약서에 인장을 찍는다(deed.js). 그림을 받지 못하면 결과만 알린다 */
   async opening(res) {
-    const names = res.map((r) => this.art.chars[r.i].n).join(', '), o = el('<div id="open"><canvas tabindex="0" role="img" aria-label="용병 계약서에 인장 찍기"></canvas></div>'), c = o.firstChild, p = { x: 0, y: 0, down: 0, tap: 0 }; document.body.append(o); this.deal = 1; audio.shopRefresh(); let d, raf = 0, a, b, m, g = null;
-    const end = () => { cancelAnimationFrame(raf); removeEventListener('resize', fit); this.deal = 0; o.remove(); this.render(); this.st.save(); };
+    const names = res.map((r) => this.art.chars[r.i].n).join(', '), o = el('<div id="open"><canvas tabindex="0" role="img" aria-label="용병 계약서에 인장 찍기"></canvas></div>'), c = o.firstChild, p = { x: 0, y: 0, down: 0, tap: 0 }; document.body.append(o); this.deal = 1; this.bgm = audio.wanted; audio.playMusic('gacha'); audio.shopRefresh(); let d, raf = 0, a, b, m, g = null;
+    const end = () => { cancelAnimationFrame(raf); removeEventListener('resize', fit); this.deal = 0; audio.playMusic(this.bgm); o.remove(); this.render(); this.st.save(); };
     // 도트는 정수배로 키우되 너무 작아지면 꽉 채우고, 남는 자리에는 책상을 더 보인다
     const fit = () => { const q = devicePixelRatio || 1, w = innerWidth * q, h = innerHeight * q, f = Math.min(w / 188, h / 390), n = Math.floor(f), z = n / f > .88 ? n : f; a = Math.min(256, Math.ceil(w / z)); b = Math.min(456, Math.ceil(h / z)); m = Math.ceil(z); d.size(a, b); c.width = a * m; c.height = b * m; c.style.width = a * z / q + 'px'; c.style.height = b * z / q + 'px'; };
     try { d = deed(await ready(), this, res, audio); } catch (e) { console.error(e); this.toast(`모집 완료 · ${names}`); return end(); } fit(); addEventListener('resize', fit); c.focus();

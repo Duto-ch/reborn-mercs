@@ -57,7 +57,7 @@ const SX = 94, SY = 257, HOME = 128, LOCK = 1.62;          // 밀랍 자리, 인
   const nameOf = (n, x, y, z = 13, c = '#3a2418') => { say(MERC[ID[n]].n, x, y, z, c, null); if (res[n].nw) one || z > 13 ? say('신규', x - 38, y - 118, 22, '#fff', '#a8243a') : say('신규', x - 9, y - 41.9, 12, '#fff', '#a8243a'); };
   let t = 0, y = -40, x = SX, u = 0, vy = 0, auto = 0, lk = -1, ts = -1, lean = 0, last = null, beat = 0, grab = 0;
   const T0 = 1.25, s = ORD.map((n, i) => 2 + i * .2 + (i > 6 ? (i - 6) * .26 : 0)), B = ORD.slice(M).map((n, j) => (M ? s[M - 1] + .8 : 2) + j * (LAND + .8)), END = uni ? B.at(-1) + LAND + .8 : s[N - 1] + .8;   // B: 유니크마다 시작하는 때
-  const hit = () => { ts = t; navigator.vibrate?.(uni ? 90 : 45); A.wallHit(true); if (uni) A.synergy(); };
+  const hit = () => { ts = t; navigator.vibrate?.(uni ? 90 : 45); A.seal(uni); };
   // 유니크 계약서: 떨리고 금이 간다 → 떠올라 돈다 → 모로 서서 멈춘다 → 펼쳐지며 튀어나온다 → 인장 → 제자리
   const uniq = (q, SLOT) => {
     const [X, Y] = POS[SLOT], r = ID[SLOT], cx = W / 2, cy = 182, up = seg(q, .75, 1.15), dn = seg(q, SPIN, LAND), e = eo(up) * (1 - dn * dn * (3 - 2 * dn)), x = lerp(X, cx, e), z = lerp(Z0, 1, up < 1 ? e : 1 - dn * dn), hold = seg(q, 2.3, 2.75), op = seg(q, 2.75, 2.93);
@@ -85,7 +85,7 @@ const SX = 94, SY = 257, HOME = 128, LOCK = 1.62;          // 밀랍 자리, 인
   const GOLD = memo((r) => { const c = large(r); return mk(BW, BH, (x) => { x.drawImage(c, 0, 0); x.fillStyle = RP[4][2]; x.fillRect(6, 6, BW - 12, BH - 12); x.fillStyle = RP[4][3]; for (let i = 0; i < 12; i++) x.fillRect(6, 6 + i * 12, BW - 12, 4); x.drawImage(bsil(r, MERC[r].idle[0], '#5a2a10'), BW / 2 - 96, 124 - 6 * 3 - 144, 192, 168); }); });   // 도는 동안에는 그림자만 비친다
   // 톡 누르면 다음 볼거리로: 보통 계약서는 한꺼번에 뒤집고, 유니크는 정체가 드러나는 때와 돌아가는 때에서 멈춘다
   const skip = (K) => { const at = [...B.flatMap((b) => [b, b + 2.75, b + SPIN]), END].find((v) => v > K + .05); if (at) t = ts + at - .001; };   // ts 를 당기면 빨리 찍었을 때 음수가 되어 다시 찍힌다
-  const cues = (a, b) => { const at = (v, f) => { if (a < v && b >= v) f(); }; at(1.05, () => A.reroll()); ORD.forEach((n, i) => { if (i < M) at(s[i], () => grade(ID[n]) > 2 ? A.skill(4, 'blue') : A.toggle(1)); }); for (const v of B) { at(v + .75, () => A.itemGet()); at(v + 2.75, () => A.ult()); at(v + 3.62, () => A.wallHit(true)); at(v + SPIN, () => A.shopRefresh()); at(v + LAND, () => A.wallHit(true)); } };
+  const cues = (a, b) => { const at = (v, f) => { if (a < v && b >= v) f(); }; at(1.05, () => A.reroll()); ORD.forEach((n, i) => { if (i < M) at(s[i], () => grade(ID[n]) > 2 ? A.skill(4, 'blue') : A.toggle(1)); }); for (const v of B) { at(v + .75, () => A.itemGet()); at(v + 2.75, () => A.ult()); at(v + 3.62, () => A.seal(true)); at(v + SPIN, () => A.shopRefresh()); at(v + LAND, () => A.wallHit(true)); } };
   return { get over() { return ts >= 0 && t - ts > END; }, size(w, h) { VW = cv.width = w; VH = cv.height = h; OX = w - W >> 1; OY = h - H >> 1; FX = 49 - DX() - OX; FY = 45 - DY() - OY; },
     step(dt, p) {
       const K0 = ts < 0 ? -1 : t - ts, u0 = u; t += dt; const y0 = y; if (ts >= 0) { if (p.tap && K0 > .6) skip(K0); cues(K0 > .6 && p.tap ? t - ts - dt : K0, t - ts); } if (t < T0) { y = lerp(-40, HOME, eo(seg(t, .7, T0))); last = null; return; }

@@ -84,10 +84,10 @@ const MUSIC_GAIN = 0.112; // 볼륨 100% 일 때 배경음 음량 (2026-11-22: 0
 // 'battle' 은 사용자가 만든 곡(tools/bgm.py 가 90초로 자름). 보스 곡은 tools/bossbgm.py 의 c(오케스트라). 파일을 못 읽으면 합성 곡으로 대신한다
 // 앞뒤에 이어지는 소리를 덧대 구운 곡의 반복 구간[시작, 끝](초). mp3 앞의 빈틈이 반복에 끼지 않게 한다
 const FILE_LOOP = { battle: [.1, 90.1], arena: [.1, 87.694], dungeon: [.1, 115.4846], tower: [.1, 108.1] };
-const FILE_TRACKS = { title: './audio/title.mp3', lobby: './audio/lobby.mp3', battle: './audio/field.mp3', boss: './audio/boss.mp3', arena: './audio/arena.mp3', dungeon: './audio/dungeon.mp3', tower: './audio/tower.mp3' };
-const FILE_FALLBACK = { lobby: 'title', arena: 'boss', dungeon: 'boss', tower: 'boss' };
+const FILE_TRACKS = { title: './audio/title.mp3', lobby: './audio/lobby.mp3', battle: './audio/field.mp3', boss: './audio/boss.mp3', arena: './audio/arena.mp3', dungeon: './audio/dungeon.mp3', tower: './audio/tower.mp3', gacha: './audio/gacha.mp3' };
+const FILE_FALLBACK = { lobby: 'title', arena: 'boss', dungeon: 'boss', tower: 'boss', gacha: 'title' };
 // 파일 곡 크기 — 같은 배경음 버스에서 예전 합성 곡(보스 곡)보다 1~2dB 작게 맞춤(은은하게, 보스 곡으로 넘어갈 때 크기가 튀지 않게). 볼륨·MUSIC_GAIN 은 그대로 받는다
-const FILE_GAIN = { title: 2, lobby: 2.6, battle: 1.15, boss: 1.1, arena: 1.1, dungeon: 1.15, tower: 1.1 }; // boss.mp3 는 6dB 크게 구워져 있다
+const FILE_GAIN = { title: 2, lobby: 2.6, battle: 1.15, boss: 1.1, arena: 1.1, dungeon: 1.15, tower: 1.1, gacha: 1.6 }; // boss.mp3 는 6dB 크게 구워져 있다
 const SFX_GAIN = 0.48; // 볼륨 100% 일 때 효과음 음량
 const ULT_DUCK = 0.35; // 궁극기가 울리는 동안 배경음·다른 효과음 배율
 
@@ -322,8 +322,9 @@ class Chiptune {
         g.gain.setValueAtTime(0, t);
         g.gain.linearRampToValueAtTime(FILE_GAIN[name] ?? 1, t + 0.6);
         src.connect(g).connect(this.music);
-        src.start(t, from);
-        this.fileSrc = { src, g, name };
+        const at = name === 'boss' ? 0 : this.left?.[name] || 0;   // 모집이나 보스 때문에 끊긴 곡은 멈춘 데서 이어진다
+        src.start(t, from + at);
+        this.fileSrc = { src, g, name, t: t - at, len: (to || buf.duration) - from };
         if (name === 'battle') this.loadTrack('boss'); // 보스가 나올 때 바로 이어지게 미리 받는다
       },
       () => {
@@ -338,6 +339,7 @@ class Chiptune {
     if (!f) return;
     this.fileSrc = null;
     const t = this.ctx.currentTime;
+    (this.left ||= {})[f.name] = (t - f.t) % f.len;
     f.g.gain.cancelScheduledValues(t);
     f.g.gain.setValueAtTime(f.g.gain.value, t);
     f.g.gain.linearRampToValueAtTime(0, t + 0.4);
@@ -871,6 +873,8 @@ const SND = {
   // 기본 공격은 사용자가 고른 소리. shoot 은 휘두르거나 쏠 때, land 는 맞을 때, crit 은 치명타라 land 대신 난다
   shoot: [(k) => ({ brawl: ['tm_sword_attack_1', 'tm_sword_attack_3'], rapid: ['tm_sword_attack_2'], bow: ['tm_bow_attack_1'], heavy: ['tm_bow_attack_2'], blast: ['tm_fireball_2', 'tm_fireball_3'], hex: ['tm_ice_throw_1', 'tm_ice_throw_2'], aid: ['ice_in_water'] })[k], .24, .1, .06],
   land: [(k) => ({ brawl: ['tm_sword_impact_hit_1', 'tm_sword_impact_hit_3'], rapid: ['tm_sword_impact_hit_2'], bow: ['tm_bow_impact_hit_3'], heavy: ['impact_heavy_dull', 'tm_spell_impact_1'], blast: ['tm_spell_impact_2'], hex: ['tm_spell_impact_3', 'tm_spell_impact_2'], aid: ['glass_ping_big'] })[k], .34, .1, .08],
+  // 모집 계약서에 인장 찍기. 유니크는 무겁게 쿵
+  seal: [(uni) => uni ? ['drop_muffled', 'harsh_thud', 'impact_heavy_dull'] : ['door_clunk', 'impact_heavy_dull'], .8, .1, 0, true],
   wallHit: [(big) => big ? ['impact_heavy_dull', 'impact_heavy_dull_2'] : ['punch', 'punch_2', 'punch_3'], .5, .1, .08], crit: [(l) => l > 1 ? ['metal_clang'] : ['tm_spell_impact_2', 'tm_spell_impact_1'], .42, .12, .08], kill: [['crunch_quick', 'splat_quick', 'kick'], .3, .07, .1],
   skill: [(l, a) => a === 'red' ? ['explosion_medium', 'explosion_quick'] : a === 'blue' ? ['glass_ping_big', 'ice_in_water'] : a === 'green' ? ['whoosh_1', 'leaves_chop'] : ['whoosh_2'], .5, .08, .06], // 용병 스킬. 사용자가 종류별로 고른 소리: cast 는 쓰는 순간, castHit 은 처음 맞는 순간, legend 는 전설에 더해진다
   cast: [(l, k) => ({ fire: ['tm_firebuff_1', 'tm_torch_attack_strike_1'], boom: ['tm_fireball_3'], ice: ['tm_ice_barrage_2'], water: ['tm_waterspray_1'], rock: ['tm_rock_meteor_swarm_1'], wind: ['fire_lighting'], leaf: ['leaves_chop'], cut: ['tm_sword_unsheath_1', 'tm_sword_unsheath_2'], arrow: ['tm_bow_attack_1'], shot: ['tm_bow_attack_2'], hex: ['tm_firebuff_1'], rush: ['tm_torch_attack_strike_2', 'tm_rock_meteor_swarm_1'], aid: ['harpsichord_chime_positive'] })[k], .5, .08, .06],

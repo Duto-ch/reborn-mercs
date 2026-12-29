@@ -15,3 +15,7 @@ run(600); assert.equal(Math.max(...top), 6); assert.equal(all, 1);
 // 잇자마자 적이 다 죽어도 총공격은 사라지지 않고 다음 적에게 한 번 나간다
 for (let k = 0; k < 9 && !(B.phase === 'fight' && B.alive().length); k++) run(60);
 for (const m of B.m) m.hp = 0; B.allAttack(); assert.equal(all, 1); let w = 0; while (all < 2 && w++ < 900) run(1); assert.equal(all, 2); assert.equal(B.phase, 'fight'); assert(B.alive().length); run(300); assert.equal(all, 2); console.log('OK   slots');
+// 무리 사이에 누른 스킬은 씹히지 않고, 그동안 연계도 끊기지 않는다
+B.chain = 0; B.due = 0; for (const h of B.h) { h.cd = 0; h.dead = 0; h.hp = h.max; } for (let k = 0; k < 20 && !(B.phase === 'fight' && B.alive().length); k++) run(30);
+assert(B.use(0) && B.use(1)); assert.equal(B.chain, 2); for (const m of B.m) m.hp = 0; B.boss = null; B.step(1 / 60); assert.equal(B.alive().length, 0); assert(B.use(2) && B.use(3) && B.use(3)); assert.equal(B.chain, 2);
+w = 0; while (B.wait.length && w++ < 900) run(1); assert.equal(B.wait.length, 0); assert.equal(B.chain, 4, '연계가 끊김'); B.h[0].cd = 5; assert(!B.use(0)); console.log('OK   예약');

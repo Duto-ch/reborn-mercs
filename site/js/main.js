@@ -13,7 +13,7 @@ async function boot() {
   let ct = 0; view.onCoin = (n) => { const p = $(n === 'x/gem' ? '#pm' : '#pg'); if (performance.now() - ct > 90) { ct = performance.now(); ui.deal || audio.coinfly(); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); } };
   // 입력
   $('#cv').addEventListener('pointerdown', (e) => { const r = $('#cv').getBoundingClientRect(), k = view.vw / r.width; B.tap((e.clientX - r.left) * k, (e.clientY - r.top) * k - view.ly); }); const wake = () => audio.init(); addEventListener('pointerdown', wake); addEventListener('keydown', wake); addEventListener('contextmenu', (e) => e.preventDefault());
-  addEventListener('keydown', (e) => { if (e.repeat || ui.hold || e.target.tagName === 'INPUT') return; if (e.key >= '1' && e.key <= '6') B.cast(+e.key - 1, true); else if (e.key === ' ') { e.preventDefault(); if (B.ram) B.flip(); } });
+  addEventListener('keydown', (e) => { if (e.repeat || ui.hold || e.target.tagName === 'INPUT') return; if (e.key >= '1' && e.key <= '6') B.use(+e.key - 1); else if (e.key === ' ') { e.preventDefault(); if (B.ram) B.flip(); } });
   // 저장 — 이 기기에 바로, 계정 저장소에는 1분마다
   let cloud = null, wiping = 0; const push = async () => { if (!cloud || cloud.busy || wiping) return; cloud.busy = 1; try { await cloud.doc.set({ t: st.s.t, top: st.s.top, save: JSON.stringify(st.s) }); } catch { /* 다음에 다시 */ } cloud.busy = 0; };
   ui.onWipe = async () => { wiping = 1; const f = fresh(); f.t = st.s.t + 1; st.load(f); st.save(); if (cloud) try { await cloud.doc.set({ t: st.s.t, top: 1, save: JSON.stringify(st.s) }); } catch { /* 무시 */ } location.reload(); };

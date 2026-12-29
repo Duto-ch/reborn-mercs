@@ -5,7 +5,7 @@ export const LANE = 58, BX = 168;
 /** 공격 한 번의 [전체, 맞는 순간부터 남은] 시간(초). 앞은 일반 몬스터, 뒤는 보스. 공격 그림(view.js 의 swing)도 이 시간을 따른다 */
 export const SWING = [[.6, .2], [.72, .24]];
 export class Battle {
-  constructor(st, fx, vw = () => 226) { this.st = st; this.fx = fx; this.vw = vw; this.h = []; this.m = []; this.pj = []; this.scroll = 0; this.sv = 0; this.t = 0; this.chain = 0; this.chainT = -9; this.gobT = 45 + R() * 30; this.gob = null; this.tapT = 0; this.combo = 0; this.comboT = 0; this.fev = 0; this.fevT = 0; this.ram = null; this.begin(); }
+  constructor(st, fx, vw = () => 226) { this.st = st; this.fx = fx; this.vw = vw; this.h = []; this.m = []; this.pj = []; this.scroll = 0; this.sv = 0; this.t = 0; this.chain = 0; this.chainT = -9; this.gobT = 45 + R() * 30; this.gob = null; this.tapT = 0; this.combo = 0; this.comboT = 0; this.fev = 0; this.fevT = 0; this.ram = null; this.wait = []; this.waitT = 0; this.begin(); }
   // ── 원정 ── md 가 있으면 본편 대신 그 원정을 싸운다. { k: 'dun' | 'col' | 'tow', i: 탑 번호, f: 층이나 판, w: 주 번호 }
   /** 몬스터 세기가 본편 몇 번째 칸만큼인가 */
   get n() { const m = this.md; return !m ? this.st.s.cur : m.k === 'dun' ? D.dunE(m.f) : m.k === 'col' ? D.colE(m.f) : D.towE(m.f); }
@@ -56,6 +56,8 @@ export class Battle {
     for (const h of this.h) this.hero(h, dt, L); for (const m of this.m) this.mon(m, dt, up); this.m = this.m.filter((m) => m.hp > 0);
     for (const p of this.pj) this.shot(p, dt); this.pj = this.pj.filter((p) => !p.end);
     if (this.st.s.opt.auto && this.phase === 'fight' && L.length && !this.ram && this.t - this.chainT > .45) { if (this.ramLv > 1 && (this.boss || L.length > 1)) this.charge(false); const h = this.h.find((q) => !q.dead && q.cd <= 0); if (h && !(h.c.sk.buff && L.length < 2 && !this.boss)) this.cast(this.h.indexOf(h), false); }
+    const calm = this.phase !== 'fight' || !L.length || this.ram; if (this.chain && calm) this.chainT += dt; // 때릴 적이 없는 동안에는 연계 시간이 흐르지 않는다
+    if (this.wait.length && !calm && this.t >= this.waitT) { const h = this.wait[0]; if (h.dead || !(h.cd > 0) || !this.h.includes(h)) { this.wait.shift(); if (this.cast(this.h.indexOf(h), true)) this.waitT = this.t + .18; } }
     if (this.chain && this.t - this.chainT > 2.8) { this.chain = 0; this.fx.chain?.(0); }
     if (this.due && this.phase === 'fight') this.allAttack();
     this.goblin(dt); this.heatStep(dt);
@@ -113,6 +115,8 @@ export class Battle {
   wound(h, v, m, heavy) { if (h.dead) return; v *= (.9 + R() * .2) * this.st.m.guard; h.hp -= v; h.flash = 1; h.kb = heavy ? 8 : 4; this.fx.wound?.(h, v, m, heavy); const M = this.st.m; if (M.thorn && m && m.hp > 0) this.hurt(m, h.atk * M.thorn, h, { kind: 'thorn', small: 1 }); if (h.hp <= 0 && M.revive && !h.rev) { h.rev = 1; h.hp = h.max * M.revive; this.fx.heal?.(h, h.hp); } if (h.hp <= 0) { h.hp = 0; h.dead = .001; h.an = 0; h.ball = null; this.fx.fall?.(h); } }
 
   // ── 스킬·연계 ──
+  /** 스킬 버튼을 눌렀을 때. 준비됐는데 지금 못 쓰면(무리 사이, 돌격 중, 곧 준비됨) 예약해 두고 쓸 수 있게 되는 대로 차례로 쓴다 */
+  use(i) { const h = this.h[i]; if (this.cast(i, true)) return true; if (!h || h.dead || h.cd > .4) return false; if (!this.wait.includes(h)) this.wait.push(h); return true; }
   cast(i, man) {
     const h = this.h[i]; if (!h || h.dead || h.cd > 0 || h.ball || this.phase !== 'fight') return false; const L = this.alive(); if (!L.length) return false; const M = this.st.m; h.cd = h.cdm; h.hop = 1; this.heat(D.FEVER.skill);
     if (man) { this.chain = this.t - this.chainT < 2.8 ? this.chain + 1 : 1; this.st.count('skill'); this.st.count('chain', this.chain, true); this.fx.chain?.(this.chain); } else if (this.chain) { this.chain = 0; this.fx.chain?.(0); } this.chainT = this.t; const mul = (man ? 1.25 : 1) + Math.max(0, this.chain - 1) * M.chain;

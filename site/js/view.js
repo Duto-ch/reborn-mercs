@@ -19,7 +19,7 @@ export class View {
   }
   resize(w, h, dpr) { const r = this.r, W = r.W, S = r.S; r.resize(w, h, dpr); this.dpr = dpr; if (W !== r.W) this.put(r.S, this.sky(w, h)[1]); else { r.scale(S); this.aim(w, h); } }
   /** 배율과 지평선 높이 */
-  sky(w, h) { const H = h * this.dpr, S = lens(w * this.dpr, H), v = H / S; return [S, Math.max(45, Math.min(v * .40, v - 120, this.meta?.hz || 140))]; } // 하늘 그림보다 높이 올라가지 않는다
+  sky(w, h) { const H = h * this.dpr, S = lens(w * this.dpr, H), v = H / S; return [S, Math.max(45, Math.min(v * .39, v - 120, this.meta?.hz || 140))]; } // 하늘 그림보다 높이 올라가지 않는다
   put(S, hy) { const r = this.r; r.scale(S); this.vw = r.view.w; this.vh = r.view.h; this.hy = Math.round(hy); this.ly = this.hy + 27; this.tw = null; }
   /** 화면 높이가 바뀔 때 그림이 튀지 않게 옮겨 간다 */
   /** top: 메뉴를 끄는 동안 메뉴 위로 보이는 높이 */

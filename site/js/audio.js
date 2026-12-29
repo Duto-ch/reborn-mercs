@@ -414,7 +414,7 @@ class Chiptune {
   skill(level, attr) {
     if (!this.ready || !this.throttle('skill', 0.06)) return;
     const t = this.ctx.currentTime;
-    const base = { red: ['C5', 'E5', 'G5', 'C6'], blue: ['E5', 'G5', 'B5', 'E6'], green: ['G4', 'B4', 'D5', 'G5'] }[attr];
+    const base = { red: ['C5', 'E5', 'G5', 'C6'], blue: ['E5', 'G5', 'B5', 'E6'], green: ['G4', 'B4', 'D5', 'G5'] }[attr] || ['C5', 'E5', 'G5', 'C6']; // cast 는 속성 대신 스킬 종류를 준다. 여기서 오류가 나면 스킬이 도중에 끊긴다
     const notes = base.slice(0, level >= 4 ? 4 : 3);
     notes.forEach((n, i) => this.tone(this.sfx, 'p25', hz(n), t + i * 0.045, 0.09, 0.22));
     if (level >= 5) this.noise(this.sfx, t, 0.25, 0.15, 'bandpass', 2000, 8000);

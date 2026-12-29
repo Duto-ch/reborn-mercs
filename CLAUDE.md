@@ -5,7 +5,7 @@
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs (기본 브랜치에 바로 올립니다)
 - 게임 페이지(비공개): https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z (slug `dc8858d9-a674-4120-b704-aa7f05b63d49`)
-- 공개 주소: https://duto-ch.github.io/reborn-mercs/ (누구나 엶. main에 `site/`가 올라가면 `.github/workflows/pages.yml`이 자동으로 갱신한다. 새로고침에 예전 파일이 섞이지 않게 `tools/stamp.sh`가 js, css 주소에 버전을 붙인다. 저장은 브라우저마다 따로)
+- 공개 주소: https://duto-ch.github.io/reborn-mercs/ (누구나 엶. main에 `site/`가 올라가면 `.github/workflows/pages.yml`이 자동으로 갱신한다. 새로고침에 예전 파일이 섞이지 않게 `tools/stamp.sh`가 js, css 주소에 버전을 붙인다. 갱신이 실패하면 `retry.yml`이 네 번까지 다시 돌린다. 저장은 브라우저마다 따로)
 - 시안 고르기 페이지(비공개): https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms (slug `e15fbe76-2051-4f60-9d47-5f99b9aedd9e`)
 - 스킬 연출 보기 페이지(비공개): https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM (slug `95aa9056-3a7a-452c-802a-4a712059b914`)
 - 첫 커밋의 `site/`는 게임 페이지 버전 `1798522764-ea15`과 같습니다.
@@ -152,6 +152,8 @@
 - 던전에서는 보스전까지 내내 사용자가 고른 `Sketchbook 2024-11-07`(Abstraction, `site/audio/dungeon.mp3`, 104 BPM, 115.4초 반복)이 나옵니다. 퍼블릭 도메인 곡이고, 출시할 때 크레딧에 곡 제목, Abstraction, https://www.abstractionmusic.com 을 적습니다. 원본은 `art/drafts/music/dungeon/`.
 - 보스 음악은 사용자가 고른 C 오케스트라(`site/audio/boss.mp3`)입니다. `tools/bossbgm.py`로 직접 작곡해 굽고 악기 음원은 FluidR3_GM(MIT)입니다. 나머지 시안은 `art/drafts/music/boss/`. 백파이프는 귀에 거슬린다고 했으니 쓰지 않습니다.
 - 스킬 버튼이 준비되면 카드의 먹선 자리가 그대로 금색으로 켜집니다(`ui/rdy.png`, CHAIN 4부터 주황 `rdy2.png`, `tools/ui.py`가 카드 틀에서 뽑음). 스킬이 나갈 때(자동 포함)와 자동 중에 버튼을 누를 때 버튼 위로 속성 색 그라데이션이 켜집니다(`ui.glow`, `.up`). 높이와 움직임, 버튼 번쩍임(`sklit`)은 게임 페이지에서 직접 고친 값이라 되돌리지 않습니다. 게임 페이지는 그쪽에서도 저장되므로 올리기 전에 꼭 버전을 확인하고 합칩니다.
+- 스킬 버튼은 누르는 순간 반응합니다(`pointerdown`. `click`은 두 손가락으로 빨리 누르면 빠진다). 때릴 적이 없거나 돌격 중이거나 0.4초 안에 준비될 때 누르면 `battle.js`의 `use`가 `wait`에 예약해 차례로 쓰고, 그동안 CHAIN 시간은 멈춥니다(사용자 요청, 검사 `node tools/slots.mjs`).
+- 용병마다 스킬 버튼 바로 아래에 체력 바가 있습니다(`.sk .hp`, 60% 아래 노랑, 30% 아래 빨강. 사용자 요청). 그 자리만큼 `#field`가 13px 높습니다.
 - 스킬 버튼 줄은 C 빗금 카드입니다. 돌격 버튼도 같은 비스듬한 카드(어두운 바탕, 검, 아래에 세 칸)이고 단계마다 틀 색이 바뀝니다. 기울기는 `transform:skewX`라서 두 버튼의 움직임은 `scale`, `translate` 속성으로 줍니다(`transform`으로 주면 기울기가 풀린다).
 - 대장간의 투구는 공격 속도와 체력을 반반 올립니다(단계마다 각각 ×1.045, 전에는 체력만 ×1.09). 유물 고르기 창은 사용자가 고른 `B 보물 상자`(상자에서 셋이 튀어나오고, 고른 것만 가운데로 와서 날아간다, `.rel`)이고, 세 칸은 색이 모두 같습니다(색이 다르면 등급처럼 보인다).
 - 모집 연출은 3차의 C(계약서, 지도 책상)입니다. `site/js/deed.js`가 그리고 `ui.js`의 `opening`이 화면과 손가락을 잇습니다. 인장은 끌어내려 직접 찍고(놓으면 올라가고, 톡 누르면 저절로 내려감), 가까울수록 쪼이고, 유니크가 있으면 닿기 직전 불이 꺼집니다. 유니크는 여럿이어도 맨 끝에 한 명씩 크게 나오고, 돌아갈 때 용병도 계약서와 함께 좁아졌다 펴지고, 닿는 순간 촛불이 격렬하게 흔들립니다. 1회 모집은 계약서 하나를 크게 씁니다. 찍은 뒤 톡 누르면 다음 볼거리로 넘어갑니다. 그림은 `art/ui/deed_*.png`(`tools/ui.py`가 굽는다). 예전 카드팩은 `art/drafts/ui/gacha/카드팩_예전/`, 시안은 `art/drafts/ui/gacha/2차/`, `3차/`와 `board/play/`에 있습니다.

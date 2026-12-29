@@ -1,6 +1,44 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "relic",
+  "g": "화면",
+  "name": "유물 고르기 창",
+  "open": 1,
+  "game": "now",
+  "rec": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 780,
+    "h": 1120,
+    "img": "img/relic-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "조명 진열대",
+    "w": 780,
+    "h": 1120,
+    "img": "img/relic-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "보물 상자",
+    "w": 780,
+    "h": 1120,
+    "img": "img/relic-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "유물 카드",
+    "w": 780,
+    "h": 1120,
+    "img": "img/relic-c.webp"
+   }
+  ]
+ },
+ {
   "id": "death4",
   "g": "전투 이펙트",
   "name": "처치 연기: 셋을 무작위로",

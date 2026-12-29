@@ -15,7 +15,7 @@ export default [
    },
    {
     "k": "d",
-    "n": "빛과 그늘 두 영역",
+    "n": "직접 다시 그림",
     "w": 720,
     "h": 432,
     "img": "img/houndwalk2-d.webp"

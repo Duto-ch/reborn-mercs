@@ -1,6 +1,43 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "skymon",
+  "g": "몬스터",
+  "name": "천공 성소 새 몬스터",
+  "open": 1,
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 750,
+    "h": 600,
+    "img": "img/skymon-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "구름 양",
+    "w": 750,
+    "h": 600,
+    "img": "img/skymon-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "새끼 그리핀",
+    "w": 750,
+    "h": 600,
+    "img": "img/skymon-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "대리석 수호견",
+    "w": 750,
+    "h": 600,
+    "img": "img/skymon-c.webp"
+   }
+  ]
+ },
+ {
   "id": "allout5",
   "g": "전투 이펙트",
   "name": "총공격: 달과 구름이 사라지는 방법",

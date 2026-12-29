@@ -25,5 +25,5 @@ for k in {*K}:
     print(k,len(I))
     for i,c in zip(I,v): o[hs[i],ws[i]]=(*c,255)
 assert o.shape[:2]==(42,42),o.shape
-for x,y,c in ((17,11,'ffb01c'),(18,11,'d8700f'),(17,12,'5f6341'),(1,31,'dfbc96'),(11,21,'dfbc96')): o[y,x]=(*bytes.fromhex(c),255) # 흐려진 눈, 날과 소매에 튄 점
+for x,y,c in ((17,11,'ffb01c'),(18,11,'9a430f'),(17,12,'5f6341'),(1,31,'dfbc96'),(11,21,'dfbc96')): o[y,x]=(*bytes.fromhex(c),255) # 흐려진 눈, 날과 소매에 튄 점
 Image.fromarray(o).save(H+'orc.png')

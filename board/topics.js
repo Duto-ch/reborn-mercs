@@ -1,11 +1,47 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "orc2",
+  "id": "orc3",
   "g": "몬스터",
-  "name": "오크, 게임 크기로 옮긴 것",
+  "name": "오크, 처음부터 42x42로 뽑은 것",
   "open": 1,
   "rec": "b",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 750,
+    "h": 600,
+    "img": "img/orc3-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "고른 원본",
+    "w": 750,
+    "h": 600,
+    "img": "img/orc3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "42x42로 뽑은 것 (피그마 GPT)",
+    "w": 750,
+    "h": 600,
+    "img": "img/orc3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "게임 안에서",
+    "w": 752,
+    "h": 264,
+    "img": "img/orc3-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "orc2",
+  "g": "몬스터",
+  "name": "오크, 손으로 옮긴 것",
   "game": "now",
   "o": [
    {

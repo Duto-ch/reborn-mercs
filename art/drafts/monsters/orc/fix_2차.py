@@ -1,5 +1,5 @@
 """오크 도끼 전사 2차: 자동으로 줄인 그림(axe_자동.png)에서 도끼날과 색은 그대로 두고, 뭉개진 [얼굴 · 어깨 갑옷 · 가슴 · 팔 · 다리]를
-원본(axe_gpt.png)의 구조대로 큰 면으로 다시 찍는다 → orc.png.  python3 art/drafts/monsters/orc/fix.py   (1차는 fix_1차.py)"""
+원본(axe_gpt.png)의 구조대로 큰 면으로 다시 찍는다 → axe_손으로.png.  python3 art/drafts/monsters/orc/fix_2차.py   (1차는 fix_1차.py)"""
 import os,numpy as np
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__))+'/';a=np.array(Image.open(H+'axe_자동.png').convert('RGBA'))
@@ -47,4 +47,4 @@ for l in R.split('\n'):
     a[y,(13 if y>28 else min(12,x)):]=0
     for i,c in enumerate(r):
         if c!='.': a[y,x+i]=tuple(bytes.fromhex(P[c]))+(255,)
-assert len({tuple(p) for p in a[a[...,3]>0]})<=22;Image.fromarray(a).save(H+'orc.png')
+assert len({tuple(p) for p in a[a[...,3]>0]})<=22;Image.fromarray(a).save(H+'axe_손으로.png')

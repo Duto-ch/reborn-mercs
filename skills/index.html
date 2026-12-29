@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>용병단 스킬 연출 보기</title>
+<meta name="claude:search" content="용병단 키우기 게임의 용병 70명 스킬 연출을 하나씩 틀어 보고 좋음, 고치기, 메모를 남겨 Claude에게 보내는 페이지. 실제 게임 코드로 재생하며 느리게, 멈춤, 보스 상대로 볼 수 있다. 스킬 이펙트 리뷰, 캐릭터 연출 피드백.">
+<style>
+@font-face{font-family:Sun;src:url(./font/sunflower-kr.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Sun;src:url(./font/sunflower-la.woff2) format('woff2');font-display:swap;unicode-range:U+0-FF,U+2000-206F,U+D7,U+2212}
+:root,:root[data-theme]{color-scheme:light;--ink:#2b1d2f;--txt:#3b2a3a;--sub:#6d5862;--bg:#e9dab6;--plum:#3d2c45}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 Sun,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;padding-bottom:104px}
+h1,h2,p{margin:0;font-weight:400}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
+#stage{position:sticky;top:0;z-index:4;background:var(--plum);border-bottom:4px solid var(--ink)}
+#cv{display:block;width:100%;height:300px;background:#241a2b}
+#who{display:flex;align-items:center;gap:8px;padding:8px 12px;color:#f6ead0}
+#who div{flex:1;text-align:center;line-height:1.2}
+#who h2{font-size:22px;color:#fff;overflow-wrap:anywhere}
+#who p{font-size:15px;color:#e6d8c4}
+#side{padding:14px 16px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row+.row,.row+textarea,textarea+.row{margin-top:10px}
+.row>.btn{flex:1 1 84px}
+.btn{border:6px solid transparent;border-bottom-width:10px;border-image:url(./ui/sage.png) 18 18 30 18 fill/6px 6px 10px 6px stretch;color:#fffbea;min-height:48px;padding:2px 10px;line-height:1.15;text-shadow:0 1px 0 #0005;image-rendering:pixelated}
+.btn:active{transform:translateY(2px)}
+.btn.sky{border-image-source:url(./ui/sky.png)}
+.btn[aria-pressed=true]{border-image-source:url(./ui/honey.png);color:#40260a;text-shadow:none}
+.btn:disabled{border-image-source:url(./ui/grey.png);color:#fff;cursor:default}
+textarea{display:block;width:100%;margin-top:10px;font:inherit;color:var(--ink);background:#fffaec;border:3px solid var(--ink);border-radius:0;padding:10px 12px;height:76px;resize:vertical}
+.fx{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+#lib{margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+#opts span{font-size:15px}
+#lib span{display:block;font-size:13px;padding:0 3px;overflow-wrap:anywhere}
+#tabs{margin-bottom:12px}
+.fx button{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background:#f8f0dc;border:3px solid var(--ink);color:var(--ink);line-height:1.2;padding:0 0 5px;min-height:44px}
+.fx canvas{display:block;width:100%;aspect-ratio:1;background:#5f7d4a;margin-bottom:4px;image-rendering:pixelated}
+.fx [aria-pressed=true]{background:var(--ink);color:#ffe27a}
+.fx .got{box-shadow:0 0 0 4px #4b7a3f}
+#pick{padding:20px 16px 0}
+.chips button{min-height:44px;padding:0 13px;background:#f8f0dc;border:3px solid var(--ink)}
+.chips [aria-pressed=true]{background:var(--ink);color:#ffe27a}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:14px}
+#grid button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:112px;padding:6px 4px 8px;background:#f8f0dc;border:3px solid var(--ink);line-height:1.2;position:relative;color:var(--ink)}
+#grid [aria-current=true]{background:#ffd76a}
+#grid canvas{width:64px;height:56px;image-rendering:pixelated}
+#grid small{font-size:13px;color:var(--sub);overflow-wrap:anywhere;word-break:keep-all}
+#grid [aria-current=true] small{color:#5a3a12}
+#grid i{position:absolute;top:0;right:0;font-style:normal;font-size:13px;line-height:1.3;padding:1px 6px 2px;color:#fff;background:#4b7a3f}
+#grid i.fix{background:#8a3b12}
+#none{margin-top:18px}
+#bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--plum);border-top:4px solid var(--ink);color:#f6ead0;padding:0 max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px}
+#bar p{flex:1;max-height:4.2em;overflow:auto}
+#bar .btn{flex:none}
+#left{display:contents}
+@media(max-height:620px){#stage{position:static}}
+@media(min-width:900px){
+main{display:grid;grid-template-columns:440px minmax(0,1fr);gap:0 12px;max-width:1240px;margin:0 auto;align-items:start}
+#left{display:block;position:sticky;top:0}#stage{position:static;border:4px solid var(--ink);border-top:0}#cv{height:min(420px,calc(100vh - 400px));min-height:260px}#side{padding-inline:0}}
+</style>
+</head>
+<body>
+<h1>용병단 스킬 연출 보기</h1>
+<main>
+<div id="left">
+<div id="stage"><canvas id="cv" role="img" aria-label="스킬 재생"></canvas><div id="who"><button id="prev" type="button" class="btn sky" aria-label="이전 용병">◀</button><div><h2 id="nm">불러오는 중</h2><p id="mt"></p></div><button id="next" type="button" class="btn sky" aria-label="다음 용병">▶</button></div></div>
+<div id="side">
+<div id="opts" class="fx" role="group" aria-label="연출 고르기" hidden></div>
+<div class="row"><button id="slow" type="button" class="btn sky" aria-pressed="false">느리게</button><button id="stop" type="button" class="btn sky" aria-pressed="false">멈춤</button><button id="boss" type="button" class="btn sky" aria-pressed="false">보스 상대</button></div>
+<textarea id="note" maxlength="600" placeholder="메모" aria-label="메모" disabled></textarea>
+<div class="row"><button id="ok" type="button" class="btn" aria-pressed="false" disabled>그대로 두기</button><button id="fix" type="button" class="btn" aria-pressed="false" disabled>고치기</button></div>
+</div>
+</div>
+<div id="pick"><div class="row" id="tabs" hidden><button id="t-merc" type="button" class="btn sky" aria-pressed="true">용병 70</button><button id="t-fx" type="button" class="btn sky" aria-pressed="false">Pixel VFX 453</button><button id="t-px" type="button" class="btn sky" aria-pressed="false">pixelfx 245</button></div><div id="p-fx" hidden><div class="row chips" id="fams"></div><div id="lib" class="fx"></div></div><div id="p-merc"><div class="row chips" id="chips"></div><div id="grid"></div><p id="none" hidden>해당하는 용병이 없습니다</p></div></div>
+</main>
+<div id="bar"><p id="sum" role="status">불러오는 중</p><button id="take" type="button" class="btn" aria-pressed="false" hidden>이걸로 바꾸기</button><button id="send" type="button" class="btn sky" hidden>Claude에게 보내기</button></div>
+<script type="module">
+import { State, fresh } from './js/state.js';
+import { Battle } from './js/battle.js';
+import { View, loadImg } from './js/view.js';
+import * as D from './js/data.js';
+const $ = (q) => document.querySelector(q), el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
+const BAKED = 1798512437433;   // 이때까지 남긴 의견은 게임에 넣었다(tools/picks.py). 다음에 넣으면 이 값도 올린다
+const P = {}, KN = { ok: '그대로', fix: '고치기', sw: '바꾸기', in: '적용함' }, wait = (n) => Promise.resolve(window.claude?.use(n)).catch(() => null);   // P: 용병별 {k, pick, note, t, sent}. pick 은 k 가 sw 일 때 고른 후보
+let C, ids = [], cur = '', flt = 'all', db, com = 0, ready = 0, bad = '', busy = 0, view, B, st, slow = 0, stop = 0, boss = 0, clock = 0, cast = 0;
+const changed = (i) => { const p = P[i], s = p?.sent || {}; return p && (p.note !== (s.note || '') || p.k !== (s.k || '') || (p.pick || '') !== (s.pick || '')); };
+
+// ── 이펙트: 용병의 스킬 그림만 잠깐 바꿔 끼운다. worn '' 은 지금 게임의 것 ──
+const FAM = { fire: '불', ice: '얼음', water: '물', wind: '바람', lightning: '번개', holy: '신성', shadow: '암흑', arcane: '비전', nature: '자연', critters: '생물', moves: '동작', spawn: '등장', pickups: '줍기', transitions: '전환', weather: '날씨', explosions: '폭발', impacts: '타격', melee: '베기', projectiles: '투사체', smoke: '연기', status: '상태', hazards: '함정', movement: '움직임', ambient: '분위기', crafting: '제작', scifi: '기계', telegraphs: '예고', emotes: '감정', ui: 'UI' };
+let K, worn = '', undo = () => {}, fam = { fx: 'fire', px: 'px-fire' }, tab = 'merc'; const inFam = (k) => tab !== 'merc' && k.startsWith(fam[tab] + '/'), msOf = (k) => K.fr[k].map(() => K.fx[k].ms); const of = (i) => K?.of[i] || [], name = (i, k) => 'ABC'[of(i).indexOf(k)] || K?.fx[k]?.nm || k, PG = new Map(), pageOf = (k) => K.fx[k].pg;
+function page(p) {                                           // 그림은 계열별로 필요할 때만 받고, 오래된 것은 놓아준다
+  const h = PG.get(p) || { im: null }; PG.delete(p); PG.set(p, h); h.job ||= loadImg(`./cand/${p}.webp`).then((im) => (h.im = im), (e) => { PG.delete(p); throw e; });
+  if (PG.size > 12) { const keep = new Set([worn, ...of(cur), P[cur]?.pick || '', ...Object.keys(K.fx).filter(inFam)].filter((k) => K.fx[k]).map(pageOf)); for (const q of [...PG.keys()]) if (PG.size > 12 && !keep.has(q) && q !== p) { URL.revokeObjectURL(PG.get(q).im?.src); PG.delete(q); } }
+  return h.job;
+}
+function how(sk, k) {                                        // 어디에 틀지: 아군, 맞은 적, 무리 한가운데, 무리 맨 앞
+  const f = K.fx[k], a = sk.area?.type, kind = k === 'fire/fire-breath' ? 'cast' : sk.buff || !a ? f.w >= 90 ? 'party' : 'ally' : a === 'single' || a === 'multi' || f.w < 92 ? 'target' : f.std ? 'front' : 'area';
+  return { kind, gap: a === 'single' ? 0 : Math.max(40, Math.round(f.w * .6)) };
+}
+let ask = 0;
+async function wear(k) {
+  const my = ++ask, who = cur; undo(); undo = () => {}; worn = k && K?.fx[k] ? k : ''; if (!worn) return; let im;
+  try { im = await page(pageOf(k)); } catch { if (my === ask) { worn = ''; bad = '그림을 불러오지 못했습니다. 다시 눌러 주세요'; paint(); } return; } if (my !== ask || who !== cur) return;
+  const sk = C[cur].sk, id = sk.id, A = view.art, f = K.fx[k], F = K.fr[k], old = [sk.sig, A.fx[id], A.fx[id + '_back'], D.SKILL_HIT[id]], fr = F.map((_, i) => A.fr[`f/${id}/${i}`]);
+  sk.sig = true; A.fx[id] = { n: F.length, ms: msOf(k), pk: f.pk, up: f.up, fl: f.fl, ...how(sk, k), top: 1 }; delete A.fx[id + '_back']; D.SKILL_HIT[id] = Math.max(.34, f.pk); F.forEach((q, i) => (A.fr[`f/${id}/${i}`] = q));
+  const gl = view.r.gl; view.r.setTexture(3, im); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, A.size, A.size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, im);   // 좌표가 2048 기준이라 칸은 그 크기로 잡는다
+  undo = () => { sk.sig = old[0]; for (const [o, k, v] of [[A.fx, id, old[1]], [A.fx, id + '_back', old[2]], [D.SKILL_HIT, id, old[3]], ...fr.map((q, i) => [A.fr, `f/${id}/${i}`, q])]) if (v === undefined) delete o[k]; else o[k] = v; };
+}
+const pickOf = (i) => (P[i]?.k === 'sw' ? P[i].pick : '');
+async function put_on(k) { bad = ''; const j = wear(k); paint(); await j; setup(); paint(); }
+let TH = [], LT = [], now;
+function tile(k, text, ms, F, im, T) {
+  const cv = el('canvas', { width: 160, height: 160 }), b = el('button', { type: 'button', onclick: () => put_on(k) }, cv, el('span', { textContent: text })), G = F.filter((f) => f && f[3] > 1), x0 = Math.min(...G.map((f) => f[5])), y0 = Math.min(...G.map((f) => f[6])), x1 = Math.max(...G.map((f) => f[5] + f[3])), y1 = Math.max(...G.map((f) => f[6] + f[4])), z = Math.min(2, 152 / (x1 - x0), 152 / (y1 - y0));
+  T.push({ g: cv.getContext('2d'), F, ms, im, z, ox: 80 - (x0 + x1) / 2 * z, oy: 80 - (y0 + y1) / 2 * z, all: ms.reduce((a, q) => a + q, 0) + 350 }); b._k = k; b._t = text; return b;
+}
+const fxTile = (k, text, T) => { page(pageOf(k)).catch(() => { bad = '그림을 불러오지 못했습니다. 새로고침해 주세요'; paint(); }); return tile(k, text, msOf(k), K.fr[k], () => PG.get(pageOf(k))?.im, T); };
+function opts(fresh) {                                            // 지금 것과 추천 셋, 그 밖에서 고른 것
+  if (!K) return; const q = pickOf(cur); TH = [];
+  if (fresh) { const sk = C[cur].sk, base = sk.sig ? sk.id : 'skill_' + C[cur].at, A = view.art; now = [A.fx[base].ms, A.fx[base].ms.map((_, i) => A.fr[`f/${base}/${i}`])]; }   // 갈아입기 전의 그림
+  const L = [...of(cur), ...(q && K.fx[q] && !of(cur).includes(q) ? [q] : [])];
+  $('#opts').hidden = false; $('#opts').style.gridTemplateColumns = `repeat(${L.length > 3 ? 5 : 4}, 1fr)`; $('#opts').replaceChildren(tile('', '지금', ...now, (f) => view.atl[f[0]], TH), ...L.map((k) => fxTile(k, name(cur, k), TH)));
+}
+function lib() {
+  const all = Object.keys(K?.fx || {}), pre = tab === 'px' ? 'px-' : ''; LT = []; $('#fams').replaceChildren(...Object.entries(FAM).map(([f, n]) => [pre + f, n]).filter(([f]) => all.some((k) => k.startsWith(f + '/'))).map(([f, n]) => el('button', { type: 'button', textContent: `${n} ${all.filter((k) => k.startsWith(f + '/')).length}`, ariaPressed: String(f === fam[tab]), onclick: () => { fam[tab] = f; lib(); [...$('#fams').children].find((b) => b.ariaPressed === 'true').focus({ preventScroll: true }); } })));
+  $('#lib').replaceChildren(...all.filter(inFam).sort().map((k) => fxTile(k, K.fx[k].nm, LT))); paint();
+}
+function show(t) { tab = t; for (const k of ['merc', 'fx', 'px']) $('#t-' + k).setAttribute('aria-pressed', k === t); $('#p-merc').hidden = t !== 'merc'; $('#p-fx').hidden = t === 'merc'; LT = []; if (t !== 'merc') lib(); else $('#lib').replaceChildren(); }
+function thumbs(t) { for (const h of [...TH, ...LT]) { let e = t % h.all, i = 0; while (i < h.F.length && e >= h.ms[i]) e -= h.ms[i++]; const src = h.F[i] && h.im(h.F[i]), on = !!src; if (i === h.i && on === h.on) continue; h.i = i; h.on = on; h.g.clearRect(0, 0, 160, 160); h.g.imageSmoothingEnabled = false; const f = h.F[i]; if (src) h.g.drawImage(src, f[1], f[2], f[3], f[4], h.ox + f[5] * h.z, h.oy + f[6] * h.z, f[3] * h.z, f[4] * h.z); } }
+
+// ── 무대: 게임의 전투와 그리기를 그대로 돌리되, 평타와 몬스터 공격을 막고 고른 용병의 스킬만 되풀이한다 ──
+function setup() {
+  const pal = ['karsten', 'sigrid', 'nix', 'olaf'].filter((i) => i !== cur).slice(0, 2);
+  st.s.party = [cur, ...pal]; st.calc(); B.h = []; B.refresh(true); B.m = []; B.pj = []; B.q = []; B.chain = B.combo = B.fev = B.fevT = 0; B.gobT = 1e9; B.boss = null; B.phase = 'fight'; view.fxs = []; view.nums = []; view.p = [];
+  const W = view.vw, hold = { spd: 0, max: 1e12 };
+  if (boss) { const b = D.STG.bio(1).boss; B.mob(b, W - 54, 32, { set: { ...hold, boss: 1, fly: 0, hop: 0, ch: 1e9, cht: 0, charge: 0 } }); }
+  else [['slime', -56, 10], ['goblin', -34, 24], ['mushroom', -50, 40], ['boar', -24, 50], ['mandrake', -20, 8]].forEach(([k, x, y]) => B.mob(k, W + x - 16, y, { set: hold }));
+  calm(); for (const h of B.h) { h.x = h.fx; } for (let i = 0; i < 60; i++) { B.step(1 / 30); B.flush(); } clock = 0; cast = 0;
+}
+function calm() {                                            // 스킬 한 번이 끝날 때마다 상태를 처음으로
+  for (const m of B.m) Object.assign(m, { hp: 1e12, max: 1e12, at: 1e9, wind: 0, stun: 0, slow: 0, sf: 1, vul: 0, vf: 1, dot: 0, df: 0, x: m.hx ??= m.x, y: m.hy ??= m.y });
+  for (const h of B.h) { h.at = 1e9; h.cd = 1e9; h.buf = []; h.hp = h.max * .7; } B.fev = B.fevT = B.combo = 0; B.gobT = 1e9;
+}
+function tick(dt) {
+  clock += dt; B.step(dt); B.flush(); for (const m of B.m) m.at = 1e9;
+  if (!cast && clock > .7) { const i = B.h.findIndex((h) => h.id === cur); B.h[i].cd = 0; B.cast(i, false); cast = clock; }
+  if (cast && clock - cast > 2.2 && !view.fxs.length || clock > 7) { calm(); clock = cast = 0; }
+}
+function size() { const r = $('#cv').getBoundingClientRect(); view.resize(r.width, r.height, Math.min(3, devicePixelRatio || 1)); view.frame(B, 0, 0); }
+
+// ── 목록 ──
+const FL = [['all', '전체', () => 1], ['new', '안 본 것', (i) => !P[i]?.k], ['fix', '고칠 것', (i) => P[i]?.k === 'fix'], ...[4, 3, 2, 1].map((g) => ['g' + g, D.GRADES[g].n, (i) => C[i].g === g])];
+let L = [];
+function list() {
+  L = ids.filter(FL.find((f) => f[0] === flt)[2]);
+  $('#grid').replaceChildren(...L.map((i) => { const b = el('button', { type: 'button', onclick: () => go(i) }, face(i), el('span', { textContent: C[i].n }), el('small', { textContent: C[i].sk.n }), el('i', { hidden: true })); b._i = i; return b; })); $('#none').hidden = !!L.length; paint();
+}
+function face(i) { const f = view.art.fr[`c/${i}/${C[i].idle[0]}`], c = el('canvas', { width: 32, height: 28 }), g = c.getContext('2d'); if (f) g.drawImage(view.atl[f[0]], f[1], f[2], f[3], f[4], Math.round(16 - f[3] / 2), 27 - f[4], f[3], f[4]); return c; }
+function go(i) { save(); undo(); undo = () => {}; cur = i; const q = pickOf(i), j = wear(q); opts(1); const c = C[i]; $('#nm').textContent = c.sk.n; $('#mt').textContent = `${c.n} · ${D.GRADES[c.g].n}`; $('#note').value = P[i]?.note || ''; setup(); paint(); j.then(() => { if (q && cur === i) setup(); }); }
+const move = (d) => { const l = L.length ? L : ids, k = l.indexOf(cur); go(l[k < 0 ? 0 : (k + d + l.length) % l.length]); };
+function paint() {
+  if (!C) { $('#sum').textContent = bad || '불러오는 중'; return; }
+  $('#chips').replaceChildren(...FL.map(([k, n, f]) => el('button', { type: 'button', textContent: `${n} ${ids.filter(f).length}`, ariaPressed: String(k === flt), onclick: () => { flt = k; list(); $('#chips').children[FL.findIndex((q) => q[0] === k)].focus({ preventScroll: true }); } })));
+  for (const b of $('#grid').children) { const p = P[b._i] || {}, t = b.lastChild; b.setAttribute('aria-current', b._i === cur); t.hidden = !p.k && !p.note; t.textContent = p.k === 'sw' ? KN.sw : KN[p.k] || '메모'; t.className = 'ok sw in'.includes(p.k || '-') ? '' : 'fix'; }
+  for (const k of ['ok', 'fix']) { $('#' + k).disabled = !ready; $('#' + k).setAttribute('aria-pressed', P[cur]?.k === k); }
+  const got = pickOf(cur); $('#take').hidden = !worn; $('#take').disabled = !ready; $('#take').setAttribute('aria-pressed', worn === got); $('#take').textContent = worn === got ? '바꾸기로 함' : '이걸로 바꾸기';
+  for (const b of [...$('#opts').children, ...$('#lib').children]) { const y = b._k ? b._k === got : P[cur]?.k === 'ok'; b.setAttribute('aria-pressed', b._k === worn); b.className = y ? 'got' : ''; b.lastChild.textContent = b._t + (y ? ' ✓' : ''); }
+  $('#note').disabled = !ready; if (document.activeElement !== $('#note')) $('#note').value = P[cur]?.note || '';
+  const N = ids.filter(changed), seen = ids.filter((i) => P[i]?.k).length; $('#send').hidden = !N.length || !com; $('#send').disabled = !!busy; $('#send').textContent = busy ? '보내는 중' : 'Claude에게 보내기';
+  $('#sum').textContent = bad || (!ready ? '불러오는 중' : N.length ? `보낼 의견 ${N.length}개` + (com === null ? ' · 저장됨. 대화창에 "스킬 봤어"라고 적으면 됩니다' : '') : `${ids.length}명 중 ${seen}명 확인`);
+}
+
+// ── 의견: 용병 하나에 문서 하나 ──
+let chain = Promise.resolve(), tm;
+function put(i, d) {
+  if (!ready) return; const old = P[i], v = P[i] = { k: '', pick: '', note: '', sent: null, ...old, ...d, t: Date.now() }; bad = ''; paint();
+  chain = chain.then(() => db.doc('skills/' + i).set({ ...v })).catch(() => { if (P[i] === v) { if (old) P[i] = old; else delete P[i]; } bad = '저장하지 못했습니다. 다시 눌러 주세요'; paint(); });
+}
+function save() { clearTimeout(tm); const n = $('#note').value.trim(); if (cur && ready && n !== (P[cur]?.note || '')) put(cur, { note: n }); }
+$('#note').oninput = () => { clearTimeout(tm); tm = setTimeout(save, 700); }; $('#note').onchange = save;
+for (const k of ['ok', 'fix']) $('#' + k).onclick = () => { save(); put(cur, { k: P[cur]?.k === k ? '' : k, pick: '' }); if (k === 'ok') put_on(''); };
+$('#take').onclick = () => { save(); put(cur, pickOf(cur) === worn ? { k: '', pick: '' } : { k: 'sw', pick: worn }); opts(); paint(); };
+for (const k of ['merc', 'fx', 'px']) $('#t-' + k).onclick = () => show(k);
+$('#send').onclick = async () => {
+  save(); const N = ids.filter(changed).map((i) => [i, P[i].k, P[i].note, P[i].pick || '']); if (!N.length || busy) return; busy = 1; bad = ''; paint();
+  const nm = (i) => `${C[i].n} / ${C[i].sk.n} [${i}]`, good = N.filter(([, k, n]) => k === 'ok' && !n);
+  const say = (memo) => ['스킬 연출 의견', ...N.filter((q) => !good.includes(q)).map(([i, k, n, q]) => `- ${nm(i)}: ${k === 'sw' ? `바꾸기 → ${name(i, q)} (${q})` : KN[k] || (n ? '메모만' : '취소')}${n ? memo ? ` / ${n}` : ' / 메모는 저장소에' : ''}`), ...(good.length ? ['그대로: ' + good.map(([i]) => (memo ? `${C[i].n} [${i}]` : i)).join(', ')] : [])].join('\n');
+  let text = say(1); if (new Blob([text]).size > 4000) text = say(0); if (new Blob([text]).size > 4000) text = `스킬 연출 의견 ${N.length}개. 내용은 저장소 skills에`;   // 댓글은 4KB까지
+  try { const anchor = await com.anchorFor($('#nm')); await com.sendToClaude({ anchor, text }); busy = 0; for (const [i, k, note, pick] of N) put(i, { sent: { k, note, pick } }); }
+  catch (e) { busy = 0; bad = e?.code === 'consent_required' ? '보내기를 취소했습니다. 의견은 저장돼 있습니다' : '보내지 못했습니다. 의견은 저장돼 있으니 대화창에 "스킬 봤어"라고 적어 주세요'; }
+  paint();
+};
+$('#prev').onclick = () => move(-1); $('#next').onclick = () => move(1);
+const flip = (q, f) => { $(q).onclick = () => $(q).setAttribute('aria-pressed', !!f()); }; flip('#slow', () => (slow = !slow)); flip('#stop', () => (stop = !stop)); flip('#boss', () => { boss = !boss; setup(); return boss; });
+
+async function boot() {
+  const [art, a0, a1, a2] = await Promise.all([fetch('./art/art.json').then((r) => r.json()), loadImg('./art/a0.webp'), loadImg('./art/a1.webp'), loadImg('./art/a2.webp')]); C = art.chars; ids = Object.keys(C).sort((a, b) => C[b].g - C[a].g || C[a].n.localeCompare(C[b].n, 'ko'));
+  st = new State(art); const s = fresh(); s.opt.auto = 0; for (const i of ids) s.mercs[i] = { s: 1, c: 0 }; st.load(s); view = new View($('#cv'), art, a0, a1, a2); view.atl = [a0, a1, a2]; view.resize(390, 300, 2);
+  const mute = new Proxy({}, { get: () => () => {} }); B = new Battle(st, {}, () => view.vw); view.b = B; B.fx = view.hooks(mute, mute); await view.biome(D.STG.bio(1), true); K = await fetch('./cand.json').then((r) => { if (!r.ok) throw 0; return r.json(); }).catch(() => null); $('#tabs').hidden = !K; size(); new ResizeObserver(size).observe($('#cv')); go(ids[0]); list();
+  let last = performance.now(); const loop = (n) => { requestAnimationFrame(loop); const real = Math.min(.05, (n - last) / 1000); last = n; if (document.hidden || stop) return; thumbs(n * (slow ? .3 : 1)); const k = slow ? .3 : 1, dt = real * view.ts * k; tick(dt); view.frame(B, dt, real * k); }; requestAnimationFrame(loop); window.S = { B, view, go, setup, tick, wear, of, how, page, show, get K() { return K; }, get cur() { return cur; } };
+}
+boot().catch((e) => { console.error(e); bad = /webgl/i.test(e.message) ? '이 브라우저는 WebGL2를 지원하지 않습니다' : '불러오지 못했습니다. 새로고침해 주세요'; paint(); });
+const late = setTimeout(() => { if (!ready) { bad = '저장소를 기다리는 중입니다. 보는 것은 됩니다'; paint(); } }, 8000);
+wait('db').then((d) => { db = d; if (!d) { clearTimeout(late); bad = '여기서는 볼 수만 있습니다'; return paint(); }
+  d.collection('skills').onSnapshot((s) => { if (!s.metadata.fromCache) { clearTimeout(late); if (!ready) bad = ''; ready = 1; } for (const x of s.docs) { const v = x.data(), h = P[x.id]; if (!h || v.t >= h.t) P[x.id] = v.t <= BAKED && v.k !== 'ok' ? { k: 'in', pick: '', note: '', sent: { k: 'in', pick: '', note: '' }, t: v.t } : { ...v }; } if (cur && pickOf(cur) && ![...$('#opts').children].some((b) => b._k === pickOf(cur))) opts(); paint(); }, () => { bad = '저장소에 연결하지 못했습니다. 새로고침해 주세요'; paint(); }); });
+wait('comments').then(async (c) => { const check = async () => { com = c && await c.canSendToClaude().catch(() => 'off') === 'available' ? c : null; paint(); }; await check(); if (!c) return; addEventListener('focus', check); document.addEventListener('visibilitychange', () => document.hidden || check()); });
+</script>
+</body>
+</html>

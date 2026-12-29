@@ -1,0 +1,33 @@
+{
+  "schema": "pvfx.recipe/1",
+  "effect": "shadow/hex-sigil",
+  "revision": "sha256:24c44f83c3e58ba19242f48d45a4e9d2140830eec2123bf0939e878b99de401a",
+  "renderer": "pvfx-fx/0.1.0+quickjs-ng-0.16.2+pixelfx-0.3.0-a841596",
+  "tier": "lit",
+  "seed": 2026116106,
+  "options": {
+    "seed": 1855884366
+  },
+  "overrides": {
+    "seed": null,
+    "options": {}
+  },
+  "profile": {
+    "schema": "pvfx.export-profile/0.3-dev",
+    "id": "profile.web-studio",
+    "sprite_sheet": {
+      "layout": "grid",
+      "columns": 8,
+      "trim": "none",
+      "padding": 0,
+      "extrude": 0,
+      "scale": 1,
+      "deduplicate": false
+    },
+    "manifest": true,
+    "warning_policy": "allow",
+    "engines": [
+      "plain"
+    ]
+  }
+}

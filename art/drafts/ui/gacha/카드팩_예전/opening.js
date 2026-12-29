@@ -1,0 +1,10 @@
+// 계약서로 바꾸기 전 게임의 모집 연출. ui.js의 메서드였다
+  // ── 카드팩 ──
+  opening(res) {
+    const best = Math.max(...res.map((r) => r.g)), o = el(`<div id="open"><div class="rays"></div><div class="pack"><div class="top"></div><div class="bodyy"></div><div class="seal">${this.img('i/r_contract', 5)}용병 계약서</div></div></div>`); document.body.append(o); audio.itemGet(); let ph = 0;
+    const flip = (e, i) => { if (e.classList.contains('o')) return; e.classList.add('o'); const g = res[i].g; if (g === 4) { audio.ult(); this.gold(e); o.className = 'g4'; } else if (g === 3) { audio.skill(4, 'blue'); this.gold(e, 'blue'); } else audio.toggle(1); };
+    o.addEventListener('click', (ev) => {
+      if (ph === 0) { ph = 1; audio.shopRefresh(); $('.pack', o).classList.add('rip'); o.className = best > 2 ? 'g' + best : ''; setTimeout(() => { audio.reroll(); $('.pack', o).remove(); const b = el(`<div class="cards ${res.length === 1 ? 'n1' : ''}">${res.map((r, i) => { const c = this.art.chars[r.i]; return `<div class="cd1 ${r.g > 2 ? 'hot' : ''}" style="animation-delay:${i * .05}s;--c:var(--g${r.g})" data-i="${i}"><div class="b">${this.img('i/r_royal_seal_box', 3)}</div><div class="f c${r.g} ${r.g > 2 ? 'holo' : ''}"><div class="art">${this.merc(r.i, res.length === 1 ? 5 : 2.2)}</div>${r.nw ? '<span class="nw">신규</span>' : ''}<div class="nm">${c.n}</div></div></div>`; }).join('')}</div>`); o.append(b); ph = 2; b.addEventListener('pointermove', (e) => { const c = e.target.closest('.cd1.o'); if (!c) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%'); }); }, 760); return; }
+      if (ph !== 2) return; const cs = [...o.querySelectorAll('.cd1')], c = ev.target.closest('.cd1'); if (cs.every((e) => e.classList.contains('o'))) { if (c) return; o.remove(); this.render(); this.st.save(); return; } if (c) flip(c, +c.dataset.i); else { let k = 0; for (const e of cs) if (!e.classList.contains('o')) setTimeout(() => flip(e, +e.dataset.i), res[+e.dataset.i].g > 2 ? 90 * k++ + 260 : 90 * k++); }
+    });
+  }

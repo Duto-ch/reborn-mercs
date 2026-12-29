@@ -1,0 +1,1054 @@
+// tools/board.py가 만든 것
+export default [
+ {
+  "id": "death4",
+  "g": "전투 이펙트",
+  "name": "처치 연기: 셋을 무작위로",
+  "game": "c",
+  "o": [
+   {
+    "k": "now",
+    "n": "한 가지",
+    "w": 768,
+    "h": 252,
+    "img": "img/death4-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "닮은 셋",
+    "w": 768,
+    "h": 252,
+    "img": "img/death4-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "모양이 다른 셋",
+    "w": 768,
+    "h": 252,
+    "img": "img/death4-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "닮은 셋, 밝게",
+    "w": 768,
+    "h": 252,
+    "img": "img/death4-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "death3",
+  "g": "전투 이펙트",
+  "name": "처치: 탱글, 팝콘, 퐁퐁퐁",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "뭉게구름",
+    "w": 336,
+    "h": 300,
+    "img": "img/death3-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "탱글",
+    "w": 336,
+    "h": 300,
+    "img": "img/death3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "팝콘",
+    "w": 336,
+    "h": 300,
+    "img": "img/death3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "퐁퐁퐁",
+    "w": 336,
+    "h": 300,
+    "img": "img/death3-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "death2",
+  "g": "전투 이펙트",
+  "name": "처치: 고리와 버섯구름",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "뭉게구름",
+    "w": 336,
+    "h": 300,
+    "img": "img/death2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "고리 연기",
+    "w": 336,
+    "h": 300,
+    "img": "img/death2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "버섯구름",
+    "w": 336,
+    "h": 300,
+    "img": "img/death2-b.webp"
+   }
+  ]
+ },
+ {
+  "id": "skillrow2",
+  "g": "화면",
+  "name": "여섯 명 스킬 버튼 줄",
+  "game": "c",
+  "o": [
+   {
+    "k": "now",
+    "n": "칸만 좁힌 것",
+    "w": 780,
+    "h": 696,
+    "img": "img/skillrow2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "얼굴 칸",
+    "w": 780,
+    "h": 696,
+    "img": "img/skillrow2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "두 줄 넓은 칸",
+    "w": 780,
+    "h": 696,
+    "img": "img/skillrow2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "빗금 카드",
+    "w": 780,
+    "h": 696,
+    "img": "img/skillrow2-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "gacha3",
+  "g": "화면",
+  "name": "모집 연출",
+  "game": "c",
+  "play": "gacha3",
+  "o": [
+   {
+    "k": "now",
+    "n": "카드팩",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha3-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "계약서: 술자리 탁자",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "계약서: 방패와 검",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "계약서: 지도",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha3-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "gacha2",
+  "g": "화면",
+  "name": "모집 연출 2차",
+  "game": "now",
+  "play": "gacha2",
+  "o": [
+   {
+    "k": "now",
+    "n": "카드팩",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "계약서에 인장 찍기",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "주점 문 두드리기",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "금화 열 닢",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha2-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "gacha",
+  "g": "화면",
+  "name": "모집 연출 1차",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "카드팩",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "계약서와 사자 인장",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "주점 문",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "도트 카드팩",
+    "w": 376,
+    "h": 780,
+    "img": "img/gacha-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "tavern",
+  "g": "화면",
+  "name": "모집 탭 그림",
+  "game": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "주점",
+    "w": 376,
+    "h": 257,
+    "img": "img/tavern-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "벽난로가 있는 실내",
+    "w": 376,
+    "h": 257,
+    "img": "img/tavern-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "불빛이 새는 문 앞",
+    "w": 376,
+    "h": 257,
+    "img": "img/tavern-b.webp"
+   }
+  ]
+ },
+ {
+  "id": "forgebar",
+  "g": "화면",
+  "name": "대장간 막대",
+  "game": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "막대",
+    "w": 376,
+    "h": 220,
+    "img": "img/forgebar-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "달군 쇠와 망치",
+    "w": 376,
+    "h": 220,
+    "img": "img/forgebar-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "놋쇠 계기판",
+    "w": 376,
+    "h": 220,
+    "img": "img/forgebar-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "칼날",
+    "w": 376,
+    "h": 220,
+    "img": "img/forgebar-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "hit",
+  "g": "전투 이펙트",
+  "name": "기본 공격",
+  "game": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/hit-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "번쩍이는 별",
+    "w": 336,
+    "h": 266,
+    "img": "img/hit-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "날카로운 불꽃",
+    "w": 336,
+    "h": 266,
+    "img": "img/hit-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "둔탁한 먼지",
+    "w": 336,
+    "h": 266,
+    "img": "img/hit-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "skillhit",
+  "g": "전투 이펙트",
+  "name": "스킬 타격",
+  "game": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/skillhit-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "갈라지는 고리",
+    "w": 336,
+    "h": 266,
+    "img": "img/skillhit-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "큰 섬광",
+    "w": 336,
+    "h": 266,
+    "img": "img/skillhit-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "가벼운 고리와 별",
+    "w": 336,
+    "h": 266,
+    "img": "img/skillhit-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "slash",
+  "g": "전투 이펙트",
+  "name": "베기",
+  "game": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/slash-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "굵은 초승달",
+    "w": 336,
+    "h": 266,
+    "img": "img/slash-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "푸른 검기",
+    "w": 336,
+    "h": 266,
+    "img": "img/slash-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "붉은 X자",
+    "w": 336,
+    "h": 266,
+    "img": "img/slash-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "death",
+  "g": "전투 이펙트",
+  "name": "처치",
+  "game": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/death-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "구름과 별",
+    "w": 336,
+    "h": 266,
+    "img": "img/death-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "펑 터지는 연기",
+    "w": 336,
+    "h": 266,
+    "img": "img/death-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "바닥 먼지",
+    "w": 336,
+    "h": 266,
+    "img": "img/death-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "pillar",
+  "g": "전투 이펙트",
+  "name": "빛기둥",
+  "game": "c",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/pillar-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "굵은 금빛 기둥",
+    "w": 336,
+    "h": 266,
+    "img": "img/pillar-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "가는 빛기둥",
+    "w": 336,
+    "h": 266,
+    "img": "img/pillar-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "내리꽂히는 벼락",
+    "w": 336,
+    "h": 266,
+    "img": "img/pillar-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "buff",
+  "g": "전투 이펙트",
+  "name": "강화",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/buff-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "솟는 칼",
+    "w": 336,
+    "h": 266,
+    "img": "img/buff-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "금빛 기둥",
+    "w": 336,
+    "h": 266,
+    "img": "img/buff-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "둥근 보호막",
+    "w": 336,
+    "h": 266,
+    "img": "img/buff-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "heal",
+  "g": "전투 이펙트",
+  "name": "치유",
+  "game": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/heal-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "초록 십자",
+    "w": 336,
+    "h": 266,
+    "img": "img/heal-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "연꽃과 빛 고리",
+    "w": 336,
+    "h": 266,
+    "img": "img/heal-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "피어나는 꽃",
+    "w": 336,
+    "h": 266,
+    "img": "img/heal-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "stun",
+  "g": "전투 이펙트",
+  "name": "기절",
+  "game": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/stun-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "도는 별",
+    "w": 336,
+    "h": 266,
+    "img": "img/stun-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "별과 새",
+    "w": 336,
+    "h": 266,
+    "img": "img/stun-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "물음표",
+    "w": 336,
+    "h": 266,
+    "img": "img/stun-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "poison",
+  "g": "전투 이펙트",
+  "name": "독",
+  "game": "d",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/poison-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "거품",
+    "w": 336,
+    "h": 266,
+    "img": "img/poison-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "튀는 산성액",
+    "w": 336,
+    "h": 266,
+    "img": "img/poison-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "독 웅덩이",
+    "w": 336,
+    "h": 266,
+    "img": "img/poison-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "받은 그림: 연금술 거품",
+    "w": 336,
+    "h": 266,
+    "img": "img/poison-d.webp"
+   }
+  ]
+ },
+ {
+  "id": "forge",
+  "g": "전투 이펙트",
+  "name": "대장간·모집 불티",
+  "game": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/forge-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "금빛 별 조각",
+    "w": 336,
+    "h": 266,
+    "img": "img/forge-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "쇠 불꽃",
+    "w": 336,
+    "h": 266,
+    "img": "img/forge-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "퍼지는 고리",
+    "w": 336,
+    "h": 266,
+    "img": "img/forge-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "levelup",
+  "g": "전투 이펙트",
+  "name": "레벨 업",
+  "game": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/levelup-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "굵은 만화풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/levelup-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "그림풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/levelup-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "빛 입자풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/levelup-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "boom",
+  "g": "전투 이펙트",
+  "name": "폭발",
+  "game": "c",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/boom-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "굵은 만화풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/boom-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "그림풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/boom-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "빛 입자풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/boom-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "fire",
+  "g": "전투 이펙트",
+  "name": "불 스킬",
+  "game": "c",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/fire-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "굵은 만화풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/fire-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "그림풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/fire-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "빛 입자풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/fire-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "ice",
+  "g": "전투 이펙트",
+  "name": "얼음 스킬",
+  "game": "c",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/ice-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "굵은 만화풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/ice-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "그림풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/ice-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "빛 입자풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/ice-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "wind",
+  "g": "전투 이펙트",
+  "name": "바람 스킬",
+  "game": "c",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 336,
+    "h": 266,
+    "img": "img/wind-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "굵은 만화풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/wind-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "그림풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/wind-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "빛 입자풍",
+    "w": 336,
+    "h": 266,
+    "img": "img/wind-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "stars",
+  "g": "화면",
+  "name": "별자리",
+  "game": "c",
+  "o": [
+   {
+    "k": "now",
+    "n": "예전",
+    "w": 448,
+    "h": 366,
+    "img": "img/stars-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "모서리 테두리와 섬광",
+    "w": 448,
+    "h": 366,
+    "img": "img/stars-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "도는 고리와 별조각",
+    "w": 448,
+    "h": 366,
+    "img": "img/stars-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "내려오는 빛과 별똥별",
+    "w": 448,
+    "h": 366,
+    "img": "img/stars-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "menu",
+  "g": "화면",
+  "name": "메뉴 디자인",
+  "game": "cur",
+  "o": [
+   {
+    "k": "cur",
+    "n": "지금 메뉴",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-cur.webp"
+   },
+   {
+    "k": "1",
+    "n": "하늘",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-1.webp"
+   },
+   {
+    "k": "2",
+    "n": "밤하늘",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-2.webp"
+   },
+   {
+    "k": "3",
+    "n": "모험 수첩",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-3.webp"
+   },
+   {
+    "k": "4",
+    "n": "넓은 전장",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-4.webp"
+   },
+   {
+    "k": "5",
+    "n": "만화책",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-5.webp"
+   },
+   {
+    "k": "6",
+    "n": "젤리",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-6.webp"
+   },
+   {
+    "k": "7",
+    "n": "고전 RPG",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-7.webp"
+   },
+   {
+    "k": "8",
+    "n": "포근한 카드",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-8.webp"
+   },
+   {
+    "k": "9",
+    "n": "마름모",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-9.webp"
+   },
+   {
+    "k": "10",
+    "n": "청록 금장",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-10.webp"
+   },
+   {
+    "k": "11",
+    "n": "나무 간판",
+    "w": 752,
+    "h": 1560,
+    "img": "img/menu-11.webp"
+   }
+  ]
+ },
+ {
+  "id": "skyboss",
+  "g": "몬스터",
+  "name": "천공 성소 보스",
+  "game": "l0",
+  "o": [
+   {
+    "k": "l0",
+    "n": "구름사자 1",
+    "w": 112,
+    "h": 112,
+    "img": "img/skyboss-l0.webp"
+   },
+   {
+    "k": "l1",
+    "n": "구름사자 2",
+    "w": 112,
+    "h": 112,
+    "img": "img/skyboss-l1.webp"
+   },
+   {
+    "k": "l2",
+    "n": "구름사자 3",
+    "w": 112,
+    "h": 112,
+    "img": "img/skyboss-l2.webp"
+   },
+   {
+    "k": "l3",
+    "n": "구름사자 4",
+    "w": 112,
+    "h": 112,
+    "img": "img/skyboss-l3.webp"
+   },
+   {
+    "k": "g0",
+    "n": "그리핀 1",
+    "w": 112,
+    "h": 112,
+    "img": "img/skyboss-g0.webp"
+   },
+   {
+    "k": "g1",
+    "n": "그리핀 2",
+    "w": 112,
+    "h": 112,
+    "img": "img/skyboss-g1.webp"
+   },
+   {
+    "k": "g2",
+    "n": "그리핀 3",
+    "w": 112,
+    "h": 112,
+    "img": "img/skyboss-g2.webp"
+   },
+   {
+    "k": "g3",
+    "n": "그리핀 4",
+    "w": 112,
+    "h": 112,
+    "img": "img/skyboss-g3.webp"
+   }
+  ]
+ }
+];

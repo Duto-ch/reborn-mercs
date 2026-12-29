@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>용병단 시안 고르기</title>
+<meta name="claude:search" content="용병단 키우기 게임의 그림 시안을 나란히 보고 고르는 페이지. 주제마다 움직이는 시안 카드가 있고, 크게 보기, 고르기, 메모, Claude에게 보내기를 할 수 있다. 지난 시안 보관함도 있다. 크림색 도트 게임 UI 모양. 아트 리뷰 보드, 시안 투표판.">
+<style>
+@font-face{font-family:Sun;src:url(./font/sunflower-kr.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Sun;src:url(./font/sunflower-la.woff2) format('woff2');font-display:swap;unicode-range:U+0-FF,U+2000-206F,U+D7,U+2212}
+:root,:root[data-theme]{color-scheme:light;--ink:#2b1d2f;--txt:#3b2a3a;--sub:#6d5862;--bg:#e9dab6;--plum:#3d2c45;--ol:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink),1.5px 1.5px var(--ink),-1.5px 1.5px var(--ink),1.5px -1.5px var(--ink),-1.5px -1.5px var(--ink),0 4px var(--ink)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Sun,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2,p,figure{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
+img{display:block;max-width:100%}
+.in{max-width:1080px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left))}
+header{background:var(--plum) url(./ui/dawn.webp) 50% 42%/cover;border-bottom:4px solid var(--ink)}
+header .in{padding-block:34px 26px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;color:#fff;text-shadow:var(--ol)}
+nav{position:sticky;top:0;z-index:5;background:var(--plum);border-bottom:4px solid var(--ink)}
+nav .in{display:flex;gap:4px}
+nav button{min-height:52px;padding:0 18px;color:#e6d8c4;font-size:18px;border-bottom:5px solid transparent}
+nav button[aria-pressed=true]{color:#ffe27a;border-color:#ffc23d}
+nav b{font-weight:400;margin-left:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:22px}
+.chips button{min-height:44px;padding:0 16px;background:#f8f0dc;border:3px solid var(--ink)}
+.chips [aria-pressed=true]{background:var(--ink);color:#ffe27a}
+section{padding-top:30px}
+section>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:12px}
+h2{font-size:26px;line-height:1.15;font-weight:400;color:var(--ink)}
+.st{font-size:15px;color:var(--sub)}.st.go{color:#8a3b12}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide .grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.wide .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:680px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.n3 .grid,.n3.wide .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+figure{border:6px solid transparent;border-image:url(./ui/card.png) 18 fill/6px stretch;display:flex;flex-direction:column;gap:8px;padding:4px}
+figure.on{border-image-source:url(./ui/honey.png)}
+.pic{position:relative;background:#241a2b;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pic img{width:100%;height:auto}
+.spr .pic{background:#8fb6d8}.spr .pic img{width:auto;image-rendering:pixelated;padding:10px 0;box-sizing:content-box}
+figcaption{padding:0 4px;line-height:1.25;color:var(--ink)}
+.pic i{position:absolute;top:0;right:0;font-style:normal;font-size:14px;line-height:1.3;padding:2px 8px 3px;background:#4b7a3f;color:#fff;border:solid var(--ink);border-width:0 0 3px 3px}
+.pic i.r{background:#8a3b12}
+.pic u{position:absolute;left:0;right:0;bottom:0;text-decoration:none;font-size:16px;line-height:1.3;padding:6px 4px 8px;background:#2f6fd0;color:#fff;border-top:3px solid var(--ink)}
+figure .btn{margin-top:auto}
+.btn{border:6px solid transparent;border-bottom-width:10px;border-image:url(./ui/sage.png) 18 18 30 18 fill/6px 6px 10px 6px stretch;color:#fffbea;min-height:48px;padding:2px 10px;line-height:1.15;text-shadow:0 1px 0 #0005;image-rendering:pixelated}
+.btn:active{transform:translateY(2px)}
+.btn.sky{border-image-source:url(./ui/sky.png)}.btn.honey{border-image-source:url(./ui/honey.png);color:#40260a;text-shadow:none}
+.btn:disabled,.btn.off{border-image-source:url(./ui/grey.png);color:#fff;cursor:default}
+.memo{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:stretch}
+textarea{flex:1 1 260px;font:inherit;color:var(--ink);background:#fffaec;border:3px solid var(--ink);border-radius:0;padding:10px 12px;min-height:52px;height:52px;resize:vertical}
+#bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--plum);border-top:4px solid var(--ink);color:#f6ead0;padding-bottom:env(safe-area-inset-bottom)}
+#bar .in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:76px;padding-block:8px}
+#bar p{flex:1;max-height:4.2em;overflow:auto;line-height:1.4}
+#bar .btn{flex:none}
+dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#241a2b;color:#f6ead0}
+dialog[open]{display:flex;flex-direction:column}
+#rail{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+#rail:has(canvas)>div{padding:4px}
+#rail>div{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:12px}
+#rail canvas{touch-action:none;cursor:pointer;outline-offset:3px}
+#opt{flex:1 1 100%;display:flex;justify-content:center;gap:8px}
+@media(min-width:680px){#opt{flex:none;margin-right:24px}}
+#rail img{image-rendering:pixelated;object-fit:contain;max-width:100%;max-height:calc(100dvh - 124px)}
+#foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;padding:10px 12px max(12px,env(safe-area-inset-bottom));border-top:4px solid var(--ink);background:var(--plum)}
+#foot p{flex:1 1 100%;text-align:center;line-height:1.25;font-size:18px}
+#foot .btn{min-width:56px}#pk{min-width:130px!important}
+@media(prefers-reduced-motion:no-preference){#rail{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>시안 고르기</h1></div></header>
+<nav><div class="in"><button id="t-todo" type="button">고를 것<b></b></button><button id="t-past" type="button">지난 시안<b></b></button></div></nav>
+<main class="in"><div class="chips" id="chips" hidden></div><div id="list"></div></main>
+<div id="bar"><div class="in"><p id="sum" role="status">불러오는 중</p><button id="send" type="button" class="btn sky" hidden>Claude에게 보내기</button></div></div>
+<dialog id="big" aria-label="크게 보기"><div id="rail" tabindex="0"></div><div id="foot"><p id="cap"></p><div id="opt" hidden><button id="u1" type="button" class="btn">유니크 있음</button><button id="u0" type="button" class="btn">유니크 없음</button><button id="again" type="button" class="btn sky">처음부터</button></div><button id="prev" type="button" class="btn sky" aria-label="이전 시안">◀</button><button id="pk" type="button" class="btn">고르기</button><button id="next" type="button" class="btn sky" aria-label="다음 시안">▶</button><button id="shut" type="button" class="btn off">닫기</button></div></dialog>
+<script type="module">
+import T from './topics.js';
+const $ = (q, r = document) => r.querySelector(q), by = Object.fromEntries(T.map((t) => [t.id, t])), P = {}, ui = {};   // P: 주제별로 고른 것 {k, note, t, sent}
+const LET = (k) => (/^[a-z]$/.test(k) ? k.toUpperCase() + ' ' : /^\d+$/.test(k) ? k + ' ' : ''), nm = (t, k) => { const o = t.o.find((o) => o.k === k); return o ? (k === 'now' ? (t.open ? '지금 그대로' : '예전 그대로') : LET(k) + o.n) : k === 'redo' ? '새 시안 요청' : ''; };
+let db, com = 0, ready = 0, bad = '', busy = 0, tab = '', grp = T.find((t) => !t.open)?.g;
+const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
+const changed = (t) => { const p = P[t.id], s = p?.sent || {}; return p && (p.note !== (s.note || '') || (p.k === (t.open ? '' : t.game) && !s.k ? '' : p.k) !== (s.k || '')); };   // 마지막으로 보낸 것과 다른가
+
+const can = (t, o) => t.play && o.k !== 'now';               // 직접 해 보는 시안인가
+function card(t, i, wide) {
+  const o = t.o[i], b = el('button', { type: 'button', className: 'btn', onclick: () => pick(t, o.k) }), spr = o.w < 130;
+  const im = el('img', { src: o.img, width: o.w * (spr ? 1.5 : 1), height: o.h * (spr ? 1.5 : 1), alt: `${t.name} ${nm(t, o.k)}`, loading: 'lazy', decoding: 'async' });
+  const cap = el('figcaption', {}, o.k === 'now' ? (t.open ? '지금' : '예전') : LET(o.k) + o.n);
+  const tag = !t.open && t.game === o.k ? el('i', { textContent: '게임에 있음' }) : t.open && t.rec === o.k ? el('i', { className: 'r', textContent: '추천' }) : '';
+  const f = el('figure', {}, el('button', { type: 'button', className: 'pic', onclick: () => open(t, i), ariaLabel: `${t.name} ${nm(t, o.k)} 크게 보기` }, im, tag, can(t, o) ? el('u', { textContent: '직접 해 보기' }) : ''), cap, b); f._b = b; f._k = o.k; return f;
+}
+function draw() {                                          // 탭을 바꿀 때만 새로 그린다. 고를 때는 paint만 한다
+  const past = tab === 'past', L = T.filter((t) => (past ? !t.open && t.g === grp : t.open)); $('#t-todo').setAttribute('aria-pressed', !past); $('#t-past').setAttribute('aria-pressed', past);
+  $('#chips').hidden = !past; $('#chips').replaceChildren(...[...new Set(T.filter((t) => !t.open).map((t) => t.g))].map((g) => el('button', { type: 'button', textContent: g, ariaPressed: String(g === grp), onclick: () => { grp = g; draw(); } })));
+  for (const k in ui) delete ui[k];
+  $('#list').replaceChildren(...L.map((t) => {
+    const o = t.o[0], figs = t.o.map((_, i) => card(t, i)), st = el('span', { className: 'st' }), redo = el('button', { type: 'button', className: 'btn', textContent: '새 시안 요청', onclick: () => pick(t, 'redo') });
+    const note = el('textarea', { id: 'm-' + t.id, placeholder: '메모', maxLength: 600, ariaLabel: t.name + ' 메모', onchange: () => keep(), oninput: () => { clearTimeout(tm); tm = setTimeout(keep, 700); } }); let tm; const keep = () => { clearTimeout(tm); const n = note.value.trim(); if (n !== (P[t.id]?.note || '')) put(t, { note: n }); };
+    ui[t.id] = { figs, st, redo, note };
+    return el('section', { id: 's-' + t.id, className: [(o.w / o.h > 1.3 || o.w >= 700 && o.w > o.h) && 'wide', t.o.length === 3 && 'n3', o.w < 130 && 'spr'].filter(Boolean).join(' ') }, el('div', {}, el('h2', { textContent: t.name }), st), el('div', { className: 'grid' }, ...figs), el('div', { className: 'memo' }, note, redo));
+  })); if (!L.length) $('#list').append(el('section', {}, el('h2', { textContent: '고를 시안이 없습니다' }))); paint();
+}
+function paint() {
+  for (const id in ui) { const t = by[id], u = ui[id], p = P[id] || {};
+    for (const f of u.figs) { const on = p.k === f._k; f.classList.toggle('on', on); f._b.className = 'btn' + (on ? ' honey' : ''); f._b.textContent = on ? '✓ 고름' : '고르기'; f._b.disabled = !ready; f._b.setAttribute('aria-pressed', on); }
+    u.redo.classList.toggle('honey', p.k === 'redo'); u.redo.disabled = u.note.disabled = !ready; if (document.activeElement !== u.note) u.note.value = p.note || '';
+    u.st.textContent = p.k && (t.open || p.k !== t.game) ? `${nm(t, p.k)}${changed(t) ? '' : ' · 보냄'}` : ''; u.st.classList.toggle('go', !!changed(t));
+  }
+  $('#t-todo b').textContent = T.filter((t) => t.open).length; $('#t-past b').textContent = T.filter((t) => !t.open).length;
+  const C = T.filter(changed), left = T.filter((t) => t.open && !P[t.id]?.k); $('#send').hidden = !C.length || !com; $('#send').disabled = !!busy; $('#send').textContent = busy ? '보내는 중' : 'Claude에게 보내기';
+  $('#sum').textContent = bad || (!ready ? '불러오는 중' : C.length ? C.map((t) => `${t.name} ${nm(t, P[t.id].k) || (P[t.id].sent?.k ? '취소' : '메모')}`).join(', ') + (com !== null ? '' : ' · 저장됨. 대화창에 "골랐어"라고 적으면 됩니다') : left.length ? `남은 것: ${left.map((t) => t.name).join(', ')}` : '모두 보냈습니다');
+  if (cur) foot();
+}
+let chain = Promise.resolve();
+function put(t, d) {                                       // 한 주제에 문서 하나. 먼저 화면에 반영하고 순서대로 저장한다
+  if (!ready) return; const old = P[t.id], v = P[t.id] = { k: '', note: '', sent: null, ...old, ...d, t: Date.now() }; bad = ''; paint();
+  chain = chain.then(() => db.doc('picks/' + t.id).set({ ...v })).catch(() => { if (P[t.id] === v) { if (old) P[t.id] = old; else delete P[t.id]; } bad = '저장하지 못했습니다. 다시 골라 주세요'; paint(); }); return chain;
+}
+const pick = (t, k) => put(t, { k: P[t.id]?.k === k ? '' : k });
+$('#send').onclick = async () => {
+  const C = T.filter(changed).map((t) => [t, P[t.id].k, P[t.id].note]); if (!C.length || busy) return; busy = 1; bad = ''; paint();
+  const say = (memo) => '고른 시안\n' + C.map(([t, k, n]) => `- ${t.name} [${t.id}]: ${nm(t, k) || '고르지 않음'}${n ? memo ? ` / 메모: ${n}` : ' / 메모는 저장소에' : ''}`).join('\n'); let text = say(1); if (new Blob([text]).size > 4000) text = say(0);   // 댓글은 4KB까지
+  try { const anchor = await com.anchorFor($('h1')); await com.sendToClaude({ anchor, text }); busy = 0; for (const [t, k, note] of C) put(t, { sent: { k, note } }); }
+  catch (e) { busy = 0; bad = e?.code === 'consent_required' ? '보내기를 취소했습니다. 고른 것은 저장돼 있습니다' : '보내지 못했습니다. 고른 것은 저장돼 있으니 대화창에 "골랐어"라고 적어 주세요'; }
+  paint();
+};
+// 크게 보기
+// 직접 해 보는 시안: 보이는 칸 하나만 움직인다. play/<이름>.js의 make(k, 유니크)에 손가락 자리를 도트로 넘긴다
+let run = null, uni = 1; const mods = {};
+function stage(o, im) {
+  const c = el('canvas', { tabIndex: 0, ariaLabel: im.alt + ' 해 보기' }), p = c._p = { x: 0, y: 0, down: 0, tap: 0 }; let d = null; c._im = im; c.setAttribute('role', 'img');
+  const at = (e) => { const r = c.getBoundingClientRect(); p.x = (e.clientX - r.left) / r.width * 188; p.y = (e.clientY - r.top) / r.height * 390; };
+  c.onpointerdown = (e) => { if (!e.isPrimary) return; at(e); d = { x: p.x, y: p.y, t: e.timeStamp, far: 0 }; p.down = 1; try { c.setPointerCapture(e.pointerId); } catch {} };
+  c.onpointermove = (e) => { if (!d || !e.isPrimary) return; at(e); d.far = Math.max(d.far, Math.hypot(p.x - d.x, p.y - d.y)); };
+  c.onpointerup = (e) => { if (!d || !e.isPrimary) return; if (d.far < 5 && e.timeStamp - d.t < 400) p.tap = 1; d = null; p.down = 0; }; c.onpointercancel = () => { d = null; p.down = 0; };
+  c.onkeydown = (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); p.tap = 1; } }; return c;
+}
+async function play(j, again) {
+  for (const u of [1, 0]) { $('#u' + u).classList.toggle('honey', uni === u); $('#u' + u).setAttribute('aria-pressed', uni === u); }
+  const o = cur.o[Math.min(j, cur.o.length - 1)], c = rail.children[j]?.firstChild, name = cur.play; if (!can(cur, o) || c?.tagName !== 'CANVAS') { run = null; return; } if (!again && run?.c === c) return;
+  const me = run = { c }; let M; try { M = await (mods[name] ||= import(`./play/${name}.js`).then((m) => m.default())); } catch { delete mods[name]; c.replaceWith(c._im); return; } if (run !== me) return;
+  let s = M.make(o.k, !!uni), k = 0, last = 0; const g = c.getContext('2d'), p = c._p; p.tap = 0;
+  const fit = () => { const q = devicePixelRatio || 1, b = c.parentNode, f = Math.max(.5, Math.min((b.clientWidth - 8) / 188, (b.clientHeight - 8) / 390) * q), n = Math.floor(f), z = n / f > .88 ? n : f, m = Math.ceil(z);   // 도트는 정수배로 키우되, 너무 작아지면 꽉 채운다
+    if (m !== k) { k = m; c.width = 188 * k; c.height = 390 * k; } c.style.width = 188 * z / q + 'px'; c.style.height = 390 * z / q + 'px'; };
+  requestAnimationFrame(function tick(now) { if (run !== me) return; const dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now; if (s.over && p.tap) s = M.make(o.k, !!uni); else s.step(dt, p); p.tap = 0; fit(); s.draw(g, k); requestAnimationFrame(tick); });
+}
+for (const u of [1, 0]) $('#u' + u).onclick = () => { uni = u; play(at(), 1); }; $('#again').onclick = () => play(at(), 1);
+let cur = null; const rail = $('#rail'), big = $('#big'), at = () => Math.round(rail.scrollLeft / (rail.clientWidth || 1)), go = (i) => rail.scrollTo({ left: Math.max(0, Math.min(cur.o.length - 1, i)) * rail.clientWidth });
+function open(t, i) { cur = t; const s = t.o[0].w < 130 ? 4 : t.o[0].w < 500 ? 2 : 1; rail.replaceChildren(...t.o.map((o) => { const im = el('img', { src: o.img, width: o.w * s, height: o.h * s, alt: nm(t, o.k), style: 'height:auto', loading: 'lazy' }); return el('div', {}, can(t, o) ? stage(o, im) : im); })); if (!big.open) big.showModal(); rail.scrollTo({ left: i * rail.clientWidth, behavior: 'instant' }); foot(i); }
+function foot(j = at()) { const o = cur.o[Math.min(j, cur.o.length - 1)], on = P[cur.id]?.k === o.k; $('#cap').textContent = `${cur.name} · ${nm(cur, o.k)}`; $('#pk').textContent = on ? '✓ 고름' : '고르기'; $('#pk').className = 'btn' + (on ? ' honey' : ''); $('#pk').disabled = !ready; $('#pk').onclick = () => pick(cur, o.k); $('#prev').disabled = j < 1; $('#next').disabled = j >= cur.o.length - 1; $('#opt').hidden = !can(cur, o); play(j); }
+rail.onscroll = () => cur && foot(); $('#prev').onclick = () => go(at() - 1); $('#next').onclick = () => go(at() + 1); $('#shut').onclick = () => big.close(); big.onclose = () => { cur = run = null; rail.replaceChildren(); };
+addEventListener('keydown', (e) => { const d = cur && { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at() + d); } }); addEventListener('resize', () => cur && foot());
+// 탭
+const route = () => { const n = location.hash === '#past' ? 'past' : 'todo'; if (n !== tab) { tab = n; draw(); } }; addEventListener('hashchange', route);
+for (const n of ['todo', 'past']) $('#t-' + n).onclick = () => { if (tab !== n) { tab = n; history.replaceState(null, '', '#' + n); draw(); scrollTo({ top: 0 }); } };
+route();
+// 저장소
+const late = setTimeout(() => { bad = '저장소에 연결하지 못했습니다. 새로고침해 주세요'; paint(); }, 10000);
+const use = (n) => Promise.resolve(window.claude?.use(n)).catch(() => null);
+use('db').then((d) => { db = d; if (!d) { clearTimeout(late); bad = '여기서는 볼 수만 있습니다'; return paint(); }
+  d.collection('picks').onSnapshot((s) => { if (!s.metadata.fromCache) { clearTimeout(late); if (!ready) bad = ''; ready = 1; } const seen = new Set(); for (const x of s.docs) if (by[x.id]) { seen.add(x.id); const v = x.data(), h = P[x.id]; if (!h || v.t >= h.t) P[x.id] = { ...v }; } if (ready) for (const id in P) if (!seen.has(id) && Date.now() - P[id].t > 5000) delete P[id]; paint(); }, () => { bad = '저장소에 연결하지 못했습니다. 새로고침해 주세요'; paint(); }); });
+use('comments').then(async (c) => { const check = async () => { com = c && await c.canSendToClaude().catch(() => 'off') === 'available' ? c : null; paint(); }; await check(); if (!c) return; addEventListener('focus', check); document.addEventListener('visibilitychange', () => document.hidden || check()); });
+</script>
+</body>
+</html>

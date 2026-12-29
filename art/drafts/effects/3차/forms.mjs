@@ -1,0 +1,7 @@
+// 지금 처치 연기(pixelfx spawn/poof, MIT)를 그대로 쓰되 씨앗과 퍼지는 방향만 바꿔 굽는다: node forms.mjs 나올폴더 [pixelfx 폴더]
+import fs from 'fs'; import { pathToFileURL } from 'url'; const [out, px = '/root/pixelfx'] = process.argv.slice(2), U = pathToFileURL(px + '/src/').href;
+const { createFrame, clearFrame, createFx, composite } = await import(U + 'core/index.js'); let s = fs.readFileSync(px + '/src/fx/spawn/poof.js', 'utf8').replace('"../../core/index.js"', `"${U}core/index.js"`);
+const k = 'for (const b of balls) b.max = b.life;'; if (s.split(k).length !== 2) throw Error('poof.js가 바뀌었다'); s = s.replace(k, 'for (const b of balls) { b.max = b.life; b.vx *= o.sx ?? 1; b.vy = b.vy * (o.sy ?? 1) - (o.up ?? 0); }'); const m = await import('data:text/javascript;base64,' + Buffer.from(s).toString('base64'));
+const palette = ['#4a4468', '#8a83a8', '#bbb5d0', '#dcd8ea', '#f6f4fc', '#ffffff']; // 고른 A를 밝힌 색: 가운데 덩이가 어둡다는 말에 그늘색만 올렸다
+const V = { now: {}, a2: { seed: 5 }, a3: { seed: 34 }, l1: { palette }, l2: { palette, seed: 5 }, l3: { palette, seed: 34 }, b2: { seed: 9, sx: 1.6, sy: .5, up: -14 }, b3: { seed: 13, sx: .55, sy: 1.3, up: 34 } }, W = 160, H = 160;
+for (const n in V) { const fx = createFx(m, { x: 80, y: 120, ...V[n] }), f = createFrame(W, H), o = []; for (let i = 0; i < 48; i++) { clearFrame(f); fx.draw(f, 'back'); fx.draw(f, 'front'); const q = new Uint8ClampedArray(W * H * 4); composite(f, q, null); if (i % 3 === 0) o.push(Buffer.from(q)); fx.update(1 / 30); } fs.writeFileSync(`${out}/${n}.bin`, Buffer.concat(o)); }

@@ -1,0 +1,7 @@
+.card,.soft,.dark,.slot,.gr1,.gr2,.gr3,.gr4,.btn,.pill,#lv,.sq,.sb,#opt button,#ram,.seg button,.sy{border-image:none!important;border:0}
+:root{--n:3px;--notch:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)))}
+.btn{min-height:42px;padding:4px 10px}.row.card{padding:7px 8px}.card{padding:10px}
+#side{position:static}#side .sb{position:absolute}#opt{position:absolute;display:flex}.foc{animation:none}.hand,#hand{display:none!important}
+.sk.rdy:before,#ram:before{display:none!important}.sk.rdy{animation:none!important;filter:brightness(1.06)}
+.tab em{top:7px;right:calc(50% - 22px);min-width:9px;width:9px;height:9px;padding:0;font-size:0;border-radius:50%}
+#skills{z-index:0}#skills:before{content:"";position:absolute;left:-20px;right:-20px;bottom:calc(-1*var(--sb));height:120px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--fd) 80%)}#fev{z-index:1}

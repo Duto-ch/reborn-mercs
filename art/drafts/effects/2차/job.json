@@ -1,0 +1,10 @@
+[{"id":"impacts/hit-spark","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/hitB"},{"id":"impacts/blunt-hit","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/hitC"},
+{"id":"impacts/crit-hit","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/shitB"},{"id":"pickups/collect-burst","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/shitC","opts":{"palette":["#4a1712","#8a1f17","#c9281f","#f2561d","#ff8a2a","#ffc23d","#fff3a6","#ffffff"]}},
+{"id":"melee/sword-slash","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/slashB"},{"id":"melee/double-slash","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/slashC"},
+{"id":"spawn/poof","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/dieB"},{"id":"impacts/heavy-landing","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/dieC"},
+{"id":"pickups/loot-beam","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/pillarB","opts":{"palette":["#3b1d2a","#7a3a2c","#c4652e","#f0a040","#ffd25e","#fff0a0","#fffbe0","#ffffff"]}},{"id":"holy/smite","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/pillarC"},
+{"id":"holy/blessing","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/buffB"},{"id":"holy/divine-shield","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/buffC"},
+{"id":"holy/heal","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/healB"},{"id":"nature/healing-bloom","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/healC"},
+{"id":"status/stunned","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/stunB"},{"id":"status/confused","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/stunC"},
+{"id":"nature/acid-splash","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/dotB"},{"id":"nature/toxic-puddle","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/dotC"},
+{"id":"impacts/ricochet","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/forgeB"},{"id":"pickups/collect-burst","out":"/tmp/claude-0/s/578638611783/scratchpad/fx/r/forgeC","opts":{"palette":["#3b1d2a","#7a3a2c","#c4652e","#f0a040","#ffd25e","#fff0a0","#fffbe0","#ffffff"]}}]

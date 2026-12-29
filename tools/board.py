@@ -1,0 +1,58 @@
+"""시안 고르기 페이지에 쓸 그림(board/img)과 목록(board/topics.js)을 만든다. 새 시안은 T에 새 id로 한 줄 더한다.
+python3 tools/board.py        바뀐 원본만 다시 굽는다
+game: 지금 게임에 있는 것, open: 고를 차례, rec: 추천, play: 크게 보기에서 직접 해 보는 코드(board/play/<이름>.js). 고른 것은 페이지의 DB picks/<id>에 쌓인다"""
+import json, os, sys
+from PIL import Image, ImageSequence
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = ROOT + '/art/drafts/'; O = ROOT + '/board/img/'
+G = 6                                                      # 비교 그림에서 칸 사이 틈
+abc = lambda now, *n: [('now', now), *zip('abc', n)]
+def grid(f, c, r, top=0): return lambda k: (D + f, c, r, k, top)   # 비교 그림 한 장을 칸으로 자른다. top: 위에 박힌 '지금, A, B' 글자를 잘라 낼 높이
+def each(*fs): return lambda k: (fs[k],)                   # 파일이 따로 있다. 목록이면 장면을 차례로 넘긴다
+FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; GA = D + 'ui/gacha/'
+fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
+R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
+T = [
+  dict(id='death4', g=FX, name='처치 연기: 셋을 무작위로', game='c', o=[('now', '한 가지'), ('a', '닮은 셋'), ('b', '모양이 다른 셋'), ('c', '닮은 셋, 밝게')], src=each(*[D + f'effects/3차/trio_{k}.webp' for k in ('now', 'a', 'b', 'l')])),
+  dict(id='death3', g=FX, name='처치: 탱글, 팝콘, 퐁퐁퐁', game='now', o=abc('뭉게구름', '탱글', '팝콘', '퐁퐁퐁'), src=each(*[D + f'effects/3차/{k}.webp' for k in ('now', 'puff_a', 'puff_b', 'puff_c')])),
+  dict(id='death2', g=FX, name='처치: 고리와 버섯구름', game='now', o=[('now', '뭉게구름'), ('a', '고리 연기'), ('b', '버섯구름')], src=each(*[D + f'effects/3차/{k}.webp' for k in ('now', 'a', 'b')])),
+  dict(id='skillrow2', g=UI, name='여섯 명 스킬 버튼 줄', game='c', o=abc('칸만 좁힌 것', '얼굴 칸', '두 줄 넓은 칸', '빗금 카드'), src=each(*[D + f'ui/skillrow/{k}.png' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='gacha3', g=UI, name='모집 연출', game='c', play='gacha3', o=abc('카드팩', '계약서: 술자리 탁자', '계약서: 방패와 검', '계약서: 지도'), src=each([GA + f'그림/gnow{i}.png' for i in (1, 2, 3, 4)], *[GA + f'3차/모집3_{k}.webp' for k in 'ABC'])),
+  dict(id='gacha2', g=UI, name='모집 연출 2차', game='now', play='gacha2', o=abc('카드팩', '계약서에 인장 찍기', '주점 문 두드리기', '금화 열 닢'), src=each([GA + f'그림/gnow{i}.png' for i in (1, 2, 3, 4)], *[GA + f'2차/모집2_{k}.webp' for k in 'ABC'])),
+  dict(id='gacha', g=UI, name='모집 연출 1차', game='now', o=abc('카드팩', '계약서와 사자 인장', '주점 문', '도트 카드팩'), src=each([GA + f'그림/gnow{i}.png' for i in (1, 2, 3, 4)], GA + '모집_A_계약서.webp', GA + '모집_B_주점문.webp', GA + '모집_C_카드팩.webp')),
+  dict(id='tavern', g=UI, name='모집 탭 그림', game='a', o=[('now', '주점'), ('a', '벽난로가 있는 실내'), ('b', '불빛이 새는 문 앞')], src=grid('ui/gacha/모집탭_그림.gif', 1, 3)),
+  dict(id='forgebar', g=UI, name='대장간 막대', game='b', o=abc('막대', '달군 쇠와 망치', '놋쇠 계기판', '칼날'), src=grid('ui/forge_bar/bar.gif', 2, 2)),
+  fx('hit', '기본 공격', '2차/01_기본공격.gif', 'b', '번쩍이는 별', '날카로운 불꽃', '둔탁한 먼지'),
+  fx('skillhit', '스킬 타격', '2차/02_스킬타격.gif', 'b', '갈라지는 고리', '큰 섬광', '가벼운 고리와 별'),
+  fx('slash', '베기', '2차/03_베기.gif', 'b', '굵은 초승달', '푸른 검기', '붉은 X자'),
+  fx('death', '처치', '2차/04_처치.gif', 'b', '구름과 별', '펑 터지는 연기', '바닥 먼지'),
+  fx('pillar', '빛기둥', '2차/05_빛기둥.gif', 'c', '굵은 금빛 기둥', '가는 빛기둥', '내리꽂히는 벼락'),
+  fx('buff', '강화', '2차/06_강화.gif', 'now', '솟는 칼', '금빛 기둥', '둥근 보호막'),
+  fx('heal', '치유', '2차/07_치유.gif', 'a', '초록 십자', '연꽃과 빛 고리', '피어나는 꽃'),
+  fx('stun', '기절', '2차/08_기절.gif', 'b', '도는 별', '별과 새', '물음표'),
+  dict(id='poison', g=FX, name='독', game='d', o=[*abc('예전', '거품', '튀는 산성액', '독 웅덩이'), ('d', '받은 그림: 연금술 거품')], src=lambda k: (D + 'effects/독_받은것/시안_d.webp',) if k == 4 else grid('effects/2차/09_독.gif', 2, 2, 34)(k)),
+  fx('forge', '대장간·모집 불티', '2차/10_강화불티.gif', 'a', '금빛 별 조각', '쇠 불꽃', '퍼지는 고리'),
+  fx('levelup', '레벨 업', '1_레벨업.gif', 'a', *R1), fx('boom', '폭발', '2_폭발.gif', 'c', *R1), fx('fire', '불 스킬', '3_불스킬.gif', 'c', *R1), fx('ice', '얼음 스킬', '4_얼음스킬.gif', 'c', *R1), fx('wind', '바람 스킬', '5_바람스킬.gif', 'c', *R1),
+  dict(id='stars', g=UI, name='별자리', game='c', o=abc('예전', '모서리 테두리와 섬광', '도는 고리와 별조각', '내려오는 빛과 별똥별'), src=grid('effects/6_별자리.gif', 2, 2, 34)),
+  dict(id='menu', g=UI, name='메뉴 디자인', game='cur', o=[('cur', '지금 메뉴'), *[(str(i + 1), n) for i, n in enumerate('하늘,밤하늘,모험 수첩,넓은 전장,만화책,젤리,고전 RPG,포근한 카드,마름모,청록 금장,나무 간판'.split(','))]], src=lambda k: (D + 'ui/지금메뉴.png',) if not k else (D + f'ui/시안-비교{["", "2", "3"][k // 4]}.png', (32 + k % 2 * 784, 112 + k % 4 // 2 * 1686, 752, 1560))),
+  dict(id='skyboss', g=MON, name='천공 성소 보스', game='l0', o=[(f'l{i}', f'구름사자 {i + 1}') for i in range(4)] + [(f'g{i}', f'그리핀 {i + 1}') for i in range(4)], src=lambda k: (D + f'lion/{"griffin" if k > 3 else "lion"}{k % 4}.png',)),
+]
+def frames(s, k):
+    if isinstance(s[0], list): assert all(abs(w / h - 376 / 780) < .02 for w, h in (Image.open(f).size for f in s[0])), f'세로 화면만 장면으로 넘길 수 있다: {s[0]}'
+    if isinstance(s[0], list): return [Image.open(f).convert('RGB').resize((376, 780), Image.BOX) for f in s[0]], 1000
+    im = Image.open(s[0]); ms = im.info.get('duration') or 80; box = None
+    if len(s) == 5: _, c, r, k, top = s; w = (im.width - G * (c - 1)) // c; h = (im.height - G * (r - 1)) // r; box = (k % c * (w + G), k // c * (h + G)); box = (box[0], box[1] + top, box[0] + w, box[1] + h)
+    elif len(s) == 2: x, y, w, h = s[1]; box = (x, y, x + w, y + h)
+    return [f.convert('RGBA' if im.mode in ('RGBA', 'P') and 'transparency' in im.info or im.mode == 'RGBA' else 'RGB').crop(box) if box else f.copy() for f in ImageSequence.Iterator(im)], ms
+os.makedirs(O, exist_ok=True); out = []; ids = [t['id'] for t in T]; assert len(set(ids)) == len(ids)
+for t in T:
+    src = t.pop('src'); keys = [k for k, _ in t['o']]; assert t['game'] in keys and t.get('rec', 'a') in keys + ['a'], t['id']
+    for i, (k, n) in enumerate(t['o']):
+        s = src(i); fn = f'{t["id"]}-{k}.webp'; p = O + fn; srcs = s[0] if isinstance(s[0], list) else [s[0]]
+        if not os.path.exists(p) or os.path.getmtime(p) < max(map(os.path.getmtime, srcs)):
+            if s[0].endswith('.webp') if isinstance(s[0], str) else 0: open(p, 'wb').write(open(s[0], 'rb').read())
+            else:
+                F, ms = frames(s, i); q = dict(quality=90) if t['id'] == 'menu' else dict(lossless=True); F[0].save(p, method=4, **q, **(dict(save_all=True, append_images=F[1:], duration=ms, loop=0) if len(F) > 1 else {}))
+        w, h = Image.open(p).size; t['o'][i] = dict(k=k, n=n, w=w, h=h, img='img/' + fn)
+    out.append(t)
+open(ROOT + '/board/topics.js', 'w').write('// tools/board.py가 만든 것\nexport default ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
+print(len(out), '주제', sum(len(t['o']) for t in out), '그림', sum(os.path.getsize(O + f) for f in os.listdir(O)) // 1024, 'KB')

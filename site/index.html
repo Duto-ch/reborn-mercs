@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>환생 용병단 키우기</title>
+<meta name="claude:search" content="도트 그래픽 방치형 키우기 게임. 용병 5명이 자동으로 싸우며 초원, 사막, 화산, 묘지 같은 지역을 지나 보스를 잡는다. 훈련, 장비 강화, 카드팩 모집, 유물 고르기, 환생과 별자리로 강해지고, 스킬 연계와 돌격을 직접 눌러 즐긴다. 세로 화면 모바일 RPG.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <section id="field">
+    <canvas id="cv"></canvas>
+    <div id="hud">
+      <button id="lv" data-a="profile" aria-label="용병단 정보"><b></b><i><u></u></i><span></span></button>
+      <div id="purse"><span class="pill" id="pg"></span><span class="pill" id="pm"></span><button class="sq" data-a="menu" aria-label="설정"><s></s><s></s><s></s></button></div>
+    </div>
+    <div id="where"><b></b><span></span></div>
+    <div id="bossbar" hidden><b></b><div><i></i><em></em></div><span></span></div>
+    <button id="chal" class="btn rose" data-a="chal" hidden></button>
+    <button id="out" class="btn" data-a="out" hidden>나가기</button>
+    <div id="side"></div>
+    <div id="ribbon"></div><div id="chain"></div><div id="big"></div><div id="tip"></div>
+    <div id="fev"><i></i></div><div id="skills"></div>
+  </section>
+  <button id="grip" data-a="low" aria-label="메뉴 접기"><svg viewBox="0 0 12 6" width="24" height="12" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h3v1h1v1h1v1h2V2h1V1h1V0h3v2h-1v1h-1v1H9v1H8v1H4V5H3V4H2V3H1V2H0z"/></svg></button>
+  <button id="quest" data-a="quest"></button>
+  <main id="panel"></main>
+  <nav id="tabs"></nav>
+</div>
+<div id="cover"><div><h1>환생 용병단 키우기</h1><p id="lmsg">용병을 모으는 중</p><div class="lb"><i id="lbar"></i></div></div></div>
+<div id="modal"></div><div id="toasts"></div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

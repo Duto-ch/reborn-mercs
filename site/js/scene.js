@@ -1,0 +1,59 @@
+// 필드 소품 배치. 소품을 하나씩 흩뿌리지 않고, 거기 있을 이유가 있는 장면으로 묶는다.
+// "이름 x 깊이 *개수 간격", 이름 앞 ~는 좌우 뒤집기. x는 장면 왼쪽에서 물건 가운데까지, 깊이 0~6은 클수록 앞.
+// far 는 지평선 줄, near 는 용병 바로 뒷줄(자연물만). 두 줄은 흐르는 속도가 달라서 한 장면이 두 줄에 걸치면 안 된다.
+const SCENE = {
+  grass: { far: [
+    's_fence 20 0 *7 28, oak 74 3, s_bush_flower 14 5, s_sign 204 5, cart 252 3', // 농장 길: 울타리 끝에 갈림길 표지와 수레
+    'birch2 26 1, birch1 62 4, ~birch2 100 0, s_bush_berry 42 6, s_stones 84 6', // 자작나무 숲
+    '~wall 31 0, wall 90 0, birch1 60 3, s_bush_berry 82 5, s_stones 134 4'], // 무너진 돌담, 굴러 나온 돌, 그 앞에 자란 나무(이음매를 가린다)
+  near: ['s_rock 19 1, s_stones 50 5', 's_bush_berry 18 0, s_bush_flower 46 4', 's_stones 19 3'] },
+  desert: { far: [
+    'column 13 0, wall 60 2, column 107 0, s_stones 84 6, s_jar 30 6, column 150 1, s_stones 176 5', // 신전 터
+    'cactus 20 0, s_cactus 50 5, ~cactus 96 2, s_grass 74 5, s_rock 128 4', // 선인장밭
+    's_rock 19 0, ~s_rock 46 4, s_shrub 80 1, s_stones 106 5'],
+  near: ['s_rock 19 0, s_stones 50 4', 's_shrub 18 0, s_grass 46 4', 's_cactus 12 1, s_stones 38 4'] },
+  autumn: { far: [
+    'maple 55 0, shrine 104 3, s_leaves 58 5, s_bush_red 132 5, s_fence 164 0 *4 29', // 단풍나무 아래 길가 사당
+    's_fence 20 0 *6 29, s_pumpkin 44 5, ~s_pumpkin 88 6, s_pumpkin 130 5, oak 206 3', // 호박밭
+    'birch 25 1, ~birch 62 3, birch 96 0, s_mushroom 42 6, s_leaves 80 6', // 자작나무 숲과 버섯
+    '~wall 31 0, wall 91 0, birch 60 3, s_bush_red 38 5, s_stones 134 5'],
+  near: ['s_bush_orange 18 0, s_bush_red 46 4', 's_rock 19 0, s_leaves 52 5', 's_leaves 19 2, s_stones 50 5'] },
+  snow: { far: [
+    'fir1 30 1, sapling 74 4, fir2 108 0, ~fir3 150 2, s_drift 50 6, s_stones 132 6', // 전나무 숲
+    's_bush 12 5, s_fence 22 0 *6 28, snowman 92 5, s_sign 184 4, fir3 216 2', // 농가 울타리와 눈사람
+    'ice 30 0, s_ice 66 4, s_shards 94 5, ~s_shards 6 5', // 얼음 수정
+    '~wall 31 0, wall 91 0, fir1 62 3, s_stones 134 5, s_drift 104 5'],
+  near: ['s_drift 19 0, s_stones 50 4', 's_rock 19 0, s_bush 50 3', 's_shrub 17 0, s_drift 42 5'] },
+  volcano: { far: [
+    'dead1 34 0, dead3 86 3, ~dead2 146 0, s_shrub 60 5, s_rock 116 5, s_stones 176 5', // 타 죽은 숲
+    'column 16 1, brazier 56 4, column 96 1, wall 142 0, s_stones 184 5', // 불 제단
+    'pillar 30 0, s_ridge 66 3, s_obsidian 94 4, s_crystal 122 2', // 흑요석 바위
+    'skull 30 2, s_ribs 74 4, s_ribs 98 4, s_stones 126 5'], // 거대한 짐승의 뼈
+  near: ['s_rock 19 0, s_stones 50 4', 's_obsidian 18 0, s_ridge 50 3', 's_shrub 16 1, s_stones 42 5'] },
+  grave: { far: [
+    'fence 31 0 *4 54, s_tomb1 32 5, s_cross 72 6, s_tomb3 108 5, s_tomb2 146 6, s_crosses 186 5, lantern 236 2', // 울타리 친 묘역
+    'urn 16 2, angel 62 1, urn 108 2, ~dead2 168 0', // 천사상
+    'willow 40 0, s_mushroom 16 6, s_tomb1 92 4, s_tomb3 126 5',
+    'column 16 0, wall 62 2, column 108 0, s_skulls 82 6, dead3 160 1, s_rock 136 5'], // 예배당 터
+  near: ['s_grass 18 0, s_rock 50 4', 's_mushroom 18 0, s_grass 48 4', 's_shrub 17 0, s_grass 44 4'] },
+  sky: { far: [
+    's_urn 14 1, s_balustrade 47 0 *4 37, arch 201 0, s_balustrade 244 0 *4 37, s_urn 388 1, s_bush_pink 169 5, s_bush_green 233 5', // 구름바다를 내려다보는 테라스
+    'cherry 62 0, birch1 132 2, birch2 166 0, s_bush_pink 106 5, s_bush_green 22 5, s_grass 150 6', // 벚꽃 동산
+    'column 17 0, wall 66 2, s_stones 112 5, column 146 0, s_rock 172 4', // 유적
+    's_crystal 18 0, ~s_crystal 46 4, s_rock 80 3'],
+  near: ['s_bush_green 18 0, s_bush_pink 46 4', 's_rock 19 0, s_stones 50 4', 's_grass 18 0, s_stones 46 5'] } };
+/** 장면을 gap 만큼 띄워 한 줄로 잇는다. P 는 한 바퀴 길이 */
+export function lay(id, row, props, gap) {
+  if (!SCENE[id]) return { P: 1e6, list: [] };   // 던전과 경기장에는 소품이 없다
+  const out = []; let P = 0;
+  for (const sc of SCENE[id][row]) {
+    let end = 0;
+    for (const s of sc.split(',')) {
+      const [name, x, dy, n = '*1', step = 0] = s.trim().split(/\s+/), flip = name[0] === '~', k = flip ? name.slice(1) : name, p = props[k];
+      if (!p) throw Error(`소품 없음: ${id}/${k}`);
+      for (let i = 0; i < +n.slice(1); i++) { const at = +x + i * step; end = Math.max(end, at + p[0] / 2); out.push({ n: `p/${id}/${k}`, x: P + at, dy: +dy, flip, bx: flip ? -p[1] : p[1], b: p[2], sway: p[3] }); }
+    }
+    P += Math.ceil(end) + gap;
+  }
+  return { P, list: out.sort((a, b) => a.dy - b.dy) };
+}

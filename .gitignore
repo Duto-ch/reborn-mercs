@@ -1,0 +1,6 @@
+.sources/
+build/
+node_modules/
+__pycache__/
+shots/
+art/sfx/

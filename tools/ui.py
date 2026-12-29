@@ -121,3 +121,11 @@ def sale():
             x+=len(g[0])+1
     word('50%',6,6,'#fffbe4');word('SALE',6,15,'#ffd85a');m.save(O/'sale.png')
 sale()
+# 알림 점: 형광 빨강 마름모. dot 은 탭, dotn 은 숫자가 들어가는 것
+for nm,r in (('dot',4),('dotn',6)):
+    m=Image.new('RGBA',(2*r+1,)*2)
+    for y in range(2*r+1):
+        for x in range(2*r+1):
+            d=abs(x-r)+abs(y-r)
+            if d<=r: m.putpixel((x,y),h('#1b1220' if d==r else '#ff7d92' if d==r-1 and x+y<2*r and y<r else '#d1003c' if d==r-1 and y>r else '#ff1744'))
+    m.save(O/f'{nm}.png')

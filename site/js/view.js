@@ -203,7 +203,7 @@ export class View {
   }
   bar(x, y, w, k, c) { const N = this.r.N; x = Math.round(x); y = Math.round(y); this.r.rect(N, x - 1, y - 1, w + 2, 4, INK); this.r.rect(N, x, y, w, 2, hexc('#5a4650')); this.r.rect(N, x, y, w * cl(k, 0, 1), 2, hexc(c)); this.r.rect(N, x, y, w * cl(k, 0, 1), .8, rgba(255, 255, 255, .45)); }
   /** 몬스터 그림 이름. u = 여덟 칸을 한 바퀴 도는 0~1 (넘치면 되돌아온다), q = 'i' 면 서 있는 그림 */
-  step(k, u, q = '') { const i = Math.floor((u % 1) * 8), n = `m/${k}/${q}${i}`; return i && this.art.fr[n] ? n : 'm/' + k; }
+  step(k, u, q = '') { const i = Math.floor((u % 1) * 8), n = `m/${k}/${q}${i}`; return u && this.art.fr[n] ? n : 'm/' + k; /* 첫 칸은 원화. 걸을 때의 첫 칸이 따로 있으면(0) 그것 */ }
   /** 공격 그림 칸: 준비 1~4(4에서 버틴다), 타격 5, 거두기 6·7. 공격 중이 아니면 0 */
   swing(m, dt) {
     const [all, hit] = SWING[+!!m.boss]; if (m.sl > 0) m.sl -= dt; if (m.stun > 0) return 0;

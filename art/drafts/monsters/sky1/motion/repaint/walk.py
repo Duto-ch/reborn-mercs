@@ -69,7 +69,7 @@ def frame(i):
     d=(im[...,3]>0)&((im[...,:3]==OUT[:3]).all(2)|(im[...,:3]==IN[:3]).all(2));fill=(im[...,3]>0)&~d;e=(im[...,3]==0)
     d&=yy>Y0+18;im[d&nd.binary_dilation(e,C4)&~nd.binary_dilation(fill,C4)]=0
     return im
-S=np.concatenate([frame(i) for i in range(8)],1);Image.fromarray(S).save(H+'walk.png')
+S=np.concatenate([frame(i) for i in range(8)],1);[Image.fromarray(S).save(p) for p in (H+'walk.png',G+'art/walk/hound.png')]  # 게임에 쓰는 걷기
 if __name__=='__main__':
     for i in range(8): assert sum(foot(i/8-LEGS[k][4]+1)[1]==0 for k in LEGS)>=2
     d=[LEGS['nf'][1]+foot(i/8-.25+1)[0]-LEGS['ff'][1]-foot(i/8-.75+1)[0] for i in range(8)];assert min(d)<0<max(d)

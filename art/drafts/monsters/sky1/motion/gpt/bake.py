@@ -4,7 +4,7 @@ from PIL import Image
 from scipy import ndimage as nd
 from perfect_pixel import get_perfect_pixel
 H=os.path.dirname(os.path.abspath(__file__))+'/';G=H+'../../../../../../'
-o=np.array(Image.open(G+'art/figma/hound.png').convert('RGBA'));O=np.array(Image.open(G+'art/walk/hound.png').convert('RGBA'))[:,:56]
+o=np.array(Image.open(G+'art/figma/hound.png').convert('RGBA'));O=np.array(Image.open(H+'../walk_픽셀랩.png').convert('RGBA'))[:,:56]
 P=np.vstack([np.unique(o[o[...,3]>0][:,:3],axis=0),[[178,34,52]]]).astype(int)
 for src in ('walk3','atk'):
     A=np.array(Image.open(H+src+'.png').convert('RGB'));out=np.zeros((56,448,4),'uint8')

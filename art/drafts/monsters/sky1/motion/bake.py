@@ -12,4 +12,4 @@ for src,out in (('walk1','hound'),('paw','hound_atk')):
         for i in range(1,n+1):
             if (l==i).sum()<8: c[l==i]=False
     c=s[a][:,:3].astype(int);d=((c[:,None]-P[None])**2).sum(2);print(out,'칸',[int(a[:,f*56:f*56+56].sum()) for f in range(8)],'가장 먼 색 차이',int(d.min(1).max()**.5))
-    r=np.zeros_like(s);r[a]=np.c_[P[d.argmin(1)],np.full(len(c),255)];Image.fromarray(r).save(G+f'art/walk/{out}.png')
+    r=np.zeros_like(s);r[a]=np.c_[P[d.argmin(1)],np.full(len(c),255)];Image.fromarray(r).save(H+'walk_픽셀랩.png' if out=='hound' else G+f'art/walk/{out}.png')  # 걷기는 repaint/walk.py 것을 쓴다

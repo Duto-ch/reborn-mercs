@@ -3,20 +3,19 @@ export default [
  {
   "id": "houndwalk2",
   "g": "몬스터",
-  "name": "수호견 걷기: 다리 리페인트",
-  "open": 1,
-  "game": "now",
+  "name": "수호견 걷기",
+  "game": "d",
   "o": [
    {
     "k": "now",
-    "n": "픽셀랩 (지금 게임)",
+    "n": "픽셀랩",
     "w": 720,
     "h": 432,
     "img": "img/houndwalk2-now.webp"
    },
    {
     "k": "d",
-    "n": "빛과 그늘 두 영역 (새로)",
+    "n": "빛과 그늘 두 영역",
     "w": 720,
     "h": 432,
     "img": "img/houndwalk2-d.webp"
@@ -41,6 +40,13 @@ export default [
     "w": 720,
     "h": 432,
     "img": "img/houndwalk2-a.webp"
+   },
+   {
+    "k": "e",
+    "n": "GPT 시트",
+    "w": 720,
+    "h": 432,
+    "img": "img/houndwalk2-e.webp"
    }
   ]
  },
@@ -63,28 +69,6 @@ export default [
     "w": 720,
     "h": 432,
     "img": "img/houndatk-a.webp"
-   }
-  ]
- },
- {
-  "id": "houndwalk",
-  "g": "몬스터",
-  "name": "수호견 걷기: 픽셀랩과 GPT",
-  "game": "now",
-  "o": [
-   {
-    "k": "now",
-    "n": "픽셀랩 (지금 게임)",
-    "w": 720,
-    "h": 432,
-    "img": "img/houndwalk-now.webp"
-   },
-   {
-    "k": "a",
-    "n": "GPT 시트",
-    "w": 720,
-    "h": 432,
-    "img": "img/houndwalk-a.webp"
    }
   ]
  },

@@ -44,7 +44,8 @@ for f in sorted(glob.glob(str(G/'build/mon/*.png'))):
         p=G/f'art/walk/{n}{q}.png'
         if p.exists():
             s=op(p);c=s.height
-            for i in range(1,8): add(f'm/{n}/{t}{i}',s.crop((i*c,0,i*c+c,c)),(c-im.width)//2+im.width//2,c-(8 if c>56 else 6))
+            own=not t and s.crop((0,0,c,c)).crop(s.crop((0,0,c,c)).getbbox()).tobytes()!=im.crop(im.getbbox()).tobytes()  # 걷는 첫 칸을 따로 그린 것
+            for i in range(0 if own else 1,8): add(f'm/{n}/{t}{i}',s.crop((i*c,0,i*c+c,c)),(c-im.width)//2+im.width//2,c-(8 if c>56 else 6))
 # ── 이펙트 ──
 fx={}
 def sheet(key,path,w,h,n,ax,ay,ms,start=0,cols=None):

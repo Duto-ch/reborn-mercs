@@ -29,6 +29,10 @@ U = [('바람을 가르며 솟구침', 'whoosh_1 바람 가르기 1|whoosh_2 바
  ('불을 뿜으며 솟구침', 'tm_firebuff_1 불길 일기 1|tm_firebuff_2 불길 일기 2|tm_firespray_1 불 뿜기 1|tm_firespray_2 불 뿜기 2|tm_fireball_1 화염구 1|tm_fireball_2 화염구 2|tm_fireball_3 화염구 3|tm_torch_attack_strike_1 횃불 휘두르기 1|tm_torch_attack_strike_2 횃불 휘두르기 2|fire_lighting 불붙음|explosion_quick 짧은 폭발|explosion_small 작은 폭발'),
  ('파도, 바위, 얼음', 'tm_wave_attack_1 파도 1|tm_wave_attack_2 파도 2|tm_waterspray_1 물 뿜기 1|tm_waterspray_2 물 뿜기 2|tm_rock_meteor_throw_1 바위 던지기 1|tm_rock_meteor_throw_2 바위 던지기 2|tm_rock_wall_1 바위 벽 1|tm_rock_wall_2 바위 벽 2|tm_ice_throw_1 얼음 던지기 1|tm_ice_throw_2 얼음 던지기 2'),
  ('기계와 전자음', 'hydraulic_up 유압 장치 올라감|zipper_up 지퍼 올리기|power_up 힘 오름 1|power_up_2 힘 오름 2|jump 전자음 점프|jump_square 전자음 점프, 각진 소리|jump_short 전자음 짧은 점프|throw 전자음 던짐')]   # 총공격에서 다 함께 솟구치는 순간
+E = [('폭발', 'explosion_large 큰 폭발|explosion_medium 중간 폭발|explosion_small 작은 폭발|explosion_quick 짧은 폭발|air_burst 바람 터짐|shot_muffled 먹먹한 총소리'),
+ ('무너지고 부서짐', 'stone_rumble 돌 우르르|tm_rock_meteor_swarm_1 바위 비 1|tm_rock_meteor_swarm_2 바위 비 2|tm_rock_wall_1 바위 벽 1|tm_rock_wall_2 바위 벽 2|tm_rock_meteor_throw_1 바위 던지기 1|tm_rock_meteor_throw_2 바위 던지기 2|wooden_door_break 나무 문 부서짐|industrial_door_close 철문 닫힘|crunch_splat 으깨짐 1|crunch_splat_2 으깨짐 2'),
+ ('묵직하게 꽂힘', 'impact_heavy_dull 묵직한 충격 1|impact_heavy_dull_2 묵직한 충격 2|harsh_thud 거친 쿵|impact_wet_big 크게 젖은 충격|metal_clang 쇠 깡|tm_sword_impact_hit_1 검에 맞음 1|tm_sword_impact_hit_2 검에 맞음 2|tm_sword_impact_hit_3 검에 맞음 3|tm_sword_blocked_1 검 막힘 1|tm_sword_blocked_2 검 막힘 2|tm_sword_blocked_3 검 막힘 3'),
+ ('마법과 불', 'tm_fireball_1 화염구 1|tm_fireball_2 화염구 2|tm_fireball_3 화염구 3|tm_torch_impact_1 횃불로 치기 1|tm_torch_impact_2 횃불로 치기 2|tm_torch_attack_strike_1 횃불 휘두르기 1|tm_torch_attack_strike_2 횃불 휘두르기 2|tm_spell_impact_1 마법에 맞음 1|tm_spell_impact_2 마법에 맞음 2|tm_spell_impact_3 마법에 맞음 3|tm_ice_freeze_1 얼리기 1|tm_ice_freeze_2 얼리기 2|tm_wave_attack_1 파도 1|tm_wave_attack_2 파도 2|water_splashing 물 첨벙')]   # 총공격의 대폭발
 # 스킬 종류는 게임의 data.js SKILL_KIND 를 그대로 쓴다. 70명이 빠짐없이 한 번씩 들어간다
 KIND = json.loads(subprocess.run(['node', '--input-type=module', '-e', f"import('{ROOT}/site/js/data.js').then((d) => console.log(JSON.stringify(d.SKILL_KIND)))"], capture_output=True, check=True).stdout)
 C = {c['sk']['id'].split('_')[0]: c for c in json.load(open(ROOT + '/site/art/art.json'))['chars'].values()}
@@ -41,7 +45,7 @@ for z in sys.argv[1:4]:
         b = os.path.basename(n)
         if b.endswith('.wav') and not b.startswith('._') and '__MACOSX' not in n and not (tm and '/SFX/' not in n): raw['tm_' + b[:-4].lower().replace(' ', '_') if tm else ('retro_' if os.path.dirname(n).endswith('Retro') and b == 'punch.wav' else '') + b[:-4]] = f.read(n)
 os.makedirs(OUT, exist_ok=True); out, tab, t = [np.zeros(SR // 10, 'f4')], {}, .1; low = {}; late = {}
-for n in dict.fromkeys([x.split(' ', 1)[0] for _, l in S + H + S2 + H2 + U for x in l.split('|')]):
+for n in dict.fromkeys([x.split(' ', 1)[0] for _, l in S + H + S2 + H2 + U + E for x in l.split('|')]):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], input=raw[n], capture_output=True, check=True).stdout, '<f4')
     on = np.nonzero(abs(x) > abs(x).max() * .02)[0]; x = x[max(0, on[0] - 40):on[-1] + 400][:SR * 4].copy(); w = SR // 20
     x *= min(.16 / np.sqrt(np.convolve(x * x, np.ones(w) / w, 'same').max()), .9 / abs(x).max()); k = min(len(x), 1300); x[-k:] *= np.linspace(1, 0, k)
@@ -49,7 +53,7 @@ for n in dict.fromkeys([x.split(' ', 1)[0] for _, l in S + H + S2 + H2 + U for x
     tab[n] = [round(t, 4), round(len(x) / SR, 3)]; x = np.concatenate([x, np.zeros(int(SR * .08), 'f4')]); out.append(x); t += len(x) / SR
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-b:a', '128k', OUT + 'pack.mp3'], input=np.concatenate(out).tobytes(), check=True)
 lst = lambda T: json.dumps([dict(g=g, l=[dict(k=(q := x.split(' ', 1))[0], n=q[1], low=int(low[q[0]]), late=int(late[q[0]])) for x in l.split('|')]) for g, l in T], ensure_ascii=False)
-open(OUT + 'list.js', 'w').write(f'export const LIST = {{ s: {lst(S)}, h: {lst(H)}, S: {lst(S2)}, H: {lst(H2)}, U: {lst(U)} }};\nexport const WHO = {json.dumps({k: [[C[i]['n'], C[i]['at']] for i in v.split()] for k, v in KIND.items()}, ensure_ascii=False)};\nexport const AT = {json.dumps(tab)};\n')
+open(OUT + 'list.js', 'w').write(f'export const LIST = {{ s: {lst(S)}, h: {lst(H)}, S: {lst(S2)}, H: {lst(H2)}, U: {lst(U)}, E: {lst(E)} }};\nexport const WHO = {json.dumps({k: [[C[i]['n'], C[i]['at']] for i in v.split()] for k, v in KIND.items()}, ensure_ascii=False)};\nexport const AT = {json.dumps(tab)};\n')
 shutil.copy(HERE + '/index.html', OUT)
 for a, d in (('site/font/sunflower-kr.woff2', 'font'), ('site/font/sunflower-la.woff2', 'font'), ('site/ui/sage.png', 'ui'), ('site/ui/honey.png', 'ui'), ('site/ui/grey.png', 'ui'), ('site/ui/sky.png', 'ui')): os.makedirs(OUT + d, exist_ok=True); shutil.copy(f'{ROOT}/{a}', OUT + d)
-print(*[sum(l.count('|') + 1 for _, l in T) for T in (S, H, S2, H2, U)], '개', round(t, 1), '초', os.path.getsize(OUT + 'pack.mp3') // 1024, 'KB, 저음뿐:', [n for n in low if low[n]], '늦음:', [n for n in late if late[n]])
+print(*[sum(l.count('|') + 1 for _, l in T) for T in (S, H, S2, H2, U, E)], '개', round(t, 1), '초', os.path.getsize(OUT + 'pack.mp3') // 1024, 'KB, 저음뿐:', [n for n in low if low[n]], '늦음:', [n for n in late if late[n]])

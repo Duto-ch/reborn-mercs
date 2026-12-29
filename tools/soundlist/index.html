@@ -58,10 +58,10 @@ for (const [k, n, s, h] of [
   ['leaf', '꽃과 잎', ['leaves_chop', 'sweep_slow_2'], ['tm_spell_impact_3']], ['cut', '베기', ['tm_sword_unsheath_1', 'tm_sword_unsheath_2'], ['tm_sword_impact_hit_1', 'tm_sword_impact_hit_2']], ['arrow', '화살', ['tm_bow_attack_1'], ['tm_bow_impact_hit_1', 'tm_bow_impact_hit_2']],
   ['shot', '저격', ['tm_bow_attack_2'], ['impact_heavy_dull']], ['hex', '저주', ['music_box_mystery'], ['tm_spell_impact_1', 'tm_spell_impact_2']], ['rush', '돌격', ['brass_chime_quick'], ['tm_sword_blocked_1', 'harsh_thud']], ['aid', '가호', ['vibraphone_chime_quick', 'harpsichord_chime_quick'], []], ['top', '전설', ['tm_wave_attack_2'], []]
 ]) W['s_' + k] = [n, .35, 2.6, [k === 'top' ? ['tm_firespray_1'] : CAST[k], LAND[k] || []], [s, h], k];
-// 총공격: 다 함께 솟구치는 소리만 고른다. 대폭발은 1.8초 뒤(view.js 의 HIT), 지금 게임은 여럿을 한꺼번에 낸다
+// 총공격: 솟구치는 소리와 1.8초 뒤(view.js 의 HIT)의 대폭발. 게임처럼 여럿을 고르면 한꺼번에 난다
 W.all = ['총공격', 1.8, 4, [['whoosh_1', 'whoosh_2'], ['explosion_large', 'explosion_medium', 'stone_rumble']], [[], []]];
-const sk = (w = cur) => !!W[w][5], md = (w = cur) => w === 'all' ? '2' : sk(w) ? '1' : '', lone = (w = cur) => w === 'all' ? 's' : w === 'crit' ? 'h' : w === 's_aid' || w === 's_top' ? 's' : '', from = (t, w = cur) => LIST[w === 'all' ? 'U' : sk(w) ? t.toUpperCase() : t];
-const NM = { s: '공격음', h: '타격음' }, nm = (t, w = cur) => w === 'all' ? '솟구치는 소리' : t === 's' && sk(w) ? w === 's_top' ? '더해지는 소리' : '시작음' : NM[t], ALL = Object.fromEntries([...LIST.s, ...LIST.h, ...LIST.S, ...LIST.H, ...LIST.U].flatMap((g) => g.l.map((s) => [s.k, s.n]))), P = {}; let cur = 'all', sl = 's', both = 1, note = '', busy = 0, com = null, timer = [];
+const sk = (w = cur) => !!W[w][5], md = (w = cur) => w === 'all' ? '2' : sk(w) ? '1' : '', lone = (w = cur) => w === 'crit' ? 'h' : w === 's_aid' || w === 's_top' ? 's' : '', from = (t, w = cur) => LIST[w === 'all' ? t === 's' ? 'U' : 'E' : sk(w) ? t.toUpperCase() : t];
+const NM = { s: '공격음', h: '타격음' }, nm = (t, w = cur) => w === 'all' ? t === 's' ? '솟구치는 소리' : '대폭발' : t === 's' && sk(w) ? w === 's_top' ? '더해지는 소리' : '시작음' : NM[t], ALL = Object.fromEntries([...LIST.s, ...LIST.h, ...LIST.S, ...LIST.H, ...LIST.U, ...LIST.E].flatMap((g) => g.l.map((s) => [s.k, s.n]))), P = {}; let cur = 'all', sl = 's', both = 1, note = '', busy = 0, com = null, timer = [];
 const ok = (l, t, w) => Array.isArray(l) ? l.filter((k) => from(t, w).some((g) => g.l.some((s) => s.k === k))) : [];
 try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const w in W) if (o[w]) P[w] = Array.isArray(o[w]) ? { s: [], h: ok(o[w], 'h', w) } : { s: ok(o[w].s, 's', w), h: ok(o[w].h, 'h', w) }; } catch {}   // 예전 저장은 타격음만 있는 목록
 const mine = (t = sl, w = cur) => (P[w] ||= { s: [], h: [] })[t], keep = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
@@ -73,9 +73,9 @@ let live = []; const stop = () => { live.forEach((s) => { try { s.stop(); } catc
 const lit = (k, s) => { const r = $(`.r[data-k="${k}"]`); if (r) timer.push(setTimeout(() => r.classList.add('go'), s * 1000), setTimeout(() => r.classList.remove('go'), s * 1000 + 220)); };
 // 공격음 뒤에 타격음을 잇는다. 여럿이면 번갈아 난다
 async function play(S, H, n) { const b = await audio(); if (!b) return; stop(); const [, hit, gap] = W[cur], t = ctx.currentTime + .05;
-  if (cur === 'all') { for (let i = 0; i < n; i++) { const q = i * gap; for (const a of S === W.all[3][0] ? S : S.slice(i, i + 1)) { live.push(at(b, a, t + q, .9)); lit(a, q); } for (const h of H) live.push(at(b, h, t + q + hit, .9)); } return; }
+  if (cur === 'all') { for (const a of S) { live.push(at(b, a, t, .9)); if (sl === 's') lit(a, 0); } for (const h of H) { const q = S.length ? hit : 0; live.push(at(b, h, t + q, .9)); if (sl === 'h') lit(h, q); } return; }
   for (let i = 0; i < n; i++) { const a = S[i % S.length], h = H[i % H.length], q = i * gap; if (a) { live.push(at(b, a, t + q, .9)); if (sl === 's') lit(a, q); } if (h) { live.push(at(b, h, t + q + (a ? hit : 0), 1.4)); if (sl === 'h') lit(h, q + (a ? hit : 0)); } } }
-const one = (k) => sl === 's' ? play([k], both ? cur === 'all' ? use('h') : use('h').slice(0, 1) : [], 1) : play(both ? use('s').slice(0, 1) : [], [k], 1);
+const one = (k) => sl === 's' ? play([k], both ? cur === 'all' ? use('h') : use('h').slice(0, 1) : [], 1) : play(both ? cur === 'all' ? use('s') : use('s').slice(0, 1) : [], [k], 1);
 const names = (l, id) => l.map((k) => id ? `${ALL[k]} (${k})` : ALL[k]).join(', ');
 const done = () => Object.keys(W).filter((w) => md(w) === md() && (mine('s', w).length || mine('h', w).length)), line = (w) => `${W[w][0]}: ` + ['s', 'h'].filter((t) => mine(t, w).length).map((t) => `${nm(t, w)} ${names(mine(t, w), 1)}`).join(' / ');
 const tabs = () => { $('nav').hidden = cur === 'all'; $('#tabs').innerHTML = Object.entries(W).filter(([w]) => md(w) === md()).map(([w, [n]]) => `<button data-w="${w}">${n}<b></b></button>`).join(''); };
@@ -87,7 +87,7 @@ function paint() {
   const x = sl === 's' ? 0 : 1, [, , , now, rec] = W[cur];
   for (const b of $('#tabs').children) { b.setAttribute('aria-pressed', b.dataset.w === cur); b.lastChild.textContent = done().includes(b.dataset.w) ? '✓' : ''; }
   for (const b of $('#mode').children) b.setAttribute('aria-pressed', b.dataset.m === md());
-  $('#who').textContent = sk() ? WHO[W[cur][5]].map((c) => c[0]).join(', ') : ''; $('#who').hidden = !sk();
+  $('#who').textContent = sk() ? WHO[W[cur][5]].map((c) => c[0]).join(', ') : cur === 'all' ? '여럿 고르면 한꺼번에 난다' : ''; $('#who').hidden = !$('#who').textContent;
   $('#slot').classList.toggle('one', !!lone()); $('#how').hidden = !!lone() && sk(); for (const b of $('#slot').children) { const t = b.dataset.t, l = mine(t), n = W[cur][3][t === 's' ? 0 : 1]; b.hidden = !!lone() && lone() !== t; b.firstChild.textContent = nm(t); b.setAttribute('aria-pressed', t === sl); b.lastChild.textContent = l.length ? names(l) : n.length ? `지금 그대로: ${names(n)}` : '지금 없음'; }
   for (const b of $('#how').children) b.setAttribute('aria-pressed', !!b.dataset.h === !!both);
   for (const r of document.querySelectorAll('.r')) { const k = r.dataset.k, on = mine().includes(k), c = r.lastChild; r.classList.toggle('on', on); c.setAttribute('aria-pressed', on); c.textContent = on ? '골랐음' : '고르기'; c.setAttribute('aria-label', `${ALL[k]} ${on ? '빼기' : '고르기'}`); r.querySelector('i').textContent = [now[x].includes(k) && '지금', rec[x].includes(k) && '추천'].filter(Boolean).join(' · '); }
@@ -99,7 +99,7 @@ $('#mode').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.
 $('#slot').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.dataset.t === sl) return; sl = b.dataset.t; stop(); rows(); paint(); top(); };
 $('#how').onclick = (e) => { const b = e.target.closest('button'); if (b) { both = !!b.dataset.h; paint(); } };
 $('#list').onclick = (e) => { const r = e.target.closest('.r'); if (!r) return; const k = r.dataset.k; if (e.target.closest('.c')) { const l = mine(), i = l.indexOf(k); i < 0 ? l.push(k) : l.splice(i, 1); note = ''; keep(); paint(); } else if (e.target.closest('.p')) one(k); };
-$('#now').onclick = () => play(...W[cur][3], cur === 'all' ? 1 : sk() ? 2 : 5); $('#mix').onclick = () => play(use('s'), use('h'), cur === 'all' ? use('s').length : sk() ? Math.max(2, use('s').length) : 5);
+$('#now').onclick = () => play(...W[cur][3], cur === 'all' ? 1 : sk() ? 2 : 5); $('#mix').onclick = () => play(use('s'), use('h'), cur === 'all' ? 1 : sk() ? Math.max(2, use('s').length) : 5);
 $('#send').onclick = async () => { const text = (cur === 'all' ? '고른 총공격 소리\n' : sk() ? '고른 스킬 소리\n' : '고른 공격음과 타격음\n') + done().map((w) => '- ' + line(w)).join('\n'); busy = 1; paint();
   try { if (com) { await com.sendToClaude({ anchor: await com.anchorFor($('h1')), text }); note = '보냈습니다'; } else { await navigator.clipboard.writeText(text); note = '복사했습니다. 채팅에 붙여 넣어 주세요'; } } catch { note = com ? '보내지 못했습니다. 다시 눌러 주세요' : '복사하지 못했습니다'; } busy = 0; paint(); };
 tabs(); rows(); paint();

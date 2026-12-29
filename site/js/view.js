@@ -3,6 +3,7 @@ import * as D from './data.js';
 import { Renderer, lens, rgba, hexc } from './gl.js';
 import { LANE, SWING } from './battle.js';
 import { lay } from './scene.js';
+const FALL = { leaf: 'leaves', snow: 'snowfall' }; // 날리는 것: 128칸 타일 96장짜리 그림(site/bg)
 export const HIT = 1.8; // 총공격(ult.js)의 대폭발까지 걸리는 시간
 const R = Math.random, PI = Math.PI, cl = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
 const hash = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
@@ -25,7 +26,7 @@ export class View {
   /** top: 메뉴를 끄는 동안 메뉴 위로 보이는 높이 */
   aim(w, h) { const b = this.sky(w, this.top || h), t = this.tw; if (t && t.b[0] === b[0]) t.b = b; else if (!t && b[0] === this.r.S && (this.top || Math.round(b[1]) === this.hy)) this.put(...b); else this.tw = { k: 0, a: [this.r.S, this.hy], b }; }
   async biome(b, now) {
-    this.want = b; if (this.bio === b) { this.swap = () => {}; return; } const [im, lf] = await Promise.all([this.loadBg(b.id), b.pt === 'leaf' && this.loadBg('leaves').catch(() => 0)]); if (this.want !== b) return; const set = () => { if (lf) this.r.setTexture(3, lf); this.fxs = []; this.p = []; this.r.setTexture(1, im, true); this.bio = b; this.meta = this.art.bg[b.id]; this.far = lay(b.id, 'far', this.art.props[b.id], 120); this.near = lay(b.id, 'near', this.art.props[b.id], 230); this.put(this.r.S, this.sky(this.r.W / this.dpr, this.r.H / this.dpr)[1]); };
+    this.want = b; if (this.bio === b) { this.swap = () => {}; return; } const [im, lf] = await Promise.all([this.loadBg(b.id), FALL[b.pt] && this.loadBg(FALL[b.pt]).catch(() => 0)]); if (this.want !== b) return; const set = () => { if (lf) this.r.setTexture(3, lf); this.fxs = []; this.p = []; this.r.setTexture(1, im, true); this.bio = b; this.meta = this.art.bg[b.id]; this.far = lay(b.id, 'far', this.art.props[b.id], 120); this.near = lay(b.id, 'near', this.art.props[b.id], 230); this.put(this.r.S, this.sky(this.r.W / this.dpr, this.r.H / this.dpr)[1]); };
     if (now || !this.bio) set(); else { this.trans = this.fxs.some((f) => f.key === 'boss_death') ? -1.1 : .001; this.swap = set; } // 보스 폭발을 보고 나서 넘어간다
   }
   loadBg(id) { return this.bios[id] ||= loadImg(`./bg/${id}.webp`).catch((e) => { delete this.bios[id]; throw e; }); }
@@ -143,8 +144,8 @@ export class View {
   rays() { const r = this.r, k = cl(this.cs - 4, 0, 1), [cx, cy] = this.cf; if (k <= .05) return; for (let i = 0; i < 14; i++) { const a = i / 14 * PI * 2 + this.t * .35, w = .12, q = 300; r.poly(r.A, [cx, cy, cx + Math.cos(a - w) * q, cy + Math.sin(a - w) * q, cx, cy, cx + Math.cos(a + w) * q, cy + Math.sin(a + w) * q], hexc(i % 2 ? '#fff0b0' : this.cc.c, k * .2), 3); } }
   allFx(L, ui, au) {
     const v = this, X = L.reduce((s, m) => s + m.x, 0) / L.length, Y = v.sy({ y: Math.max(26, Math.min(42, L.reduce((s, m) => s + m.y, 0) / L.length)) }) - 14, H = v.b.h.filter((h) => !h.dead); for (const h of H) { h.X = h.x; h.Y = v.sy(h); }
-    v.ult = null; au.ult(); v.dim = .85; v.slow(.55 / HIT / v.b.st.s.opt.spd, HIT); v.ult = ui.all(H, v.vw, X, Y); // 피해는 battle.js가 .55초 뒤에 주므로 그때가 대폭발이 되게 늦춘다
-    v.b.later(.55, () => { if (v.ult) v.ult.T = HIT; v.flash(.35); v.shake(11); v.ca = .03; au.wallHit(true); v.chainUp(0); v.b.later(.22, () => v.shake(6)); });
+    v.ult = null; au.allUp(); v.dim = .85; v.slow(.55 / HIT / v.b.st.s.opt.spd, HIT); v.ult = ui.all(H, v.vw, X, Y); // 피해는 battle.js가 .55초 뒤에 주므로 그때가 대폭발이 되게 늦춘다
+    v.b.later(.55, () => { if (v.ult) v.ult.T = HIT; v.flash(.35); v.shake(11); v.ca = .03; au.allHit(); au.wallHit(true); v.chainUp(0); v.b.later(.22, () => v.shake(6)); });
   }
   // ── 매 프레임 ──
   frame(b, dt, real) {
@@ -238,15 +239,15 @@ export class View {
       r.spr(r.A, 'x/shade', c.x, c.y, rgba(18, 10, 32, .3), { sx: .16, sy: .07, free: true }); r.spr(r.N, c.n || `x/coin${Math.floor(this.t * 10 + c.ph) % 4}`, c.x, c.y - 4 - c.z); return true; });
   }
   /** 날리는 단풍: 사방으로 이어지는 128칸 타일 96장(70ms)을 화면에 깔고 땅에 붙인다(b.scroll) */
-  leaves(b) {
+  fall(b) {
     const r = this.r, f = Math.floor(this.t * 1000 / 70) % 96, q = 128; if (!r.tex[3]) return;
     const x0 = -Math.round(b.scroll % q * r.S) / r.S;
     for (let y = 0; y < this.vh; y += q) for (let x = x0; x < this.vw; x += q) r.layer(r.A, 3, f % 8 * q, (f >> 3) * q, q, q, x, y, 0);
   }
   ambient(dt, B, b) {
-    if (B.pt === 'leaf') return this.leaves(b);
-    const r = this.r, vw = this.vw + 30, vh = this.vh, k = B.pt; for (const p of this.amb) { p.ph += dt; const c = hexc(B.pc[p.c % B.pc.length], k === 'dust' ? .5 : .85); p.x -= (b.sv * .8 * p.z + (k === 'snow' ? 9 : k === 'dust' ? 26 : 14)) * dt; if (k === 'ember' || k === 'fly') { p.y -= (k === 'ember' ? 20 : 4) * p.v * dt; p.x += Math.sin(p.ph * 1.7) * 10 * dt; } else p.y += (k === 'snow' ? 20 : k === 'dust' ? 2 : 13) * p.v * dt; if (p.x < -15) { p.x += vw; p.y = R() * vh; } if (p.y > vh + 6) { p.y = -6; p.x = R() * vw; } if (p.y < -8) { p.y = vh; p.x = R() * vw; }
-      const x = p.x + Math.sin(p.ph * 2) * 4, y = p.y; if (k === 'ember') { r.rect(r.F, Math.round(x), Math.round(y), p.z > 1 ? 2 : 1, p.z > 1 ? 2 : 1, c, 3); } else if (k === 'fly') { const a = .4 + .6 * Math.max(0, Math.sin(p.ph * 1.3)); r.glow(x, y, 5 * p.z, hexc(B.pc[p.c % 2], .55 * a)); r.rect(r.F, Math.round(x), Math.round(y), 1, 1, hexc('#ffffff', a), 3); } else if (k === 'snow') { if (p.z > 1) r.spr(r.A, 'x/flake', x, y, c); else r.rect(r.A, Math.round(x), Math.round(y), 1, 1, c); } else if (k === 'dust') r.rect(r.F, Math.round(x), Math.round(y), p.z > 1 ? 2 : 1, 1, c, 3); else r.spr(r.A, 'x/petal', x, y, c, { rot: Math.floor(p.ph * 3) * PI / 4 }); }
+    if (FALL[B.pt]) return this.fall(b);
+    const r = this.r, vw = this.vw + 30, vh = this.vh, k = B.pt; for (const p of this.amb) { p.ph += dt; const c = hexc(B.pc[p.c % B.pc.length], k === 'dust' ? .5 : .85); p.x -= (b.sv * .8 * p.z + (k === 'dust' ? 26 : 14)) * dt; if (k === 'ember' || k === 'fly') { p.y -= (k === 'ember' ? 20 : 4) * p.v * dt; p.x += Math.sin(p.ph * 1.7) * 10 * dt; } else p.y += (k === 'dust' ? 2 : 13) * p.v * dt; if (p.x < -15) { p.x += vw; p.y = R() * vh; } if (p.y > vh + 6) { p.y = -6; p.x = R() * vw; } if (p.y < -8) { p.y = vh; p.x = R() * vw; }
+      const x = p.x + Math.sin(p.ph * 2) * 4, y = p.y; if (k === 'ember') { r.rect(r.F, Math.round(x), Math.round(y), p.z > 1 ? 2 : 1, p.z > 1 ? 2 : 1, c, 3); } else if (k === 'fly') { const a = .4 + .6 * Math.max(0, Math.sin(p.ph * 1.3)); r.glow(x, y, 5 * p.z, hexc(B.pc[p.c % 2], .55 * a)); r.rect(r.F, Math.round(x), Math.round(y), 1, 1, hexc('#ffffff', a), 3); } else if (k === 'dust') r.rect(r.F, Math.round(x), Math.round(y), p.z > 1 ? 2 : 1, 1, c, 3); else r.spr(r.A, 'x/petal', x, y, c, { rot: Math.floor(p.ph * 3) * PI / 4 }); }
   }
   numbers(dt) { const r = this.r; this.nums = this.nums.filter((n) => { n.t += dt; const k = n.t / n.life; if (k >= 1) return false; const y = n.y - (1 - (1 - Math.min(1, k * 1.4)) ** 2) * 17, s = n.sc * (n.lo ? 1 : .88) * (n.cr ? 1 + Math.max(0, .14 - n.t) * 6 : 1 + Math.max(0, .08 - n.t) * 4), a = k > .7 ? (1 - k) / .3 : 1; r.text(r.N, n.s, n.x + n.vx * n.t, y - 8, ((n.c & 0xffffff) | (a * 255) << 24) >>> 0, Math.max(n.lo ? 1 : 2.5, Math.round(s * r.S * 2) / 2) / r.S); return true; }); }
   diamond() { const r = this.r, k = this.trans < .5 ? this.trans * 2 : 2 - this.trans * 2, s = 18, inn = this.trans < .5; for (let y = -1; y <= this.vh / s + 1; y++) for (let x = -1; x <= this.vw / s + 1; x++) { const o = (x / (this.vw / s)) * .55, q = cl((inn ? k * 1.55 - o : k * 1.55 - (.55 - o)), 0, 1) * s * 1.05; if (q <= 0) continue; const cx = x * s + (y & 1 ? s / 2 : 0), cy = y * s; r.poly(r.N, [cx, cy - q, cx + q, cy, cx - q, cy, cx, cy + q], INK); } }

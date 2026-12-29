@@ -879,10 +879,11 @@ const SND = {
   skill: [(l, a) => a === 'red' ? ['explosion_medium', 'explosion_quick'] : a === 'blue' ? ['glass_ping_big', 'ice_in_water'] : a === 'green' ? ['whoosh_1', 'leaves_chop'] : ['whoosh_2'], .5, .08, .06], // 용병 스킬. 사용자가 종류별로 고른 소리: cast 는 쓰는 순간, castHit 은 처음 맞는 순간, legend 는 전설에 더해진다
   cast: [(l, k) => ({ fire: ['tm_firebuff_1', 'tm_torch_attack_strike_1'], boom: ['tm_fireball_3'], ice: ['tm_ice_barrage_2'], water: ['tm_waterspray_1'], rock: ['tm_rock_meteor_swarm_1'], wind: ['fire_lighting'], leaf: ['leaves_chop'], cut: ['tm_sword_unsheath_1', 'tm_sword_unsheath_2'], arrow: ['tm_bow_attack_1'], shot: ['tm_bow_attack_2'], hex: ['tm_firebuff_1'], rush: ['tm_torch_attack_strike_2', 'tm_rock_meteor_swarm_1'], aid: ['harpsichord_chime_positive'] })[k], .5, .08, .06],
   castHit: [(k) => ({ fire: ['tm_fireball_2', 'tm_torch_attack_strike_2'], boom: ['tm_torch_attack_strike_2'], ice: ['tm_ice_freeze_2'], water: ['water_splashing'], rock: ['tm_rock_wall_1'], wind: ['crunch_splat_2', 'crunch_splat'], leaf: ['tm_spell_impact_3'], cut: ['tm_sword_impact_hit_2'], arrow: ['tm_bow_impact_hit_1', 'tm_bow_impact_hit_2'], shot: ['tm_spell_impact_3'], hex: ['crunch_splat'], rush: ['harsh_thud'] })[k] || [], .5, .08, .06], legend: [['tm_firespray_1'], .5, .3],
+  allUp: [['whoosh_1', 'whoosh_2'], .8, .3, 0, 1], allHit: [['explosion_large', 'explosion_medium', 'stone_rumble'], .9, .3, 0, 1], // 총공격: 솟구칠 때, 다 함께 꽂히는 대폭발
   ult: [['explosion_large', 'whoosh_1'], .8, .3, 0, 1], bossKill: [['explosion_large', 'stone_rumble', 'brass_chime_positive'], .7, .3, 0, 1], bossAppear: [['horror_sting'], .75, .5], debuff: [['power_down'], .4, .3], waveStart: [['sword_unsheath', 'brass_level_start'], .65, .5, 0, 1],
   coin: [['coin_collect'], .3, .08, .06], gem: [['gem_collect'], .6, .15], levelUp: [['vibraphone_chime_positive'], .6, .3], promote: [['brass_chime_positive'], .65, .2], synergy: [['harpsichord_chime_quick'], .6, .25], itemGet: [['chest_open'], .7, .08], itemEquip: [['item_equip'], .7, .05], itemCombine: [['weapon_upgrade'], .7, .08], victory: [['brass_level_complete'], .7, .5], defeat: [['brass_defeated'], .7, .5], chain: [(n) => ['match_xylophone_' + Math.max(1, Math.min(9, n * 2 - 1))], .7, .04]
 };
-Chiptune.prototype.cast = Chiptune.prototype.skill;   // 묶음을 못 받았을 때
+Chiptune.prototype.allHit = Chiptune.prototype.ult; Chiptune.prototype.cast = Chiptune.prototype.skill;   // 묶음을 못 받았을 때
 for (const k in SND) {
   const [src, vol, gap, sway = 0, all] = SND[k], old = Chiptune.prototype[k];
   Chiptune.prototype[k] = function (...a) {

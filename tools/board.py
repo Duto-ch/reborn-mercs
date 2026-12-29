@@ -12,7 +12,7 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; GA = D + 'ui/gacha/'
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='castlemon2', g=MON, name='마왕의 성 새 몬스터 2차', open=1, rec='c', game='now', o=abc('지금', '보물 상자 미믹 (GPT)', '뿔투구 방패병 (제미나이)', '불갈기 악몽마 (피그마)'), src=each(*[D + f'monsters/castle1/card_{k}.png' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='castlemon2', g=MON, name='마왕의 성 새 몬스터 2차', game='now', o=abc('지금', '보물 상자 미믹 (GPT)', '뿔투구 방패병 (제미나이)', '불갈기 악몽마 (피그마)'), src=each(*[D + f'monsters/castle1/card_{k}.png' for k in ('now', 'a', 'b', 'c')])),
   dict(id='castlemon', g=MON, name='마왕의 성 새 몬스터 1차', game='now', o=abc('지금', '보물 상자 미믹 (GPT)', '뿔투구 방패병 (제미나이)', '불갈기 악몽마 (피그마)'), src=each(*[D + f'monsters/castle1/1차/card_{k}.png' for k in ('now', 'a', 'b', 'c')])),
   dict(id='houndwalk2', g=MON, name='수호견 걷기', game='d', o=[('now', '픽셀랩'), ('d', '직접 다시 그림'), ('c', '고관절까지 + 양감'), ('b', '고관절까지'), ('a', '다리만 다시 그림'), ('e', 'GPT 시트')], src=each(*[D + f'monsters/sky1/motion/gpt/show_walk_{k}.webp' for k in ('pl', 'repaint4', 'repaint3', 'repaint2', 'repaint', 'gpt')])),
   dict(id='houndatk', g=MON, name='수호견 공격: 픽셀랩과 GPT', game='now', o=[('now', '픽셀랩 (지금 게임)'), ('a', 'GPT 시트')], src=each(*[D + f'monsters/sky1/motion/gpt/show_atk_{k}.webp' for k in ('pl', 'gpt')])),

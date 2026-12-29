@@ -4,8 +4,6 @@ export default [
   "id": "castlemon2",
   "g": "몬스터",
   "name": "마왕의 성 새 몬스터 2차",
-  "open": 1,
-  "rec": "c",
   "game": "now",
   "o": [
    {

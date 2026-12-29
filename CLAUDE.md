@@ -135,7 +135,8 @@
 - 스킬 소리는 사용자가 종류별로 골랐습니다(2026-12-29, `audio.js`의 `cast` 쓰는 순간, `castHit` 처음 맞는 순간, `legend` 전설에 더해짐). 용병이 어느 종류인지는 `data.js`의 `SKILL_KIND`이고 소리 고르기 페이지도 이걸 읽습니다.
 - 전투 음악은 사용자가 ACE-Step으로 만든 곡(`site/audio/field.mp3`, 128 BPM, 90초 반복)입니다(2026-12-29). 원곡과 설정은 `art/drafts/music/battle/field_full.*`, 자르기는 `tools/bgm.py`, 예전 곡은 같은 폴더의 `rtd.mp3`입니다.
 - 게임 화면을 벗어나면(탭 전환, 다른 창, 게임 밖 누르기) 소리가 나지 않습니다(`main.js`의 `hush`, 2026-12-29). 게임 진행은 그대로입니다.
-- 콜로세움에서는 보스전까지 내내 사용자가 만든 콜로세움 곡(`site/audio/arena.mp3`, 137 BPM, 87.6초 반복)이 나옵니다(`view.js`의 `bgm`). 원곡은 `art/drafts/music/arena/`. 앞의 조용한 도입부와 가운데 3초쯤 빈 곳은 뺐습니다. 던전 곡과 탑 공용 곡도 사용자가 만들 예정입니다.
+- 콜로세움에서는 보스전까지 내내 사용자가 만든 콜로세움 곡(`site/audio/arena.mp3`, 137 BPM, 87.6초 반복)이 나옵니다(`view.js`의 `bgm`). 원곡은 `art/drafts/music/arena/`. 앞의 조용한 도입부와 가운데 3초쯤 빈 곳은 뺐습니다. 탑 공용 곡도 사용자가 고를 예정입니다.
+- 던전에서는 보스전까지 내내 사용자가 고른 `Sketchbook 2024-11-07`(Abstraction, `site/audio/dungeon.mp3`, 104 BPM, 115.4초 반복)이 나옵니다. 퍼블릭 도메인 곡이고, 출시할 때 크레딧에 곡 제목, Abstraction, https://www.abstractionmusic.com 을 적습니다. 원본은 `art/drafts/music/dungeon/`.
 - 보스 음악은 사용자가 고른 C 오케스트라(`site/audio/boss.mp3`)입니다. `tools/bossbgm.py`로 직접 작곡해 굽고 악기 음원은 FluidR3_GM(MIT)입니다. 나머지 시안은 `art/drafts/music/boss/`. 백파이프는 귀에 거슬린다고 했으니 쓰지 않습니다.
 - 스킬 버튼이 준비되면 카드의 먹선 자리가 그대로 금색으로 켜집니다(`ui/rdy.png`, CHAIN 4부터 주황 `rdy2.png`, `tools/ui.py`가 카드 틀에서 뽑음). 스킬이 나갈 때(자동 포함)와 자동 중에 버튼을 누를 때 버튼 위로 속성 색 그라데이션이 켜집니다(`ui.glow`, `.up`). 높이와 움직임, 버튼 번쩍임(`sklit`)은 게임 페이지에서 직접 고친 값이라 되돌리지 않습니다. 게임 페이지는 그쪽에서도 저장되므로 올리기 전에 꼭 버전을 확인하고 합칩니다.
 - 스킬 버튼 줄은 C 빗금 카드입니다. 돌격 버튼도 같은 비스듬한 카드(어두운 바탕, 검, 아래에 세 칸)이고 단계마다 틀 색이 바뀝니다. 기울기는 `transform:skewX`라서 두 버튼의 움직임은 `scale`, `translate` 속성으로 줍니다(`transform`으로 주면 기울기가 풀린다).

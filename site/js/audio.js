@@ -83,11 +83,11 @@ const MUSIC_GAIN = 0.112; // 볼륨 100% 일 때 배경음 음량 (2026-11-22: 0
 // 파일 배경음 (2026-11-26 사용자 결정): 스코틀랜드 민요 풍 32비트 3곡 — 60초 이음매 없는 반복 mp3 (시안·악보 docs/drafts/music/scottish/).
 // 'battle' 은 사용자가 만든 곡(tools/bgm.py 가 90초로 자름). 보스 곡은 tools/bossbgm.py 의 c(오케스트라). 파일을 못 읽으면 합성 곡으로 대신한다
 // 앞뒤에 이어지는 소리를 덧대 구운 곡의 반복 구간[시작, 끝](초). mp3 앞의 빈틈이 반복에 끼지 않게 한다
-const FILE_LOOP = { battle: [.1, 90.1], arena: [.1, 87.694] };
-const FILE_TRACKS = { title: './audio/title.mp3', lobby: './audio/lobby.mp3', battle: './audio/field.mp3', boss: './audio/boss.mp3', arena: './audio/arena.mp3' };
-const FILE_FALLBACK = { lobby: 'title', arena: 'boss' };
+const FILE_LOOP = { battle: [.1, 90.1], arena: [.1, 87.694], dungeon: [.1, 115.4846] };
+const FILE_TRACKS = { title: './audio/title.mp3', lobby: './audio/lobby.mp3', battle: './audio/field.mp3', boss: './audio/boss.mp3', arena: './audio/arena.mp3', dungeon: './audio/dungeon.mp3' };
+const FILE_FALLBACK = { lobby: 'title', arena: 'boss', dungeon: 'boss' };
 // 파일 곡 크기 — 같은 배경음 버스에서 예전 합성 곡(보스 곡)보다 1~2dB 작게 맞춤(은은하게, 보스 곡으로 넘어갈 때 크기가 튀지 않게). 볼륨·MUSIC_GAIN 은 그대로 받는다
-const FILE_GAIN = { title: 2, lobby: 2.6, battle: 1.15, boss: 1.1, arena: 1.1 }; // boss.mp3 는 6dB 크게 구워져 있다
+const FILE_GAIN = { title: 2, lobby: 2.6, battle: 1.15, boss: 1.1, arena: 1.1, dungeon: 1.15 }; // boss.mp3 는 6dB 크게 구워져 있다
 const SFX_GAIN = 0.48; // 볼륨 100% 일 때 효과음 음량
 const ULT_DUCK = 0.35; // 궁극기가 울리는 동안 배경음·다른 효과음 배율
 

@@ -40,7 +40,7 @@ export class View {
   sy(e) { return this.ly + e.y; }
   // ── 전투에서 부르는 사건 ──
   hooks(ui, au) {
-    const v = this, A = (h) => D.ATTR[h.c.at], CC = (h) => hexc(A(h).c), F = D.fmt, N = (a) => F(Math.max(1, Math.round(a))), bgm = (n = 'battle') => au.playMusic({ col: 'arena', dun: 'dungeon' }[v.b.md?.k] || n); return {
+    const v = this, A = (h) => D.ATTR[h.c.at], CC = (h) => hexc(A(h).c), F = D.fmt, N = (a) => F(Math.max(1, Math.round(a))), bgm = (n = 'battle') => au.playMusic({ col: 'arena', dun: 'dungeon', tow: 'tower' }[v.b.md?.k] || n); return {
       stage: (n, keep) => { const b = v.b.bio; if (b.n !== v.want?.n) v.biome(b.n === v.bio?.n ? v.bio : b).catch(() => { v.want = v.bio; }); ui.stage(n, keep); bgm(); }, wave: () => ui.wave(),
       wind: (h, s) => au.shoot(h.c.st, s / v.b.st.s.opt.spd),   // 때리기 s초 전. 소리의 가장 큰 때를 때리는 순간에 맞춘다
       swing: (h, T) => { const k = h.c.st; if (!h.S.melee) { v.spark(h.x + 12, v.sy(h) - 11, k === 'heavy' ? 9 : 6, CC(h), k === 'heavy' ? 90 : 60); v.ring(h.x + 13, v.sy(h) - 11, 2, 15, hexc(A(h).c, .8), .24); if (k === 'heavy') { v.r && v.shake(.8); } } },

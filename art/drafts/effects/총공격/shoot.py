@@ -16,11 +16,12 @@ async def main():
         await g.evaluate(K.CHAIN);await g.evaluate("G.ui.lower&&0;document.querySelector('#modal').innerHTML=''")
         await g.evaluate(f"window.ALLV='{V}'")
         if INJ: await g.evaluate(INJ)
-        await g.evaluate("G.B.h.forEach(h=>h.cd=9);G.st.s.opt.auto=0;"+os.environ.get("PRE","")+"R(1.2);window.Q=(t)=>{R(t);document.getAnimations().forEach(a=>{a.pause();a.currentTime+=t*1000})};document.getAnimations().forEach(a=>a.pause());G.B.allAttack()")
+        if os.environ.get("PRE"): await g.evaluate(os.environ["PRE"]);await g.wait_for_timeout(700)  # 화면 크기가 바뀔 틈
+        await g.evaluate("G.B.h.forEach(h=>h.cd=9);G.st.s.opt.auto=0;R(1.2);window.Q=(t)=>{R(t);document.getAnimations().forEach(a=>{a.pause();a.currentTime+=t*1000})};document.getAnimations().forEach(a=>a.pause());G.B.allAttack()")
         if V=='dbg':
             await g.evaluate('Q(.3)');print(await g.evaluate("[...document.querySelectorAll('#field *')].filter(e=>{const r=e.getBoundingClientRect();return r.height>150&&r.width>15&&r.width<120}).map(e=>e.className+'|'+e.parentNode.id+e.parentNode.className+'|'+getComputedStyle(e).backgroundImage.slice(0,60)+'|'+getComputedStyle(e).opacity)"));return
         for i in range(N):
             if i==0: print(await g.evaluate('[G.view.ly,G.view.vw,document.querySelector("#cut")?.width,document.querySelector("#cut")?.height].join()'))
-            await g.evaluate(f"Q({1/FPS})");await g.screenshot(path=f"{OUT}{V}_{i:02}.png",clip={'x':0,'y':0,'width':int(os.environ.get('VW',390)),'height':404},animations='allow')
+            await g.evaluate(f"Q({1/FPS})");await g.screenshot(path=f"{OUT}{V}_{i:02}.png",clip={'x':0,'y':0,'width':int(os.environ.get('VW',390)),'height':int(os.environ.get('CH',404))},animations='allow')
         print(V,er);await b.close()
 asyncio.run(main())

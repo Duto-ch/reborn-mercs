@@ -1,11 +1,47 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "castlemon",
+  "id": "castlemon2",
   "g": "몬스터",
-  "name": "마왕의 성 새 몬스터",
+  "name": "마왕의 성 새 몬스터 2차",
   "open": 1,
   "rec": "c",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 750,
+    "h": 600,
+    "img": "img/castlemon2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "보물 상자 미믹 (GPT)",
+    "w": 750,
+    "h": 600,
+    "img": "img/castlemon2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "뿔투구 방패병 (제미나이)",
+    "w": 750,
+    "h": 600,
+    "img": "img/castlemon2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "불갈기 악몽마 (피그마)",
+    "w": 750,
+    "h": 600,
+    "img": "img/castlemon2-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "castlemon",
+  "g": "몬스터",
+  "name": "마왕의 성 새 몬스터 1차",
   "game": "now",
   "o": [
    {

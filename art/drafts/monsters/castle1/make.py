@@ -1,5 +1,5 @@
 """마왕의 성 몬스터 시안. 원본 셋(K의 파일)을 perfect-pixel(pip, MIT)로 게임 격자에 바로 맞춘다.
-python3 art/drafts/monsters/castle1/make.py  → *.png(게임 크기), card_*.png(시안 페이지)"""
+python3 art/drafts/monsters/castle1/make.py  → 1차/*.png(자동으로 줄인 것), card_*.png(시안 페이지. 게임 크기 그림은 clean.py가 다시 찍은 것)"""
 import sys,json,os
 H=os.path.dirname(os.path.abspath(__file__))+'/';G=H+'../../../../';sys.path[:0]=[G+'tools']
 import numpy as np,cv2
@@ -39,7 +39,7 @@ for k,(h,f) in K.items():
     al=c[...,3:]/255.;m=(c[...,:3]*al+np.array([255,0,255])*(1-al)).round().astype('uint8');
     _,_,o=get_perfect_pixel(m,sample_method='majority',refine_intensity=.3,fix_square=False);print(k,'원본 격자',np.asarray(o).shape[:2])
     R[k]=small(cut(np.asarray(o).astype('uint8')),h)
-    Image.fromarray(R[k]).save(H+k+'.png');print(k,R[k].shape[1],'x',R[k].shape[0])
+    Image.fromarray(R[k]).save(H+'1차/'+k+'.png');R[k]=np.array(Image.open(H+k+'.png'));print(k,R[k].shape[1],'x',R[k].shape[0])
 art=G+'site/art/';J=json.load(open(art+'art.json'));P=[Image.open(art+f'a{i}.webp').convert('RGBA') for i in range(3)]
 def g(k): p,x,y,w,h=J['fr'][k][:5];return P[p].crop((x,y,x+w,y+h))
 bg=Image.open(G+'site/bg/volcano.webp').convert('RGBA').crop((40,247,190,307));S=5

@@ -1,4 +1,4 @@
-// 총공격 4차 시안: 하늘을 층으로 나눠 깊이마다 다르게 움직인다(sky.py). 게임 위에 겹치는 도트 캔버스에 그린다. make(ui, 'a'|'b'|'c', 용병들, W, H, [표적 x, y], {im, meta}).paint(ctx, T초). 때리는 순간은 HIT
+// 총공격 5차 시안: 퇴장 둘. V의 첫 글자 a 제자리에서 사라짐, b 달은 위로 구름은 좌우로 갈라지며 사라짐. 둘째 글자는 하늘(a 금, b 청, c 홍). 하늘을 층으로 나눠 깊이마다 다르게 움직인다(sky.py). 게임 위에 겹치는 도트 캔버스에 그린다. make(ui, 'a'|'b'|'c', 용병들, W, H, [표적 x, y], {im, meta}).paint(ctx, T초). 때리는 순간은 HIT
 export const HIT = 1.7;
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k, eo = (k) => 1 - (1 - k) ** 3, ei = (k) => k ** 3, back = (k) => 1 + 2.6 * (k - 1) ** 3 + 1.6 * (k - 1) ** 2, R = Math.round, rnd = (n) => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
 const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + .5) / 16), INK = '#1a0c1e';
@@ -26,26 +26,29 @@ export function make(ui, V, hs, W, H, [X, Y], FXI) {
   const dots = (g, x0, x1, y0, y1, c, k) => { g.fillStyle = c; for (let y = R(y0); y < y1; y += 4) for (let x = R(x0) - (R(x0) % 4) + (y >> 2 & 1) * 2; x < x1; x += 4) { const s = Math.floor((y - y0) / (y1 - y0) * 3.4 * k); if (s > 0) g.fillRect(x, y, s, s); } };
 
   // ── B: 모두 뛰어올라 달을 등지고 모였다가, 유성처럼 차례로 내리꽂힌다 ──
-  /** 카메라 높이 c: 땅 0 → 하늘 1 → 꽂힐 때 .7 → 터질 때 0. 층마다 y = 자리 - (1 - c) × 깊이. 가까울수록 깊이가 커서 빨리 지나간다 */
-  const io = (k) => k * k * (3 - 2 * k), SK = { a: ['#0b0a24', '#1a1440', '#33205a', '#5a3068', '#94506a'], b: ['#030a1c', '#07172e', '#0c2a44', '#14445c', '#2a6a7c'], c: ['#0c0410', '#22061a', '#430a20', '#741822', '#b03a24'] }[V], GL = { a: '255,200,96', b: '150,232,255', c: '255,84,48' }[V], im = FXI.sky, AT = FXI.at[V];
+  /** 카메라 높이 c: 땅 0 → 하늘 1. 층마다 y = 자리 - (1 - c) × 깊이, 가까울수록 빨리 지나간다. 퇴장 o(0~1)는 첫 용병이 꽂힐 때 시작해 대폭발 전에 끝난다 */
+  const TH = V[1] || 'a', SPLIT = V[0] === 'b';
+  const io = (k) => k * k * (3 - 2 * k), SK = { a: ['#0b0a24', '#1a1440', '#33205a', '#5a3068', '#94506a'], b: ['#030a1c', '#07172e', '#0c2a44', '#14445c', '#2a6a7c'], c: ['#0c0410', '#22061a', '#430a20', '#741822', '#b03a24'] }[TH], GL = { a: '255,200,96', b: '150,232,255', c: '255,84,48' }[TH], im = FXI.sky, AT = FXI.at[TH];
   const grad = (half) => M('gr' + half, () => mk(W, H, (x) => { const e = x.createImageData(W, H), D = e.data, C = SK.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))); for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { const b = BAY[(y & 3) * 4 + (i & 3)], u = Math.min(C.length - 1, Math.floor(y / H * (C.length - .6) + b * .9)), m = (y * W + i) * 4; for (let q = 0; q < 3; q++) D[m + q] = C[u][q]; D[m + 3] = half && y / H > .34 + b * .3 ? 0 : 255; } x.putImageData(e, 0, 0); }));
-  const cam = (T, d0) => T < d0 - .06 ? eo(seg(T, .03, .5)) : T < HIT - .02 ? lerp(1, .7, io(seg(T, d0 - .06, d0 + .36))) : lerp(.7, 0, ei(seg(T, HIT - .02, HIT + .18)));
+  const cam = (T) => eo(seg(T, .03, .5)), out = (x, o) => SPLIT ? Math.sign(x - W / 2) * W * .95 * o * o : 0;
   const part = (g, i, x, y, fl) => { const [sx, sy, w, h] = AT[i]; if (y > H || y + h < 0) return; g.save(); g.translate(R(x) + (fl ? w : 0), R(y)); if (fl) g.scale(-1, 1); g.drawImage(im, sx, sy, w, h, 0, 0, w, h); g.restore(); };
   /** [그림, 가운데 x, 가운데 y, 깊이, 흐르는 속도, 뒤집기] */
-  const puff = (g, T, c, L) => { for (const [i, x, y, z, v, f] of L) part(g, i, W * x - AT[i][2] / 2 + v * T, H * (y - (1 - c) * z) - AT[i][3] / 2, f); };
-  const band = (g, T, y, v, f) => { for (let x = -60 + v * T; x < W; x += 396) part(g, 5, x, y, f); };
-  const sky = (g, T, c, d0) => {
-    const a = seg(T, .02, .2) * (1 - seg(T, HIT, HIT + .14)), h = io(seg(T, d0 - .06, d0 + .3)); if (a <= 0) return;
-    g.globalAlpha = a * (1 - h); g.drawImage(grad(0), 0, 0); g.globalAlpha = a; if (h > 0) g.drawImage(grad(1), 0, 0);
+  const puff = (g, T, c, o, L) => { for (const [i, x, y, z, v, f] of L) part(g, i, W * x - AT[i][2] / 2 + v * T + out(W * x, o), H * (y - (1 - c) * z) - AT[i][3] / 2, f); };
+  const band = (g, T, y, v, o) => { for (const d of [-1, 1]) { const m = out(W / 2 + d, o); g.save(); g.beginPath(); g.rect(d < 0 ? m : W / 2 + m, 0, W / 2, H); g.clip(); for (let x = -60 + v * T + m - (m > 0 ? 396 : 0); x < W; x += 396) part(g, 5, x, y, 0); g.restore(); } };
+  const buf = mk(W, H).getContext('2d');
+  /** 겹친 층이 서로 비치지 않게 따로 그린 뒤 한꺼번에 흐리게 한다 */
+  const sky = (G, T, c, o) => {
+    const a = seg(T, .02, .2) * (1 - io(o)), g = buf; if (a <= 0) return;
+    g.drawImage(grad(0), 0, 0);
     for (let i = 0; i < 54; i++) { const x = R(rnd(i) * W), y = R(H * (rnd(i + 60) * 1.1 - (1 - c) * (.3 + rnd(i + 9) * .25))), b = Math.sin(T * (3 + rnd(i + 4) * 6) + i); if (y < 0 || y > H * .62 || b < -.55) continue; g.fillStyle = b > .7 ? '#ffffff' : `rgba(${GL},.75)`; g.fillRect(x, y, 1, 1); if (i % 9 === 0 && b > .3) { g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); } }
-    const [, , w, mh] = AT[0], mx = W * .5, my = H * (.38 - (1 - c) * .78) - T * 2; for (const [r, k] of [[40, .05], [31, .06], [22, .07], [14, .09], [7, .13]]) { const e = w / 2 + r + Math.sin(T * 5) * 1.5; poly(g, Array.from({ length: 40 }, (_, i) => [mx + Math.cos(i / 20 * Math.PI) * e, my + Math.sin(i / 20 * Math.PI) * e]), `rgba(${GL},${k})`); }
+    const [, , w, mh] = AT[0], mx = W * .5, my = H * (.38 - (1 - c) * .78) - T * 2 - (SPLIT ? H * .75 * o * o : 0); for (const [r, k] of [[40, .05], [31, .06], [22, .07], [14, .09], [7, .13]]) { const e = w / 2 + r + Math.sin(T * 5) * 1.5; poly(g, Array.from({ length: 40 }, (_, i) => [mx + Math.cos(i / 20 * Math.PI) * e, my + Math.sin(i / 20 * Math.PI) * e]), `rgba(${GL},${k})`); }
     part(g, 0, mx - w / 2, my - mh / 2); g.globalAlpha = 1;
-    puff(g, T, c, V === 'c' ? [[1, .08, .16, .95, 9, 0], [3, .92, .56, 1.1, -8, 0]] : [[1, .14, .22, .95, 9, 0], [3, .84, .53, 1.1, -8, 0]]); puff(g, T, c, [[2, -.02, .66, 1.3, 7, 0], [4, 1.02, .72, 1.5, -6, 1]]); band(g, T, H * (.78 - (1 - c) * 1.5), -16, 0); };
+    puff(g, T, c, o, TH === 'c' ? [[1, .08, .16, .95, 9, 0], [3, .92, .56, 1.1, -8, 0]] : [[1, .14, .22, .95, 9, 0], [3, .84, .53, 1.1, -8, 0]]); puff(g, T, c, o, [[2, -.02, .66, 1.3, 7, 0], [4, 1.02, .72, 1.5, -6, 1]]); band(g, T, H * (.78 - (1 - c) * 1.5), -16, o); G.globalAlpha = a; G.drawImage(buf.canvas, 0, 0); G.globalAlpha = 1; };
   const Bv = (g, T) => { const th = HIT, up = .42, mx = W * .5; veil(g, seg(T, 0, .16) * (1 - seg(T, th, th + .12)));
-    const gap = N > 5 ? 25 : 29, D = .1, d0 = th - .2 - D * (N - 1); const c = cam(T, d0); sky(g, T, c, d0); for (const ps of [0, 1]) hs.forEach((h, i) => { const j = i - (N - 1) / 2, fx = mx + j * gap, fy = H * .45 + Math.abs(j) * 8, a = i * .035, u = seg(T, a, a + up), dv = d0 + i * D, v = seg(T, dv, dv + .2), P = rp(h); if (T > th + .02 || v >= 1) return;
+    const gap = N > 5 ? 25 : 29, D = .1, d0 = th - .2 - D * (N - 1); const c = cam(T), o = seg(T, d0, th - .06); sky(g, T, c, o); for (const ps of [0, 1]) hs.forEach((h, i) => { const j = i - (N - 1) / 2, fx = mx + j * gap, fy = H * .45 + Math.abs(j) * 8, a = i * .035, u = seg(T, a, a + up), dv = d0 + i * D, v = seg(T, dv, dv + .2), P = rp(h); if (T > th + .02 || v >= 1) return;
       if (v <= 0) { const x = lerp(h.X, fx, eo(u)), y = lerp(h.Y, fy, back(u)) - (u >= 1 ? eo(seg(T, a + up, dv)) * 5 : 0); if (u < 1 && !ps) { const w = seg(T - .13, a, a + up), bx = lerp(h.X, fx, eo(w)), by = lerp(h.Y, fy, back(w)); cut(g, bx, by, x, y - 8, 6, P[2], .8); cut(g, bx, by, x, y - 8, 3.4, P[3], .85); cut(g, bx, by, x, y - 8, 1.6, '#fffbe8', .9); } if (!ps) return; const f = u < 1 ? idle(h, 0) : atk(h, seg(T, a + up, dv) * .55); ol(g, h.id, f, x, y, 2, T > dv - .07 ? '#fffbe8' : INK); }
       else if (ps) { const e = ei(v), x = lerp(fx, X, e), y = lerp(fy, Y + 8, e), b = Math.max(0, v - .5), bx = lerp(fx, X, ei(b)), by = lerp(fy, Y + 8, ei(b)); for (const [q, c] of [[10, INK], [8, P[1]], [6, P[2]], [4, P[3]], [2, '#fffbe8']]) cut(g, bx, by - 14, x, y - 10, q, c, .85); ol(g, h.id, atk(h, 1), x, y, 2, '#fffbe8'); } });
-    puff(g, T, c, [[4, .2, 2.4, 3.6, 0, 0], [2, .85, 2.75, 4, 0, 1]]); // 카메라 바로 앞을 스치는 구름
+    puff(g, T, c, 0, [[4, .2, 2.4, 3.6, 0, 0], [2, .85, 2.75, 4, 0, 1]]); // 카메라 바로 앞을 스치는 구름
     for (let i = 0; i < N; i++) { const t = T - (d0 + i * D + .19); if (t >= 0 && T < th + .06) fx(g, 'pop', t + .134, X + (rnd(i) - .5) * 60, GY - 4 + (rnd(i + 3) - .5) * 14, i % 2); }
     if (T >= th) fx(g, 'boom', T - th + .134, X, GY); spark(g, T - th - .16, 34, () => [X, GY - 20], ['#fffbe8', '#ffd45a', '#ff6a2a'], 170); };
 

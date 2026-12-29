@@ -1,9 +1,47 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "allout5",
+  "g": "전투 이펙트",
+  "name": "총공격: 달과 구름이 사라지는 방법",
+  "game": "now",
+  "open": 1,
+  "rec": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금 게임",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout5-now.webp"
+   },
+   {
+    "k": "p",
+    "n": "지난 A안(위로 빠짐)",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout5-p.webp"
+   },
+   {
+    "k": "a",
+    "n": "제자리에서 페이드 아웃",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout5-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "달은 위로, 구름은 좌우로 갈라지며 페이드 아웃",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout5-b.webp"
+   }
+  ]
+ },
+ {
   "id": "allout4",
   "g": "전투 이펙트",
-  "name": "총공격: 층으로 나눈 달과 구름",
+  "name": "총공격: 달 색 고르기",
   "game": "now",
   "open": 1,
   "rec": "a",

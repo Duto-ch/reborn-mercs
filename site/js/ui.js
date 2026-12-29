@@ -275,14 +275,14 @@ ${row(this.img('i/r_golden_grail', 2.4), '환생', s.best < 15 ? '3-5까지 가�
   act(a, v, b, e) {
     const st = this.st, s = st.s, B = this.B, ok = () => audio.click(); switch (a) {
       case 'sk': if (!B.use(+v)) { if (s.opt.auto) this.glow(+v); else if (B.h[+v]?.cd > 0) audio.deny(); } break; case 'ram': if (!B.ram && !B.charge(true) && !(B.t - B.ramT < 1)) { audio.deny(); this.nope(b); } break; case 'auto': ok(); s.opt.auto = s.opt.auto ? 0 : 1; b.classList.toggle('on', !!s.opt.auto); if (!s.opt.auto) this.toast('직접 쓰면 피해 +25%'); break;
-      case 'spd': if (s.top < 6 && !s.runs) { audio.deny(); this.toast('1-5 돌파 후 사용'); break; } ok(); s.opt.spd = s.opt.spd > 1 ? 1 : 2; b.classList.toggle('on', s.opt.spd > 1); b.textContent = '×' + s.opt.spd; break; case 'chal': audio.waveStart('elite'); B.challenge(); break; case 'stages': ok(); this.stages($('#stg').hidden); break; case 'stgo': if (B.goto(+v)) { audio.waveStart('elite'); this.stages(0); st.save(); } else audio.deny(); break;
+      case 'spd': if (s.top < 6 && !s.runs) { audio.deny(); this.toast('1-5 돌파 후 사용'); break; } ok(); s.opt.spd = s.opt.spd > 1 ? 1 : 2; b.classList.toggle('on', s.opt.spd > 1); b.textContent = '×' + s.opt.spd; break; case 'chal': audio.waveStart(); B.challenge(); break; case 'stages': ok(); this.stages($('#stg').hidden); break; case 'stgo': if (B.goto(+v)) { audio.waveStart(); this.stages(0); st.save(); } else audio.deny(); break;
       case 'mul': ok(); this.mul = +v; this.render(); break; case 'gsel': ok(); this.gsel = v; this.render(); break; case 'forge': this.hammer(1); break; case 'fauto': ok(); this.fauto = !this.fauto; this.fa = 0; this.render(); break; case 'close': ok(); this.close(); if (this.after) { const f = this.after; this.after = null; f(); } break;
       case 'low': /* 화살표 자리는 끌어서만. 자판으로 누르면 여닫는다 */ if (e?.detail) break; audio.click(); this.lower(!this.shut); break;
       case 'out': ok(); B.leave(); if (this.tab === 'trip') this.render(); break;
       case 'prep': if (!st.open(v)) { audio.deny(); this.nope(b); break; } ok(); this.prep(v, +b.dataset.i); break;
       case 'pt': { const { k, i, key, rule } = this.pp, t = [...this.pp.team]; if (st.busy(v)) { audio.deny(); this.toast('의뢰 중'); break; } const q = t.indexOf(v); if (q >= 0) { if (t.length < 2) { audio.deny(); break; } t.splice(q, 1); audio.toggle(0); } else if (t.length < st.slots()) { t.push(v); audio.toggle(1); } else { audio.deny(); this.nope($('#modal .par')); break; } s.teams[key] = t; this.prep(k, i, rule); break; }
       case 'ptauto': audio.synergy(); delete s.teams[this.pp.key]; this.prep(this.pp.k, this.pp.i); break;
-      case 'go': if (B.enter(this.pp.k, this.pp.i)) { audio.waveStart('elite'); this.close(); this.render(); } else audio.deny(); break;
+      case 'go': if (B.enter(this.pp.k, this.pp.i)) { audio.waveStart(); this.close(); this.render(); } else audio.deny(); break;
       case 'items': ok(); this.items(v); break; case 'item': ok(); this.items(v, +b.dataset.i); break;
       case 'wear': st.equip(v, +b.dataset.i); audio.itemEquip(); B.refresh(); this.items(v, +b.dataset.i); this.render(); break;
       case 'itup': if (st.itemUp(v, +b.dataset.i)) { audio.itemCombine(); B.refresh(); this.items(v, +b.dataset.i); this.render(); this.gold($('#modal .itc.to')); } else audio.deny(); break;

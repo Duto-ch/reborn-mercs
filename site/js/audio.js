@@ -584,17 +584,13 @@ class Chiptune {
   // ───── 전용 효과음 (2026-11-24 사용자 요청: 소리가 없던 곳 채우기) ─────
 
   /** 웨이브 시작: 북 '둥둥' + 두 음. 정예 웨이브(type 'elite')는 금관 찌르기를 더한다. 2웨이브부터는 명성 반짝임 */
-  waveStart(type = 'normal', w = 1) {
+  waveStart() {
     if (!this.ready || !this.throttle('wave', 0.5)) return;
     const t = this.ctx.currentTime;
     for (const [at, f] of [[0, 140], [0.16, 105]]) {
       this.tone(this.sfx, 'sine', f, t + at, 0.22, 0.38, { to: f * 0.55 });
       this.noise(this.sfx, t + at, 0.08, 0.2, 'lowpass', 900);
     }
-    this.tone(this.sfx, 'p25', hz('G5'), t + 0.32, 0.1, 0.16);
-    this.tone(this.sfx, 'p25', hz('D6'), t + 0.42, 0.2, 0.16);
-    if (type === 'elite') this.hornNote(57, t + 0.3, 0.38, 0.22, { attack: 0.05, vibDelay: 1, vib: 0 });
-    if (w >= 2) [hz('E7'), hz('B7')].forEach((f, i) => this.tone(this.sfx, 'sine', f, t + 0.6 + i * 0.07, 0.15, 0.05));
   }
 
   /** 용병 판매: 동전이 쏟아지는 '짤랑짤랑' */
@@ -880,7 +876,7 @@ const SND = {
   cast: [(l, k) => ({ fire: ['tm_firebuff_1', 'tm_torch_attack_strike_1'], boom: ['tm_fireball_3'], ice: ['tm_ice_barrage_2'], water: ['tm_waterspray_1'], rock: ['tm_rock_meteor_swarm_1'], wind: ['fire_lighting'], leaf: ['leaves_chop'], cut: ['tm_sword_unsheath_1', 'tm_sword_unsheath_2'], arrow: ['tm_bow_attack_1'], shot: ['tm_bow_attack_2'], hex: ['tm_firebuff_1'], rush: ['tm_torch_attack_strike_2', 'tm_rock_meteor_swarm_1'], aid: ['harpsichord_chime_positive'] })[k], .5, .08, .06],
   castHit: [(k) => ({ fire: ['tm_fireball_2', 'tm_torch_attack_strike_2'], boom: ['tm_torch_attack_strike_2'], ice: ['tm_ice_freeze_2'], water: ['water_splashing'], rock: ['tm_rock_wall_1'], wind: ['crunch_splat_2', 'crunch_splat'], leaf: ['tm_spell_impact_3'], cut: ['tm_sword_impact_hit_2'], arrow: ['tm_bow_impact_hit_1', 'tm_bow_impact_hit_2'], shot: ['tm_spell_impact_3'], hex: ['crunch_splat'], rush: ['harsh_thud'] })[k] || [], .5, .08, .06], legend: [['tm_firespray_1'], .5, .3],
   allUp: [['tm_stone_jump'], .9, .3], allHit: [['tm_rock_wall_1'], .9, .3], // 총공격: 솟구칠 때, 다 함께 꽂히는 대폭발. 사용자가 고른 소리
-  ult: [['explosion_large', 'whoosh_1'], .8, .3, 0, 1], bossKill: [['explosion_large', 'stone_rumble'], .7, .3, 0, 1], bossAppear: [['horror_sting'], .75, .5], debuff: [['power_down'], .4, .3], waveStart: [['sword_unsheath', 'brass_level_start'], .65, .5, 0, 1],
+  ult: [['explosion_large', 'whoosh_1'], .8, .3, 0, 1], bossKill: [['explosion_large', 'stone_rumble'], .7, .3, 0, 1], bossAppear: [['horror_sting'], .75, .5], debuff: [['power_down'], .4, .3], waveStart: [['sword_unsheath'], .65, .5],
   coin: [['coin_collect'], .3, .08, .06], gem: [['gem_collect'], .6, .15], levelUp: [['vibraphone_chime_positive'], .6, .3], promote: [['brass_chime_positive'], .65, .2], synergy: [['harpsichord_chime_quick'], .6, .25], itemGet: [['chest_open'], .7, .08], itemEquip: [['item_equip'], .7, .05], itemCombine: [['weapon_upgrade'], .7, .08], victory: [['brass_level_complete'], .7, .5], defeat: [['brass_defeated'], .7, .5], chain: [(n) => ['match_xylophone_' + Math.max(1, Math.min(9, n * 2 - 1))], .7, .04]
 };
 Chiptune.prototype.allHit = Chiptune.prototype.ult; Chiptune.prototype.cast = Chiptune.prototype.skill;   // 묶음을 못 받았을 때

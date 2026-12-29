@@ -78,6 +78,7 @@ const TRACKS = {
 };
 
 const SHOOT_GAP = 0.045; // 같은 종류 공격음 최소 간격(초)
+const OUT = .4; // 전체 음량. 사용자 요청으로 60% 줄임(2026-12-29). 배경음과 효과음의 비율은 그대로
 const MUSIC_GAIN = 0.112; // 볼륨 100% 일 때 배경음 음량 (2026-11-22: 0.28 → 0.112 — 50% 가 예전 20% 크기, 사용자 요청)
 // 파일 배경음 (2026-11-26 사용자 결정): 스코틀랜드 민요 풍 32비트 3곡 — 60초 이음매 없는 반복 mp3 (시안·악보 docs/drafts/music/scottish/).
 // 'battle' 은 게임 진행 곡. 보스 곡은 tools/bossbgm.py 의 c(오케스트라). 파일을 못 읽으면 합성 곡으로 대신한다
@@ -143,7 +144,7 @@ class Chiptune {
     this.master = ctx.createGain();
     this.master.gain.value = this.muted ? 0 : 0.9;
     const comp = ctx.createDynamicsCompressor();
-    this.master.connect(comp).connect(ctx.destination);
+    const out = ctx.createGain(); out.gain.value = OUT; this.master.connect(comp).connect(out).connect(ctx.destination);
     // 배경음·일반 효과음은 덕(duck) 게인을 거친다 — 궁극기가 울리는 동안 잠깐 낮춰 궁극기가 묻히지 않게 (2026-11-22)
     this.duck = ctx.createGain();
     this.duck.connect(this.master);

@@ -1,6 +1,44 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "allout",
+  "g": "전투 이펙트",
+  "name": "총공격",
+  "game": "now",
+  "open": 1,
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "사선 컷인을 한 칼에 가르기",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "달을 등지고 뛰어올라 유성처럼 꽂기",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "가로 띠에서 다 함께 돌진",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout-c.webp"
+   }
+  ]
+ },
+ {
   "id": "relic",
   "g": "화면",
   "name": "유물 고르기 창",

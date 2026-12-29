@@ -7,7 +7,7 @@ export const ATTR = {
 // 공격 방식: 피해, 초당 공격, 사거리(도트), 체력
 export const STYLES = {
   bow: { n: '연사', dmg: 0.8, rate: 1.4, rng: 112, hp: 9.2 }, rapid: { n: '속공', dmg: 0.64, rate: 2.2, rng: 19, hp: 11.8, melee: 1 }, heavy: { n: '저격', dmg: 2.7, rate: .48, rng: 124, hp: 9.2 },
-  blast: { n: '폭발', dmg: 0.95, rate: .8, rng: 106, hp: 8.8, splash: 26 }, hex: { n: '주술', dmg: 0.8, rate: 1, rng: 106, hp: 9 }, brawl: { n: '근접', dmg: 1.3, rate: 1.1, rng: 21, hp: 17.5, melee: 1 }, aid: { n: '지원', dmg: 0.7, rate: 1, rng: 106, hp: 10.8 }
+  blast: { n: '폭발', dmg: 0.95, rate: .8, rng: 106, hp: 8.8, splash: 26 }, hex: { n: '주술', dmg: 0.8, rate: .7, rng: 106, hp: 9 }, brawl: { n: '근접', dmg: 1.3, rate: 1.1, rng: 21, hp: 17.5, melee: 1 }, aid: { n: '지원', dmg: 0.7, rate: 1, rng: 106, hp: 10.8 }
 };
 export const CLS = { warrior: ['전사', '#c0563c', 'emblem_warrior'], ranger: ['사수', '#5f8f3e', 'emblem_ranger'], assassin: ['암살자', '#6b4a8f', 'emblem_assassin'], gunner: ['포격수', '#d9822b', 'emblem_gunner'], hexer: ['주술사', '#3f7f86', 'emblem_hexer'], support: ['지원가', '#c9a227', 'emblem_support'] };
 export const ORG = { north: ['북방 부족', '#a8432f', 'emblem_north'], knight: ['왕국 기사단', '#4a6fa8', 'emblem_knight'], tower: ['마탑', '#8a4fb5', 'emblem_tower'], grove: ['숲의 일족', '#3e8a50', 'emblem_grove'], lake: ['호수의 성역', '#3a8fb0', 'emblem_lake'], guild: ['황금 길드', '#9a7a3a', 'emblem_guild'] };

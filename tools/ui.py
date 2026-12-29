@@ -103,3 +103,21 @@ for k in range(N):
         if u<.9: im[y,min(239,x)]=[(255,243,176),(255,210,94),(255,154,58)][int(u/.9*3)]
     L.append(im.astype('uint8'))
 Image.fromarray(np.concatenate(L)).save(O/'tavern.webp',lossless=True,method=6)
+# 첫 10회 모집 할인 딱지: 톱니 도장에 50% SALE. 한 칸이 화면 2px
+def sale():
+    n=27;m=Image.new('RGBA',(n,n));p=m.load();k='#2a1226';c=13
+    def r(a): return 12.6 if abs(math.sin(a*6))>.5 else 11.4
+    ins=lambda x,y,d=0:math.hypot(x-c,y-c)<=r(math.atan2(y-c,x-c))-d
+    for y in range(n):
+        for x in range(n):
+            if ins(x,y): p[x,y]=h(k if not ins(x,y,1.3) else '#ff7a5c' if y+x*.4<11 else '#c4242f' if y+x*.3>25 else '#e8402f')
+    F={'5':'1111 1000 1110 0001 0001 1001 0110','0':'0110 1001 1001 1001 1001 1001 0110','%':'11001 11001 00010 00100 01000 10011 10011','S':'111 100 111 001 111','A':'010 101 111 101 101','L':'100 100 100 100 111','E':'111 100 110 100 111'}
+    def word(s,x,y,col):
+        for ch in s:
+            g=F[ch].split()
+            for j,l in enumerate(g):
+                for i,v in enumerate(l):
+                    if v=='1': p[x+i,y+j+1]=h('#7a1020');p[x+i,y+j]=h(col)
+            x+=len(g[0])+1
+    word('50%',6,6,'#fffbe4');word('SALE',6,15,'#ffd85a');m.save(O/'sale.png')
+sale()

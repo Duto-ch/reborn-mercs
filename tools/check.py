@@ -102,7 +102,7 @@ async def main():
                     await shot(tag); res = await label(); await pg.touchscreen.tap(195, 300); await pg.wait_for_timeout(400)
                     if await there(): errs.append(f'{tag}: 닫히지 않음')
                     return res
-                await pg.evaluate("(() => { const s = G.st.s; s.gem = 9999; s.pulls = 1; s.q = 13; G.ui.go('gacha'); })()"); await pg.wait_for_timeout(500)
+                await pg.evaluate("(() => { const s = G.st.s; s.gem = 9999; s.pulls = 1; s.ten = 1; s.q = 13; G.ui.go('gacha'); })()"); await pg.wait_for_timeout(500)
                 # 빨리 찍고 바로 넘겨도 한 번만 찍힌다
                 await pg.evaluate("(() => { const f = G.audio.seal, p = G.st.pull; window.HITS = 0; G.audio.seal = (...a) => { HITS++; return f.apply(G.audio, a); }; G.st.pull = () => ['helga', 'bridget', 'karsten', 'siri', 'oscar', 'greta', 'leo', 'bern', 'claire', 'einar'].map((i) => ({ i, g: G.st.art.chars[i].g, nw: 0 })); G.ui.act('pull', '10'); G.st.pull = p; G.undo = () => { G.audio.seal = f; }; })()")
                 await pg.wait_for_timeout(1700); await swipe(300, 760, 6); await skim('fast'); hits = await pg.evaluate('G.undo(), HITS')

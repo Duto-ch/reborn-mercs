@@ -1,11 +1,11 @@
 // 저장 상태와 계산된 능력치
 import * as D from './data.js';
 const KEY = 'merc-idle-v1';
-export const fresh = () => ({ v: 1, gold: 0, gem: 0, stone: 0, fame: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, stars: {}, runs: 0, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
+export const fresh = () => ({ v: 1, gold: 0, gem: 0, stone: 0, fame: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, stars: {}, runs: 0, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
 export class State {
   constructor(art) { this.art = art; this.s = fresh(); this.on = {}; this.calc(); }
   load(o) {
-    const f = fresh(); if (o && o.v === 1) { if (o.slot === undefined) { /* 자리를 보스 보상으로 바꾸기 전 저장: 이미 열린 자리는 두고, 늘어난 임무만큼 번호를 민다 */ o.slot = o.top > 8 ? 5 : o.top > 3 ? 4 : 3; if (o.q > 21) o.q += o.q > 26 ? 2 : 1; } for (const k in f) if (o[k] === undefined) o[k] = f[k]; for (const k of ['train', 'gear', 'opt']) o[k] = { ...f[k], ...o[k] }; o.party = o.party.filter((i) => this.art.chars[i] && o.mercs[i]); if (!o.party.length) o.party = [...D.START]; for (const i of D.START) o.mercs[i] ||= { s: 1, c: 0 }; this.s = o; } else this.s = f; this.calc();
+    const f = fresh(); if (o && o.v === 1) { if (o.slot === undefined) { /* 자리를 보스 보상으로 바꾸기 전 저장: 이미 열린 자리는 두고, 늘어난 임무만큼 번호를 민다 */ o.slot = o.top > 8 ? 5 : o.top > 3 ? 4 : 3; if (o.q > 21) o.q += o.q > 26 ? 2 : 1; } if (o.ten === undefined) o.ten = +(o.pulls >= 10); /* 첫 10회 할인을 썼는지 적기 전 저장 */ for (const k in f) if (o[k] === undefined) o[k] = f[k]; for (const k of ['train', 'gear', 'opt']) o[k] = { ...f[k], ...o[k] }; o.party = o.party.filter((i) => this.art.chars[i] && o.mercs[i]); if (!o.party.length) o.party = [...D.START]; for (const i of D.START) o.mercs[i] ||= { s: 1, c: 0 }; this.s = o; } else this.s = f; this.calc();
   }
   read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
   save() { this.s.last = Date.now(); this.s.t++; try { localStorage.setItem(KEY, JSON.stringify(this.s)); } catch { /* 저장 공간 없음 */ } }
@@ -50,7 +50,7 @@ export class State {
   pull(n, first) {
     const s = this.s, C = this.art.chars, by = { 1: [], 2: [], 3: [], 4: [] }; for (const i in C) by[C[i].g].push(i); const out = [], pu = D.GACHA.u + (s.stars.luck || 0) * .0025;
     for (let k = 0; k < n; k++) { s.pity++; let r = Math.random(), g = r < pu || s.pity >= D.GACHA.pity ? 4 : r < pu + D.GACHA.r ? 3 : Math.random() < .4 ? 2 : 1; if (first && k === n - 1 && !out.some((o) => o.g === 4)) g = 4; if (n >= 10 && k === n - 2 && !out.some((o) => o.g >= 3)) g = Math.max(3, g); if (g === 4) s.pity = 0; const i = by[g][Math.floor(Math.random() * by[g].length)]; const nw = !s.mercs[i]; if (nw) s.mercs[i] = { s: 1, c: 0 }; else s.mercs[i].c++; out.push({ i, g, nw }); }
-    s.pulls += n; this.calc(); return out.sort(() => Math.random() - .5);
+    s.pulls += n; if (n >= 10) s.ten = 1; this.calc(); return out.sort(() => Math.random() - .5);
   }
   /** 자동 편성. ban 속성은 빼고, weak 시너지가 있으면 세 명까지 먼저 채운다 */
   best5({ ban, weak } = {}) { const C = this.art.chars; const l = Object.keys(this.s.mercs).filter((i) => !this.busy(i) && C[i].at !== ban).sort((a, b) => this.unit(b).cp - this.unit(a).cp); if (weak) { const w = l.filter((i) => C[i].cls === weak || C[i].org === weak).slice(0, 3); if (w.length > 1) return [...w, ...l.filter((i) => !w.includes(i))].slice(0, this.slots()); } return l.slice(0, this.slots()); }

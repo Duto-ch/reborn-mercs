@@ -1,7 +1,7 @@
 // 총공격 연출: 다 함께 구름을 뚫고 솟구쳐 달을 등지고 모였다가, 잔상(산데비스탄)을 남기며 차례로 내리꽂혀 대폭발. 그림은 tools/ult.py, 시안은 art/drafts/effects/총공격/
 // 게임 위에 겹치는 도트 캔버스에 그린다. 시간은 view.js의 frame이 넘긴다. 대폭발은 HIT초
 import { loadImg, HIT } from './view.js';
-const UP = .28, HANG = .05, DV = UP + HANG + .14, GAP = .13; // 대각선 위로 치솟는 시간, 꼭대기에서 멈칫, 내리꽂힐 때까지, 다음 사람과의 간격
+const G0 = .58, SPREAD = .3, DV = .2, GAP = .1; // 잔상이 뻗기 시작하는 때, 다 뻗는 데 걸리는 시간, 한 명이 내리꽂히는 시간, 다음 사람과의 간격
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k, eo = (k) => 1 - (1 - k) ** 3, ei = (k) => k ** 3, back = (k) => 1 + 2.6 * (k - 1) ** 3 + 1.6 * (k - 1) ** 2, R = Math.round, rnd = (n) => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
 const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + .5) / 16), INK = '#1a0c1e';
 const RAMP = { red: ['#4a0a1c', '#8c1428', '#d43a32', '#ff8a4a', '#ffe08a'], blue: ['#1c1450', '#3a2c9c', '#5a5ae0', '#7cb0ff', '#dff4ff'], green: ['#14301c', '#2c5a24', '#5a8c2c', '#a8cc48', '#f2f8a0'] };
@@ -49,17 +49,15 @@ export function ult(ui, field, W, hs, X, Y) {
     part(g, 0, mx - w / 2, my - mh / 2); g.globalAlpha = 1;
     puff(g, T, c, o, [[1, .14, .22, .95, 9, 0], [3, .84, .53, 1.1, -8, 0]]); puff(g, T, c, o, [[2, -.02, .66, 1.3, 7, 0], [4, 1.02, .72, 1.5, -6, 1]]); band(g, T, H * (.78 - (1 - c) * 1.5), -16, o); G.globalAlpha = a; G.drawImage(buf.canvas, 0, 0); G.globalAlpha = 1; };
   const ghost = (i, f, c) => M('g' + i + f + c, () => mk(64, 56, (x) => { x.drawImage(body(i, f), 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = .55; x.fillStyle = c; x.fillRect(0, 0, 64, 56); x.globalCompositeOperation = 'destination-over'; x.globalAlpha = 1; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) x.drawImage(bs(i, f, INK), a, b); }));
-  const show = (g, T) => { const th = HIT, up = .42, mx = W * .36; veil(g, seg(T, 0, .16) * (1 - seg(T, th, th + .12)));
-    const gap = N > 5 ? 19 : 23, d0 = th - DV - GAP * (N - 1); const c = cam(T), o = seg(T, d0, th - .06); sky(g, T, c, o); 
-    const dive = (i) => d0 + (N - 1 - i) * GAP; // 앞사람부터 떨어져야 뒷사람의 잔상이 안 가린다
-    const aim = (i) => X + (i - (N - 1) / 2) * 10, top = (i) => { const [x, y] = spot(i); return [Math.min(x + 42, aim(i) - 24), y - 62]; };
-    const rise = (i, e) => { const a = spot(i), b = top(i); return [lerp(a[0], b[0], e), lerp(a[1], b[1], e)]; }, spot = (i) => { const j = i - (N - 1) / 2; return [mx + j * gap, H * .56 + Math.abs(j) * 5]; };
-    for (let i = 0; i < N; i++) { const t = T - (d0 + i * GAP + DV - .01); if (t >= 0 && T < th + .06) fx(g, 'pop', t + .134, aim(N - 1 - i) + (rnd(i) - .5) * 24, GY - 4 + (rnd(i + 3) - .5) * 14, i % 2); }
-    // 산데비스탄: 치솟은 대각선 위에 멈춰 선 잔상이 색을 바꿔 가며 남았다가, 내리꽂힌 뒤 먼저 생긴 것부터 사라진다
-    hs.forEach((h, i) => SANDE.forEach((col, q) => { const e = q / SANDE.length, t = T - dive(i), a = 1 - seg(t, UP + q * .03, UP + .22 + q * .03); if (t < UP * (1 - Math.cbrt(1 - e)) || a <= 0 || T > th + .1) return; g.globalAlpha = a; put(g, ghost(h.id, atk(h, e * .5), col), ...rise(i, e), 2); g.globalAlpha = 1; }));
+  const show = (g, T) => { const th = HIT, up = .42, mx = W * .44; veil(g, seg(T, 0, .16) * (1 - seg(T, th, th + .12)));
+    const gap = N > 5 ? 22 : 26, d0 = th - DV - GAP * (N - 1); const c = cam(T), o = seg(T, d0, th - .06); sky(g, T, c, o); 
+    const dive = (i) => d0 + i * GAP, aim = (i) => X + (i - (N - 1) / 2) * 10, spot = (i) => { const j = i - (N - 1) / 2; return [mx + j * gap, H * .41 + Math.abs(j) * 6]; };
+    for (let i = 0; i < N; i++) { const t = T - (d0 + i * GAP + DV - .01); if (t >= 0 && T < th + .06) fx(g, 'pop', t + .134, aim(i) + (rnd(i) - .5) * 24, GY - 4 + (rnd(i + 3) - .5) * 14, i % 2); }
+    // 산데비스탄: 용병은 공중에 멈춰 있고, 잔상만 공격할 직선을 거꾸로 이은 왼쪽 대각선 위로 뻗는다. 내리꽂히면 먼 것부터 사라진다
+    const LEN = 72, n = SANDE.length; hs.forEach((h, i) => { const [x, y] = spot(i), dx = x - aim(i), dy = y - Y - 8, l = Math.hypot(dx, dy); for (let q = n; q > 0; q--) { const e = q / n, a = 1 - seg(T, dive(i) + (1 - e) * .16, dive(i) + (1 - e) * .16 + .18); if (T < G0 + e * SPREAD || a <= 0) continue; g.globalAlpha = a; put(g, ghost(h.id, atk(h, .3), SANDE[q - 1]), x + dx / l * LEN * e, y + dy / l * LEN * e, 2); } g.globalAlpha = 1; });
     for (const ps of [0, 1]) hs.forEach((h, i) => { const [fx, fy] = spot(i), a = i * .035, u = seg(T, a, a + up), dv = dive(i), v = seg(T, dv, dv + DV), P = rp(h); if (T > th + .02 || v >= 1) return;
-      if (v <= 0) { const x = lerp(h.X, fx, eo(u)), y = lerp(h.Y, fy, back(u)) - (u >= 1 ? eo(seg(T, a + up, dv)) * 5 : 0); if (u < 1 && !ps) { const w = seg(T - .13, a, a + up), bx = lerp(h.X, fx, eo(w)), by = lerp(h.Y, fy, back(w)); cut(g, bx, by, x, y - 8, 6, P[2], .8); cut(g, bx, by, x, y - 8, 3.4, P[3], .85); cut(g, bx, by, x, y - 8, 1.6, '#fffbe8', .9); } if (!ps) return; const f = u < 1 ? idle(h, 0) : atk(h, seg(T, a + up, dv) * .55); ol(g, h.id, f, x, y, 2, T > dv - .07 ? '#fffbe8' : INK); }
-      else if (ps) { const t = T - dv, k = ei(seg(t, UP + HANG, DV)), a = top(i); if (t < UP + HANG) return ol(g, h.id, atk(h, .55), ...rise(i, eo(seg(t, 0, UP))), 2, '#fffbe8'); const x = lerp(a[0], aim(i), k), y = lerp(a[1], Y + 8, k); for (const [w, c] of [[9, P[1]], [6, P[2]], [3, P[3]], [1.4, '#fffbe8']]) cut(g, a[0], a[1] - 16, x, y - 12, w, c, .85); ol(g, h.id, atk(h, 1), x, y, 2, '#fffbe8'); } });
+      if (v <= 0) { const x = lerp(h.X, fx, eo(u)), y = lerp(h.Y, fy, back(u)); if (u < 1 && !ps) { const w = seg(T - .13, a, a + up), bx = lerp(h.X, fx, eo(w)), by = lerp(h.Y, fy, back(w)); cut(g, bx, by, x, y - 8, 6, P[2], .8); cut(g, bx, by, x, y - 8, 3.4, P[3], .85); cut(g, bx, by, x, y - 8, 1.6, '#fffbe8', .9); } if (!ps) return; const f = u < 1 ? idle(h, 0) : atk(h, seg(T, a + up, dv) * .55); ol(g, h.id, f, x, y, 2, T > dv - .07 ? '#fffbe8' : INK); }
+      else if (ps) { const k = ei(v), x = lerp(fx, aim(i), k), y = lerp(fy, Y + 8, k); for (const [w, c] of [[9, P[1]], [6, P[2]], [3, P[3]], [1.4, '#fffbe8']]) cut(g, fx, fy - 16, x, y - 12, w, c, .85); ol(g, h.id, atk(h, 1), x, y, 2, '#fffbe8'); } });
     puff(g, T, c, 0, [[4, .2, 2.4, 3.6, 0, 0], [2, .85, 2.75, 4, 0, 1]]); // 카메라 바로 앞을 스치는 구름
     if (T >= th) fx(g, 'boom', T - th + .134, X, GY); spark(g, T - th - .16, 34, () => [X, GY - 20], ['#fffbe8', '#ffd45a', '#ff6a2a'], 170); };
   return { T: 0, get up() { return this.T < HIT; }, step(dt) { this.T += dt; if (this.T > HIT + 1.5) { cv.remove(); return null; } G.imageSmoothingEnabled = buf.imageSmoothingEnabled = false; G.clearRect(0, 0, W, H); show(G, this.T); return this; } };

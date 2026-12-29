@@ -3,7 +3,7 @@ import * as D from './data.js';
 import { Renderer, lens, rgba, hexc } from './gl.js';
 import { LANE, SWING } from './battle.js';
 import { lay } from './scene.js';
-export const HIT = 2.15; // 총공격(ult.js)의 대폭발까지 걸리는 시간
+export const HIT = 1.8; // 총공격(ult.js)의 대폭발까지 걸리는 시간
 const R = Math.random, PI = Math.PI, cl = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
 const hash = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const W = 0xffffffff, INK = hexc('#2b1d2f'), HOT = ['', '#ffe27a', '#ffb03a', '#ff5a3a'];

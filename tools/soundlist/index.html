@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>용병단 타격음 고르기</title>
+<style>
+@font-face{font-family:Sun;src:url(./font/sunflower-kr.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Sun;src:url(./font/sunflower-la.woff2) format('woff2');font-display:swap;unicode-range:U+0-FF,U+2000-206F,U+D7,U+2212}
+:root,:root[data-theme]{color-scheme:light;--ink:#2b1d2f;--txt:#3b2a3a;--sub:#6d5862;--bg:#e9dab6;--plum:#3d2c45}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 Sun,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}button:focus-visible{outline:3px solid #2f6fd0;outline-offset:2px}
+.in{max-width:1080px;margin:0 auto;padding-inline:max(14px,env(safe-area-inset-left))}
+header{background:var(--plum);color:#fff}header .in{padding-block:22px 16px}h1{font-size:30px;line-height:1.1}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--plum);border-bottom:4px solid var(--ink)}nav .in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;min-height:52px;padding:0 13px;color:#e6d8c4;font-size:17px;border-bottom:5px solid transparent}nav button[aria-pressed=true]{color:#ffe27a;border-color:#ffc23d}nav b{font-weight:400;margin-left:4px;color:#ffc23d}
+h2{font-size:21px;margin:24px 0 8px}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.r{display:flex;background:#f8f0dc;border:3px solid var(--ink)}.r.on{background:#ffe9a4}.r.go .p{background:#ffc23d}
+.p{flex:1;display:flex;align-items:center;gap:12px;padding:8px 10px;text-align:left;min-height:62px}.p svg{flex:none;width:22px;height:22px;fill:var(--plum)}
+.p span{display:block}.p small{display:block;color:var(--sub);font-size:13px;overflow-wrap:anywhere}.p i{font-style:normal;color:#a8401c}
+.c{flex:none;width:76px;border-left:3px solid var(--ink);background:#e6d5ae}.c[aria-pressed=true]{background:#7fae5a;color:#fff}
+#bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--plum);border-top:4px solid var(--ink);color:#f6ead0;padding-bottom:env(safe-area-inset-bottom)}
+#bar .in{display:grid;gap:6px;padding-block:9px}#bar p{max-height:2.9em;overflow:auto;overflow-wrap:anywhere}#bar div div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:6px solid transparent;border-bottom-width:10px;border-image:url(./ui/sage.png) 18 18 30 18 fill/6px 6px 10px 6px stretch;color:#fffbea;min-height:48px;padding:2px 8px;line-height:1.15;text-shadow:0 1px 0 #0005;image-rendering:pixelated}
+.btn.honey{border-image-source:url(./ui/honey.png);color:#40260a;text-shadow:none}.btn:disabled{border-image-source:url(./ui/grey.png);color:#fff;cursor:default;text-shadow:none}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>타격음 고르기</h1></div></header>
+<nav><div class="in" id="tabs"></div></nav>
+<main class="in" id="list"></main>
+<div id="bar"><div class="in"><p id="msg" aria-live="polite"></p><div><button class="btn" id="mix">전투처럼 듣기</button><button class="btn honey" id="send">Claude에게 보내기</button></div></div></div>
+<script type="module">
+import { LIST, AT } from './list.js';
+const $ = (s) => document.querySelector(s), KEY = 'merc-hit-picks';
+// 무기: 이름, 앞에 나는 소리, 맞기까지 걸리는 초, 공격 사이 초, 추천
+const W = { brawl: ['근접', 'sword_slice', .1, .9, ['impact_heavy_dull', 'impact_heavy_dull_2']], rapid: ['속공', 'sword_light', .1, .45, ['punch_2', 'slap']], bow: ['활', 'snap', .24, .71, ['cork_stabbed']], heavy: ['저격', 'shot_muffled', .24, 1.4, ['impact_heavy_dull']], blast: ['폭발', 'air_burst', .24, 1.25, ['explosion_small']], hex: ['주술', 'water_drop_medium', .24, 1, ['splash_quick']], crit: ['치명타', 'sword_slice', .1, .9, ['metal_clang']] };
+const ALL = Object.fromEntries(LIST.flatMap((g) => g.l.map((s) => [s.k, s.n]))), P = {}; let cur = 'brawl', note = '', busy = 0, com = null, timer = [];
+try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const w in W) if (Array.isArray(o[w])) P[w] = o[w].filter((k) => ALL[k]); } catch {}
+const mine = (w = cur) => P[w] ||= [], keep = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
+let ctx, buf;
+async function audio() { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume(); try { return await (buf ||= fetch('./pack.mp3').then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => ctx.decodeAudioData(b))); } catch { buf = null; note = '소리를 받지 못했습니다. 다시 눌러 주세요'; paint(); } }
+function at(b, k, t, v) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = v; s.connect(g).connect(ctx.destination); s.start(t, ...AT[k]); return s; }
+let live = []; const stop = () => { live.forEach((s) => { try { s.stop(); } catch {} }); live = []; timer.forEach(clearTimeout); timer = []; document.querySelectorAll('.go').forEach((e) => e.classList.remove('go')); };
+const lit = (k, s) => { const r = $(`.r[data-k="${k}"]`); timer.push(setTimeout(() => r.classList.add('go'), s * 1000), setTimeout(() => r.classList.remove('go'), s * 1000 + 220)); };
+async function one(k) { const b = await audio(); if (!b) return; stop(); live = [at(b, k, ctx.currentTime + .02, 1.6)]; lit(k, 0); }
+async function mix() { const l = [...mine()], b = await audio(); if (!b || !l.length) return; stop(); const [, sw, hit, gap] = W[cur], t = ctx.currentTime + .05; for (let i = 0; i < 6; i++) { const k = l[i % l.length]; live.push(at(b, sw, t + i * gap, .8), at(b, k, t + i * gap + hit, 1.5)); lit(k, i * gap + hit); } }
+const line = (w) => `${W[w][0]}: ${mine(w).map((k) => `${ALL[k]} (${k})`).join(', ')}`, done = () => Object.keys(W).filter((w) => mine(w).length);
+$('#tabs').innerHTML = Object.entries(W).map(([w, [n]]) => `<button data-w="${w}">${n}<b></b></button>`).join('');
+$('#list').innerHTML = LIST.map((g) => `<h2>${g.g}</h2><div class="gd">${g.l.map((s) => `<div class="r" data-k="${s.k}"><button class="p" aria-label="${s.n} 듣기"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 2h4v2h4v2h4v2h3v6h-3v2h-4v2H8v2H4z"/></svg><span>${s.n} <i></i><small>${s.k}${s.low ? ' · 폰에서 작게 들릴 수 있음' : ''}</small></span></button><button class="c">고르기</button></div>`).join('')}</div>`).join('');
+function paint() {
+  for (const b of $('#tabs').children) { b.setAttribute('aria-pressed', b.dataset.w === cur); b.lastChild.textContent = mine(b.dataset.w).length || ''; }
+  for (const r of document.querySelectorAll('.r')) { const on = mine().includes(r.dataset.k), c = r.lastChild; r.classList.toggle('on', on); c.setAttribute('aria-pressed', on); c.textContent = on ? '골랐음' : '고르기'; c.setAttribute('aria-label', `${ALL[r.dataset.k]} ${on ? '빼기' : '고르기'}`); r.querySelector('i').textContent = W[cur][4].includes(r.dataset.k) ? '추천' : ''; }
+  $('#msg').textContent = note || `${W[cur][0]}: ${mine().map((k) => ALL[k]).join(', ') || '아직 고르지 않음'}`; $('#mix').disabled = !mine().length; $('#send').disabled = busy || !done().length; $('#send').textContent = com ? 'Claude에게 보내기' : '고른 목록 복사';
+}
+$('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { cur = b.dataset.w; note = ''; stop(); paint(); b.scrollIntoView({ inline: 'center', block: 'nearest' }); } };
+$('#list').onclick = (e) => { const r = e.target.closest('.r'); if (!r) return; const k = r.dataset.k; if (e.target.closest('.c')) { const l = mine(), i = l.indexOf(k); i < 0 ? l.push(k) : l.splice(i, 1); note = ''; keep(); paint(); } else if (e.target.closest('.p')) one(k); };
+$('#mix').onclick = mix;
+$('#send').onclick = async () => { const text = '고른 타격음\n' + done().map((w) => '- ' + line(w)).join('\n'); busy = 1; paint();
+  try { if (com) { await com.sendToClaude({ anchor: await com.anchorFor($('h1')), text }); note = '보냈습니다'; } else { await navigator.clipboard.writeText(text); note = '복사했습니다. 채팅에 붙여 넣어 주세요'; } } catch { note = com ? '보내지 못했습니다. 다시 눌러 주세요' : '복사하지 못했습니다'; } busy = 0; paint(); };
+paint();
+Promise.resolve(window.claude?.use('comments')).then(async (c) => { const f = async () => { com = c && await c.canSendToClaude().catch(() => 'off') === 'available' ? c : null; paint(); }; await f(); if (c) addEventListener('focus', f); }).catch(() => {});
+</script>
+</body>
+</html>

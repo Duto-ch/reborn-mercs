@@ -1,10 +1,32 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "orcmove",
+  "g": "몬스터",
+  "name": "오크 움직임",
+  "open": 1,
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "걷기",
+    "w": 720,
+    "h": 432,
+    "img": "img/orcmove-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "공격",
+    "w": 720,
+    "h": 432,
+    "img": "img/orcmove-a.webp"
+   }
+  ]
+ },
+ {
   "id": "orc3",
   "g": "몬스터",
   "name": "오크, 처음부터 42x42로 뽑은 것",
-  "open": 1,
   "rec": "b",
   "game": "now",
   "o": [

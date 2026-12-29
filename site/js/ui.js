@@ -28,9 +28,13 @@ export class UI {
     const drag = (e) => { g.el.style.left = e.clientX + 'px'; g.el.style.top = e.clientY + 'px'; const o = under(e); if (o === g.o) return; g.o?.classList.remove('to'); g.o = o; if (o && this.can(g.v, o.dataset.v, slot(o))) o.classList.add('to'); };
     const lift = () => { const r = g.b.getBoundingClientRect(); g.el = g.b.cloneNode(true); g.el.classList.add('held'); g.el.style.width = r.width + 'px'; document.body.append(g.el); g.b.classList.add('off'); P.classList.add('drag'); audio.click(); drag(g.e); };
     const drop = () => { if (!g) return; clearTimeout(g.t); g.el?.remove(); g.b.classList.remove('off'); g.o?.classList.remove('to'); P.classList.remove('drag'); g = null; };
-    P.addEventListener('pointerdown', (e) => { const b = e.target.closest('.mc[data-v]'); if (g || !b || e.button || !this.st.s.mercs[b.dataset.v]) return; g = { b, e, v: b.dataset.v }; if (e.pointerType !== 'mouse') g.t = setTimeout(lift, 220); });
-    addEventListener('pointermove', (e) => { if (!g || e.pointerId !== g.e.pointerId) return; if (g.el) return drag(e); const dx = Math.abs(e.clientX - g.e.clientX), dy = Math.abs(e.clientY - g.e.clientY); if (e.pointerType === 'mouse' ? dx + dy > 6 : dx > 9 && dx > dy) { clearTimeout(g.t); g.e = e; lift(); } else if (dy > 9) drop(); });
+    P.addEventListener('pointerdown', (e) => { const b = e.target.closest('.mc[data-v]'); if (g || !b || e.button || !this.st.s.mercs[b.dataset.v]) return; g = { b, e, v: b.dataset.v }; g.t = setTimeout(lift, 220); });
+    addEventListener('pointermove', (e) => { if (!g || e.pointerId !== g.e.pointerId) return; if (g.el) return drag(e); const dx = Math.abs(e.clientX - g.e.clientX), dy = Math.abs(e.clientY - g.e.clientY); if (dx > 9 && dx > dy) { clearTimeout(g.t); g.e = e; lift(); } else if (dy > 9) drop(); });
     addEventListener('pointerup', (e) => { if (!g || e.pointerId !== g.e.pointerId) return; const { v, el } = g, o = el && under(e); drop(); if (!el) return; swiped = 1; if (o) this.put(v, o.dataset.v, slot(o)); }); addEventListener('pointercancel', drop);
+    // 마우스로 끌어 목록 움직이기. 손가락은 브라우저가 해 준다. 누르는 순간 사는 버튼과 음량 막대에서는 하지 않는다
+    let m = null; addEventListener('pointerdown', (e) => { m = null; if (e.pointerType !== 'mouse' || e.button || e.target.closest('[data-hold],input')) return; const o = e.target.closest('#panel,.sh'); if (o && o.scrollHeight > o.clientHeight) m = { o, y: e.clientY, t: o.scrollTop }; });
+    addEventListener('pointermove', (e) => { if (!m) return; if (!(e.buttons & 1) || g?.el) { m = null; return; } const d = m.y - e.clientY; if (!m.on && Math.abs(d) < 7) return; m.on = 1; m.o.scrollTop = m.t + d; });
+    addEventListener('pointerup', () => { if (m?.on) swiped = 1; m = null; });
     P.addEventListener('touchmove', (e) => { if (g?.el) e.preventDefault(); }, { passive: false }); P.addEventListener('dragstart', (e) => e.preventDefault());
     this.st.on.quest = () => this.qd = 1; this.st.on.level = () => { this.lvUp = 1; }; this.go('train'); this.skills(); this.quest(); this.stage(this.st.s.cur, true);
   }
@@ -57,7 +61,7 @@ export class UI {
   won(m, r, go) {
     const a = [r.gem && `다이아 ${r.gem}`, r.stone && `강화석 ${F(r.stone)}`, r.mat && `${D.MAT[r.mat[0]]} ${r.mat[1]}`].filter(Boolean).join(' · '), U = m.k === 'col' ? '라운드' : '층';
     if (go === 2 && m.f >= (m.k === 'col' ? D.COL_MAX : D.TOW_MAX)) this.big(`<div class="word y">${m.k === 'col' ? '콜로세움 제패' : '탑 정복'}<small>${a}</small></div>`, 1500); else if (a) this.big(`<div class="word y">${m.f}${U} 돌파<small>${a}</small></div>`, 1300);
-    const t = r.item; if (t) { const [k, i, n] = [t.k, t.i, t.dup]; if (n) this.toast(`${D.ITEMS[k][i][0]} → 강화석 ${F(n)}`, 'x/stone'); else { this.toast(D.ITEMS[k][i][0] + ' 획득', this.eq(k, i, 32)); audio.itemEquip(); if (this.tab === 'forge') this.render(); } } if (this.tab === 'trip') this.render();
+    const t = r.item; if (t) { const [k, i, n] = [t.k, t.i, t.dup]; if (n) this.toast(`${D.ITEMS[k][i][0]} → 강화석 ${F(n)}`, 'x/stone'); else { this.toast(D.ITEMS[k][i][0] + ' 획득', this.eq(k, i, 32)); this.deal || audio.itemEquip(); if (this.tab === 'forge') this.render(); } } if (this.tab === 'trip') this.render();
   }
   lost(m, time) { this.big(`<div class="word r">${time ? '시간 초과' : '전멸'}<small>${m.f}${m.k === 'col' ? '라운드' : '층'}</small></div>`, 1500); if (this.tab === 'trip') this.render(); }
   // ── 돌격·피버 ──
@@ -68,7 +72,7 @@ export class UI {
   ramEnd() { $('#tip').textContent = ''; }
   fever(on) { $('#field').classList.toggle('fv', on); if (on) { const w = [...'FEVER'].map((c, i) => `<i style="--i:${i}">${c}</i>`).join(''); this.big(`<div class="fvb"><div class="fvw" role="img" aria-label="FEVER"><div class="o">${w}</div><div class="m">${w}</div><div class="f">${w}</div></div></div>`, 1500); } }
   meter() {
-    const B = this.B, R = D.RAM.need, l = B.ram ? 0 : B.ramLv, lo = R[l - 1] || 0, k = B.ram ? Math.min(1, B.ram.t / (D.RAM.dur[B.ram.lv - 1] + .3)) : l > 2 ? 1 : (B.combo - lo) / (R[l] - lo), e = $('#ram'); if (this.rl !== l || this.rm !== !!B.ram) { const f = $('#field').getBoundingClientRect(), r = e.getBoundingClientRect(), z = this.V.vw / f.width, up = l > this.rl && l; this.V.btn = { x: (r.left + r.width / 2 - f.left) * z, y: (r.top + r.height / 2 - f.top) * z, w: r.width * z, h: r.height * z, l }; $('canvas', e).style.width = 48 / z + 'px'; if (up) { audio.toggle(1); this.burst(.9, 1.3 + l * .3); this.V.btnUp(); } this.rl = l; this.rm = !!B.ram; $('#field').classList.toggle('rm', this.rm); e.dataset.l = l; $('b', e).textContent = B.ram ? '튕기기' : '돌격'; }
+    const B = this.B, R = D.RAM.need, l = B.ram ? 0 : B.ramLv, lo = R[l - 1] || 0, k = B.ram ? Math.min(1, B.ram.t / (D.RAM.dur[B.ram.lv - 1] + .3)) : l > 2 ? 1 : (B.combo - lo) / (R[l] - lo), e = $('#ram'); if (this.rl !== l || this.rm !== !!B.ram) { const f = $('#field').getBoundingClientRect(), r = e.getBoundingClientRect(), z = this.V.vw / f.width, up = l > this.rl && l; this.V.btn = { x: (r.left + r.width / 2 - f.left) * z, y: (r.top + r.height / 2 - f.top) * z, w: r.width * z, h: r.height * z, l }; $('canvas', e).style.width = 48 / z + 'px'; if (up) { this.deal || audio.toggle(1); this.burst(.9, 1.3 + l * .3); this.V.btnUp(); } this.rl = l; this.rm = !!B.ram; $('#field').classList.toggle('rm', this.rm); e.dataset.l = l; $('b', e).textContent = B.ram ? '튕기기' : '돌격'; }
     const nr = B.near().length > 0; if (this.nr !== nr) { this.nr = nr; e.classList.toggle('go', nr); } if (this.rk !== k) { this.rk = k; $('i', e).style.transform = `scaleY(${k})`; }
     if (l > 1 || this.fb.length) this.flame(l);
     const f = Math.round(B.fev * 200) / 200; if (this.fvk !== f) { this.fvk = f; $('#fev i').style.transform = `scaleX(${f})`; }
@@ -80,7 +84,7 @@ export class UI {
     this.fb = this.fb.filter((b) => (b.y -= b.v * dt, b.x += Math.sin(b.s += dt * 9) * 7 * dt, b.r -= dt * 8.5) > .4);
     for (const [c, k] of [['#b8231c', 1], ['#ff7a1f', .72], ['#ffe27a', .42]]) { g.fillStyle = c; for (const b of this.fb) { const r = b.r * k; for (let y = Math.ceil(-r); y <= r; y++) { const w = Math.round(Math.sqrt(r * r - y * y)); if (w) g.fillRect(Math.round(b.x) - w, Math.round(b.y + (b.r - r) * .6) + y, w * 2, 1); } } }
   }
-  gob(on) { if (on) { this.big('<div class="word y">보물 고블린!' + (this.st.s.cnt.goblin ? '' : '<small>눌러서 잡기</small>') + '</div>', 1300); audio.itemGet(); } }
+  gob(on) { if (on) { this.big('<div class="word y">보물 고블린!' + (this.st.s.cnt.goblin ? '' : '<small>눌러서 잡기</small>') + '</div>', 1300); this.deal || audio.itemGet(); } }
   offer() { this.pickT = 1; }
   // ── 틀 ──
   /** 메뉴를 내리거나 올린다. 전투 화면은 한 번만 크기를 바꾸고, 메뉴는 그 위를 미끄러진다 */
@@ -161,7 +165,7 @@ ${row(this.img('i/r_golden_grail', 2.4), '환생', s.best < 15 ? '3-5까지 가�
     for (const b of document.querySelectorAll('.tab')) { const on = !!dots[b.dataset.tab]; if (on !== !!b.__d) { b.__d = on; if (on) b.append(el('<em>!</em>')); else $('em', b)?.remove(); } } const qf = this.quickFree(), q = $('#hud .sb'); if (qf !== q.__d) { q.__d = qf; $('em', q)?.remove(); if (qf) q.append(el('<em>1</em>')); }
     if (this.st.week() && this.tab === 'trip') this.render(); const wl = $('#wkl'); if (wl) { const n = new Date(), e = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 7 - (n.getDay() + 6) % 7) - n, h = Math.ceil(e / 36e5); set(wl, h > 24 ? `${Math.floor(h / 24)}일 ${h % 24}시간` : `${h}시간`); }
     for (const e of document.querySelectorAll('[data-job]')) { const l = this.st.jobLeft(s.guild.l[e.dataset.job]); if (!l) { this.jobs(); break; } set(e, this.clock(l)); }
-    this.guide(); if (this.qd) { this.qd = 0; this.quest(); } if (s.picks.length && !$('#modal').firstChild && !$('#open') && !this.B.boss) this.picker(); if (this.lvUp) { this.lvUp = 0; if (s.lv < 4 || s.lv % 5 === 0) this.toast(`용병단 레벨 ${s.lv}`, 'i/r_estate_deed'); audio.levelUp(); this.B.refresh(); for (const h of this.B.h) this.V.play('levelup', h.x, this.V.sy(h), { fol: h, back: 1 }); }
+    this.guide(); if (this.qd) { this.qd = 0; this.quest(); } if (s.picks.length && !$('#modal').firstChild && !$('#open') && !this.B.boss) this.picker(); if (this.lvUp) { this.lvUp = 0; if (s.lv < 4 || s.lv % 5 === 0) this.toast(`용병단 레벨 ${s.lv}`, 'i/r_estate_deed'); this.deal || audio.levelUp(); this.B.refresh(); for (const h of this.B.h) this.V.play('levelup', h.x, this.V.sy(h), { fol: h, back: 1 }); }
   }
   /** 처음 몇 임무는 눌러야 할 곳을 반짝이는 손가락으로 가리킨다 */
   guide() {

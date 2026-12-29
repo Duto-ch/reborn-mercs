@@ -6,7 +6,7 @@ bg=Image.open(G+'site/bg/volcano.webp').convert('RGBA');bg=bg.crop((0,bg.height-
 def swing(t):  # view.js의 swing: 전체 .6초, 끝에서 .2초 전에 타격
     w=.6-t
     return 0 if w<=0 else min(4,1+int((.6-w)/.4*6)) if w>.2 else 5 if w>.09 else 6 if w>.04 else 7
-for out,p,walk in (('show_walk',H+'walk.png',1),('show_atk',H+'attack.png',0),('픽셀랩/show_walk',H+'픽셀랩/walk.png',1),('픽셀랩/show_atk',H+'픽셀랩/attack.png',0)):
+for out,p,walk in (('show_walk',H+'walk.png',1),('show_atk',H+'attack.png',0),('픽셀랩/show_walk',H+'픽셀랩/walk.png',1),('픽셀랩/show_atk',H+'픽셀랩/attack.png',0),('픽셀랩/show_atk_한손',H+'픽셀랩/attack_한손.png',0)):
     s=Image.open(p);c=s.height;f=[s.crop((i*c,0,i*c+c,c)) for i in range(8)];n=52 if walk else 40;F=[]
     for k in range(n):
         t=k*T/1000;x=60+(n-k if walk else 0);im=bg.crop((x,0,x+WW,HH))

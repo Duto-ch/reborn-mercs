@@ -1,10 +1,31 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "orcatk",
+  "g": "몬스터",
+  "name": "오크 공격: 두 손과 한 손",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "두 손 내려찍기",
+    "w": 720,
+    "h": 540,
+    "img": "img/orcatk-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "한 손 휘두르기",
+    "w": 720,
+    "h": 540,
+    "img": "img/orcatk-a.webp"
+   }
+  ]
+ },
+ {
   "id": "orcmove2",
   "g": "몬스터",
   "name": "오크 움직임, 픽셀랩",
-  "open": 1,
   "game": "now",
   "o": [
    {

@@ -1,0 +1,6 @@
+피그마 generate_image (참고 그림을 못 넣음, 1024x1024). 공통 기준은 mimic.txt의 Rules와 같고 바탕만 "flat solid pure magenta (#ff00ff)".
+[guard_제미나이.png · gemini-3.1-flash-image]
+From left to right the picture shows: a tall iron tower shield seen edge-on as a tall narrow slab with a gold rim at the far LEFT; the stout chibi demon soldier right behind it, crimson skin, pure profile, nose pointing left; his back and a short pointed tail at the RIGHT. Big dark steel helmet with one large curved ivory horn, one glowing yellow eye. A short spear held level above the shield, tip pointing left.
+(1차는 "방패를 몸 앞에"라고만 적어서 방패가 등 뒤로 갔다. 왼쪽부터 차례로 적으니 맞았다)
+[mare_피그마.png · gpt-image-2.5-sunburst]
+a small stocky black-indigo horse with a big head, a short mane and tail of teal-cyan flame drawn as flat hard-edged pixel shapes, a glowing cyan eye, a small bone plate on the forehead, thick short legs with grey hooves, the four legs clearly separated.

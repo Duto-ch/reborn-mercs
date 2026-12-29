@@ -59,7 +59,7 @@ for (const [k, n, s, h] of [
   ['shot', '저격', ['tm_bow_attack_2'], ['impact_heavy_dull']], ['hex', '저주', ['music_box_mystery'], ['tm_spell_impact_1', 'tm_spell_impact_2']], ['rush', '돌격', ['brass_chime_quick'], ['tm_sword_blocked_1', 'harsh_thud']], ['aid', '가호', ['vibraphone_chime_quick', 'harpsichord_chime_quick'], []], ['top', '전설', ['tm_wave_attack_2'], []]
 ]) W['s_' + k] = [n, .35, 2.6, [k === 'top' ? ['tm_firespray_1'] : CAST[k], LAND[k] || []], [s, h], k];
 // 총공격: 솟구치는 소리와 1.8초 뒤(view.js 의 HIT)의 대폭발. 게임처럼 여럿을 고르면 한꺼번에 난다
-W.all = ['총공격', 1.8, 4, [['whoosh_1', 'whoosh_2'], ['explosion_large', 'explosion_medium', 'stone_rumble']], [[], []]];
+W.all = ['총공격', 1.8, 4, [['tm_stone_jump'], ['tm_rock_wall_1']], [[], []]];
 const sk = (w = cur) => !!W[w][5], md = (w = cur) => w === 'all' ? '2' : sk(w) ? '1' : '', lone = (w = cur) => w === 'crit' ? 'h' : w === 's_aid' || w === 's_top' ? 's' : '', from = (t, w = cur) => LIST[w === 'all' ? t === 's' ? 'U' : 'E' : sk(w) ? t.toUpperCase() : t];
 const NM = { s: '공격음', h: '타격음' }, nm = (t, w = cur) => w === 'all' ? t === 's' ? '솟구치는 소리' : '대폭발' : t === 's' && sk(w) ? w === 's_top' ? '더해지는 소리' : '시작음' : NM[t], ALL = Object.fromEntries([...LIST.s, ...LIST.h, ...LIST.S, ...LIST.H, ...LIST.U, ...LIST.E].flatMap((g) => g.l.map((s) => [s.k, s.n]))), P = {}; let cur = 'all', sl = 's', both = 1, note = '', busy = 0, com = null, timer = [];
 const ok = (l, t, w) => Array.isArray(l) ? l.filter((k) => from(t, w).some((g) => g.l.some((s) => s.k === k))) : [];

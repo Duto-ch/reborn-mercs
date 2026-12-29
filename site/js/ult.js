@@ -5,8 +5,9 @@ const G0 = .58, SPREAD = .3, DV = .2, GAP = .1; // 잔상이 뻗기 시작하는
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), seg = (t, a, b) => cl((t - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k, eo = (k) => 1 - (1 - k) ** 3, ei = (k) => k ** 3, back = (k) => 1 + 2.6 * (k - 1) ** 3 + 1.6 * (k - 1) ** 2, R = Math.round, rnd = (n) => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
 const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + .5) / 16), INK = '#1a0c1e';
 const RAMP = { red: ['#4a0a1c', '#8c1428', '#d43a32', '#ff8a4a', '#ffe08a'], blue: ['#1c1450', '#3a2c9c', '#5a5ae0', '#7cb0ff', '#dff4ff'], green: ['#14301c', '#2c5a24', '#5a8c2c', '#a8cc48', '#f2f8a0'] };
-/** 잔상 색: 뒤에서부터 차례로 바뀐다 */
+/** 잔상 색. 사이를 메워 열두 색으로 돌린다 */
 const SANDE = ['#2ee6ff', '#4a7cff', '#a44cff', '#ff3cc0', '#ff5a3c', '#ffd83c'];
+const FLOW = SANDE.flatMap((c, i) => { const h = (v) => [1, 3, 5].map((k) => parseInt(v.slice(k, k + 2), 16)), a = h(c), b = h(SANDE[(i + 1) % SANDE.length]); return [c, `rgb(${a.map((v, k) => (v + b[k]) >> 1)})`]; });
 const mk = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f?.(c.getContext('2d', { willReadFrequently: true }), w, h); return c; };
 const sil = (c, col) => mk(c.width, c.height, (x) => { x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); });
 /** 계단이 살아 있는 다각형 */
@@ -34,27 +35,28 @@ export function ult(ui, field, W, hs, X, Y) {
   /** 카메라 높이 c: 땅 0 → 하늘 1. 층마다 y = 자리 - (1 - c) × 깊이, 가까울수록 빨리 지나간다. 퇴장 o(0~1)는 첫 용병이 꽂힐 때 시작해 대폭발 전에 끝난다 */
   const io = (k) => k * k * (3 - 2 * k), SK = ['#0b0a24', '#1a1440', '#33205a', '#5a3068', '#94506a'], GL = '255,200,96', im = ART.im, AT = ART.sky;
   const grad = mk(W, H, (x) => { const e = x.createImageData(W, H), D = e.data, C = SK.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))); for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { const b = BAY[(y & 3) * 4 + (i & 3)], u = Math.min(C.length - 1, Math.floor(y / H * (C.length - .6) + b * .9)), m = (y * W + i) * 4; for (let q = 0; q < 3; q++) D[m + q] = C[u][q]; D[m + 3] = 255; } x.putImageData(e, 0, 0); });
-  const cam = (T) => eo(seg(T, .03, .5)), out = (x, o) => Math.sign(x - W / 2) * W * .95 * o * o;
+  const cam = (T) => eo(seg(T, .03, .5)); let ux = 0, uy = 0; const out = (o, z) => W * .9 * z * o ** 1.5; // 하늘이 잔상과 같은 방향(ux, uy)으로 빠진다. 가까운 층일수록 빨리
   const part = (g, i, x, y, fl) => { const [sx, sy, w, h] = AT[i]; if (y > H || y + h < 0) return; g.save(); g.translate(R(x) + (fl ? w : 0), R(y)); if (fl) g.scale(-1, 1); g.drawImage(im, sx, sy, w, h, 0, 0, w, h); g.restore(); };
   /** [그림, 가운데 x, 가운데 y, 깊이, 흐르는 속도, 뒤집기] */
-  const puff = (g, T, c, o, L) => { for (const [i, x, y, z, v, f] of L) part(g, i, W * x - AT[i][2] / 2 + v * T + out(W * x, o), H * (y - (1 - c) * z) - AT[i][3] / 2, f); };
-  const band = (g, T, y, v, o) => { for (const d of [-1, 1]) { const m = out(W / 2 + d, o); g.save(); g.beginPath(); g.rect(d < 0 ? m : W / 2 + m, 0, W / 2, H); g.clip(); for (let x = -60 + v * T + m - (m > 0 ? 396 : 0); x < W; x += 396) part(g, 5, x, y, 0); g.restore(); } };
+  const puff = (g, T, c, o, L) => { for (const [i, x, y, z, v, f] of L) part(g, i, W * x - AT[i][2] / 2 + v * T + ux * out(o, z), H * (y - (1 - c) * z) - AT[i][3] / 2 + uy * out(o, z), f); };
+  const band = (g, T, y, v, o) => { for (let x = -60 + v * T + ux * out(o, 1.5); x < W; x += 396) part(g, 5, x, y + uy * out(o, 1.5), 0); };
   const buf = mk(W, H).getContext('2d');
   /** 겹친 층이 서로 비치지 않게 따로 그린 뒤 한꺼번에 흐리게 한다 */
   const sky = (G, T, c, o) => {
     const a = seg(T, .02, .2) * (1 - io(o)), g = buf; if (a <= 0) return;
     g.drawImage(grad, 0, 0);
-    for (let i = 0; i < 54; i++) { const x = R(rnd(i) * W), y = R(H * (rnd(i + 60) * 1.1 - (1 - c) * (.3 + rnd(i + 9) * .25))), b = Math.sin(T * (3 + rnd(i + 4) * 6) + i); if (y < 0 || y > H * .62 || b < -.55) continue; g.fillStyle = b > .7 ? '#ffffff' : `rgba(${GL},.75)`; g.fillRect(x, y, 1, 1); if (i % 9 === 0 && b > .3) { g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); } }
-    const [, , w, mh] = AT[0], mx = W * .5, my = H * (.38 - (1 - c) * .78) - T * 2 - H * .75 * o * o; for (const [r, k] of [[40, .05], [31, .06], [22, .07], [14, .09], [7, .13]]) { const e = w / 2 + r + Math.sin(T * 5) * 1.5; poly(g, Array.from({ length: 40 }, (_, i) => [mx + Math.cos(i / 20 * Math.PI) * e, my + Math.sin(i / 20 * Math.PI) * e]), `rgba(${GL},${k})`); }
+    for (let i = 0; i < 54; i++) { const x = R(rnd(i) * W + ux * out(o, .3)), y = R(H * (rnd(i + 60) * 1.1 - (1 - c) * (.3 + rnd(i + 9) * .25)) + uy * out(o, .3)), b = Math.sin(T * (3 + rnd(i + 4) * 6) + i); if (y < 0 || y > H * .62 || b < -.55) continue; g.fillStyle = b > .7 ? '#ffffff' : `rgba(${GL},.75)`; g.fillRect(x, y, 1, 1); if (i % 9 === 0 && b > .3) { g.fillRect(x - 1, y, 3, 1); g.fillRect(x, y - 1, 1, 3); } }
+    const [, , w, mh] = AT[0], mx = W * .5 + ux * out(o, .7), my = H * (.38 - (1 - c) * .78) - T * 2 + uy * out(o, .7); for (const [r, k] of [[40, .05], [31, .06], [22, .07], [14, .09], [7, .13]]) { const e = w / 2 + r + Math.sin(T * 5) * 1.5; poly(g, Array.from({ length: 40 }, (_, i) => [mx + Math.cos(i / 20 * Math.PI) * e, my + Math.sin(i / 20 * Math.PI) * e]), `rgba(${GL},${k})`); }
     part(g, 0, mx - w / 2, my - mh / 2); g.globalAlpha = 1;
     puff(g, T, c, o, [[1, .14, .22, .95, 9, 0], [3, .84, .53, 1.1, -8, 0]]); puff(g, T, c, o, [[2, -.02, .66, 1.3, 7, 0], [4, 1.02, .72, 1.5, -6, 1]]); band(g, T, H * (.78 - (1 - c) * 1.5), -16, o); G.globalAlpha = a; G.drawImage(buf.canvas, 0, 0); G.globalAlpha = 1; };
   const ghost = (i, f, c) => M('g' + i + f + c, () => mk(64, 56, (x) => { x.drawImage(body(i, f), 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = .55; x.fillStyle = c; x.fillRect(0, 0, 64, 56); x.globalCompositeOperation = 'destination-over'; x.globalAlpha = 1; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) x.drawImage(bs(i, f, INK), a, b); }));
   const show = (g, T) => { const th = HIT, up = .42, mx = W * .44; veil(g, seg(T, 0, .16) * (1 - seg(T, th, th + .12)));
-    const gap = N > 5 ? 22 : 26, d0 = th - DV - GAP * (N - 1); const c = cam(T), o = seg(T, d0, th - .06); sky(g, T, c, o); 
+    const gap = N > 5 ? 22 : 26, d0 = th - DV - GAP * (N - 1); const c = cam(T), o = seg(T, d0, th - .06); 
     const dive = (i) => d0 + i * GAP, aim = (i) => Math.max(X + (i - (N - 1) / 2) * 10, spot(i)[0] + 27) /* 적이 가까워도 늘 왼쪽 위에서 오른쪽 아래로 */, spot = (i) => { const j = i - (N - 1) / 2; return [mx + j * gap, H * .41 + Math.abs(j) * 6]; };
+    { const [x, y] = spot((N - 1) / 2), dx = x - aim((N - 1) / 2), dy = y - Y - 8, l = Math.hypot(dx, dy); ux = dx / l; uy = dy / l; } sky(g, T, c, o);
     for (let i = 0; i < N; i++) { const t = T - (d0 + i * GAP + DV - .01); if (t >= 0 && T < th + .06) fx(g, 'pop', t + .134, aim(i) + (rnd(i) - .5) * 24, GY - 4 + (rnd(i + 3) - .5) * 14, i % 2); }
-    // 산데비스탄: 용병은 공중에 멈춰 있고, 잔상만 공격할 직선을 거꾸로 이은 왼쪽 대각선 위로 화면 밖까지 뻗는다. 내리꽂히면 먼 것부터 사라진다
-    hs.forEach((h, i) => { const [x, y] = spot(i), dx = x - aim(i), dy = y - Y - 8, l = Math.hypot(dx, dy), LEN = Math.min((x + 64) / -dx, (y + 16) / -dy) * l, n = Math.ceil(LEN / 13); for (let q = n; q > 0; q--) { const e = q / n, a = 1 - seg(T, dive(i) + (1 - e) * .16, dive(i) + (1 - e) * .16 + .18); if (T < G0 + e * SPREAD || a <= 0) continue; g.globalAlpha = a; put(g, ghost(h.id, atk(h, .3), SANDE[Math.floor((q - 1) / n * SANDE.length)]), x + dx / l * LEN * e, y + dy / l * LEN * e, 2); } g.globalAlpha = 1; });
+    // 산데비스탄: 용병은 공중에 멈춰 있고, 잔상만 공격할 직선을 거꾸로 이은 왼쪽 대각선 위로 화면 밖까지 뻗는다. 색이 바깥으로 흘러 계속 나오는 것처럼 보인다. 내리꽂히면 먼 것부터 사라진다
+    hs.forEach((h, i) => { const [x, y] = spot(i), dx = x - aim(i), dy = y - Y - 8, l = Math.hypot(dx, dy), LEN = Math.min((x + 64) / -dx, (y + 16) / -dy) * l, n = Math.ceil(LEN / 13); for (let q = n; q > 0; q--) { const e = q / n, a = 1 - seg(T, dive(i) + (1 - e) * .16, dive(i) + (1 - e) * .16 + .18); if (T < G0 + e * SPREAD || a <= 0) continue; g.globalAlpha = a; put(g, ghost(h.id, atk(h, .3), FLOW[((q - Math.floor(T * 24)) % 12 + 12) % 12]), x + dx / l * LEN * e, y + dy / l * LEN * e, 2); } g.globalAlpha = 1; });
     for (const ps of [0, 1]) hs.forEach((h, i) => { const [fx, fy] = spot(i), a = i * .035, u = seg(T, a, a + up), dv = dive(i), v = seg(T, dv, dv + DV), P = rp(h); if (T > th + .02 || v >= 1) return;
       if (v <= 0) { const x = lerp(h.X, fx, eo(u)), y = lerp(h.Y, fy, back(u)); if (u < 1 && !ps) { const w = seg(T - .13, a, a + up), bx = lerp(h.X, fx, eo(w)), by = lerp(h.Y, fy, back(w)); cut(g, bx, by, x, y - 8, 6, P[2], .8); cut(g, bx, by, x, y - 8, 3.4, P[3], .85); cut(g, bx, by, x, y - 8, 1.6, '#fffbe8', .9); } if (!ps) return; const f = u < 1 ? idle(h, 0) : atk(h, seg(T, a + up, dv) * .55); ol(g, h.id, f, x, y, 2, T > dv - .07 ? '#fffbe8' : INK); }
       else if (ps) { const k = ei(v), x = lerp(fx, aim(i), k), y = lerp(fy, Y + 8, k); for (const [w, c] of [[9, P[1]], [6, P[2]], [3, P[3]], [1.4, '#fffbe8']]) cut(g, fx, fy - 16, x, y - 12, w, c, .85); ol(g, h.id, atk(h, 1), x, y, 2, '#fffbe8'); } });

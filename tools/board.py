@@ -12,7 +12,7 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; GA = D + 'ui/gacha/'
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='allout5', g=FX, name='총공격: 달과 구름이 사라지는 방법', game='s', o=[('now', '지금 게임'), ('p', '지난 A안(위로 빠짐)'), ('a', '제자리에서 페이드 아웃'), ('b', '달은 위로, 구름은 좌우로 갈라지며 페이드 아웃'), ('s', 'B에 산데비스탄 잔상')], src=each(D + 'effects/총공격/now.webp', D + 'effects/총공격/4차/a.webp', *[D + f'effects/총공격/{k}.webp' for k in ('a', 'b', 'final4')])),
+  dict(id='allout5', g=FX, name='총공격: 달과 구름이 사라지는 방법', game='s', o=[('now', '지금 게임'), ('p', '지난 A안(위로 빠짐)'), ('a', '제자리에서 페이드 아웃'), ('b', '달은 위로, 구름은 좌우로 갈라지며 페이드 아웃'), ('s', 'B에 산데비스탄 잔상')], src=each(D + 'effects/총공격/now.webp', D + 'effects/총공격/4차/a.webp', *[D + f'effects/총공격/{k}.webp' for k in ('a', 'b', 'final5')])),
   dict(id='allout4', g=FX, name='총공격: 달 색 고르기', game='a', o=[('now', '지금 게임'), ('p', '지난 A안(한 장 그림)'), ('a', '황금 보름달과 뭉게구름'), ('b', '푸른 달과 물결 구름'), ('c', '붉은 월식과 폭풍 구름')], src=each(D + 'effects/총공격/now.webp', D + 'effects/총공격/3차/a.webp', *[D + f'effects/총공격/4차/{k}.webp' for k in 'abc'])),
   dict(id='allout3', g=FX, name='총공격: 달과 구름 1차', game='now', o=[('now', '지금 게임'), ('p', '지난 B안'), ('a', '황금 보름달과 뭉게구름'), ('b', '푸른 달과 물결 구름'), ('c', '붉은 월식과 폭풍 구름')], src=each(D + 'effects/총공격/now.webp', D + 'effects/총공격/2차/b.webp', *[D + f'effects/총공격/3차/{k}.webp' for k in 'abc'])),
   dict(id='allout2', g=FX, name='총공격 2차', game='now', o=abc('지금', '사선 컷인을 가르면 땅이 갈라진다', '달을 등지고 연달아 꽂혀 대폭발', '띠에서 돌진해 베고 벼락이 떨어진다'), src=each(*[D + f'effects/총공격/2차/{k}.webp' for k in ('now', 'a', 'b', 'c')])),

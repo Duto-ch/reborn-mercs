@@ -241,8 +241,9 @@ class Chiptune {
     const b = await this.ctx.decodeAudioData(await (await fetch(new URL('../audio/sfx.mp3', import.meta.url))).arrayBuffer()), d = b.getChannelData(0); let i = 0; while (i < d.length && Math.abs(d[i]) < .02) i++;
     this.off = Math.max(0, i / b.sampleRate - Math.min(...Object.values(SFX).map((q) => q[0]))); this.pack = b;
   }
-  play(name, vol, rate = 1) {
-    const q = SFX[name], c = this.ctx, n = c.createBufferSource(), g = c.createGain(); if (!q) return; n.buffer = this.pack; n.playbackRate.value = rate; g.gain.value = vol * PACK; n.connect(g).connect(this.sfx); n.start(0, q[0] + Math.max(0, this.off - .002), q[1]);
+  /** lead 를 주면 소리의 가장 큰 때가 lead 초 뒤에 온다. 모자라면 소리 앞을 자른다 */
+  play(name, vol, rate = 1, lead = null) {
+    const q = SFX[name], c = this.ctx, n = c.createBufferSource(), g = c.createGain(); if (!q) return; n.buffer = this.pack; n.playbackRate.value = rate; g.gain.value = vol * PACK; n.connect(g).connect(this.sfx); const d = lead === null ? 0 : lead - q[2] / rate, cut = Math.max(0, -d) * rate; n.start(d > 0 ? c.currentTime + d : 0, q[0] + Math.max(0, this.off - .002) + cut, q[1] - cut);
   }
   throttle(key, gap) {
     const now = this.ctx.currentTime;
@@ -363,7 +364,7 @@ class Chiptune {
     const t = this.ctx.currentTime;
     const o = this.sfx;
     switch (kind) {
-      case 'archer':
+      case 'bow':
         this.tone(o, 'triangle', 1300, t, 0.06, 0.5, { to: 650 });
         this.noise(o, t, 0.03, 0.12, 'highpass', 5000);
         break;
@@ -371,20 +372,21 @@ class Chiptune {
         this.tone(o, 'triangle', 1500, t, 0.05, 0.5, { to: 800 });
         this.tone(o, 'triangle', 1700, t + 0.04, 0.05, 0.4, { to: 900 });
         break;
-      case 'mage':
+      case 'blast':
         this.tone(o, 'p25', 450, t, 0.09, 0.22, { to: 950 });
         break;
-      case 'sniper':
+      case 'heavy':
         this.noise(o, t, 0.14, 0.5, 'lowpass', 2500, 300);
         this.tone(o, 'square', 180, t, 0.1, 0.25, { to: 60 });
         break;
-      case 'shaman':
+      case 'aid':
+      case 'hex':
         this.tone(o, 'sine', 300, t, 0.14, 0.4, { to: 460 });
         break;
-      case 'rogue':
+      case 'rapid':
         this.noise(o, t, 0.05, 0.25, 'bandpass', 3200, 6000);
         break;
-      case 'warlord':
+      case 'brawl':
         this.tone(o, 'square', 130, t, 0.16, 0.3, { to: 50 });
         this.noise(o, t, 0.12, 0.35, 'lowpass', 1200);
         break;
@@ -854,16 +856,18 @@ class Chiptune {
 // 이름: [여럿 중 하나를 고르는 소리들(함수면 받은 값에 따라), 크기, 같은 소리 사이 간격(초), 높낮이 흔들림, 여럿을 한꺼번에]
 const SND = {
   click: [['pop_1', 'pop_2'], .5, .04, .04], deny: [['cancel'], .55, .25], toggle: [(on) => on ? ['toggle_on'] : ['toggle_off'], .6, .05], pick: [['select_1'], .5, .05], place: [['weapon_equip_short'], .7, .05], sell: [['coins_gather_small'], .7, .08], lock: [['lock_lock'], .7, .05], reroll: [['page_turn'], .6, .08], shopRefresh: [['card_fan'], .7, .3], jobGo: [['map_open'], .8, .2], coinfly: [['coin_jingle_small'], .22, .12, .12],
-  shoot: [(k) => ({ rogue: ['sword_light', 'swipe'], warlord: ['sword_slice', 'swipe'], archer: ['sweep_quick_1', 'sweep_quick_2', 'sweep_quick_3'], sniper: ['shot_muffled'], mage: ['air_burst'], shaman: ['water_drop_synthetic'] })[k] || ['swipe'], .24, .1, .1],
-  wallHit: [(big) => big ? ['impact_heavy_dull', 'impact_heavy_dull_2'] : ['punch', 'punch_2', 'punch_3'], .5, .1, .08], crit: [(l) => l > 1 ? ['metal_clang'] : ['sword_clash', 'sword_clash_2'], .32, .12, .08], kill: [['crunch_quick', 'splat_quick', 'kick'], .3, .07, .1],
+  // 기본 공격은 사용자가 고른 소리. shoot 은 휘두르거나 쏠 때, land 는 맞을 때, crit 은 치명타라 land 대신 난다
+  shoot: [(k) => ({ brawl: ['tm_sword_attack_1', 'tm_sword_attack_3'], rapid: ['tm_sword_attack_2'], bow: ['tm_bow_attack_1'], heavy: ['tm_bow_attack_2'], blast: ['tm_fireball_2', 'tm_fireball_3'], hex: ['tm_ice_throw_1', 'tm_ice_throw_2'], aid: ['ice_in_water'] })[k], .24, .1, .06],
+  land: [(k) => ({ brawl: ['tm_sword_impact_hit_1', 'tm_sword_impact_hit_3'], rapid: ['tm_sword_impact_hit_2'], bow: ['tm_bow_impact_hit_3'], heavy: ['impact_heavy_dull', 'tm_spell_impact_1'], blast: ['tm_spell_impact_2'], hex: ['tm_spell_impact_3', 'tm_spell_impact_2'], aid: ['glass_ping_big'] })[k], .34, .1, .08],
+  wallHit: [(big) => big ? ['impact_heavy_dull', 'impact_heavy_dull_2'] : ['punch', 'punch_2', 'punch_3'], .5, .1, .08], crit: [(l) => l > 1 ? ['metal_clang'] : ['tm_spell_impact_2', 'tm_spell_impact_1'], .42, .12, .08], kill: [['crunch_quick', 'splat_quick', 'kick'], .3, .07, .1],
   skill: [(l, a) => a === 'red' ? ['explosion_medium', 'explosion_quick'] : a === 'blue' ? ['glass_ping_big', 'ice_in_water'] : a === 'green' ? ['whoosh_1', 'leaves_chop'] : ['whoosh_2'], .5, .08, .06], ult: [['explosion_large', 'whoosh_1'], .8, .3, 0, 1], bossKill: [['explosion_large', 'stone_rumble', 'brass_chime_positive'], .7, .3, 0, 1], bossAppear: [['horror_sting'], .75, .5], debuff: [['power_down'], .4, .3], waveStart: [['sword_unsheath', 'brass_level_start'], .65, .5, 0, 1],
   coin: [['coin_collect'], .3, .08, .06], gem: [['gem_collect'], .6, .15], levelUp: [['vibraphone_chime_positive'], .6, .3], promote: [['brass_chime_positive'], .65, .2], synergy: [['harpsichord_chime_quick'], .6, .25], itemGet: [['chest_open'], .7, .08], itemEquip: [['item_equip'], .7, .05], itemCombine: [['weapon_upgrade'], .7, .08], victory: [['brass_level_complete'], .7, .5], defeat: [['brass_defeated'], .7, .5], chain: [(n) => ['match_xylophone_' + Math.max(1, Math.min(9, n * 2 - 1))], .7, .04]
 };
 for (const k in SND) {
   const [src, vol, gap, sway = 0, all] = SND[k], old = Chiptune.prototype[k];
   Chiptune.prototype[k] = function (...a) {
-    if (!this.pack) return old?.apply(this, a); if (!this.ready) return; const l = typeof src === 'function' ? src(...a) : src; if (!this.throttle('s_' + k + (k === 'shoot' ? a[0] : ''), gap)) return;
-    for (const n of all ? l : [l[Math.floor(Math.random() * l.length)]]) this.play(n, vol, 1 + (Math.random() * 2 - 1) * sway);
+    if (!this.pack) return old?.apply(this, a); if (!this.ready) return; const l = typeof src === 'function' ? src(...a) : src; if (!this.throttle('s_' + k + (k === 'shoot' || k === 'land' ? a[0] : ''), gap)) return;
+    for (const n of all ? l : [l[Math.floor(Math.random() * l.length)]]) this.play(n, vol, 1 + (Math.random() * 2 - 1) * sway, k === 'shoot' ? a[1] : null);
   };
 }
 export const audio = new Chiptune();

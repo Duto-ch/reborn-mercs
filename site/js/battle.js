@@ -69,7 +69,7 @@ export class Battle {
     const dx = tx - h.x, dy = ty - h.y, d = Math.hypot(dx, dy), sp = (this.phase === 'march' ? 62 : 96) * dt; h.mv = d > 2.5; if (h.S.melee ? h.an <= 0 : h.mv || !fight) { if (d > sp) { h.x += dx / d * sp; h.y += dy / d * sp * .9; } else { h.x = tx; h.y = ty; } }
     h.face = fight && h.mv && h.an <= 0 && dx < -14 ? -1 : 1; const q = 1 + this.buff(h, 'rate') + (this.fevT > 0 ? D.FEVER.rate : 0);
     if (h.an > 0) { h.an -= dt * h.as; if (h.pend && h.an <= h.ad * (1 - h.hitF)) { h.pend = 0; this.strike(h); } } h.at -= dt * q;
-    if (T && h.at <= 0 && h.an <= 0 && (h.S.melee ? d < 7 : T.x - h.x <= h.S.rng + 8)) { const c = h.c, tot = c.atk.reduce((a, _, i) => a + (c.ams[i] ?? c.ams[0]), 0) / 1000; h.at = 1 / h.rate; h.ad = tot; h.an = tot; h.as = Math.max(1, tot / (.86 / (h.rate * q))); h.hitF = c.hit / c.atk.length; h.pend = 1; h.aim = T; }
+    if (T && h.at <= 0 && h.an <= 0 && (h.S.melee ? d < 7 : T.x - h.x <= h.S.rng + 8)) { const c = h.c, tot = c.atk.reduce((a, _, i) => a + (c.ams[i] ?? c.ams[0]), 0) / 1000; h.at = 1 / h.rate; h.ad = tot; h.an = tot; h.as = Math.max(1, tot / (.86 / (h.rate * q))); h.hitF = c.hit / c.atk.length; h.pend = 1; h.aim = T; this.fx.wind?.(h, tot * h.hitF / h.as); }
   }
   strike(h) {
     let T = h.aim; if (!T || T.hp <= 0) T = this.alive()[0]; if (!T) return; const dmg = h.atk * (1 + this.buff(h, 'dmg')); this.fx.swing?.(h, T);

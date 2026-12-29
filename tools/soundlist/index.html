@@ -39,14 +39,14 @@ import { LIST, AT } from './list.js';
 const $ = (s) => document.querySelector(s), KEY = 'merc-hit-picks';
 // 무기: 이름, 맞기까지 걸리는 초, 공격 사이 초, 지금 게임의 [공격음, 타격음], 추천 [공격음, 타격음]
 const W = {
-  brawl: ['근접', .1, .9, [['sword_slice', 'swipe'], []], [['tm_sword_attack_1', 'tm_sword_attack_2'], ['tm_sword_impact_hit_1', 'tm_sword_impact_hit_2']]],
-  rapid: ['속공', .1, .45, [['sword_light', 'swipe'], []], [['tm_sword_attack_2'], ['tm_sword_impact_hit_3']]],
-  bow: ['활', .24, .71, [['sweep_quick_1', 'sweep_quick_2', 'sweep_quick_3'], []], [['tm_bow_attack_1'], ['tm_bow_impact_hit_2', 'tm_bow_impact_hit_3']]],
-  heavy: ['저격', .24, 1.4, [['shot_muffled'], []], [['shot_muffled'], ['impact_heavy_dull']]],
-  blast: ['폭발', .24, 1.25, [['air_burst'], []], [['tm_fireball_2'], ['tm_spell_impact_1', 'tm_spell_impact_2']]],
-  hex: ['주술', .24, 1, [['water_drop_synthetic'], []], [['tm_ice_throw_1', 'tm_ice_throw_2'], ['tm_spell_impact_3']]],
-  aid: ['지원', .24, 1, [['water_drop_synthetic'], []], [['glass_ping_small'], ['plop_quick']]],
-  crit: ['치명타', .1, .9, [['sword_slice'], ['sword_clash', 'sword_clash_2']], [[], ['tm_sword_parry_1', 'tm_sword_parry_3']]]
+  brawl: ['근접', .1, .9, [['tm_sword_attack_1', 'tm_sword_attack_3'], ['tm_sword_impact_hit_1', 'tm_sword_impact_hit_3']], [['tm_sword_attack_1', 'tm_sword_attack_2'], ['tm_sword_impact_hit_1', 'tm_sword_impact_hit_2']]],
+  rapid: ['속공', .1, .45, [['tm_sword_attack_2'], ['tm_sword_impact_hit_2']], [['tm_sword_attack_2'], ['tm_sword_impact_hit_3']]],
+  bow: ['활', .24, .71, [['tm_bow_attack_1'], ['tm_bow_impact_hit_3']], [['tm_bow_attack_1'], ['tm_bow_impact_hit_2', 'tm_bow_impact_hit_3']]],
+  heavy: ['저격', .24, 1.4, [['tm_bow_attack_2'], ['impact_heavy_dull', 'tm_spell_impact_1']], [['shot_muffled'], ['impact_heavy_dull']]],
+  blast: ['폭발', .24, 1.25, [['tm_fireball_2', 'tm_fireball_3'], ['tm_spell_impact_2']], [['tm_fireball_2'], ['tm_spell_impact_1', 'tm_spell_impact_2']]],
+  hex: ['주술', .24, 1, [['tm_ice_throw_1', 'tm_ice_throw_2'], ['tm_spell_impact_3', 'tm_spell_impact_2']], [['tm_ice_throw_1', 'tm_ice_throw_2'], ['tm_spell_impact_3']]],
+  aid: ['지원', .24, 1, [['ice_in_water'], ['glass_ping_big']], [['glass_ping_small'], ['plop_quick']]],
+  crit: ['치명타', .1, .9, [['tm_sword_attack_1'], ['tm_spell_impact_2', 'tm_spell_impact_1']], [[], ['tm_sword_parry_1', 'tm_sword_parry_3']]]
 };
 const NM = { s: '공격음', h: '타격음' }, ALL = Object.fromEntries([...LIST.s, ...LIST.h].flatMap((g) => g.l.map((s) => [s.k, s.n]))), P = {}; let cur = 'brawl', sl = 's', both = 1, note = '', busy = 0, com = null, timer = [];
 const ok = (l, t) => Array.isArray(l) ? l.filter((k) => LIST[t].some((g) => g.l.some((s) => s.k === k))) : [];

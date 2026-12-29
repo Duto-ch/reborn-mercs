@@ -43,6 +43,7 @@ export class Battle {
   alive() { return this.m.filter((m) => m.hp > 0); }
   // ── 매 프레임 ──
   step(dt) {
+    const W = this.vw(), k = W / (this.W || W); this.W = W; if (k !== 1) for (const o of [...this.h, ...this.m, ...this.pj, ...(this.gob ? [this.gob] : [])]) o.x *= k; // 메뉴를 내리거나 창을 바꿔 전장 폭이 달라지면 같이 옮긴다. 안 옮기면 화면 밖에 남는다
     this.t += dt; const L = this.alive(), up = this.h.filter((h) => !h.dead);
     this.sv += ((this.phase === 'march' ? 84 : 0) - this.sv) * Math.min(1, dt * (this.phase === 'march' ? 5 : 9)); const ds = this.sv * dt; this.scroll += ds;
     if (this.phase === 'march') { this.pt -= dt; if (this.pt <= 0 && !L.length) this.spawn(); for (const m of L) { m.x -= ds; } if (L.length && Math.min(...L.map((m) => m.x - m.w / 2)) < this.vw() - (this.boss ? 78 : 52)) this.phase = 'fight'; }

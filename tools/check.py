@@ -202,6 +202,12 @@ async def main():
                     now = await pg.evaluate(size)
                     print('   메뉴 내림' if not i else '   메뉴 올림', now)
                     if not now[3] or (now[2] <= was[2] if not i else now != was): errs.append(f'메뉴를 여닫은 뒤 화면이 안 맞음 {was} {now}')
+                for dy, want in [(120, ''), (2000, 'shut'), (-2000, '')]:   # 끌어서 멈추기, 바닥에 붙기, 다시 올리기
+                    r = await pg.evaluate("(()=>{const r=document.querySelector('#grip').getBoundingClientRect();return [r.left+r.width/2,r.top+8]})()")
+                    await pg.mouse.move(*r); await pg.mouse.down(); await pg.mouse.move(r[0], r[1] + dy / 2); await pg.mouse.move(r[0], r[1] + dy); await pg.mouse.up()
+                    await pg.wait_for_function("!document.querySelector('.mv')&&!G.view.tw", timeout=20000); await pg.wait_for_timeout(300)
+                    now = await pg.evaluate(size); print('   메뉴 끌기', dy, now)
+                    if not now[3] or now[1] != want or (dy == 120 and not 60 < now[2] - was[2] < 180): errs.append(f'메뉴를 끈 뒤가 이상함 {dy} {now}')
                     if not i: await shot('low')
                 n = await pg.locator('#tabs > *').count()
                 for i in [*range(1, n), 0]:

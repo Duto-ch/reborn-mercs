@@ -12,7 +12,7 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; GA = D + 'ui/gacha/'
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='relic', g=UI, name='유물 고르기 창', open=1, game='now', rec='b', o=abc('지금', '조명 진열대', '보물 상자', '유물 카드'), src=each(*[D + f'ui/relic/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='relic', g=UI, name='유물 고르기 창', game='b', o=abc('지금', '조명 진열대', '보물 상자', '유물 카드'), src=each(*[D + f'ui/relic/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='death4', g=FX, name='처치 연기: 셋을 무작위로', game='c', o=[('now', '한 가지'), ('a', '닮은 셋'), ('b', '모양이 다른 셋'), ('c', '닮은 셋, 밝게')], src=each(*[D + f'effects/3차/trio_{k}.webp' for k in ('now', 'a', 'b', 'l')])),
   dict(id='death3', g=FX, name='처치: 탱글, 팝콘, 퐁퐁퐁', game='now', o=abc('뭉게구름', '탱글', '팝콘', '퐁퐁퐁'), src=each(*[D + f'effects/3차/{k}.webp' for k in ('now', 'puff_a', 'puff_b', 'puff_c')])),
   dict(id='death2', g=FX, name='처치: 고리와 버섯구름', game='now', o=[('now', '뭉게구름'), ('a', '고리 연기'), ('b', '버섯구름')], src=each(*[D + f'effects/3차/{k}.webp' for k in ('now', 'a', 'b')])),

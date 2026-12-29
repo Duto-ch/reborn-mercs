@@ -21,7 +21,7 @@ SHOTS.mkdir(exist_ok=True)
 OPENING = r"""(async()=>{const {st,B,ui,view}=G,s=st.s,L=[];let q=-1,T=0;const wait=(m)=>new Promise(r=>setTimeout(r,m));
 for(let i=0;i<420&&s.q<13;i++){for(let k=0;k<30;k++){B.step(1/30);B.flush();if(B.gob&&k%5===0)B.tap(B.gob.x,B.gob.y);}T++;for(let z=0;z<12;z++)view.frame(B,.08,.08);ui.frame(.03);ui.live();
 if(s.q!==q){q=s.q;L.push([T,s.q,ui.st.qProg()?.t,s.best]);}
-const pk=document.querySelector('.pk');if(pk){pk.click();continue;}const op=document.querySelector('#open');if(op){for(let w=0;op.isConnected&&w<600;w++){op.firstChild.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));await wait(100);}continue;}
+const pk=document.querySelector('.pk');if(pk){pk.click();while(pk.isConnected)await wait(50);continue;}const op=document.querySelector('#open');if(op){for(let w=0;op.isConnected&&w<600;w++){op.firstChild.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));await wait(100);}continue;}
 ui.live();const e=ui.ge;if(e){if(e.dataset.hold){ui.buy('atk',e);ui.buy('hp',e);}else e.click();}else{st.train('atk',1);st.train('hp',1);if(s.q>6){const r=B.h.filter(h=>h.cd<=0).length;if(r>=B.h.length)B.h.forEach((h,i)=>B.cast(i,true));}}}
 return {q:s.q,best:s.best,sec:T,log:L}})()"""
 

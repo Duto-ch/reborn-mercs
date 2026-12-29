@@ -4,9 +4,7 @@ export default [
   "id": "relic",
   "g": "화면",
   "name": "유물 고르기 창",
-  "open": 1,
-  "game": "now",
-  "rec": "b",
+  "game": "b",
   "o": [
    {
     "k": "now",

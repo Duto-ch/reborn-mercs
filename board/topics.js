@@ -1,6 +1,52 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "houndatk",
+  "g": "몬스터",
+  "name": "수호견 공격: 픽셀랩과 GPT",
+  "open": 1,
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "픽셀랩 (지금 게임)",
+    "w": 720,
+    "h": 432,
+    "img": "img/houndatk-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "GPT 시트",
+    "w": 720,
+    "h": 432,
+    "img": "img/houndatk-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "houndwalk",
+  "g": "몬스터",
+  "name": "수호견 걷기: 픽셀랩과 GPT",
+  "open": 1,
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "픽셀랩 (지금 게임)",
+    "w": 720,
+    "h": 432,
+    "img": "img/houndwalk-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "GPT 시트",
+    "w": 720,
+    "h": 432,
+    "img": "img/houndwalk-a.webp"
+   }
+  ]
+ },
+ {
   "id": "skymon",
   "g": "몬스터",
   "name": "천공 성소 새 몬스터",

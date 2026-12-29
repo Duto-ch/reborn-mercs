@@ -1,0 +1,11 @@
+The image is a sprite sheet template: the same pixel-art stone guardian hound (ivory marble, gold brow plate, gold collar, cyan eye, curled tail with a gold ring) repeated in 8 cells, 4 columns by 2 rows, on flat magenta #FF00FF. Every art pixel is one flat 8x8 px square aligned to the 8 px grid.
+Redraw the sheet as an 8-frame animation, reading order left to right, top row then bottom row: a seamless trotting walk cycle in place. The dog has NEAR legs (light ivory, drawn in front) and FAR legs (darker grey-beige, drawn behind). Diagonal pairs move together: pair A = NEAR front + FAR hind, pair B = FAR front + NEAR hind. The second row is the first row with the pairs exchanged, so the light front leg reaches forward (left) in the top row and the dark front leg reaches forward (left) in the bottom row.
+1: contact. Near front paw far forward on the ground, far front paw far back; near hind paw far back, far hind paw forward.
+2: body one square lower, near front leg takes the weight, far front paw leaves the ground.
+3: passing. Near legs vertical under the body, far front paw lifted and bent passing beside it.
+4: body one square higher, far front leg swings forward in the air, near front leg slants back.
+5: contact, opposite of 1. FAR (dark) front paw far forward on the ground, NEAR (light) front paw far back; far hind back, near hind forward.
+6: opposite of 2. 7: opposite of 3, near front paw lifted and bent. 8: opposite of 4, near front leg swings forward in the air, ready for frame 1.
+No cell is the plain standing pose of the template.
+Keep in every cell: the same dog at exactly the same size and position, same colours, same markings, same dark purple one-square outline, strict side view facing LEFT, feet on the same ground line as the template. Only the legs change a lot; head and body bob by at most one square and the tail sways slightly. All four legs stay visible and attached.
+Same 8 px square grid, flat colours, no anti-aliasing, no gradients, no blur, no shadow, no motion lines, no effects, no text, no cell borders. Nothing crosses from one cell into the next. Background stays flat #FF00FF.

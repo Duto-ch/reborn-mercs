@@ -79,7 +79,7 @@ export class Battle {
   strike(h) {
     let T = h.aim; if (!T || T.hp <= 0) T = this.alive()[0]; if (!T) return; const dmg = h.atk * (1 + this.buff(h, 'dmg')); this.fx.swing?.(h, T);
     if (h.S.melee) { this.hurt(T, dmg, h, { kind: 'melee' }); if (h.c.tr.splash) for (const m of this.alive()) if (m !== T && Math.hypot(m.x - T.x, m.y - T.y) < 26) this.hurt(m, dmg * .4, h, { kind: 'melee', small: 1 }); }
-    else this.pj.push({ x: h.x + 10, y: h.y, z: 11, T, h, dmg, st: h.c.st, at: h.c.at, v: h.c.st === 'heavy' ? 420 : h.c.st === 'bow' ? 270 : 165, t: 0, wob: R() * 6 });
+    else this.pj.push({ x: h.x + 10, y: h.y, z: D.muzzle(h), T, h, dmg, st: h.c.st, at: h.c.at, v: h.c.st === 'heavy' ? 420 : h.c.st === 'bow' ? 270 : 165, t: 0, wob: R() * 6 });
     if (h.c.st === 'aid') { const w = this.h.filter((q) => !q.dead).sort((a, b) => a.hp / a.max - b.hp / b.max)[0]; if (w && w.hp < w.max * .98) this.heal(w, h.max * .055 + w.max * .02); }
   }
   shot(p, dt) {

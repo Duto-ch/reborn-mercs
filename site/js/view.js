@@ -46,7 +46,7 @@ export class View {
     const v = this, A = (h) => D.ATTR[h.c.at], CC = (h) => hexc(A(h).c), F = D.fmt, N = (a) => F(Math.max(1, Math.round(a))), bgm = (n = 'battle') => au.playMusic({ col: 'arena', dun: 'dungeon', tow: 'tower' }[v.b.md?.k] || n); return {
       stage: (n, keep) => { const b = v.b.bio; if (b.n !== v.want?.n) v.biome(b.n === v.bio?.n ? v.bio : b).catch(() => { v.want = v.bio; }); ui.stage(n, keep); bgm(); }, wave: () => ui.wave(),
       wind: (h, s) => au.shoot(h.c.st, s / v.b.st.s.opt.spd),   // 때리기 s초 전. 소리의 가장 큰 때를 때리는 순간에 맞춘다
-      swing: (h, T) => { const k = h.c.st; if (!h.S.melee) { v.spark(h.x + 12, v.sy(h) - 11, k === 'heavy' ? 9 : 6, CC(h), k === 'heavy' ? 90 : 60); v.ring(h.x + 13, v.sy(h) - 11, 2, 15, hexc(A(h).c, .8), .24); if (k === 'heavy') { v.r && v.shake(.8); } } },
+      swing: (h, T) => { const k = h.c.st; if (!h.S.melee) { const z = D.muzzle(h); v.spark(h.x + 12, v.sy(h) - z, k === 'heavy' ? 9 : 6, CC(h), k === 'heavy' ? 90 : 60); v.ring(h.x + 13, v.sy(h) - z, 2, 15, hexc(A(h).c, .8), .24); if (k === 'heavy') { v.r && v.shake(.8); } } },
       hit: (m, d, cr, h, o) => {
         const x = m.x - m.w * .12, y = v.sy(m) - m.fly - m.h * .42; if (o.dot) { v.num(m.x, y - 6, N(d), hexc('#c9f58a'), .5, { life: .5, lo: 1 }); return; } const all = o.kind === 'all', rm = o.kind === 'ram' && h.ball;
         v.num(m.x + (m.boss ? (R() - .6) * 24 : 0), y - (o.small ? 2 : 8), N(d) + '!'.repeat(cr), hexc(cr > 1 ? '#f07aff' : cr ? '#ffd23a' : o.skill ? '#ffb27a' : rm ? '#ffe9b0' : '#ffffff'), (o.skill ? (cr ? 1 : .9) + Math.max(0, v.cl - 1) * .07 + (cr > 1 ? .3 : 0) : cr ? cr > 1 ? 1.35 : 1 : rm ? .7 + rm.p * .08 : .63), { cr, lo: !cr && !o.skill && !rm }); if (rm) v.ramHit(m, h, x, y, cr, au);

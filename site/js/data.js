@@ -5,6 +5,8 @@ export const ATTR = {
   red: { n: '붉은', c: '#d42a3c', l: [225, 40, 55], hx: '#a3152a' }, blue: { n: '푸른', c: '#7d6bff', l: [112, 92, 255], hx: '#5340c4' }, green: { n: '초록', c: '#7f9a3c', l: [120, 150, 55], hx: '#4b5f22' }
 };
 // 공격 방식: 피해, 초당 공격, 사거리(도트), 체력
+/** 투사체가 나가는 높이(발밑에서 도트). 활은 가운데 손잡이, 낮게 든 둘은 따로 */
+export const muzzle = (h) => h.c.st === 'bow' ? { winston: 4, colin: 5 }[h.id] ?? 7 : 11;
 export const STYLES = {
   bow: { n: '연사', dmg: 0.8, rate: 1.4, rng: 112, hp: 9.2 }, rapid: { n: '속공', dmg: 0.64, rate: 2.2, rng: 19, hp: 11.8, melee: 1 }, heavy: { n: '저격', dmg: 2.7, rate: .48, rng: 124, hp: 9.2 },
   blast: { n: '폭발', dmg: 0.95, rate: .8, rng: 106, hp: 8.8, splash: 26 }, hex: { n: '주술', dmg: 0.8, rate: .7, rng: 106, hp: 9 }, brawl: { n: '근접', dmg: 1.3, rate: 1.1, rng: 21, hp: 17.5, melee: 1 }, aid: { n: '지원', dmg: 0.7, rate: 1, rng: 106, hp: 10.8 }

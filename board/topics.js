@@ -15,8 +15,15 @@ export default [
     "img": "img/houndwalk2-now.webp"
    },
    {
+    "k": "c",
+    "n": "고관절까지 + 양감 (새로)",
+    "w": 720,
+    "h": 432,
+    "img": "img/houndwalk2-c.webp"
+   },
+   {
     "k": "b",
-    "n": "고관절까지 다시 그림 (새로)",
+    "n": "고관절까지",
     "w": 720,
     "h": 432,
     "img": "img/houndwalk2-b.webp"

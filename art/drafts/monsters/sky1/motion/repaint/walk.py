@@ -1,4 +1,4 @@
-"""수호견 걷기 리페인트 2차: 어깨와 허벅지(고관절)까지 통째로 움직인다. python3 art/drafts/monsters/sky1/motion/repaint/walk.py
+"""수호견 걷기 리페인트 3차(양감): 어깨와 허벅지(고관절)까지 통째로 움직인다. python3 art/drafts/monsters/sky1/motion/repaint/walk.py
 원화에서 머리, 목걸이, 등, 꼬리만 쓰고 배와 다리 넷은 새로 그린다. 외곽선 규칙: 바깥은 어두운 1도트, 겹친 모서리는 지운다, 안쪽 경계는 색 선"""
 import os, math, numpy as np
 from PIL import Image
@@ -17,23 +17,26 @@ def foot(p):
     q=(p-DUTY)/(1-DUTY);return REACH-2*REACH*(.5-.5*math.cos(math.pi*q)),LIFT*math.sin(math.pi*q)
 def cap(a,b,ra,rb):
     vx,vy=b[0]-a[0],b[1]-a[1];t=np.clip(((sx-a[0])*vx+(sy-a[1])*vy)/(vx*vx+vy*vy+1e-6),0,1);d=np.hypot(sx-a[0]-t*vx,sy-a[1]-t*vy);r=ra+(rb-ra)*t
-    return d/r,(sx-a[0]-t*vx)/r  # 가운데서 떨어진 정도, 왼쪽(-) 오른쪽(+)
+    return d/r,(sx-a[0]-t*vx)/r,(sy-a[1]-t*vy)/r,r  # 가운데서 떨어진 정도, 면의 방향, 굵기
+def lit(nx,ny): return -.5*nx-.62*ny+.6*np.sqrt(np.clip(1-nx*nx-ny*ny,0,1))  # 왼쪽 위 앞에서 오는 빛
+def tone(v,ramp,cuts):  # 밝기를 색 단계로
+    f=np.zeros((56,56,4),'uint8');f[:]=ramp[-1]
+    for c_,t_ in list(zip(ramp,cuts))[::-1]: f[v>t_]=c_
+    return f
 def down(m): return m.reshape(56,Q,56,Q).mean((1,3))
 def leg(k,ph,bob):
     (hx,hy),fx,L1,L2,st,pal=LEGS[k];hind=k[1]=='h';dx,up=foot(ph-st+1);h=(X0+hx+dx*.14,Y0+hy+bob);px,py=round(X0+fx+dx),round(GY-up)  # 고관절도 다리를 따라 조금 돈다
     an=(px+(1.9 if hind else .9)+(up*.35),py-(4 if hind else 2.8));d=math.hypot(an[0]-h[0],an[1]-h[1]);m=min(d,L1+L2-.05)
     t=math.atan2(an[1]-h[1],an[0]-h[0]);b=math.acos(max(-1,min(1,(L1*L1+m*m-L2*L2)/(2*L1*m))))*(1 if hind else -1);kn=(h[0]+L1*math.cos(t+b),h[1]+L1*math.sin(t+b))
     P=[cap(h,kn,(4.7 if hind else 3.9)-(pal is FAR)*.7,2.8 if hind else 2.5),cap(kn,an,2.5 if hind else 2.4,1.6 if hind else 1.8),cap(an,(px+.3,py-1),1.6 if hind else 1.8,1.8)]
-    s=down(np.min([q[0] for q in P],0)<=1)>=.5;i=np.argmin([q[0] for q in P],0);u=down(np.take_along_axis(np.array([q[1] for q in P]),i[None],0)[0]*1.0)
+    s=down(np.min([q[0] for q in P],0)<=1)>=.5;z=[np.where(q[0]<=1,q[3]*np.sqrt(np.clip(1-q[0]**2,0,1)),-1) for q in P];i=np.argmax(z,0)[None]  # 가장 앞으로 나온 덩어리의 면을 쓴다
+    pick=lambda n:np.take_along_axis(np.array([q[n] for q in P]),i,0)[0]
+    v=down(np.where(np.min([q[0] for q in P],0)<=1,lit(pick(1),pick(2)),0))/np.maximum(down((np.min([q[0] for q in P],0)<=1)*1.),.01)
     Yy,Xx=np.mgrid[0:56,0:56];paw=(Yy<=py)&(Yy>=py-2)&(Xx>=px-3)&(Xx<=px+3);paw&=~((Yy==py-2)&(Xx<px-1));s=(s&(Yy<=py))|paw
     s=nd.binary_opening(s,C4)|paw;s=((nd.convolve(s.astype(int),np.ones((3,3),int),mode='constant')>=5)&(Yy<=py))|paw;s&=Yy>=Y0+19+bob;  # 튀어나온 한 칸을 깎고 등선 위로는 넘지 않는다
-    f=np.zeros((56,56,4),'uint8');f[s]=pal[0];low=(Yy-h[1])/11;v=u+low*.45  # 아래로 갈수록 그늘이 넓어진다: 가장자리를 띠처럼 감싸지 않게
-    f[s&(v>.62)]=pal[1];f[s&(v>1.02)&(Yy>h[1]+3)]=pal[2]
-    
-    if pal is NEAR:  # 대리석 무늬: 고관절에 붙어 같이 움직인다
-        for x,y in ((-2,1),(-1,1),(1,4),(0,5)) if hind else ((-3,1),(-2,1),(0,3),(1,3),(-1,5)):
-            q=(round(h[1]+y),round(h[0]+x))
-            if s[q] and (f[q]==E).all(): f[q]=A
+    v=v-.018*np.clip(Yy-h[1]-2,0,8)  # 배 밑으로 갈수록 그늘
+    f=tone(v,(E,c('dacbb1'),A,B8,B7),(.5,.36,.12,-.14)) if pal is NEAR else tone(v,(B8,B7,B6,c('5b424c')),(.42,.08,-.3))
+    f[~s]=0
     f[paw]=pal[0];f[paw&(Xx>=px+2)]=pal[1];f[paw&(Yy==py)&((Xx==px-2)|(Xx==px))]=pal[3];f[paw&(Yy==py-2)&(Xx>=px+2)]=pal[2]
     return s,f,h
 def torso(bob,i):

@@ -80,11 +80,11 @@ const TRACKS = {
 const SHOOT_GAP = 0.045; // 같은 종류 공격음 최소 간격(초)
 const MUSIC_GAIN = 0.112; // 볼륨 100% 일 때 배경음 음량 (2026-11-22: 0.28 → 0.112 — 50% 가 예전 20% 크기, 사용자 요청)
 // 파일 배경음 (2026-11-26 사용자 결정): 스코틀랜드 민요 풍 32비트 3곡 — 60초 이음매 없는 반복 mp3 (시안·악보 docs/drafts/music/scottish/).
-// 'battle' 은 게임 진행 곡. 보스·최종 보스는 예전 합성 곡(TRACKS) 그대로. 파일을 못 읽으면 합성 곡으로 대신한다
-const FILE_TRACKS = { title: './audio/title.mp3', lobby: './audio/lobby.mp3', battle: './audio/game.mp3' };
+// 'battle' 은 게임 진행 곡. 보스 곡은 tools/bossbgm.py 의 c(오케스트라). 파일을 못 읽으면 합성 곡으로 대신한다
+const FILE_TRACKS = { title: './audio/title.mp3', lobby: './audio/lobby.mp3', battle: './audio/game.mp3', boss: './audio/boss.mp3' };
 const FILE_FALLBACK = { lobby: 'title' };
 // 파일 곡 크기 — 같은 배경음 버스에서 예전 합성 곡(보스 곡)보다 1~2dB 작게 맞춤(은은하게, 보스 곡으로 넘어갈 때 크기가 튀지 않게). 볼륨·MUSIC_GAIN 은 그대로 받는다
-const FILE_GAIN = { title: 2, lobby: 2.6, battle: 2 };
+const FILE_GAIN = { title: 2, lobby: 2.6, battle: 2, boss: 1.1 }; // boss.mp3 는 6dB 크게 구워져 있다
 const SFX_GAIN = 0.48; // 볼륨 100% 일 때 효과음 음량
 const ULT_DUCK = 0.35; // 궁극기가 울리는 동안 배경음·다른 효과음 배율
 
@@ -311,6 +311,7 @@ class Chiptune {
         src.connect(g).connect(this.music);
         src.start(t);
         this.fileSrc = { src, g, name };
+        if (name === 'battle') this.loadTrack('boss'); // 보스가 나올 때 바로 이어지게 미리 받는다
       },
       () => {
         if (this.track === name) this.playSynth(FILE_FALLBACK[name] || name);

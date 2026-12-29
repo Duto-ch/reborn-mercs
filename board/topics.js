@@ -1,11 +1,47 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "orc2",
+  "g": "몬스터",
+  "name": "오크, 게임 크기로 옮긴 것",
+  "open": 1,
+  "rec": "b",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 750,
+    "h": 600,
+    "img": "img/orc2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "원본",
+    "w": 750,
+    "h": 600,
+    "img": "img/orc2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "손으로 옮긴 것",
+    "w": 750,
+    "h": 600,
+    "img": "img/orc2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "게임 안에서",
+    "w": 752,
+    "h": 264,
+    "img": "img/orc2-c.webp"
+   }
+  ]
+ },
+ {
   "id": "orc",
   "g": "몬스터",
   "name": "오크 원본",
-  "open": 1,
-  "rec": "a",
   "game": "now",
   "o": [
    {

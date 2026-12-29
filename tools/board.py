@@ -12,8 +12,9 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; GA = D + 'ui/gacha/'
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='houndatk', g=MON, name='수호견 공격: 픽셀랩과 GPT', open=1, game='now', o=[('now', '픽셀랩 (지금 게임)'), ('a', 'GPT 시트')], src=each(*[D + f'monsters/sky1/motion/gpt/show_atk_{k}.webp' for k in ('pl', 'gpt')])),
-  dict(id='houndwalk', g=MON, name='수호견 걷기: 픽셀랩과 GPT', open=1, game='now', o=[('now', '픽셀랩 (지금 게임)'), ('a', 'GPT 시트')], src=each(*[D + f'monsters/sky1/motion/gpt/show_walk_{k}.webp' for k in ('pl', 'gpt')])),
+  dict(id='houndwalk2', g=MON, name='수호견 걷기: 다리 리페인트', open=1, game='now', o=[('now', '픽셀랩 (지금 게임)'), ('a', '다리만 직접 다시 그림')], src=each(*[D + f'monsters/sky1/motion/gpt/show_walk_{k}.webp' for k in ('pl', 'repaint')])),
+  dict(id='houndatk', g=MON, name='수호견 공격: 픽셀랩과 GPT', game='now', o=[('now', '픽셀랩 (지금 게임)'), ('a', 'GPT 시트')], src=each(*[D + f'monsters/sky1/motion/gpt/show_atk_{k}.webp' for k in ('pl', 'gpt')])),
+  dict(id='houndwalk', g=MON, name='수호견 걷기: 픽셀랩과 GPT', game='now', o=[('now', '픽셀랩 (지금 게임)'), ('a', 'GPT 시트')], src=each(*[D + f'monsters/sky1/motion/gpt/show_walk_{k}.webp' for k in ('pl', 'gpt')])),
   dict(id='skymon', g=MON, name='천공 성소 새 몬스터', game='c', o=abc('지금', '구름 양', '새끼 그리핀', '대리석 수호견'), src=each(*[D + f'monsters/sky1/card_{k}.png' for k in ('now', 'a', 'b', 'c')])),
   dict(id='allout5', g=FX, name='총공격: 달과 구름이 사라지는 방법', game='s', o=[('now', '지금 게임'), ('p', '지난 A안(위로 빠짐)'), ('a', '제자리에서 페이드 아웃'), ('b', '달은 위로, 구름은 좌우로 갈라지며 페이드 아웃'), ('s', 'B에 산데비스탄 잔상')], src=each(D + 'effects/총공격/now.webp', D + 'effects/총공격/4차/a.webp', *[D + f'effects/총공격/{k}.webp' for k in ('a', 'b', 'final10')])),
   dict(id='allout4', g=FX, name='총공격: 달 색 고르기', game='a', o=[('now', '지금 게임'), ('p', '지난 A안(한 장 그림)'), ('a', '황금 보름달과 뭉게구름'), ('b', '푸른 달과 물결 구름'), ('c', '붉은 월식과 폭풍 구름')], src=each(D + 'effects/총공격/now.webp', D + 'effects/총공격/3차/a.webp', *[D + f'effects/총공격/4차/{k}.webp' for k in 'abc'])),

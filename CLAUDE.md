@@ -41,7 +41,7 @@
 
 ## 새 몬스터 그림 뽑기
 
-기준: 왼쪽을 보는 옆모습, 높이 27~33도트, 어두운 보라 외곽선 1도트(`#2b1d2f`), 색 15개 안팎, 큰 머리와 단순한 실루엣. GPT에 지금 몬스터 여덟을 참고 그림으로 주고 뽑은 뒤, [Perfect Pixel](https://github.com/theamusing/perfectPixel)(`pip install perfect-pixel`, MIT)로 게임 격자에 바로 맞춥니다(사용자 요청). 방법과 지시문은 `art/drafts/monsters/sky1/`(`make.py`, `*.txt`). 고른 것은 게임 크기 그림을 `art/figma/<이름>.png`에 두고 `sprites.py`에 한 줄, 걷고 때리는 그림은 56도트 칸(발밑 6도트 비움)에 놓고 PixelLab `animate_image`(8칸, 첫 칸과 끝 칸을 같은 그림으로)로 뽑아 `motion/bake.py`로 굽고, `data.js`의 지역 `mons`와 이름 `MN`에 적은 뒤 `atlas.py`를 돌립니다. 첫 번째로 고른 것은 천공 성소의 대리석 수호견 `hound`입니다(2026-12-29). 시안은 GPT 하나로만 뽑지 말고 제미나이와 피그마도 섞습니다(사용자 요청). 제미나이 API는 연결된 키가 무료 등급이라 모든 그림 모델이 막혀 있으니(429, 2026-12-29), 피그마 `generate_image`에서 `gemini-3.1-flash-image`를 고릅니다. 피그마 쪽은 참고 그림을 못 넣으니 기준을 글로 자세히 적고, 피그마 AI 크레딧이 듭니다.
+기준: 왼쪽을 보는 옆모습, 높이 27~33도트, 어두운 보라 외곽선 1도트(`#2b1d2f`), 색 15개 안팎, 큰 머리와 단순한 실루엣. GPT에 지금 몬스터 여덟을 참고 그림으로 주고 뽑은 뒤, [Perfect Pixel](https://github.com/theamusing/perfectPixel)(`pip install perfect-pixel`, MIT)로 게임 격자에 바로 맞춥니다(사용자 요청). 방법과 지시문은 `art/drafts/monsters/sky1/`(`make.py`, `*.txt`). 고른 것은 게임 크기 그림을 `art/figma/<이름>.png`에 두고 `sprites.py`에 한 줄, 걷고 때리는 그림은 56도트 칸(발밑 6도트 비움)에 놓고 PixelLab `animate_image`(8칸, 첫 칸과 끝 칸을 같은 그림으로)로 뽑아 `motion/bake.py`로 굽고, `data.js`의 지역 `mons`와 이름 `MN`에 적은 뒤 `atlas.py`를 돌립니다. 첫 번째로 고른 것은 천공 성소의 대리석 수호견 `hound`입니다(2026-12-29). 시안은 GPT 하나로만 뽑지 말고 제미나이와 피그마도 섞습니다(사용자 요청). 움직임은 픽셀랩으로 만듭니다. GPT 시트로도 뽑아 봤지만 걷기도 공격도 어색하다고 했습니다(사용자, 특히 걸을 때 발이 교차하지 않음. `motion/gpt/`). 다리만 코드로 다시 그린 것은 `motion/repaint/walk.py`(시안). 걷기 비교 영상은 왼쪽을 보고 걸으니 바닥을 오른쪽으로 흘립니다. 제미나이 API는 연결된 키가 무료 등급이라 모든 그림 모델이 막혀 있으니(429, 2026-12-29), 피그마 `generate_image`에서 `gemini-3.1-flash-image`를 고릅니다. 피그마 쪽은 참고 그림을 못 넣으니 기준을 글로 자세히 적고, 피그마 AI 크레딧이 듭니다.
 
 ## 스킬 연출 보기 페이지
 

@@ -8,9 +8,9 @@ def swing(t):  # view.js의 swing: 전체 .6초, 끝에서 .2초 전에 타격
     w=.6-t
     return 0 if w<=0 else min(4,1+int((.6-w)/.4*6)) if w>.2 else 5 if w>.09 else 6 if w>.04 else 7
 def make(out,f,walk):
-    n=52 if walk else 40;F=[]  # 게임의 걷기는 1초에 1.45바퀴
+    n=52 if walk else 40;F=[]  # 왼쪽으로 걸으니 바닥은 오른쪽으로 흐른다. 게임의 걷기는 1초에 1.45바퀴
     for k in range(n):
-        t=k*T/1000;im=Image.new('RGBA',(WW,HH));x=int(384*0+k*(1 if walk else 0));b=bg.crop((60-0+x,0,60+x+WW,60)).resize((WW,60));im.paste(b.crop((0,0,WW,12)),(0,0));im.paste(b,(0,12))
+        t=k*T/1000;im=Image.new('RGBA',(WW,HH));x=n-k if walk else 0;b=bg.crop((60+x,0,60+x+WW,60)).resize((WW,60));im.paste(b.crop((0,0,WW,12)),(0,0));im.paste(b,(0,12))
         im.alpha_composite(f[int(k/n*3*8)%8 if walk else swing(t-.5) if t>=.5 else 0],(32,HH-56-2));F.append(im.convert('RGB').resize((WW*S,HH*S),0))
     F[0].save(H+out,save_all=True,append_images=F[1:],duration=T,loop=0,lossless=True,method=4)
 W=G+'art/drafts/monsters/sky1/motion/'

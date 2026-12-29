@@ -47,7 +47,9 @@ async def main():
     want = sys.argv[1:] or ['opening', 'regions', 'chain', 'ram', 'look', 'drag', 'deal', 'rebirth', 'trip', 'dungeon']
     url, bad = serve(), []
     css = (G / 'site/style.css').read_text(); lost = set(re.findall(r'animation:([a-z][\w-]*)', css)) - set(re.findall(r'@keyframes ([\w-]+)', css)) - {'none'}
-    if lost: bad.append(f'없는 동작을 쓰는 스타일 {lost}'); print('FAIL', bad[0])
+    kf = re.findall(r'@keyframes ([\w-]+)', css); twice = {k for k in kf if kf.count(k) > 1}
+    if twice: bad.append(f'이름이 겹친 동작 {twice}'); print('FAIL', bad[-1])
+    if lost: bad.append(f'없는 동작을 쓰는 스타일 {lost}'); print('FAIL', bad[-1])
     chrome = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=chrome, args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])

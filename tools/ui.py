@@ -33,6 +33,9 @@ frame('grey',INK,'#a69c8d','#c4bbab','#7c7365',cut=2,lip=2)
 frame('dark',INK,'#3d2c44','#59425f','#2f2136',n=9,cut=2)
 frame('hud',INK,'#33243a','#4d3956','#291b2f',n=9,cut=2)
 for g,c,f in [(1,'#8b9896','#e9ece4'),(2,'#4aa45f','#e2f3dc'),(3,'#3b86dd','#dcebfb'),(4,'#e79a1d','#fff0c4')]: frame(f'g{g}',INK,f,'#ffffff',c,n=11,cut=2,inner=c)
+# 스킬 버튼이 준비됐을 때 켜지는 테두리: 카드의 먹선 자리만 남겨 색을 바꾼 것이라 모양이 꼭 같다
+for k,c in [('rdy','#ffe27a'),('rdy2','#ff8a3a')]:
+    a=np.array(Image.open(O/'card.png'));m=(a==h(INK)).all(2);a[:]=0;a[m]=h(c);Image.fromarray(a).save(O/f'{k}.png')
 frame('slot',INK,'#54405c','#3d2c44','#6d5676',n=9,cut=2)
 # ── 별자리: 별 네 상태(잠김·열 수 있음·밝힘·완성), 고른 별을 비추는 빛, 내려와 박히는 별똥별. 1도트 = 화면 2px ──
 import math,random

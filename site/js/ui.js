@@ -233,7 +233,7 @@ ${row(this.img('i/r_golden_grail', 2.4), '환생', s.best < 15 ? '3-5까지 가�
   // ── 누르기 ──
   act(a, v, b) {
     const st = this.st, s = st.s, B = this.B, ok = () => audio.click(); switch (a) {
-      case 'sk': if (!B.cast(+v, true)) { if (B.h[+v]?.cd > 0) { audio.deny(); } } break; case 'ram': if (!B.ram && !B.charge(true) && !(B.t - B.ramT < 1)) { audio.deny(); this.nope(b); } break; case 'auto': ok(); s.opt.auto = s.opt.auto ? 0 : 1; b.classList.toggle('on', !!s.opt.auto); if (!s.opt.auto) this.toast('직접 쓰면 피해 +25%'); break;
+      case 'sk': if (!B.cast(+v, true)) { if (B.h[+v]?.cd > 0) { audio.deny(); } } else { const u = el(`<i class="up" style="--c:${D.ATTR[B.h[+v].c.at].c}"></i>`); b.append(u); u.onanimationend = () => u.remove(); } break; case 'ram': if (!B.ram && !B.charge(true) && !(B.t - B.ramT < 1)) { audio.deny(); this.nope(b); } break; case 'auto': ok(); s.opt.auto = s.opt.auto ? 0 : 1; b.classList.toggle('on', !!s.opt.auto); if (!s.opt.auto) this.toast('직접 쓰면 피해 +25%'); break;
       case 'spd': if (s.top < 6 && !s.runs) { audio.deny(); this.toast('1-5 돌파 후 사용'); break; } ok(); s.opt.spd = s.opt.spd > 1 ? 1 : 2; b.classList.toggle('on', s.opt.spd > 1); b.textContent = '×' + s.opt.spd; break; case 'chal': audio.waveStart('elite'); B.challenge(); break;
       case 'mul': ok(); this.mul = +v; this.render(); break; case 'gsel': ok(); this.gsel = v; this.render(); break; case 'forge': this.hammer(1); break; case 'fauto': ok(); this.fauto = !this.fauto; this.fa = 0; this.render(); break; case 'close': ok(); this.close(); if (this.after) { const f = this.after; this.after = null; f(); } break;
       case 'low': audio.click(); this.lower(!this.shut); break;

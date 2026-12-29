@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>용병단 타격음 고르기</title>
+<title>용병단 공격음, 타격음 고르기</title>
 <style>
 @font-face{font-family:Sun;src:url(./font/sunflower-kr.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Sun;src:url(./font/sunflower-la.woff2) format('woff2');font-display:swap;unicode-range:U+0-FF,U+2000-206F,U+D7,U+2212}
@@ -15,6 +15,8 @@ h1,h2,p{margin:0}button{font:inherit;color:inherit;background:none;border:0;padd
 header{background:var(--plum);color:#fff}header .in{padding-block:22px 16px}h1{font-size:30px;line-height:1.1}
 nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--plum);border-bottom:4px solid var(--ink)}nav .in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav button{flex:none;min-height:52px;padding:0 13px;color:#e6d8c4;font-size:17px;border-bottom:5px solid transparent}nav button[aria-pressed=true]{color:#ffe27a;border-color:#ffc23d}nav b{font-weight:400;margin-left:4px;color:#ffc23d}
+#slot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-block:10px;position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:4;background:var(--bg)}#slot button{text-align:left;padding:6px 12px 10px;min-height:66px;background:#e6d5ae;border:3px solid var(--ink);display:flex;flex-direction:column}#slot button[aria-pressed=true]{background:#fff6dc;box-shadow:inset 0 -6px #ffc23d}#slot b{font-weight:400;font-size:19px}#slot small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;color:var(--sub);font-size:14px;overflow-wrap:anywhere}#slot.one{grid-template-columns:1fr}
+#how{display:flex;gap:8px;padding-top:2px}#how button{flex:1;min-height:46px;border:3px solid var(--ink);background:#e6d5ae;padding:0 8px}#how button[aria-pressed=true]{background:var(--plum);color:#ffe27a}
 h2{font-size:21px;margin:24px 0 8px}
 .gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
 .r{display:flex;background:#f8f0dc;border:3px solid var(--ink)}.r.on{background:#ffe9a4}.r.go .p{background:#ffc23d}
@@ -22,45 +24,66 @@ h2{font-size:21px;margin:24px 0 8px}
 .p span{display:block}.p small{display:block;color:var(--sub);font-size:13px;overflow-wrap:anywhere}.p i{font-style:normal;color:#a8401c}
 .c{flex:none;width:76px;border-left:3px solid var(--ink);background:#e6d5ae}.c[aria-pressed=true]{background:#7fae5a;color:#fff}
 #bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--plum);border-top:4px solid var(--ink);color:#f6ead0;padding-bottom:env(safe-area-inset-bottom)}
-#bar .in{display:grid;gap:6px;padding-block:9px}#bar p{max-height:2.9em;overflow:auto;overflow-wrap:anywhere}#bar div div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{border:6px solid transparent;border-bottom-width:10px;border-image:url(./ui/sage.png) 18 18 30 18 fill/6px 6px 10px 6px stretch;color:#fffbea;min-height:48px;padding:2px 8px;line-height:1.15;text-shadow:0 1px 0 #0005;image-rendering:pixelated}
-.btn.honey{border-image-source:url(./ui/honey.png);color:#40260a;text-shadow:none}.btn:disabled{border-image-source:url(./ui/grey.png);color:#fff;cursor:default;text-shadow:none}
+#bar .in{display:grid;gap:6px;padding-block:9px}#bar p{max-height:2.9em;overflow:auto;overflow-wrap:anywhere}#bar div div{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px}
+.btn{word-break:keep-all;border:6px solid transparent;border-bottom-width:10px;border-image:url(./ui/sage.png) 18 18 30 18 fill/6px 6px 10px 6px stretch;color:#fffbea;min-height:48px;padding:2px 8px;line-height:1.15;text-shadow:0 1px 0 #0005;image-rendering:pixelated}
+.btn.honey{border-image-source:url(./ui/honey.png);color:#40260a;text-shadow:none}.btn.grey{border-image-source:url(./ui/sky.png)}.btn:disabled{border-image-source:url(./ui/grey.png);color:#fff;cursor:default;text-shadow:none}
 </style>
 </head>
 <body>
-<header><div class="in"><h1>타격음 고르기</h1></div></header>
+<header><div class="in"><h1>공격음, 타격음 고르기</h1></div></header>
 <nav><div class="in" id="tabs"></div></nav>
-<main class="in" id="list"></main>
-<div id="bar"><div class="in"><p id="msg" aria-live="polite"></p><div><button class="btn" id="mix">전투처럼 듣기</button><button class="btn honey" id="send">Claude에게 보내기</button></div></div></div>
+<main class="in"><div id="slot"></div><div id="how"><button data-h="1">함께 듣기</button><button data-h="">하나만 듣기</button></div><div id="list"></div></main>
+<div id="bar"><div class="in"><p id="msg" aria-live="polite"></p><div><button class="btn grey" id="now">지금 게임</button><button class="btn" id="mix">고른 소리</button><button class="btn honey" id="send">Claude에게 보내기</button></div></div></div>
 <script type="module">
 import { LIST, AT } from './list.js';
 const $ = (s) => document.querySelector(s), KEY = 'merc-hit-picks';
-// 무기: 이름, 앞에 나는 소리, 맞기까지 걸리는 초, 공격 사이 초, 추천
-const W = { brawl: ['근접', 'sword_slice', .1, .9, ['impact_heavy_dull', 'impact_heavy_dull_2']], rapid: ['속공', 'sword_light', .1, .45, ['punch_2', 'slap']], bow: ['활', 'snap', .24, .71, ['cork_stabbed']], heavy: ['저격', 'shot_muffled', .24, 1.4, ['impact_heavy_dull']], blast: ['폭발', 'air_burst', .24, 1.25, ['explosion_small']], hex: ['주술', 'water_drop_medium', .24, 1, ['splash_quick']], crit: ['치명타', 'sword_slice', .1, .9, ['metal_clang']] };
-const ALL = Object.fromEntries(LIST.flatMap((g) => g.l.map((s) => [s.k, s.n]))), P = {}; let cur = 'brawl', note = '', busy = 0, com = null, timer = [];
-try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const w in W) if (Array.isArray(o[w])) P[w] = o[w].filter((k) => ALL[k]); } catch {}
-const mine = (w = cur) => P[w] ||= [], keep = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
+// 무기: 이름, 맞기까지 걸리는 초, 공격 사이 초, 지금 게임의 [공격음, 타격음], 추천 [공격음, 타격음]
+const W = {
+  brawl: ['근접', .1, .9, [['sword_slice', 'swipe'], []], [['sword_slice'], ['impact_heavy_dull', 'impact_heavy_dull_2']]],
+  rapid: ['속공', .1, .45, [['sword_light', 'swipe'], []], [['sword_light'], ['punch_2', 'slap']]],
+  bow: ['활', .24, .71, [['sweep_quick_1', 'sweep_quick_2', 'sweep_quick_3'], []], [['snap'], ['cork_stabbed']]],
+  heavy: ['저격', .24, 1.4, [['shot_muffled'], []], [['shot_muffled'], ['impact_heavy_dull']]],
+  blast: ['폭발', .24, 1.25, [['air_burst'], []], [['air_burst'], ['explosion_small']]],
+  hex: ['주술', .24, 1, [['water_drop_synthetic'], []], [['water_drop_medium'], ['splash_quick']]],
+  aid: ['지원', .24, 1, [['water_drop_synthetic'], []], [['glass_ping_small'], ['plop_quick']]],
+  crit: ['치명타', .1, .9, [['sword_slice'], ['sword_clash', 'sword_clash_2']], [[], ['metal_clang']]]
+};
+const NM = { s: '공격음', h: '타격음' }, ALL = Object.fromEntries([...LIST.s, ...LIST.h].flatMap((g) => g.l.map((s) => [s.k, s.n]))), P = {}; let cur = 'brawl', sl = 's', both = 1, note = '', busy = 0, com = null, timer = [];
+const ok = (l, t) => Array.isArray(l) ? l.filter((k) => LIST[t].some((g) => g.l.some((s) => s.k === k))) : [];
+try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const w in W) if (o[w]) P[w] = Array.isArray(o[w]) ? { s: [], h: ok(o[w], 'h') } : { s: ok(o[w].s, 's'), h: ok(o[w].h, 'h') }; } catch {}   // 예전 저장은 타격음만 있는 목록
+const mine = (t = sl, w = cur) => (P[w] ||= { s: [], h: [] })[t], keep = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
+const use = (t) => { const l = mine(t); return l.length ? l : W[cur][3][t === 's' ? 0 : 1]; };   // 안 고른 쪽은 지금 게임 소리
 let ctx, buf;
 async function audio() { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume(); try { return await (buf ||= fetch('./pack.mp3').then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => ctx.decodeAudioData(b))); } catch { buf = null; note = '소리를 받지 못했습니다. 다시 눌러 주세요'; paint(); } }
 function at(b, k, t, v) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = v; s.connect(g).connect(ctx.destination); s.start(t, ...AT[k]); return s; }
 let live = []; const stop = () => { live.forEach((s) => { try { s.stop(); } catch {} }); live = []; timer.forEach(clearTimeout); timer = []; document.querySelectorAll('.go').forEach((e) => e.classList.remove('go')); };
-const lit = (k, s) => { const r = $(`.r[data-k="${k}"]`); timer.push(setTimeout(() => r.classList.add('go'), s * 1000), setTimeout(() => r.classList.remove('go'), s * 1000 + 220)); };
-async function one(k) { const b = await audio(); if (!b) return; stop(); live = [at(b, k, ctx.currentTime + .02, 1.6)]; lit(k, 0); }
-async function mix() { const l = [...mine()], b = await audio(); if (!b || !l.length) return; stop(); const [, sw, hit, gap] = W[cur], t = ctx.currentTime + .05; for (let i = 0; i < 6; i++) { const k = l[i % l.length]; live.push(at(b, sw, t + i * gap, .8), at(b, k, t + i * gap + hit, 1.5)); lit(k, i * gap + hit); } }
-const line = (w) => `${W[w][0]}: ${mine(w).map((k) => `${ALL[k]} (${k})`).join(', ')}`, done = () => Object.keys(W).filter((w) => mine(w).length);
+const lit = (k, s) => { const r = $(`.r[data-k="${k}"]`); if (r) timer.push(setTimeout(() => r.classList.add('go'), s * 1000), setTimeout(() => r.classList.remove('go'), s * 1000 + 220)); };
+// 공격음 뒤에 타격음을 잇는다. 여럿이면 번갈아 난다
+async function play(S, H, n) { const b = await audio(); if (!b) return; stop(); const [, hit, gap] = W[cur], t = ctx.currentTime + .05;
+  for (let i = 0; i < n; i++) { const a = S[i % S.length], h = H[i % H.length], q = i * gap; if (a) { live.push(at(b, a, t + q, .9)); if (sl === 's') lit(a, q); } if (h) { live.push(at(b, h, t + q + (a ? hit : 0), 1.4)); if (sl === 'h') lit(h, q + (a ? hit : 0)); } } }
+const one = (k) => sl === 's' ? play([k], both ? use('h').slice(0, 1) : [], 1) : play(both ? use('s').slice(0, 1) : [], [k], 1);
+const names = (l, id) => l.map((k) => id ? `${ALL[k]} (${k})` : ALL[k]).join(', ');
+const done = () => Object.keys(W).filter((w) => mine('s', w).length || mine('h', w).length), line = (w) => `${W[w][0]}: ` + ['s', 'h'].filter((t) => mine(t, w).length).map((t) => `${NM[t]} ${names(mine(t, w), 1)}`).join(' / ');
 $('#tabs').innerHTML = Object.entries(W).map(([w, [n]]) => `<button data-w="${w}">${n}<b></b></button>`).join('');
-$('#list').innerHTML = LIST.map((g) => `<h2>${g.g}</h2><div class="gd">${g.l.map((s) => `<div class="r" data-k="${s.k}"><button class="p" aria-label="${s.n} 듣기"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 2h4v2h4v2h4v2h3v6h-3v2h-4v2H8v2H4z"/></svg><span>${s.n} <i></i><small>${s.k}${s.low ? ' · 폰에서 작게 들릴 수 있음' : ''}</small></span></button><button class="c">고르기</button></div>`).join('')}</div>`).join('');
+$('#slot').innerHTML = ['s', 'h'].map((t) => `<button data-t="${t}"><b>${NM[t]}</b><small></small></button>`).join('');
+function rows() { $('#list').innerHTML = LIST[sl].map((g) => `<h2>${g.g}</h2><div class="gd">${g.l.map((s) => `<div class="r" data-k="${s.k}"><button class="p" aria-label="${s.n} 듣기"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 2h4v2h4v2h4v2h3v6h-3v2h-4v2H8v2H4z"/></svg><span>${s.n} <i></i><small>${s.k}${s.low ? ' · 폰에서 작게 들릴 수 있음' : ''}${s.late && sl === 's' ? ' · 늦게 커짐' : ''}</small></span></button><button class="c"></button></div>`).join('')}</div>`).join(''); }
+const top = () => { const y = $('header').offsetHeight; if (scrollY > y) scrollTo(0, y); };
 function paint() {
-  for (const b of $('#tabs').children) { b.setAttribute('aria-pressed', b.dataset.w === cur); b.lastChild.textContent = mine(b.dataset.w).length || ''; }
-  for (const r of document.querySelectorAll('.r')) { const on = mine().includes(r.dataset.k), c = r.lastChild; r.classList.toggle('on', on); c.setAttribute('aria-pressed', on); c.textContent = on ? '골랐음' : '고르기'; c.setAttribute('aria-label', `${ALL[r.dataset.k]} ${on ? '빼기' : '고르기'}`); r.querySelector('i').textContent = W[cur][4].includes(r.dataset.k) ? '추천' : ''; }
-  $('#msg').textContent = note || `${W[cur][0]}: ${mine().map((k) => ALL[k]).join(', ') || '아직 고르지 않음'}`; $('#mix').disabled = !mine().length; $('#send').disabled = busy || !done().length; $('#send').textContent = com ? 'Claude에게 보내기' : '고른 목록 복사';
+  const x = sl === 's' ? 0 : 1, [, , , now, rec] = W[cur];
+  for (const b of $('#tabs').children) { b.setAttribute('aria-pressed', b.dataset.w === cur); b.lastChild.textContent = done().includes(b.dataset.w) ? '✓' : ''; }
+  $('#slot').classList.toggle('one', cur === 'crit'); for (const b of $('#slot').children) { const t = b.dataset.t, l = mine(t), n = W[cur][3][t === 's' ? 0 : 1]; b.hidden = cur === 'crit' && t === 's'; b.setAttribute('aria-pressed', t === sl); b.lastChild.textContent = l.length ? names(l) : n.length ? `지금 그대로: ${names(n)}` : '지금 없음'; }
+  for (const b of $('#how').children) b.setAttribute('aria-pressed', !!b.dataset.h === !!both);
+  for (const r of document.querySelectorAll('.r')) { const k = r.dataset.k, on = mine().includes(k), c = r.lastChild; r.classList.toggle('on', on); c.setAttribute('aria-pressed', on); c.textContent = on ? '골랐음' : '고르기'; c.setAttribute('aria-label', `${ALL[k]} ${on ? '빼기' : '고르기'}`); r.querySelector('i').textContent = [now[x].includes(k) && '지금', rec[x].includes(k) && '추천'].filter(Boolean).join(' · '); }
+  $('#msg').textContent = note; $('#msg').hidden = !note; $('#mix').disabled = !done().includes(cur); $('#send').disabled = busy || !done().length; $('#send').textContent = com ? 'Claude에게 보내기' : '고른 목록 복사';
 }
-$('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { cur = b.dataset.w; note = ''; stop(); paint(); b.scrollIntoView({ inline: 'center', block: 'nearest' }); } };
+$('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.w; note = ''; stop(); if (cur === 'crit' && sl === 's') { sl = 'h'; rows(); } paint(); top(); b.scrollIntoView({ inline: 'center', block: 'nearest' }); };
+$('#slot').onclick = (e) => { const b = e.target.closest('button'); if (!b || b.dataset.t === sl) return; sl = b.dataset.t; stop(); rows(); paint(); top(); };
+$('#how').onclick = (e) => { const b = e.target.closest('button'); if (b) { both = !!b.dataset.h; paint(); } };
 $('#list').onclick = (e) => { const r = e.target.closest('.r'); if (!r) return; const k = r.dataset.k; if (e.target.closest('.c')) { const l = mine(), i = l.indexOf(k); i < 0 ? l.push(k) : l.splice(i, 1); note = ''; keep(); paint(); } else if (e.target.closest('.p')) one(k); };
-$('#mix').onclick = mix;
-$('#send').onclick = async () => { const text = '고른 타격음\n' + done().map((w) => '- ' + line(w)).join('\n'); busy = 1; paint();
+$('#now').onclick = () => play(...W[cur][3], 5); $('#mix').onclick = () => play(use('s'), use('h'), 5);
+$('#send').onclick = async () => { const text = '고른 공격음과 타격음\n' + done().map((w) => '- ' + line(w)).join('\n'); busy = 1; paint();
   try { if (com) { await com.sendToClaude({ anchor: await com.anchorFor($('h1')), text }); note = '보냈습니다'; } else { await navigator.clipboard.writeText(text); note = '복사했습니다. 채팅에 붙여 넣어 주세요'; } } catch { note = com ? '보내지 못했습니다. 다시 눌러 주세요' : '복사하지 못했습니다'; } busy = 0; paint(); };
-paint();
+rows(); paint();
 Promise.resolve(window.claude?.use('comments')).then(async (c) => { const f = async () => { com = c && await c.canSendToClaude().catch(() => 'off') === 'available' ? c : null; paint(); }; await f(); if (c) addEventListener('focus', f); }).catch(() => {});
 </script>
 </body>

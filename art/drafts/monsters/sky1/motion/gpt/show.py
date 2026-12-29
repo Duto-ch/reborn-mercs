@@ -14,4 +14,4 @@ def make(out,f,walk):
         im.alpha_composite(f[int(k/n*3*8)%8 if walk else swing(t-.5) if t>=.5 else 0],(32,HH-56-2));F.append(im.convert('RGB').resize((WW*S,HH*S),0))
     F[0].save(H+out,save_all=True,append_images=F[1:],duration=T,loop=0,lossless=True,method=4)
 W=G+'art/drafts/monsters/sky1/motion/'
-for o,p,w in (('walk_pl',G+'art/walk/hound.png',1),('walk_gpt',H+'walk3_8.png',1),('walk_repaint',H+'../repaint/walk.png',1),('atk_pl',G+'art/walk/hound_atk.png',0),('atk_gpt',H+'atk_8.png',0)): make('show_'+o+'.webp',spr(p),w)
+for o,p,w in (('walk_pl',G+'art/walk/hound.png',1),('walk_gpt',H+'walk3_8.png',1),('walk_repaint',H+'../repaint/walk_1차.png',1),('walk_repaint2',H+'../repaint/walk.png',1),('atk_pl',G+'art/walk/hound_atk.png',0),('atk_gpt',H+'atk_8.png',0)): make('show_'+o+'.webp',spr(p),w)

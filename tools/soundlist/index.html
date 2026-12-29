@@ -49,16 +49,17 @@ const W = {
   aid: ['지원', .24, 1, [['ice_in_water'], ['glass_ping_big']], [['glass_ping_small'], ['plop_quick']]],
   crit: ['치명타', .1, .9, [['tm_sword_attack_1'], ['tm_spell_impact_2', 'tm_spell_impact_1']], [[], ['tm_sword_parry_1', 'tm_sword_parry_3']]]
 };
-// 스킬: 지금은 속성마다 정해진 소리가 쓰는 순간에만 난다. 전설은 그 대신 큰 폭발음
-const OLD = { red: ['explosion_medium', 'explosion_quick'], blue: ['glass_ping_big', 'ice_in_water'], green: ['whoosh_1', 'leaves_chop'] };
+// 스킬: 지금 게임의 소리(audio.js 의 cast, castHit, legend). 전설은 제 종류의 소리에 legend 가 더해진다
+const CAST = { fire: ['tm_firebuff_1', 'tm_torch_attack_strike_1'], boom: ['tm_fireball_3'], ice: ['tm_ice_barrage_2'], water: ['tm_waterspray_1'], rock: ['tm_rock_meteor_swarm_1'], wind: ['fire_lighting'], leaf: ['leaves_chop'], cut: ['tm_sword_unsheath_1', 'tm_sword_unsheath_2'], arrow: ['tm_bow_attack_1'], shot: ['tm_bow_attack_2'], hex: ['tm_firebuff_1'], rush: ['brass_chime_quick'], aid: ['harpsichord_chime_positive'] },
+  LAND = { fire: ['tm_fireball_2', 'tm_torch_attack_strike_2'], boom: ['tm_torch_attack_strike_2'], ice: ['tm_ice_freeze_2'], water: ['water_splashing'], rock: ['tm_rock_wall_1'], wind: ['crunch_splat_2', 'crunch_splat'], leaf: ['tm_spell_impact_3'], cut: ['tm_sword_impact_hit_2'], arrow: ['tm_bow_impact_hit_1', 'tm_bow_impact_hit_2'], shot: ['tm_spell_impact_3'], hex: ['crunch_splat'], rush: ['harsh_thud'] };
 for (const [k, n, s, h] of [
   ['fire', '불길', ['tm_firespray_2', 'tm_firebuff_1'], ['tm_fireball_2']], ['boom', '폭격', ['tm_fireball_3'], ['explosion_large']], ['ice', '얼음', ['tm_ice_barrage_2'], ['tm_ice_freeze_1', 'tm_ice_freeze_2']],
   ['water', '물', ['tm_waterspray_1', 'tm_wave_attack_1'], ['water_splashing']], ['rock', '대지', ['tm_rock_meteor_swarm_1'], ['tm_rock_wall_1']], ['wind', '바람', ['sweep_slow_1', 'whoosh_2'], ['tm_sword_impact_hit_3']],
   ['leaf', '꽃과 잎', ['leaves_chop', 'sweep_slow_2'], ['tm_spell_impact_3']], ['cut', '베기', ['tm_sword_unsheath_1', 'tm_sword_unsheath_2'], ['tm_sword_impact_hit_1', 'tm_sword_impact_hit_2']], ['arrow', '화살', ['tm_bow_attack_1'], ['tm_bow_impact_hit_1', 'tm_bow_impact_hit_2']],
   ['shot', '저격', ['tm_bow_attack_2'], ['impact_heavy_dull']], ['hex', '저주', ['music_box_mystery'], ['tm_spell_impact_1', 'tm_spell_impact_2']], ['rush', '돌격', ['brass_chime_quick'], ['tm_sword_blocked_1', 'harsh_thud']], ['aid', '가호', ['vibraphone_chime_quick', 'harpsichord_chime_quick'], []], ['top', '전설', ['tm_wave_attack_2'], []]
-]) W['s_' + k] = [n, .35, 2.6, [k === 'top' ? ['explosion_large'] : [...new Set(WHO[k].flatMap((c) => OLD[c[1]]))], []], [s, h], k];
+]) W['s_' + k] = [n, .35, 2.6, [k === 'top' ? ['tm_firespray_1'] : CAST[k], LAND[k] || []], [s, h], k];
 const sk = (w = cur) => !!W[w][5], lone = (w = cur) => w === 'crit' ? 'h' : w === 's_aid' || w === 's_top' ? 's' : '', from = (t, w = cur) => LIST[sk(w) ? t.toUpperCase() : t];
-const NM = { s: '공격음', h: '타격음' }, nm = (t) => t === 's' && sk() ? cur === 's_top' ? '더해지는 소리' : '시작음' : NM[t], ALL = Object.fromEntries([...LIST.s, ...LIST.h, ...LIST.S, ...LIST.H].flatMap((g) => g.l.map((s) => [s.k, s.n]))), P = {}; let cur = 'brawl', sl = 's', both = 1, note = '', busy = 0, com = null, timer = [];
+const NM = { s: '공격음', h: '타격음' }, nm = (t, w = cur) => t === 's' && sk(w) ? w === 's_top' ? '더해지는 소리' : '시작음' : NM[t], ALL = Object.fromEntries([...LIST.s, ...LIST.h, ...LIST.S, ...LIST.H].flatMap((g) => g.l.map((s) => [s.k, s.n]))), P = {}; let cur = 'brawl', sl = 's', both = 1, note = '', busy = 0, com = null, timer = [];
 const ok = (l, t, w) => Array.isArray(l) ? l.filter((k) => from(t, w).some((g) => g.l.some((s) => s.k === k))) : [];
 try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const w in W) if (o[w]) P[w] = Array.isArray(o[w]) ? { s: [], h: ok(o[w], 'h', w) } : { s: ok(o[w].s, 's', w), h: ok(o[w].h, 'h', w) }; } catch {}   // 예전 저장은 타격음만 있는 목록
 const mine = (t = sl, w = cur) => (P[w] ||= { s: [], h: [] })[t], keep = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} };
@@ -73,7 +74,7 @@ async function play(S, H, n) { const b = await audio(); if (!b) return; stop(); 
   for (let i = 0; i < n; i++) { const a = S[i % S.length], h = H[i % H.length], q = i * gap; if (a) { live.push(at(b, a, t + q, .9)); if (sl === 's') lit(a, q); } if (h) { live.push(at(b, h, t + q + (a ? hit : 0), 1.4)); if (sl === 'h') lit(h, q + (a ? hit : 0)); } } }
 const one = (k) => sl === 's' ? play([k], both ? use('h').slice(0, 1) : [], 1) : play(both ? use('s').slice(0, 1) : [], [k], 1);
 const names = (l, id) => l.map((k) => id ? `${ALL[k]} (${k})` : ALL[k]).join(', ');
-const done = () => Object.keys(W).filter((w) => sk(w) === sk() && (mine('s', w).length || mine('h', w).length)), line = (w) => `${W[w][0]}: ` + ['s', 'h'].filter((t) => mine(t, w).length).map((t) => `${nm(t)} ${names(mine(t, w), 1)}`).join(' / ');
+const done = () => Object.keys(W).filter((w) => sk(w) === sk() && (mine('s', w).length || mine('h', w).length)), line = (w) => `${W[w][0]}: ` + ['s', 'h'].filter((t) => mine(t, w).length).map((t) => `${nm(t, w)} ${names(mine(t, w), 1)}`).join(' / ');
 const tabs = () => { $('#tabs').innerHTML = Object.entries(W).filter(([w]) => sk(w) === sk()).map(([w, [n]]) => `<button data-w="${w}">${n}<b></b></button>`).join(''); };
 $('#slot').innerHTML = ['s', 'h'].map((t) => `<button data-t="${t}"><b>${NM[t]}</b><small></small></button>`).join('');
 const hot = (g) => g.l.some((s) => W[cur][4][sl === 's' ? 0 : 1].includes(s.k));   // 추천이 든 묶음을 위로

@@ -24,10 +24,8 @@ S2 = [('불과 폭발', 'tm_fireball_1 화염구 1|tm_fireball_2 화염구 2|tm_
  ('회복과 신호', 'heart_collect 하트 얻기|gem_collect 보석 얻기|jingle_bells_1 방울|music_box_chime_quick 오르골, 짧게|music_box_chime_positive 오르골, 밝게|harpsichord_chime_quick 하프시코드, 짧게|harpsichord_chime_positive 하프시코드, 밝게|vibraphone_chime_quick 비브라폰, 짧게|vibraphone_chime_positive 비브라폰, 밝게|brass_chime_quick 나팔, 짧게|brass_chime_positive 나팔, 밝게|brass_level_start 나팔, 시작'),
  ('저주와 신비', 'music_box_mystery 오르골, 신비|brass_mystery 나팔, 신비|harpsichord_mystery 하프시코드, 신비|horror_sting 섬뜩함|power_down 힘 빠짐|wobble 전자음 울렁|squelching_1 질척 1|squelching_2 질척 2|glass_ping_small 유리 핑, 작게')]   # 스킬을 쓰는 순간
 H2 = [('크게 맞는 소리', 'explosion_large 큰 폭발|stone_rumble 돌 우르르|water_splashing 물 첨벙|tm_rock_meteor_throw_1 바위 던지기 1|tm_rock_meteor_throw_2 바위 던지기 2|tm_rock_wall_1 바위 벽 1|tm_rock_wall_2 바위 벽 2|tm_torch_attack_strike_1 횃불 휘두르기 1|tm_torch_attack_strike_2 횃불 휘두르기 2|tm_wave_attack_1 파도 1')] + H   # 스킬이 맞는 순간
-# 스킬 종류: 용병(art.json 스킬 id 앞부분). 70명이 빠짐없이 한 번씩 들어간다
-KIND = dict(fire='helga siri greta elva aidan isolde ragnar kaira bjorn', boom='bridget oscar verona cecilia winston', ice='ingrid nora stein solveig olaf emma', water='liv haakon william theodore arthur',
- rock='gareth atle thorn', wind='celeste marit ivar', leaf='freya oberon elias rowena halvard', cut='karsten leo ulf brynhild lucy sigurd nix', arrow='bern sigrid colin elin', shot='jonathan kristin fergus richard',
- hex='aud gilbert edda asta leif ylva', rush='einar thorsten henrik adel', aid='claire rosalind agnes eleanor vivian thea gwen freydis serena')
+# 스킬 종류는 게임의 data.js SKILL_KIND 를 그대로 쓴다. 70명이 빠짐없이 한 번씩 들어간다
+KIND = json.loads(subprocess.run(['node', '--input-type=module', '-e', f"import('{ROOT}/site/js/data.js').then((d) => console.log(JSON.stringify(d.SKILL_KIND)))"], capture_output=True, check=True).stdout)
 C = {c['sk']['id'].split('_')[0]: c for c in json.load(open(ROOT + '/site/art/art.json'))['chars'].values()}
 assert sorted(' '.join(KIND.values()).split()) == sorted(C), set(' '.join(KIND.values()).split()) ^ set(C)
 KIND['top'] = ' '.join(k for k in C if C[k]['g'] == 4)

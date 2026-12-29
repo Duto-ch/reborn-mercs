@@ -1,12 +1,55 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "allout2",
+  "id": "allout3",
   "g": "전투 이펙트",
-  "name": "총공격",
+  "name": "총공격: 달과 구름",
   "game": "now",
   "open": 1,
-  "rec": "b",
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금 게임",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout3-now.webp"
+   },
+   {
+    "k": "p",
+    "n": "지난 B안",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout3-p.webp"
+   },
+   {
+    "k": "a",
+    "n": "황금 보름달과 뭉게구름",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "푸른 달과 물결 구름",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "붉은 월식과 폭풍 구름",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout3-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "allout2",
+  "g": "전투 이펙트",
+  "name": "총공격 2차",
+  "game": "now",
   "o": [
    {
     "k": "now",

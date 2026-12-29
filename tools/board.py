@@ -12,7 +12,8 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; GA = D + 'ui/gacha/'
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='allout2', g=FX, name='총공격', game='now', open=1, rec='b', o=abc('지금', '사선 컷인을 가르면 땅이 갈라진다', '달을 등지고 연달아 꽂혀 대폭발', '띠에서 돌진해 베고 벼락이 떨어진다'), src=each(*[D + f'effects/총공격/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='allout3', g=FX, name='총공격: 달과 구름', game='now', open=1, rec='a', o=[('now', '지금 게임'), ('p', '지난 B안'), ('a', '황금 보름달과 뭉게구름'), ('b', '푸른 달과 물결 구름'), ('c', '붉은 월식과 폭풍 구름')], src=each(D + 'effects/총공격/now.webp', D + 'effects/총공격/2차/b.webp', *[D + f'effects/총공격/{k}.webp' for k in 'abc'])),
+  dict(id='allout2', g=FX, name='총공격 2차', game='now', o=abc('지금', '사선 컷인을 가르면 땅이 갈라진다', '달을 등지고 연달아 꽂혀 대폭발', '띠에서 돌진해 베고 벼락이 떨어진다'), src=each(*[D + f'effects/총공격/2차/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='allout', g=FX, name='총공격 1차', game='now', o=abc('지금', '사선 컷인을 한 칼에 가르기', '달을 등지고 뛰어올라 유성처럼 꽂기', '가로 띠에서 다 함께 돌진'), src=each(*[D + f'effects/총공격/1차/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='relic', g=UI, name='유물 고르기 창', game='b', o=abc('지금', '조명 진열대', '보물 상자', '유물 카드'), src=each(*[D + f'ui/relic/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='death4', g=FX, name='처치 연기: 셋을 무작위로', game='c', o=[('now', '한 가지'), ('a', '닮은 셋'), ('b', '모양이 다른 셋'), ('c', '닮은 셋, 밝게')], src=each(*[D + f'effects/3차/trio_{k}.webp' for k in ('now', 'a', 'b', 'l')])),

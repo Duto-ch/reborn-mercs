@@ -142,7 +142,7 @@ export class View {
   }
   rays() { const r = this.r, k = cl(this.cs - 4, 0, 1), [cx, cy] = this.cf; if (k <= .05) return; for (let i = 0; i < 14; i++) { const a = i / 14 * PI * 2 + this.t * .35, w = .12, q = 300; r.poly(r.A, [cx, cy, cx + Math.cos(a - w) * q, cy + Math.sin(a - w) * q, cx, cy, cx + Math.cos(a + w) * q, cy + Math.sin(a + w) * q], hexc(i % 2 ? '#fff0b0' : this.cc.c, k * .2), 3); } }
   allFx(L, ui, au) {
-    const v = this, X = L.reduce((s, m) => s + m.x, 0) / L.length, Y = v.sy({ y: 20 }) - 14, H = v.b.h.filter((h) => !h.dead); for (const h of H) { h.X = h.x; h.Y = v.sy(h); }
+    const v = this, X = L.reduce((s, m) => s + m.x, 0) / L.length, Y = v.sy({ y: Math.max(26, Math.min(42, L.reduce((s, m) => s + m.y, 0) / L.length)) }) - 14, H = v.b.h.filter((h) => !h.dead); for (const h of H) { h.X = h.x; h.Y = v.sy(h); }
     v.ult = null; au.ult(); v.dim = .85; v.slow(.55 / HIT / v.b.st.s.opt.spd, HIT); v.ult = ui.all(H, v.vw, X, Y); // 피해는 battle.js가 .55초 뒤에 주므로 그때가 대폭발이 되게 늦춘다
     v.b.later(.55, () => { if (v.ult) v.ult.T = HIT; v.flash(.35); v.shake(11); v.ca = .03; au.wallHit(true); v.chainUp(0); v.b.later(.22, () => v.shake(6)); });
   }

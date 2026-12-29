@@ -4,9 +4,7 @@ export default [
   "id": "allout5",
   "g": "전투 이펙트",
   "name": "총공격: 달과 구름이 사라지는 방법",
-  "game": "now",
-  "open": 1,
-  "rec": "b",
+  "game": "s",
   "o": [
    {
     "k": "now",
@@ -35,6 +33,13 @@ export default [
     "w": 390,
     "h": 404,
     "img": "img/allout5-b.webp"
+   },
+   {
+    "k": "s",
+    "n": "B에 산데비스탄 잔상",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout5-s.webp"
    }
   ]
  },
@@ -42,9 +47,7 @@ export default [
   "id": "allout4",
   "g": "전투 이펙트",
   "name": "총공격: 달 색 고르기",
-  "game": "now",
-  "open": 1,
-  "rec": "a",
+  "game": "a",
   "o": [
    {
     "k": "now",

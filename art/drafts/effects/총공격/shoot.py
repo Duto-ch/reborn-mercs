@@ -1,7 +1,7 @@
 # 시안을 게임 위에서 찍는다: mkdir -p /tmp/allout; python3 shoot.py <now|a|b|c> 50 [play.js]
 import sys,os,asyncio;sys.path.insert(0,'/home/user/merc-idle/tools');import types;K=types.ModuleType('K');K.__file__='/home/user/merc-idle/tools/check.py';exec(open(K.__file__).read().split('async def main')[0],K.__dict__)
 from playwright.async_api import async_playwright
-V=sys.argv[1];OUT='/tmp/allout/';FPS=20;N=int(sys.argv[2]) if len(sys.argv)>2 else 44
+V=sys.argv[1];OUT=os.environ.get('OUT','/tmp/allout/');FPS=20;N=int(sys.argv[2]) if len(sys.argv)>2 else 44
 INJ=open(sys.argv[3]).read() if len(sys.argv)>3 else ''
 async def main():
     import http.server,threading,os
@@ -16,10 +16,11 @@ async def main():
         await g.evaluate(K.CHAIN);await g.evaluate("G.ui.lower&&0;document.querySelector('#modal').innerHTML=''")
         await g.evaluate(f"window.ALLV='{V}'")
         if INJ: await g.evaluate(INJ)
-        await g.evaluate("G.B.h.forEach(h=>h.cd=9);G.st.s.opt.auto=0;R(1.2);window.Q=(t)=>{R(t);document.getAnimations().forEach(a=>{a.pause();a.currentTime+=t*1000})};document.getAnimations().forEach(a=>a.pause());G.B.allAttack()")
+        await g.evaluate("G.B.h.forEach(h=>h.cd=9);G.st.s.opt.auto=0;"+os.environ.get("PRE","")+"R(1.2);window.Q=(t)=>{R(t);document.getAnimations().forEach(a=>{a.pause();a.currentTime+=t*1000})};document.getAnimations().forEach(a=>a.pause());G.B.allAttack()")
         if V=='dbg':
             await g.evaluate('Q(.3)');print(await g.evaluate("[...document.querySelectorAll('#field *')].filter(e=>{const r=e.getBoundingClientRect();return r.height>150&&r.width>15&&r.width<120}).map(e=>e.className+'|'+e.parentNode.id+e.parentNode.className+'|'+getComputedStyle(e).backgroundImage.slice(0,60)+'|'+getComputedStyle(e).opacity)"));return
         for i in range(N):
+            if i==0: print(await g.evaluate('[G.view.ly,G.view.vw,document.querySelector("#cut")?.width,document.querySelector("#cut")?.height].join()'))
             await g.evaluate(f"Q({1/FPS})");await g.screenshot(path=f"{OUT}{V}_{i:02}.png",clip={'x':0,'y':0,'width':int(os.environ.get('VW',390)),'height':404},animations='allow')
         print(V,er);await b.close()
 asyncio.run(main())

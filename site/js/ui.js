@@ -2,6 +2,7 @@
 import * as D from './data.js';
 import { deed, ready } from './deed.js';
 import { audio } from './audio.js';
+import { ult, loadUlt } from './ult.js';
 const $ = (q, r = document) => r.querySelector(q), F = D.fmt, FU = D.full, STG = D.STG;
 const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
 export class UI {
@@ -17,6 +18,7 @@ export class UI {
   it(r, c, z = 32) { return `<i class="it" style="--z:${z}px;--r:${r};--c:${c}"></i>`; }
   eq(k, i, z) { return this.it(Object.keys(D.ITEMS).indexOf(k), i, z); }
   boot(B, V) {
+    loadUlt().catch(() => {});
     this.B = B; this.V = V; $('#tabs').innerHTML = [['train', '훈련', 'i/giant_sword'], ['merc', '용병', 'i/emblem_knight'], ['forge', '대장간', 'i/r_anvil_charm'], ['gacha', '모집', 'i/r_contract'], ['trip', '원정', 'i/r_treasure_map']].map(([k, n, i]) => `<button class="tab" data-tab="${k}">${this.img(i, 2.4)}<span>${n}</span></button>`).join('');
     $('#lv').insertAdjacentHTML('afterend', `<button class="sb" data-a="quick" aria-label="빠른 전투">${this.img('m/chest', 1.15)}</button>`); $('#lv').onpointerdown = (e) => { const c = e.currentTarget.classList; c.remove('bump'); void e.currentTarget.offsetWidth; c.add('bump'); };
     $('#side').innerHTML = `<div id="opt"><button data-a="auto" class="${this.st.s.opt.auto ? 'on' : ''}">AUTO</button><button data-a="spd" class="${this.st.s.opt.spd > 1 ? 'on' : ''}">×${this.st.s.opt.spd}</button></div>`; $('#skills').addEventListener('pointerdown', (e) => { if (B.ram && e.target.closest('#ram')) B.flip(); });
@@ -56,8 +58,7 @@ export class UI {
   glow(i) { const b = $(`#skills .sk[data-v="${i}"]`), h = this.B.h[i]; if (!b || !h) return; $('.up', b)?.remove(); const u = el(`<i class="up" style="--c:${D.ATTR[h.c.at].c}"></i>`); b.append(u); u.onanimationend = () => u.remove(); }
   cast(h, sk, ch) { this.glow(this.B.h.indexOf(h)); const u = h.c.g >= 4, o = $('#ribbon'); while (o.children.length > 2) o.firstChild.remove(); const e = el(`<div class="rb ${u ? 'u' : ''}" style="--c:${D.ATTR[h.c.at].hx}"><div class="por">${this.merc(h.id, u ? 3 : 1.3)}</div><div>${u ? `<small>${h.c.t} ${h.c.n}</small>` : ''}${sk.n}</div></div>`); o.append(e); setTimeout(() => e.remove(), u ? 1350 : 950); }
   chain(n) { const o = $('#chain'), l = n > 1 ? Math.min(6, n) : 0; $('#field').dataset.ch = l; if (!l) { o.innerHTML = ''; return; } o.dataset.l = l; o.innerHTML = `<b>${n}</b>CHAIN<i><u></u></i>`; o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); }
-  all(hs) { this.chain(0); $('#cut')?.remove(); $('#field').append(el(`<div id="cut">${hs.map((h, i) => `<div class="as" style="--c:${D.ATTR[h.c.at].hx};--i:${i};--d:${i % 2 ? '115%' : '-115%'}"><div>${this.merc(h.id, 4)}</div></div>`).join('')}</div>`)); clearTimeout(this.cutT); this.cutT = setTimeout(() => $('#cut')?.remove(), 3000); }
-  allHit() { const o = $('#cut'); if (o) { o.classList.add('bye'); setTimeout(() => o.remove(), 200); } this.big('<div class="word y hu">총공격!</div>', 1200); }
+  all(hs, W, X, Y) { this.chain(0); return ult(this, $('#field'), W, hs, X, Y); }
   clear(n, first, rw) { if (first && rw) { if (!STG.boss(n)) this.big(`<div class="word y">${STG.name(n)} 돌파<small>다이아 ${rw.gem} · 강화석 ${F(rw.stone)}</small></div>`, 1100); else this.toast(`${STG.name(n)} 첫 돌파 · 다이아 ${rw.gem} · 강화석 ${F(rw.stone)}`, 'x/gem'); } }
   lose(time, boss) { this.big(`<div class="word r">${time ? '시간 초과' : '전멸'}</div>`, 1500); if (this.B.fails % 3 === 0 && this.B.fails && this.st.s.best >= 15) setTimeout(() => this.toast('막혔다면 원정에서 환생', 'i/r_war_drum'), 1200); }
   won(m, r, go) {

@@ -1,9 +1,9 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "orcmove",
+  "id": "orcmove2",
   "g": "몬스터",
-  "name": "오크 움직임",
+  "name": "오크 움직임, 픽셀랩",
   "open": 1,
   "game": "now",
   "o": [
@@ -11,14 +11,36 @@ export default [
     "k": "now",
     "n": "걷기",
     "w": 720,
-    "h": 432,
+    "h": 540,
+    "img": "img/orcmove2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "도끼 내려찍기",
+    "w": 720,
+    "h": 540,
+    "img": "img/orcmove2-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "orcmove",
+  "g": "몬스터",
+  "name": "오크 움직임, 손으로 찍은 것",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "걷기",
+    "w": 720,
+    "h": 540,
     "img": "img/orcmove-now.webp"
    },
    {
     "k": "a",
     "n": "공격",
     "w": 720,
-    "h": 432,
+    "h": 540,
     "img": "img/orcmove-a.webp"
    }
   ]

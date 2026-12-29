@@ -12,7 +12,8 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; GA = D + 'ui/gacha/'
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='orcmove', g=MON, name='오크 움직임', open=1, game='now', o=[('now', '걷기'), ('a', '공격')], src=each(*[D + f'monsters/orc/motion/show_{k}.webp' for k in ('walk', 'atk')])),
+  dict(id='orcmove2', g=MON, name='오크 움직임, 픽셀랩', open=1, game='now', o=[('now', '걷기'), ('a', '도끼 내려찍기')], src=each(*[D + f'monsters/orc/motion/픽셀랩/show_{k}.webp' for k in ('walk', 'atk')])),
+  dict(id='orcmove', g=MON, name='오크 움직임, 손으로 찍은 것', game='now', o=[('now', '걷기'), ('a', '공격')], src=each(*[D + f'monsters/orc/motion/show_{k}.webp' for k in ('walk', 'atk')])),
   dict(id='orc3', g=MON, name='오크, 처음부터 42x42로 뽑은 것', rec='b', game='now', o=abc('지금', '고른 원본', '42x42로 뽑은 것 (피그마 GPT)', '게임 안에서'), src=each(*[D + f'monsters/orc/{k}.png' for k in ('card_now', 'card_orig', 'card_42', 'card_42_small')])),
   dict(id='orc2', g=MON, name='오크, 손으로 옮긴 것', game='now', o=abc('지금', '원본', '손으로 옮긴 것', '게임 안에서'), src=each(*[D + f'monsters/orc/card_{k}.png' for k in ('now', 'orig', 'new', 'small')])),
   dict(id='orc', g=MON, name='오크 원본', game='now', o=abc('지금', '도끼 전사 (GPT)', '철갑 중보병 (제미나이)', '쌍칼 광전사 (피그마)'), src=each(*[D + f'monsters/orc/card_{k}.png' for k in ('now', 'a', 'b', 'c')])),

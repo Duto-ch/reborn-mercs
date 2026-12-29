@@ -40,8 +40,8 @@ export class View {
   sy(e) { return this.ly + e.y; }
   // ── 전투에서 부르는 사건 ──
   hooks(ui, au) {
-    const v = this, A = (h) => D.ATTR[h.c.at], CC = (h) => hexc(A(h).c), F = D.fmt, N = (a) => F(Math.max(1, Math.round(a))); return {
-      stage: (n, keep) => { const b = v.b.bio; if (b.n !== v.want?.n) v.biome(b.n === v.bio?.n ? v.bio : b).catch(() => { v.want = v.bio; }); ui.stage(n, keep); au.playMusic('battle'); }, wave: () => ui.wave(),
+    const v = this, A = (h) => D.ATTR[h.c.at], CC = (h) => hexc(A(h).c), F = D.fmt, N = (a) => F(Math.max(1, Math.round(a))), bgm = (n = 'battle') => au.playMusic(v.b.md?.k === 'col' ? 'arena' : n); return {
+      stage: (n, keep) => { const b = v.b.bio; if (b.n !== v.want?.n) v.biome(b.n === v.bio?.n ? v.bio : b).catch(() => { v.want = v.bio; }); ui.stage(n, keep); bgm(); }, wave: () => ui.wave(),
       wind: (h, s) => au.shoot(h.c.st, s / v.b.st.s.opt.spd),   // 때리기 s초 전. 소리의 가장 큰 때를 때리는 순간에 맞춘다
       swing: (h, T) => { const k = h.c.st; if (!h.S.melee) { v.spark(h.x + 12, v.sy(h) - 11, k === 'heavy' ? 9 : 6, CC(h), k === 'heavy' ? 90 : 60); v.ring(h.x + 13, v.sy(h) - 11, 2, 15, hexc(A(h).c, .8), .24); if (k === 'heavy') { v.r && v.shake(.8); } } },
       hit: (m, d, cr, h, o) => {
@@ -60,8 +60,8 @@ export class View {
       wound: (h, a, m, hv) => { v.num(h.x, v.sy(h) - 24, N(a), hexc('#ff8a7a'), hv ? 1.05 : .72); v.spark(h.x + 5, v.sy(h) - 10, hv ? 8 : 3, hexc('#ff9a8a'), 60); if (hv) v.flash(.12, [1, .3, .25]); },
       fall: (h) => { v.play('death', h.x, v.sy(h)); au.debuff(); }, charge: () => au.debuff(), slam: (m) => { m.sl = SWING[1][1]; v.shake(6); v.flash(.25, [1, .5, .4]); v.ring(m.x - m.w * .5, v.sy(m), 10, 130, hexc('#ff9a6a', .9), .45); au.wallHit(true); for (let i = 0; i < 26; i++) v.part({ x: R() * m.x, y: v.sy({ y: R() * LANE }), vz: 40 + R() * 70, g: 260, c: hexc('#fff0d8', .8), s: 2, life: .7, floor: 1 }); },
       cast: (h, sk, T, pr, ch) => v.castFx(h, sk, T, pr, ch, ui, au), chain: (n) => { v.chainUp(n); ui.chain(n); }, all: (L) => v.allFx(L, ui, au),
-      boss: (m, b) => { ui.boss(m, b); au.bossAppear(); au.playMusic('boss'); v.dimT = .45; v.zoomT = 1.06; setTimeout(() => { v.dimT = 0; v.zoomT = 1; }, 1500); },
-      clear: (n, first, rw) => { ui.clear(n, first, rw); if (first) au.levelUp(); if (D.STG.boss(n)) au.playMusic('battle'); }, won: (m, r, go) => { ui.won(m, r, go); au.levelUp(); au.playMusic('battle'); }, lost: (m, t) => { ui.lost(m, t); au.defeat(); au.playMusic('battle'); v.flash(.4, [.1, .05, .1]); }, lose: (t, b) => { ui.lose(t, b); au.defeat(); au.playMusic('battle'); v.flash(.4, [.1, .05, .1]); }, offer: () => ui.offer(),
+      boss: (m, b) => { ui.boss(m, b); au.bossAppear(); bgm('boss'); v.dimT = .45; v.zoomT = 1.06; setTimeout(() => { v.dimT = 0; v.zoomT = 1; }, 1500); },
+      clear: (n, first, rw) => { ui.clear(n, first, rw); if (first) au.levelUp(); if (D.STG.boss(n)) bgm(); }, won: (m, r, go) => { ui.won(m, r, go); au.levelUp(); bgm(); }, lost: (m, t) => { ui.lost(m, t); au.defeat(); bgm(); v.flash(.4, [.1, .05, .1]); }, lose: (t, b) => { ui.lose(t, b); au.defeat(); bgm(); v.flash(.4, [.1, .05, .1]); }, offer: () => ui.offer(),
       shield: (m) => { const y = v.sy(m) - m.h * .45; v.spark(m.x, y, 40, hexc('#cfe8ff'), 170, { life: .7 }); v.ring(m.x, y, 20, 100, hexc('#cfe8ff'), .4); v.shake(4); au.itemCombine(); ui.big('<div class="word">보호막 파괴!</div>', 900); },
       summon: (m) => { v.ring(m.x - m.w * .3, v.sy(m), 6, 60, hexc('#b8ff9a', .9), .4); v.shake(2.5); au.debuff(); }, regen: (m) => v.part({ x: m.x + (R() - .5) * m.w * .7, y: v.sy(m), z: R() * m.h * .7, vz: 24, c: hexc('#a6ff8a'), add: 1, life: .8, n: 'x/spark' }),
       slot: (n) => ui.toast(`${n}번째 편성 자리 열림`, 'i/emblem_knight'), silence: (h) => { v.play('debuff', h.x, v.sy(h), { fol: h }); v.num(h.x, v.sy(h) - 26, '봉인', hexc('#d8a0ff'), .9); au.debuff(); }, burn: (m) => { for (let i = 0; i < 12; i++) v.part({ x: m.x - m.w * .3 - R() * 46, y: v.sy({ y: R() * LANE }), vz: 30 + R() * 30, c: hexc(R() < .5 ? '#ffb03a' : '#ff6a2a'), add: 1, life: .6, s: 2 }); }, rage: (m) => { v.flash(.4, [1, .2, .25]); v.shake(6); v.ring(m.x, v.sy(m) - m.h * .4, 10, 120, hexc('#ff4a5a'), .5); au.bossAppear(); ui.big('<div class="word r">광폭화!</div>', 1000); },

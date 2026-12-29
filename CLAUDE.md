@@ -5,7 +5,7 @@
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs (기본 브랜치에 바로 올립니다)
 - 게임 페이지(비공개): https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z (slug `dc8858d9-a674-4120-b704-aa7f05b63d49`)
-- 공개 주소: https://duto-ch.github.io/reborn-mercs/ (누구나 엶. main에 `site/`가 올라가면 `.github/workflows/pages.yml`이 자동으로 갱신한다. 저장은 브라우저마다 따로)
+- 공개 주소: https://duto-ch.github.io/reborn-mercs/ (누구나 엶. main에 `site/`가 올라가면 `.github/workflows/pages.yml`이 자동으로 갱신한다. 새로고침에 예전 파일이 섞이지 않게 `tools/stamp.sh`가 js, css 주소에 버전을 붙인다. 저장은 브라우저마다 따로)
 - 시안 고르기 페이지(비공개): https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms (slug `e15fbe76-2051-4f60-9d47-5f99b9aedd9e`)
 - 스킬 연출 보기 페이지(비공개): https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM (slug `95aa9056-3a7a-452c-802a-4a712059b914`)
 - 첫 커밋의 `site/`는 게임 페이지 버전 `1798522764-ea15`과 같습니다.

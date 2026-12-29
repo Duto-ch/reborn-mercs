@@ -1,7 +1,7 @@
 # main 에 올릴 때마다 site/ 를 https://duto-ch.github.io/reborn-mercs/ 로 내보낸다
 name: pages
 on:
-  push: { branches: [main], paths: ['site/**', '.github/workflows/pages.yml'] }
+  push: { branches: [main], paths: ['site/**', 'tools/stamp.sh', '.github/workflows/pages.yml'] }
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
@@ -11,6 +11,8 @@ jobs:
     environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
+      - run: sh tools/stamp.sh site "${GITHUB_SHA::8}"
+        shell: bash
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

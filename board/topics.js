@@ -1,12 +1,48 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "allout",
+  "id": "allout2",
   "g": "전투 이펙트",
   "name": "총공격",
   "game": "now",
   "open": 1,
-  "rec": "a",
+  "rec": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "사선 컷인을 가르면 땅이 갈라진다",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "달을 등지고 연달아 꽂혀 대폭발",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "띠에서 돌진해 베고 벼락이 떨어진다",
+    "w": 390,
+    "h": 404,
+    "img": "img/allout2-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "allout",
+  "g": "전투 이펙트",
+  "name": "총공격 1차",
+  "game": "now",
   "o": [
    {
     "k": "now",

@@ -10,6 +10,7 @@ async def main():
         b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
         g=await (await b.new_context(viewport={'width':390,'height':844},device_scale_factor=1)).new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:300]))
         await g.route('**/art/draft.js',lambda r:r.fulfill(path='/home/user/merc-idle/art/drafts/effects/총공격/draft.js',content_type='text/javascript'))
+        for f in ('fx.webp','fx.json'): await g.route('**/art/'+f,lambda r,q,f=f:r.fulfill(path='/home/user/merc-idle/art/drafts/effects/총공격/'+f))
         await g.add_init_script("addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='.sk .up{display:none!important}';document.head.append(s)})")
         await g.goto(url);await g.wait_for_function('window.ok',timeout=60000);await g.wait_for_timeout(500)
         await g.evaluate(K.CHAIN);await g.evaluate("G.ui.lower&&0;document.querySelector('#modal').innerHTML=''")

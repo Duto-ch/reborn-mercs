@@ -6,11 +6,11 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798622153-7547` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798622500-274f` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603714-846d` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798622154-4cc2` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798622501-1dea` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
-| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798622172-94e9` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798622502-0e8f` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -163,7 +163,7 @@
 
 - 새 이펙트는 빛번짐에 하얗게 뭉개지지 않게 맨 위 묶음 `N`에 그립니다(레벨 업만 용병 뒤).
 - 화면이 덜 어지럽게 스킬 타격과 빛기둥은 44도트 넘게 떨어진 적에게만 냅니다. 솔베이그의 눈보라에는 공용 얼음 타격을 겹치지 않습니다(`view.js`의 `castOwn`).
-- `몬스터 이름_atk`라는 이펙트를 넣으면 그 몬스터의 타격 칸이 끝날 때 용병 뒤에 저절로 나옵니다(`view.js`의 `mon`. 지금은 서큐버스만. 뒤로 보내는 것은 사용자 요청).
+- `몬스터 이름_atk`라는 이펙트를 넣으면 그 몬스터의 타격 칸이 끝날 때 저절로 나옵니다(`view.js`의 `mon`. 지금은 서큐버스만). 용병 뒤로 보냈다가 사용자가 되돌렸으니 용병 앞에 둡니다. 대신 용병 체력 바를 맨 위에 그립니다(`hb`).
 - 거품 `bubble`은 바람 속성의 독과 전갈 보스의 독에만, 불 속성 화상은 붉은 조각입니다. 처치 연기는 닮은 셋을 무작위로 틉니다(`view.js`의 `die`).
 - 날리는 단풍과 눈은 사용자가 준 그림입니다(`view.js`의 `FALL`, `fall`). 사용자가 준 이펙트를 굽는 코드는 `art/drafts/effects/*_받은것/bake.py`.
 - 마법탄 `hit_magic`, 저격 `hit_snipe`, 강화 실패 조각은 아직 RTD 것입니다. 바꾸려면 시안부터 보여 줍니다.

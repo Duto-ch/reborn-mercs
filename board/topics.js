@@ -1,6 +1,68 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "abyssprop",
+  "g": "배경",
+  "name": "8장 심연의 균열 소품",
+  "game": "now",
+  "open": 1,
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "소품 없음",
+    "w": 1100,
+    "h": 736,
+    "img": "img/abyssprop-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "GPT",
+    "w": 1100,
+    "h": 736,
+    "img": "img/abyssprop-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "제미나이",
+    "w": 1100,
+    "h": 736,
+    "img": "img/abyssprop-b.webp"
+   }
+  ]
+ },
+ {
+  "id": "castleprop",
+  "g": "배경",
+  "name": "9장 마왕의 성 소품",
+  "game": "now",
+  "open": 1,
+  "rec": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "소품 없음",
+    "w": 1100,
+    "h": 736,
+    "img": "img/castleprop-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "GPT",
+    "w": 1100,
+    "h": 736,
+    "img": "img/castleprop-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "제미나이",
+    "w": 1100,
+    "h": 736,
+    "img": "img/castleprop-b.webp"
+   }
+  ]
+ },
+ {
   "id": "abyssbg",
   "g": "배경",
   "name": "8장 심연의 균열 배경",

@@ -2,8 +2,6 @@
 export default [
  {
   "id": "fevlogo2",
-  "open": 1,
-  "rec": "a",
   "g": "전투 이펙트",
   "name": "FEVER 글자에 연출 더하기",
   "game": "a",
@@ -25,9 +23,66 @@ export default [
   ]
  },
  {
-  "id": "numfont",
+  "id": "numfont2",
   "open": 1,
-  "rec": "c",
+  "rec": "a",
+  "g": "전투 이펙트",
+  "name": "피해 숫자 2차: 도트 숫자만",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "갈무리 (획 고른 지금 게임)",
+    "w": 752,
+    "h": 528,
+    "img": "img/numfont2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "통통한 숫자",
+    "w": 752,
+    "h": 528,
+    "img": "img/numfont2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "달리는 숫자 (기울임)",
+    "w": 752,
+    "h": 528,
+    "img": "img/numfont2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "갈무리에 명암",
+    "w": 752,
+    "h": 528,
+    "img": "img/numfont2-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "Press Start 2P",
+    "w": 752,
+    "h": 528,
+    "img": "img/numfont2-d.webp"
+   },
+   {
+    "k": "e",
+    "n": "Jersey 10",
+    "w": 752,
+    "h": 528,
+    "img": "img/numfont2-e.webp"
+   },
+   {
+    "k": "f",
+    "n": "Jersey 15",
+    "w": 752,
+    "h": 528,
+    "img": "img/numfont2-f.webp"
+   }
+  ]
+ },
+ {
+  "id": "numfont",
   "g": "화면",
   "name": "숫자 글꼴 (위는 피해 숫자, 아래는 메뉴)",
   "game": "now",

@@ -12,8 +12,9 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; BG = '배경'; GA = D
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='fevlogo2', open=1, rec='a', g=FX, name='FEVER 글자에 연출 더하기', game='a', o=[('now', '더하기 전'), ('a', '떨어지고 뛰고 흩어진다')], src=each(D + 'effects/피버3/a.webp', D + 'effects/피버3/game.webp')),
-  dict(id='numfont', open=1, rec='c', g=UI, name='숫자 글꼴 (위는 피해 숫자, 아래는 메뉴)', game='now', o=[('now', '갈무리11')] + list(zip('abcdefg', ('카페24 당당해의 숫자', 'Lilita One', 'Russo One', 'Bangers', 'Anton', 'Jersey 25', 'Bungee'))), src=lambda k: (D + f'ui/숫자/{(["now"] + list("abcdefg"))[k]}.png',)),
+  dict(id='fevlogo2', g=FX, name='FEVER 글자에 연출 더하기', game='a', o=[('now', '더하기 전'), ('a', '떨어지고 뛰고 흩어진다')], src=each(D + 'effects/피버3/a.webp', D + 'effects/피버3/game.webp')),
+  dict(id='numfont2', open=1, rec='a', g=FX, name='피해 숫자 2차: 도트 숫자만', game='now', o=[('now', '갈무리 (획 고른 지금 게임)')] + list(zip('abcdef', ('통통한 숫자', '달리는 숫자 (기울임)', '갈무리에 명암', 'Press Start 2P', 'Jersey 10', 'Jersey 15'))), src=each(*[D + f'ui/숫자2/{k}.png' for k in ('now', *'abcdef')])),
+  dict(id='numfont', g=UI, name='숫자 글꼴 (위는 피해 숫자, 아래는 메뉴)', game='now', o=[('now', '갈무리11')] + list(zip('abcdefg', ('카페24 당당해의 숫자', 'Lilita One', 'Russo One', 'Bangers', 'Anton', 'Jersey 25', 'Bungee'))), src=lambda k: (D + f'ui/숫자/{(["now"] + list("abcdefg"))[k]}.png',)),
   dict(id='rambtn3', live='ram3', g=UI, name='돌격 버튼 3차: 쇳물 + 두근거림', game='a', o=abc('불만 뺀 것', '쇳물이 심장처럼 뛴다', '넘쳐서 테두리로 흐른다', '하얗게 달아오른다'), src=each(*[D + f'ui/버튼연출/ram3_{k}.png' for k in ('now', 'a', 'b', 'c')])),
   dict(id='fever4', g=FX, name='피버 3차: 축제의 밤 + 오락실', game='a', o=abc('지금', '오락실 축제', '밤의 놀이공원', '네온 거리'), src=each(D + 'effects/피버2/now.webp', *[D + f'effects/피버3/{k}.webp' for k in 'abc'])),
   dict(id='fevlogo', g=FX, name='FEVER 글자', game='a', o=abc('지금', '입체 오락실', '전구 간판', '네온관'), src=each(D + 'effects/피버3/글자_now.png', *[D + f'effects/피버3/글자_{k}.webp' for k in 'abc'])),

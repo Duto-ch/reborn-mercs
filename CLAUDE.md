@@ -6,7 +6,7 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798661178-b8ec` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798662945-0175` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798661177-cc04` |
 | 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798661180-1b56` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
@@ -261,6 +261,7 @@
 - 음악(`site/audio/`, 원곡은 `art/drafts/music/`): 전투 `field`, 보스 `boss`(`tools/bossbgm.py`로 작곡), 던전 `dungeon`, 콜로세움 `arena`, 탑 셋 공용 `tower`. 던전과 콜로세움은 보스전까지 내내 그 곡입니다(`view.js`의 `bgm`). 탑 곡은 4초 무늬가 되풀이되어, 사용자가 새 곡을 주면 바꿉니다. 끊긴 곡은 멈춘 데서 이어집니다.
 - 보스가 등장할 때는 음악만 바로 바뀝니다(`bossAppear`는 마왕의 광폭화에만). `도전`과 원정 입장(`waveStart`)은 칼 뽑는 소리만.
 - 지거나 보스를 잡았을 때 멜로디를 내지 않습니다(본편, 원정 모두). 잡으면 폭발음과 돌 울림만 나고, 직후 3초는 용병단 레벨 업 소리도 쉽니다.
+- 아이폰은 손을 뗄 때(`pointerup`, `touchend`, `click`)만 소리를 켜 줍니다. `pointerdown`에서만 켜면 끝까지 조용합니다(`main.js`의 `wake`, 2026-12-30에 고침). 검사는 `python3 tools/sound_check.py`(규칙을 흉내 낸 것). 옆면 무음 스위치를 켠 아이폰에서는 원래 소리가 나지 않습니다.
 - 게임 화면을 벗어나면 소리가 나지 않습니다(`main.js`의 `hush`). 진행은 그대로입니다.
 
 ## 코드에서 조심할 것

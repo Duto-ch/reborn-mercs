@@ -144,7 +144,7 @@ class Chiptune {
   /** 사용자 입력 시 호출 — 오디오 컨텍스트 생성/재개 */
   init() {
     if (this.ctx) {
-      if (this.ctx.state === 'suspended') this.ctx.resume();
+      if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {}); // 아이폰은 전화나 잠금 뒤에 'interrupted' 가 된다
       return;
     }
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -195,7 +195,7 @@ class Chiptune {
   }
 
   get ready() {
-    return !!this.ctx && !this.muted;
+    return this.ctx?.state === 'running' && !this.muted; // 아직 안 켜졌을 때 부른 소리가 쌓였다가 한꺼번에 나지 않게
   }
 
   pulse(duty) {

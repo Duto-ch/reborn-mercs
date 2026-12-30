@@ -12,9 +12,13 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; BG = '배경'; GA = D
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='rambtn2', open=1, rec='a', live='ram2', g=UI, name='돌격 버튼 2차 (눌러 보기)', game='now', o=abc('불만 뺀 것', '용병들이 안에서 뛴다', '쇳물이 차올라 끓는다', '두근거리며 커진다'), src=each(*[D + f'ui/버튼연출/ram2_{k}.png' for k in ('now', 'a', 'b', 'c')])),
-  dict(id='fever3', open=1, rec='b', g=FX, name='피버 2차', game='now', o=abc('지금', '축제의 밤', '금빛 각성', '오락실'), src=each(*[D + f'effects/피버2/{k}.webp' for k in ('now', 'd', 'e', 'f')])),
-  dict(id='font2', open=1, rec='c', g=UI, name='글꼴 2차: 게임에 입힌 화면', game='now', o=[('now', '해바라기')] + list(zip('abcdefghi', ('메이플스토리체', '배찌체', '여기어때 잘난체', '카페24 써라운드', '원스토어 모바일POP', '던파 비트비트체', '카페24 당당해', '넥슨 풋볼고딕', 'G마켓 산스'))), src=lambda k: (D + f'ui/글꼴/game_{(["now"] + list("abcdefghi"))[k]}.webp',)),
+  dict(id='rambtn3', open=1, rec='a', live='ram3', g=UI, name='돌격 버튼 3차: 쇳물 + 두근거림 (눌러 보기)', game='now', o=abc('불만 뺀 것', '쇳물이 심장처럼 뛴다', '넘쳐서 테두리로 흐른다', '하얗게 달아오른다'), src=each(*[D + f'ui/버튼연출/ram3_{k}.png' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='fever4', open=1, rec='a', g=FX, name='피버 3차: 축제의 밤 + 오락실', game='now', o=abc('지금', '오락실 축제', '밤의 놀이공원', '네온 거리'), src=each(D + 'effects/피버2/now.webp', *[D + f'effects/피버3/{k}.webp' for k in 'abc'])),
+  dict(id='fevlogo', open=1, rec='a', g=FX, name='FEVER 글자 (장면과 따로 골라도 됨)', game='now', o=abc('지금', '입체 오락실', '전구 간판', '네온관'), src=each(D + 'effects/피버3/글자_now.png', *[D + f'effects/피버3/글자_{k}.webp' for k in 'abc'])),
+  dict(id='font3', open=1, rec='d', g=UI, name='글꼴 3차 (A·B·C는 네가 남긴 후보)', game='now', o=[('now', '해바라기')] + list(zip('abcdefghij', ('원스토어 모바일POP', '넥슨 풋볼고딕', '카페24 당당해', '검은고딕', '도현체', '카페24 아네모네', '티몬 몬소리체', '태나다체', '어그로체', '원스토어 제목체'))), src=lambda k: (D + f'ui/글꼴3/{(["now"] + list("abcdefghij"))[k]}.png',)),
+  dict(id='rambtn2', live='ram2', g=UI, name='돌격 버튼 2차', game='now', o=abc('불만 뺀 것', '용병들이 안에서 뛴다', '쇳물이 차올라 끓는다', '두근거리며 커진다'), src=each(*[D + f'ui/버튼연출/ram2_{k}.png' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='fever3', g=FX, name='피버 2차', game='now', o=abc('지금', '축제의 밤', '금빛 각성', '오락실'), src=each(*[D + f'effects/피버2/{k}.webp' for k in ('now', 'd', 'e', 'f')])),
+  dict(id='font2', g=UI, name='글꼴 2차: 게임에 입힌 화면', game='now', o=[('now', '해바라기')] + list(zip('abcdefghi', ('메이플스토리체', '배찌체', '여기어때 잘난체', '카페24 써라운드', '원스토어 모바일POP', '던파 비트비트체', '카페24 당당해', '넥슨 풋볼고딕', 'G마켓 산스'))), src=lambda k: (D + f'ui/글꼴/game_{(["now"] + list("abcdefghi"))[k]}.webp',)),
   dict(id='rambtn', live='ram', g=UI, name='돌격 버튼 1차: 불 대신', game='now', o=abc('불만 뺀 것', '검이 뽑혀 나온다', '번개가 감긴다', '화살표가 솟는다'), src=each(*[D + f'ui/버튼연출/ram_{k}.png' for k in ('now', 'a', 'b', 'c')])),
   dict(id='press', live='press', g=UI, name='버튼 누르는 맛', game='a', o=abc('지금', '통통 튀고 테두리가 퍼짐', '깊게 눌리고 빛이 쓸고 감', '번쩍이고 충격선이 터짐'), src=each(*[D + f'ui/버튼연출/press_{k}.png' for k in ('now', 'a', 'b', 'c')])),
   dict(id='fever2', g=FX, name='피버 1차', game='now', o=abc('지금', '붉은 무대', '질주', '황금 들판'), src=each(*[D + f'effects/피버2/{k}.webp' for k in ('now', 'a', 'b', 'c')])),

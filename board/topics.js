@@ -1,12 +1,212 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "rambtn2",
+  "id": "rambtn3",
   "open": 1,
   "rec": "a",
+  "live": "ram3",
+  "g": "화면",
+  "name": "돌격 버튼 3차: 쇳물 + 두근거림 (눌러 보기)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "불만 뺀 것",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn3-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "쇳물이 심장처럼 뛴다",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "넘쳐서 테두리로 흐른다",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "하얗게 달아오른다",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn3-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "fever4",
+  "open": 1,
+  "rec": "a",
+  "g": "전투 이펙트",
+  "name": "피버 3차: 축제의 밤 + 오락실",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever4-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "오락실 축제",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever4-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "밤의 놀이공원",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever4-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "네온 거리",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever4-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "fevlogo",
+  "open": 1,
+  "rec": "a",
+  "g": "전투 이펙트",
+  "name": "FEVER 글자 (장면과 따로 골라도 됨)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 780,
+    "h": 280,
+    "img": "img/fevlogo-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "입체 오락실",
+    "w": 780,
+    "h": 280,
+    "img": "img/fevlogo-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "전구 간판",
+    "w": 780,
+    "h": 280,
+    "img": "img/fevlogo-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "네온관",
+    "w": 780,
+    "h": 280,
+    "img": "img/fevlogo-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "font3",
+  "open": 1,
+  "rec": "d",
+  "g": "화면",
+  "name": "글꼴 3차 (A·B·C는 네가 남긴 후보)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "해바라기",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "원스토어 모바일POP",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "넥슨 풋볼고딕",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "카페24 당당해",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "검은고딕",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-d.webp"
+   },
+   {
+    "k": "e",
+    "n": "도현체",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-e.webp"
+   },
+   {
+    "k": "f",
+    "n": "카페24 아네모네",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-f.webp"
+   },
+   {
+    "k": "g",
+    "n": "티몬 몬소리체",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-g.webp"
+   },
+   {
+    "k": "h",
+    "n": "태나다체",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-h.webp"
+   },
+   {
+    "k": "i",
+    "n": "어그로체",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-i.webp"
+   },
+   {
+    "k": "j",
+    "n": "원스토어 제목체",
+    "w": 752,
+    "h": 886,
+    "img": "img/font3-j.webp"
+   }
+  ]
+ },
+ {
+  "id": "rambtn2",
   "live": "ram2",
   "g": "화면",
-  "name": "돌격 버튼 2차 (눌러 보기)",
+  "name": "돌격 버튼 2차",
   "game": "now",
   "o": [
    {
@@ -41,8 +241,6 @@ export default [
  },
  {
   "id": "fever3",
-  "open": 1,
-  "rec": "b",
   "g": "전투 이펙트",
   "name": "피버 2차",
   "game": "now",
@@ -79,8 +277,6 @@ export default [
  },
  {
   "id": "font2",
-  "open": 1,
-  "rec": "c",
   "g": "화면",
   "name": "글꼴 2차: 게임에 입힌 화면",
   "game": "now",

@@ -1,13 +1,13 @@
 // 돌격 버튼 시안 2차: 버튼 밖으로 튀어나오지 않고 안이 살아난다. a 용병이 뛴다, b 쇳물이 차오른다, c 두근거리며 커진다
 import load, { W, H, CX, CY } from './ram.js';
-const R = Math.round, PI = Math.PI, hash = (n) => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); }, px = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(R(x), R(y), w, h); };
+const R = Math.round, PI = Math.PI; export const hash = (n) => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); }, px = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(R(x), R(y), w, h); };
 const lean = (y) => R((CY - y) * .123), run = new Image(); run.src = new URL('./run.png', import.meta.url);
 /** 카드 안쪽 캔버스(32×26, 카드가 기울여 잘라 준다)에 버튼과 같은 좌표로 그린다 */
-const inside = (n, f) => { n.clearRect(0, 0, 32, 26); n.save(); n.translate(16 - CX, 13 - CY); f(n); n.restore(); };
+export const inside = (n, f) => { n.clearRect(0, 0, 32, 26); n.save(); n.translate(16 - CX, 13 - CY); f(n); n.restore(); };
 const man = (g, i, fr, x, y) => { g.imageSmoothingEnabled = false; g.drawImage(run, fr * 30, i * 30, 30, 30, R(x) - 15, R(y) - 28, 30, 30); };
 /** 카드 테두리 한 바퀴에서 a(0~1) 자리. r 만큼 바깥 */
-const edge = (a, r) => { const w = 30 + r * 2, h = 32 + r * 2, L = 2 * (w + h); let d = ((a % 1) + 1) % 1 * L, x, y; if (d < w) [x, y] = [d, 0]; else if ((d -= w) < h) [x, y] = [w - 1, d]; else if ((d -= h) < w) [x, y] = [w - 1 - d, h - 1]; else [x, y] = [0, h - 1 - (d - w)]; y += CY - 16 - r; return [CX - 15 - r + x + lean(y), y]; };
-const ring = (g, r, c, gap) => { const n = 2 * (62 + r * 4); for (let i = 0; i < n; i++) if (!gap || i % (gap + 1)) { const [x, y] = edge(i / n, r); px(g, x, y, 1, 1, c); } };
+export const edge = (a, r) => { const w = 30 + r * 2, h = 32 + r * 2, L = 2 * (w + h); let d = ((a % 1) + 1) % 1 * L, x, y; if (d < w) [x, y] = [d, 0]; else if ((d -= w) < h) [x, y] = [w - 1, d]; else if ((d -= h) < w) [x, y] = [w - 1 - d, h - 1]; else [x, y] = [0, h - 1 - (d - w)]; y += CY - 16 - r; return [CX - 16 - r + x + lean(y), y]; };
+export const ring = (g, r, c, gap) => { const n = 2 * (62 + r * 4); for (let i = 0; i < n; i++) if (!gap || i % (gap + 1)) { const [x, y] = edge(i / n, r); px(g, x, y, 1, 1, c); } };
 export function fx(g, k, l, t, u, p, b, n2) {
   g.clearRect(0, 0, W, H); const go = u < .42, q = u / .42;
   if (k === 'a') {                                                    // 단계가 오르면 함께 뛰는 용병이 늘고, 누르면 버튼을 박차고 나간다

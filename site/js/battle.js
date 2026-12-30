@@ -173,7 +173,7 @@ export class Battle {
   clear() {
     if (this.md) return this.won();
     const s = this.st.s, n = s.cur, first = !s.farm && n >= s.best; let rw = null;
-    if (first) { s.best = n + 1; const nw = s.best > s.top, sl = this.st.slots(); if (nw) s.top = s.best; if (this.st.slots() > sl) this.fx.slot?.(sl + 1); rw = { gem: nw ? (STG.boss(n) ? 250 : 40) : STG.boss(n) ? 30 : 5, stone: Math.round(STG.stone(n) * (STG.boss(n) ? 14 : 4) * this.st.m.stone) }; s.gem += rw.gem; s.stone += rw.stone; if (STG.boss(n)) this.offer(); s.cur = n + 1; this.st.on.quest?.(); }
+    if (first) { this.fails = 0; s.best = n + 1; const nw = s.best > s.top, sl = this.st.slots(); if (nw) s.top = s.best; if (this.st.slots() > sl) this.fx.slot?.(sl + 1); rw = { gem: nw ? (STG.boss(n) ? 250 : 40) : STG.boss(n) ? 30 : 5, stone: Math.round(STG.stone(n) * (STG.boss(n) ? 14 : 4) * this.st.m.stone) }; s.gem += rw.gem; s.stone += rw.stone; if (STG.boss(n)) this.offer(); s.cur = n + 1; this.st.on.quest?.(); }
     this.fx.clear?.(n, first, rw); this.begin(!first);
   }
   /** 원정에서 이겼을 때. 처음 깬 층이면 다음으로, 되풀이하던 던전 층이면 그 자리에서 다시 */
@@ -195,6 +195,8 @@ export class Battle {
   /** 원정에서 지면 본편으로 돌아간다. 던전에 다시 들어가면 앞 층부터이고, 도전 버튼으로 진 층에 간다 */
   lost(time) { const m = this.md, d = this.st.s.dun; this.combo = 0; this.fx.lost?.({ ...m }, time); if (m.k === 'dun' && m.f > 1) { d.farm = 1; d.cur = m.f - 1; } this.leave(); }
   /** 이미 깬 칸으로 가서 되풀이한다. 아직 못 깬 칸이면 도전 */
+  /** 같은 칸에서 세 번 넘게 졌고 환생이 열렸다: 원정 탭과 환생 버튼에 표시가 뜬다 */
+  get stuck() { return this.fails > 2 && this.st.s.best > 14; }
   goto(n) { const s = this.st.s; if (this.md || !(n >= 1 && n <= s.best)) return false; s.farm = +(n < s.best); s.cur = n; this.begin(); return true; }
   challenge() { if (this.md) { const d = this.st.s.dun; d.farm = 0; this.md.f = d.cur = d.best; return this.begin(); } const s = this.st.s; s.farm = 0; s.cur = s.best; this.begin(); }
 }

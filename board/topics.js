@@ -1,6 +1,68 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "abyssbg",
+  "g": "배경",
+  "name": "8장 심연의 균열 배경",
+  "game": "now",
+  "open": 1,
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 780,
+    "h": 1097,
+    "img": "img/abyssbg-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "GPT",
+    "w": 780,
+    "h": 1097,
+    "img": "img/abyssbg-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "제미나이",
+    "w": 780,
+    "h": 1097,
+    "img": "img/abyssbg-b.webp"
+   }
+  ]
+ },
+ {
+  "id": "castlebg",
+  "g": "배경",
+  "name": "9장 마왕의 성 배경",
+  "game": "now",
+  "open": 1,
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 780,
+    "h": 1097,
+    "img": "img/castlebg-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "GPT",
+    "w": 780,
+    "h": 1097,
+    "img": "img/castlebg-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "제미나이",
+    "w": 780,
+    "h": 1097,
+    "img": "img/castlebg-b.webp"
+   }
+  ]
+ },
+ {
   "id": "orcatk",
   "g": "몬스터",
   "name": "오크 공격: 두 손과 한 손",

@@ -1,4 +1,4 @@
-// 밸런스 시뮬레이션: node tools/sim.mjs [분] [수동 1/0]
+// 밸런스 시뮬레이션: node tools/sim.mjs [분] [수동 1/0]  RB=막히고 몇 분 뒤 환생할지(기본 9), RB=sig 는 환생 표시가 뜨자마자
 import fs from 'fs'; import { State } from '../site/js/state.js'; import { Battle } from '../site/js/battle.js'; import * as D from '../site/js/data.js';
 const art = JSON.parse(fs.readFileSync(new URL('../site/art/art.json', import.meta.url))), MIN = +process.argv[2] || 60, MAN = process.argv[3] !== '0', V = process.argv[4] === 'v';
 if (process.env.BAL) Object.assign(D.BAL, JSON.parse(process.env.BAL));
@@ -19,6 +19,6 @@ while (T < MIN * 60) {
   if (MAN && B.phase === 'fight') { if (B.ram) { if (Math.random() < .08) B.flip(); } else if (B.ramLv > 1 && Math.random() < .03) B.charge(true); }
   if (s.farm && T - lastN > 25) { lastN = T; B.challenge(); }
   if (s.best !== prev) { if (s.best > prev) { if (V || D.STG.boss(prev)) log.push(`${(T / 60).toFixed(1)}분 ${D.STG.name(prev)} 클리어 Lv${s.lv} atk${s.train.atk} hp${s.train.hp} 무기+${s.gear.weapon.p} 모집${s.pulls} 실패${fails} 전투력${D.fmt(st.power)} 환생${s.runs}`); pt = T; } prev = s.best; }
-  if (T - pt > (+process.env.RB || 9) * 60 && s.best > 16) { const f = st.rebirth(); log.push(`${(T / 60).toFixed(1)}분 == 환생 ${s.runs}회 명성+${f}`); B.begin(); pt = T; prev = s.best; }
+  if (process.env.RB === 'sig' ? B.stuck : T - pt > (+process.env.RB || 9) * 60 && s.best > 16) { B.fails = 0; const f = st.rebirth(); log.push(`${(T / 60).toFixed(1)}분 == 환생 ${s.runs}회 명성+${f}`); B.begin(); pt = T; prev = s.best; }
 }
 if (!process.env.Q) console.log(log.join('\n')); else console.log(log.filter((l) => /환생 \d회 명|[1-9]-5 /.test(l)).map((l) => l.replace(/ 클리어 Lv(\d+).*무기(\+\d+) 모집(\d+) 실패(\d+).*환생(\d+)/, ' Lv$1 $2 뽑$3 패$4 환$5')).join(' | ')); console.log('끝', D.STG.name(s.best), '최고', D.STG.name(s.top), 'gem', s.gem, 'stone', s.stone, JSON.stringify(s.train), 'q', s.q, 'mercs', Object.keys(s.mercs).length, s.party.join());

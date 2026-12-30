@@ -12,6 +12,7 @@ const W = 0xffffffff, INK = hexc('#2b1d2f'), HOT = ['', '#ffe27a', '#ffb03a', '#
 const SPOTS = { grass: [], desert: [], autumn: [], snow: [], volcano: [], grave: [], sky: [] };
 /** 걷는 그림이 가만히 서 있어도 어울리는 보스 */
 const CALM = new Set(['b_abyss', 'b_slime', 'b_lich', 'b_treant', 'b_scorpion']);
+const rise = (n) => (1 - (1 - Math.min(1, n.t / n.life * 1.4)) ** 2) * 17; // 피해 숫자가 떠오른 높이
 export class View {
   constructor(cv, art, atlas, walk, fx) { this.stopT = -9; this.rt = 0; this.bk = -9;
     this.art = art; this.r = new Renderer(cv, art); this.r.setTexture(0, atlas); this.r.setTexture(2, walk); this.r.setTexture(4, fx); this.t = 0; this.p = []; this.fxs = []; this.coins = []; this.nums = []; this.cam = { x: 0, y: 0, z: 1, px: .5, py: .6 }; this.sh = 0; this.fl = 0; this.flc = [1, 1, 1]; this.ca = 0; this.dim = 0; this.dimT = 0; this.ts = 1; this.slowT = 0; this.zoom = 1; this.zoomT = 1; this.trans = 0; this.bios = {}; this.bio = null; this.hud = { x: 20, y: 14 }; this.bumps = {}; this.rings = []; this.lights = []; this.cl = 0; this.cs = 0; this.fk = 0; this.walls = []; this.kx = this.ky = 0; this.links = []; this.orbs = []; this.cf = [130, 120]; this.cc = D.ATTR.red; this.amb = Array.from({ length: 26 }, () => ({ x: R() * 260, y: R() * 240, z: .4 + R() * 1.1, ph: R() * 9, c: Math.floor(R() * 3), v: .6 + R() * .8 }));
@@ -42,7 +43,15 @@ export class View {
   part(o) { if (this.p.length < 900) this.p.push({ vx: 0, vy: 0, z: 0, vz: 0, g: 0, t: 0, life: .6, s: 2, c: W, ...o }); }
   spark(x, y, n, c, v = 60, o = {}) { for (let i = 0; i < n; i++) { const a = R() * PI * 2, k = v * (.35 + R() * .8); this.part({ x, y, vx: Math.cos(a) * k, vy: Math.sin(a) * k * .7, c, add: 1, life: .25 + R() * .3, s: R() < .3 ? 2 : 1, drag: 4, ...o }); } }
   ring(x, y, r0, r1, c, life = .4, fol) { this.rings.push({ x, y, r0, r1, c, t: 0, life, fol }); }
-  num(x, y, s, c, sc = 1, o = {}) { if (this.nums.length > 46) this.nums.shift(); this.nums.push({ x: x + (R() - .5) * 20, y: y + (R() - .5) * 7, s, c, sc, t: 0, vx: (R() - .5) * 16, life: .75, ...o }); }
+  /** 숫자. 떠 있는 것과 겹치면 위아래 빈 줄로 비키고, 빈 줄이 없으면 작은 숫자는 안 뜨고 큰 숫자는 깔린 것을 지운다. 화면 밖과 스테이지 이름을 피한다 */
+  num(x, y, s, c, sc = 1, o = {}) {
+    const G = this.r.art.glyph, h = 12 * sc, w = [...s].reduce((a, k) => a + (G[k] ?? 5), 0) * sc * .44 + 1, vx = (R() - .5) * 6, top = 92 * this.dpr / this.r.S + 25; let q;
+    x = Math.max(w + 2, Math.min(this.vw - w - 2, x + (R() - .5) * 20)); y = Math.max(top, y + (R() - .5) * 5);
+    const hit = (n, Y) => Math.abs(n.x + n.vx * n.t - x) < n.w + w && Y < n.y + (n.h + h) / 2 && Y > n.y - rise(n) - (n.h + h) / 2;
+    for (const k of [0, -1, 1, -2, 2, -3, -4]) if (y + k * h >= top && !this.nums.some((n) => hit(n, y + k * h))) { q = y + k * h; break; }
+    if (q === undefined) { if (sc < 1) return; q = y; this.nums = this.nums.filter((n) => !hit(n, y)); }
+    this.nums.push({ x, y: q, s, c, sc, w, h, t: 0, vx, life: .75, ...o });
+  }
   coin(x, y, z, n) { for (let i = 0; i < n && this.coins.length < 70; i++) this.coins.push({ x, y: y + (R() - .5) * 6, z, vx: (R() - .35) * 62, vz: 50 + R() * 62, t: -R() * .06, ph: R() * 4, st: 0, w: .5 + R() * .5 }); }
   sy(e) { return this.ly + e.y; }
   // ── 전투에서 부르는 사건 ──
@@ -255,7 +264,7 @@ export class View {
     const r = this.r, vw = this.vw + 30, vh = this.vh, k = B.pt; for (const p of this.amb) { p.ph += dt; const c = hexc(B.pc[p.c % B.pc.length], k === 'dust' ? .5 : .85); p.x -= (b.sv * .8 * p.z + (k === 'dust' ? 26 : 14)) * dt; if (k === 'ember' || k === 'fly') { p.y -= (k === 'ember' ? 20 : 4) * p.v * dt; p.x += Math.sin(p.ph * 1.7) * 10 * dt; } else p.y += (k === 'dust' ? 2 : 13) * p.v * dt; if (p.x < -15) { p.x += vw; p.y = R() * vh; } if (p.y > vh + 6) { p.y = -6; p.x = R() * vw; } if (p.y < -8) { p.y = vh; p.x = R() * vw; }
       const x = p.x + Math.sin(p.ph * 2) * 4, y = p.y; if (k === 'ember') { r.rect(r.F, Math.round(x), Math.round(y), p.z > 1 ? 2 : 1, p.z > 1 ? 2 : 1, c, 3); } else if (k === 'fly') { const a = .4 + .6 * Math.max(0, Math.sin(p.ph * 1.3)); r.glow(x, y, 5 * p.z, hexc(B.pc[p.c % 2], .55 * a)); r.rect(r.F, Math.round(x), Math.round(y), 1, 1, hexc('#ffffff', a), 3); } else if (k === 'dust') r.rect(r.F, Math.round(x), Math.round(y), p.z > 1 ? 2 : 1, 1, c, 3); else r.spr(r.A, 'x/petal', x, y, c, { rot: Math.floor(p.ph * 3) * PI / 4 }); }
   }
-  numbers(dt) { const r = this.r; this.nums = this.nums.filter((n) => { n.t += dt; const k = n.t / n.life; if (k >= 1) return false; const y = n.y - (1 - (1 - Math.min(1, k * 1.4)) ** 2) * 17, s = n.sc * (n.lo ? 1 : .88) * (n.cr ? 1 + Math.max(0, .14 - n.t) * 6 : 1 + Math.max(0, .08 - n.t) * 4), a = k > .7 ? (1 - k) / .3 : 1; r.text(r.N, n.s, n.x + n.vx * n.t, y - 8, ((n.c & 0xffffff) | (a * 255) << 24) >>> 0, Math.max(n.lo ? 1 : 2.5, Math.round(s * r.S * 2) / 2) / r.S); return true; }); }
+  numbers(dt) { const r = this.r; this.nums = this.nums.filter((n) => { n.t += dt; const k = n.t / n.life; if (k >= 1) return false; const y = n.y - rise(n), s = n.sc * (n.lo ? 1 : .88) * (n.cr ? 1 + Math.max(0, .14 - n.t) * 6 : 1 + Math.max(0, .08 - n.t) * 4), a = k > .7 ? (1 - k) / .3 : 1; r.text(r.N, n.s, n.x + n.vx * n.t, y - 8, ((n.c & 0xffffff) | (a * 255) << 24) >>> 0, Math.max(n.lo ? 1 : 2.5, Math.round(s * r.S * 2) / 2) / r.S); return true; }); }
   diamond() { const r = this.r, k = this.trans < .5 ? this.trans * 2 : 2 - this.trans * 2, s = 18, inn = this.trans < .5; for (let y = -1; y <= this.vh / s + 1; y++) for (let x = -1; x <= this.vw / s + 1; x++) { const o = (x / (this.vw / s)) * .55, q = cl((inn ? k * 1.55 - o : k * 1.55 - (.55 - o)), 0, 1) * s * 1.05; if (q <= 0) continue; const cx = x * s + (y & 1 ? s / 2 : 0), cy = y * s; r.poly(r.N, [cx, cy - q, cx + q, cy, cx - q, cy, cx, cy + q], INK); } }
 }
 /** 받아서 blob 으로 읽는다 — 어떤 화면 안에서도 그림 데이터를 꺼낼 수 있게 */

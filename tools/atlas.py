@@ -114,7 +114,7 @@ for b in ('grass','autumn','desert','snow','volcano','grave','sky'):
 from fontTools.ttLib import TTFont
 f=TTFont(RTD/'public/assets/fonts/Galmuri11-Bold.woff2');f.flavor=None;f.save(G/'build/galmuri.ttf')
 ft=ImageFont.truetype(str(G/'build/galmuri.ttf'),12);glyph={}
-for ch in '0123456789.,+-x!만억조경해양치명타회복막기빗나감연계총공격골드보스봉인':
+for ch in '0123456789.,+-x!만억조경해자양구간정재극치명타회복막기빗나감연계총공격골드보스봉인':
     im=Image.new('L',(20,20));ImageDraw.Draw(im).text((3,3),ch,font=ft,fill=255);a=np.array(im)>110
     if not a.any(): continue
     w=int(round(ft.getlength(ch)));from scipy import ndimage as nd

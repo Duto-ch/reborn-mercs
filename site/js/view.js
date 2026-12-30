@@ -138,7 +138,7 @@ export class View {
   /** 돌격 버튼에서 튀는 불티. 버튼 자리(btn)는 ui.js 의 meter 가 알려 준다 */
   btnUp() { const q = this.btn; this.ring(q.x, q.y, 12, 26 + q.l * 9, hexc(HOT[q.l]), .35, 1); this.spark(q.x, q.y, 8 + q.l * 8, hexc(HOT[q.l]), 90 + q.l * 30, { life: .5, fol: 1 }); }
   ramDraw(b, dt) {
-    const r = this.r, q = this.btn; if (q?.l) { r.glow(q.x, q.y - q.h * .4, 20 + q.l * 8, hexc(HOT[q.l], .12 * q.l)); if (R() < dt * q.l * 7) this.part({ fol: 1, x: q.x + (R() - .5) * q.w, y: q.y - q.h / 2, vz: 40 + R() * 16 * q.l, c: hexc(R() < .5 ? '#ffe27a' : '#ff8a2a'), life: .3 + R() * .2 * q.l }); }
+    const r = this.r, q = this.btn; if (q?.l) { r.glow(q.x, q.y - q.h * .4, 20 + q.l * 8, hexc(HOT[q.l], .12 * q.l));  }
     this.walls = this.walls.filter((w) => { w.t += dt / .22; const k = 1 - w.t; if (k <= 0) return false; const L = 26 * (1 - k * .4), c = hexc(w.c, k); if (w.s === 'l' || w.s === 'r') r.rect(r.F, w.s === 'l' ? 0 : this.vw - 3, w.y - L, 3, L * 2, c, 3); else r.rect(r.F, w.x - L, w.y - (w.s === 't' ? 8 : -8), L * 2, 2, c, 3); r.glow(w.x, w.y, 18 * k + 6, hexc(w.c, k * .4)); return true; });
   }
   /** 피버: 용병마다 금빛이 감돌고 불티가 피어오른다 */

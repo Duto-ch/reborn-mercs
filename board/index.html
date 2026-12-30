@@ -36,7 +36,7 @@ h2{font-size:26px;line-height:1.15;font-weight:400;color:var(--ink)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .wide .grid{grid-template-columns:minmax(0,1fr)}
 @media(min-width:620px){.wide .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:680px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.n3 .grid,.n3.wide .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:680px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.many .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.n3 .grid,.n3.wide .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 figure{border:6px solid transparent;border-image:url(./ui/card.png) 18 fill/6px stretch;display:flex;flex-direction:column;gap:8px;padding:4px}
 figure.on{border-image-source:url(./ui/honey.png)}
 .pic{position:relative;background:#241a2b;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -82,7 +82,7 @@ dialog[open]{display:flex;flex-direction:column}
 import T from './topics.js';
 const $ = (q, r = document) => r.querySelector(q), by = Object.fromEntries(T.map((t) => [t.id, t])), P = {}, ui = {};   // P: 주제별로 고른 것 {k, note, t, sent}
 const LET = (k) => (/^[a-z]$/.test(k) ? k.toUpperCase() + ' ' : /^\d+$/.test(k) ? k + ' ' : ''), nm = (t, k) => { const o = t.o.find((o) => o.k === k); return o ? (k === 'now' ? (t.open ? '지금 그대로' : '예전 그대로') : LET(k) + o.n) : k === 'redo' ? '새 시안 요청' : ''; };
-let db, com = 0, ready = 0, bad = '', busy = 0, tab = '', grp = T.find((t) => !t.open)?.g;
+const mods = {}; let db, com = 0, ready = 0, bad = '', busy = 0, tab = '', grp = T.find((t) => !t.open)?.g;
 const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
 const changed = (t) => { const p = P[t.id], s = p?.sent || {}; return p && (p.note !== (s.note || '') || (p.k === (t.open ? '' : t.game) && !s.k ? '' : p.k) !== (s.k || '')); };   // 마지막으로 보낸 것과 다른가
 
@@ -92,8 +92,10 @@ function card(t, i, wide) {
   const im = el('img', { src: o.img, width: o.w * (spr ? 1.5 : 1), height: o.h * (spr ? 1.5 : 1), alt: `${t.name} ${nm(t, o.k)}`, loading: 'lazy', decoding: 'async' });
   const cap = el('figcaption', {}, o.k === 'now' ? (t.open ? '지금' : '예전') : LET(o.k) + o.n);
   const tag = !t.open && t.game === o.k ? el('i', { textContent: '게임에 있음' }) : t.open && t.rec === o.k ? el('i', { className: 'r', textContent: '추천' }) : '';
+  if (t.live) { const d = el('div', { className: 'pic', style: 'display:block' }, im); lives.push([t, o.k, d]); if (t.rec === o.k && t.open) cap.append(' · 추천'); const f = el('figure', {}, d, cap, b); f._b = b; f._k = o.k; return f; }   // 카드 안에서 바로 눌러 보는 시안. 못 부르면 그림이 남는다
   const f = el('figure', {}, el('button', { type: 'button', className: 'pic', onclick: () => open(t, i), ariaLabel: `${t.name} ${nm(t, o.k)} 크게 보기` }, im, tag, can(t, o) ? el('u', { textContent: '직접 해 보기' }) : ''), cap, b); f._b = b; f._k = o.k; return f;
 }
+let lives = [], stops = []; async function mount() { for (const s of stops.splice(0)) s(); const L = lives; lives = []; for (const [t, k, d] of L) try { const M = await (mods[t.live] ||= import(`./play/${t.live}.js`).then((m) => m.default())); if (d.isConnected) stops.push(M(d, k)); } catch { delete mods[t.live]; } }
 function draw() {                                          // 탭을 바꿀 때만 새로 그린다. 고를 때는 paint만 한다
   const past = tab === 'past', L = T.filter((t) => (past ? !t.open && t.g === grp : t.open)); $('#t-todo').setAttribute('aria-pressed', !past); $('#t-past').setAttribute('aria-pressed', past);
   $('#chips').hidden = !past; $('#chips').replaceChildren(...[...new Set(T.filter((t) => !t.open).map((t) => t.g))].map((g) => el('button', { type: 'button', textContent: g, ariaPressed: String(g === grp), onclick: () => { grp = g; draw(); } })));
@@ -102,8 +104,8 @@ function draw() {                                          // 탭을 바꿀 때�
     const o = t.o[0], figs = t.o.map((_, i) => card(t, i)), st = el('span', { className: 'st' }), redo = el('button', { type: 'button', className: 'btn', textContent: '새 시안 요청', onclick: () => pick(t, 'redo') });
     const note = el('textarea', { id: 'm-' + t.id, placeholder: '메모', maxLength: 600, ariaLabel: t.name + ' 메모', onchange: () => keep(), oninput: () => { clearTimeout(tm); tm = setTimeout(keep, 700); } }); let tm; const keep = () => { clearTimeout(tm); const n = note.value.trim(); if (n !== (P[t.id]?.note || '')) put(t, { note: n }); };
     ui[t.id] = { figs, st, redo, note };
-    return el('section', { id: 's-' + t.id, className: [(o.w / o.h > 1.3 || o.w >= 700 && o.w > o.h) && 'wide', t.o.length === 3 && 'n3', o.w < 130 && 'spr'].filter(Boolean).join(' ') }, el('div', {}, el('h2', { textContent: t.name }), st), el('div', { className: 'grid' }, ...figs), el('div', { className: 'memo' }, note, redo));
-  })); if (!L.length) $('#list').append(el('section', {}, el('h2', { textContent: '고를 시안이 없습니다' }))); paint();
+    return el('section', { id: 's-' + t.id, className: [(o.w / o.h > 1.3 || o.w >= 700 && o.w > o.h) && 'wide', t.o.length === 3 && 'n3', t.o.length > 6 && 'many', o.w < 130 && 'spr'].filter(Boolean).join(' ') }, el('div', {}, el('h2', { textContent: t.name }), st), el('div', { className: 'grid' }, ...figs), el('div', { className: 'memo' }, note, redo));
+  })); if (!L.length) $('#list').append(el('section', {}, el('h2', { textContent: '고를 시안이 없습니다' }))); paint(); mount();
 }
 function paint() {
   for (const id in ui) { const t = by[id], u = ui[id], p = P[id] || {};
@@ -131,7 +133,7 @@ $('#send').onclick = async () => {
 };
 // 크게 보기
 // 직접 해 보는 시안: 보이는 칸 하나만 움직인다. play/<이름>.js의 make(k, 유니크)에 손가락 자리를 도트로 넘긴다
-let run = null, uni = 1; const mods = {};
+let run = null, uni = 1;
 function stage(o, im) {
   const c = el('canvas', { tabIndex: 0, ariaLabel: im.alt + ' 해 보기' }), p = c._p = { x: 0, y: 0, down: 0, tap: 0 }; let d = null; c._im = im; c.setAttribute('role', 'img');
   const at = (e) => { const r = c.getBoundingClientRect(); p.x = (e.clientX - r.left) / r.width * 188; p.y = (e.clientY - r.top) / r.height * 390; };

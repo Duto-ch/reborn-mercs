@@ -1,6 +1,223 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "rambtn",
+  "open": 1,
+  "rec": "a",
+  "live": "ram",
+  "g": "화면",
+  "name": "돌격 버튼: 불 대신 (눌러 보기)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "불만 뺀 것",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "검이 뽑혀 나온다",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "번개가 감긴다",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "화살표가 솟는다",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "press",
+  "open": 1,
+  "rec": "a",
+  "live": "press",
+  "g": "화면",
+  "name": "버튼 누르는 맛 (눌러 보기)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 285,
+    "h": 314,
+    "img": "img/press-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "통통 튀고 테두리가 퍼짐",
+    "w": 285,
+    "h": 314,
+    "img": "img/press-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "깊게 눌리고 빛이 쓸고 감",
+    "w": 285,
+    "h": 314,
+    "img": "img/press-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "번쩍이고 충격선이 터짐",
+    "w": 285,
+    "h": 314,
+    "img": "img/press-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "fever2",
+  "open": 1,
+  "rec": "a",
+  "g": "전투 이펙트",
+  "name": "피버",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "붉은 무대",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "질주",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "황금 들판",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever2-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "font",
+  "open": 1,
+  "rec": "a",
+  "g": "화면",
+  "name": "글꼴",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "해바라기 + 갈무리11",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "갈무리11",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "갈무리14",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "네오둥근모",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "주아",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-d.webp"
+   },
+   {
+    "k": "e",
+    "n": "도현",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-e.webp"
+   },
+   {
+    "k": "f",
+    "n": "검은고딕",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-f.webp"
+   },
+   {
+    "k": "g",
+    "n": "베이글팻",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-g.webp"
+   },
+   {
+    "k": "h",
+    "n": "구기",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-h.webp"
+   },
+   {
+    "k": "i",
+    "n": "동글",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-i.webp"
+   },
+   {
+    "k": "j",
+    "n": "연성",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-j.webp"
+   },
+   {
+    "k": "k",
+    "n": "송명",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-k.webp"
+   },
+   {
+    "k": "l",
+    "n": "함렛",
+    "w": 600,
+    "h": 744,
+    "img": "img/font-l.webp"
+   }
+  ]
+ },
+ {
   "id": "magichit",
   "g": "전투 이펙트",
   "name": "마법사의 기본 공격이 맞을 때",

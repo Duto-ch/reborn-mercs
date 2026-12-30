@@ -1,6 +1,6 @@
 """시안 고르기 페이지에 쓸 그림(board/img)과 목록(board/topics.js)을 만든다. 새 시안은 T에 새 id로 한 줄 더한다.
 python3 tools/board.py        바뀐 원본만 다시 굽는다
-game: 지금 게임에 있는 것, open: 고를 차례, rec: 추천, play: 크게 보기에서 직접 해 보는 코드(board/play/<이름>.js). 고른 것은 페이지의 DB picks/<id>에 쌓인다"""
+game: 지금 게임에 있는 것, open: 고를 차례, rec: 추천, play: 크게 보기에서 직접 해 보는 코드(board/play/<이름>.js), live: 카드 안에서 바로 눌러 보는 코드(같은 폴더). 고른 것은 페이지의 DB picks/<id>에 쌓인다"""
 import json, os, sys
 from PIL import Image, ImageSequence
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = ROOT + '/art/drafts/'; O = ROOT + '/board/img/'
@@ -12,6 +12,10 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; BG = '배경'; GA = D
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
+  dict(id='rambtn', open=1, rec='a', live='ram', g=UI, name='돌격 버튼: 불 대신 (눌러 보기)', game='now', o=abc('불만 뺀 것', '검이 뽑혀 나온다', '번개가 감긴다', '화살표가 솟는다'), src=each(*[D + f'ui/버튼연출/ram_{k}.png' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='press', open=1, rec='a', live='press', g=UI, name='버튼 누르는 맛 (눌러 보기)', game='now', o=abc('지금', '통통 튀고 테두리가 퍼짐', '깊게 눌리고 빛이 쓸고 감', '번쩍이고 충격선이 터짐'), src=each(*[D + f'ui/버튼연출/press_{k}.png' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='fever2', open=1, rec='a', g=FX, name='피버', game='now', o=abc('지금', '붉은 무대', '질주', '황금 들판'), src=each(*[D + f'effects/피버2/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='font', open=1, rec='a', g=UI, name='글꼴', game='now', o=[('now', '해바라기 + 갈무리11')] + list(zip('abcdefghijkl', ('갈무리11', '갈무리14', '네오둥근모', '주아', '도현', '검은고딕', '베이글팻', '구기', '동글', '연성', '송명', '함렛'))), src=lambda k: (D + f'ui/글꼴/{(["now"] + list("abcdefghijkl"))[k]}.png',)),
   dict(id='magichit', g=FX, name='마법사의 기본 공격이 맞을 때', game='b', o=abc('지금', '별빛이 터지고 고리', '얇은 마법진'), src=each(*[D + f'effects/작은타격/마법탄_{k}.webp' for k in ('now', 'a', 'b')])),
   dict(id='snipehit', g=FX, name='저격수의 기본 공격이 맞을 때', game='c', o=abc('지금', '쇳소리 나는 불티', '총알 자국과 연기', '뚫고 지나가는 불꽃'), src=each(*[D + f'effects/작은타격/저격_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='succubus84', rec='a', g=MON, name='서큐버스 보스 2차, 84x84로 뽑은 것', game='now', o=abc('지금 보스', '보디슈트, 72x96 (제미나이)', '여왕 드레스, 69x90 (제미나이)', '보디슈트, 111x157 (피그마 GPT)') + [('d', '여왕 드레스, 122x176 (피그마 GPT)'), ('e', '가죽 재킷, 127x174 (피그마 GPT)')], src=each(D + 'monsters/succubus/card_now.png', *[D + f'monsters/succubus/84/card_{k}.png' for k in 'abcde'])),

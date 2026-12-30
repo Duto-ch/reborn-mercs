@@ -4,9 +4,7 @@ export default [
   "id": "abyssbg",
   "g": "배경",
   "name": "8장 심연의 균열 배경",
-  "game": "now",
-  "open": 1,
-  "rec": "a",
+  "game": "a",
   "o": [
    {
     "k": "now",
@@ -35,9 +33,7 @@ export default [
   "id": "castlebg",
   "g": "배경",
   "name": "9장 마왕의 성 배경",
-  "game": "now",
-  "open": 1,
-  "rec": "a",
+  "game": "a",
   "o": [
    {
     "k": "now",

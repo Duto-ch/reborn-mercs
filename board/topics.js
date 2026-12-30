@@ -105,23 +105,28 @@ export default [
   "id": "abyssair",
   "g": "배경",
   "name": "8장 대기 원근",
-  "game": "now",
-  "open": 1,
-  "rec": "a",
+  "game": "b",
   "o": [
    {
     "k": "now",
-    "n": "지금",
+    "n": "적용 전",
     "w": 1100,
     "h": 1470,
     "img": "img/abyssair-now.webp"
    },
    {
     "k": "a",
-    "n": "적용",
+    "n": "전체 적용",
     "w": 1100,
     "h": 1470,
     "img": "img/abyssair-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "산맥만",
+    "w": 1100,
+    "h": 1470,
+    "img": "img/abyssair-b.webp"
    }
   ]
  },

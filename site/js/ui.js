@@ -63,7 +63,7 @@ export class UI {
   main(n) { $('#tip').textContent = ''; const w = $('#where'), b = STG.bio(n), lp = STG.loop(n); const nm = `<b>${lp ? '악몽 ' : ''}${b.n} ${STG.name(n)}</b>`; w.innerHTML = `${this.st.s.best > 1 ? `<button data-a="stages" aria-label="스테이지 고르기">${nm}<i></i></button>` : nm}<span>${[1, 2, 3].map((i) => `<i class="${i === 3 && STG.boss(n) ? 'bs' : ''}"></i>`).join('')}</span>`; w.hidden = false; $('#bossbar').hidden = true; this.wave(0); const c = $('#chal'), s = this.st.s; c.hidden = !s.farm; this.chal(STG.bio(s.best), STG.boss(s.best), STG.name(s.best)); if (!$('#stg').hidden) this.stages(1); this.wmark = -1; }
   wave() { }
   boss(m, b) { $('#where').hidden = true; const o = $('#bossbar'); o.hidden = false; const t = D.TRAIT[b.boss]; $('b', o).textContent = `${b.bn} · ${t[0]}`; const w = b.weak && (D.CLS[b.weak] || D.ORG[b.weak]); if (w) $('b', o).insertAdjacentHTML('beforeend', `<span class="wk ${m.weak > 1 ? 'on' : ''}">약점 ${this.img('i/' + w[2], 1.2)}</span>`); this.big(`<div class="warn"><div><small>보스 출현</small>${b.bn}<p>${t[0]} : ${t[1]}</p>${w ? `<p>약점 : ${w[0]} 시너지</p>` : ''}</div></div>`, 1900); }
-  bossEnd() { $('#bossbar').hidden = true; this.big('<div class="word y">보스 처치!</div>', 1300); }
+  bossEnd() { $('#bossbar').hidden = true; }
   big(h, t) { const o = $('#big'); o.innerHTML = h; clearTimeout(this.bgT); this.bgT = setTimeout(() => o.innerHTML = '', t); }
   // 스킬 버튼에서 위로 솟는 빛: 직접 쓸 때, 자동으로 나갈 때, 자동 중에 버튼을 누를 때
   glow(i) { const b = $(`#skills .sk[data-v="${i}"]`), h = this.B.h[i]; if (!b || !h) return; $('.up', b)?.remove(); const u = el(`<i class="up" style="--c:${D.ATTR[h.c.at].c}"></i>`); b.append(u); u.onanimationend = () => u.remove(); }

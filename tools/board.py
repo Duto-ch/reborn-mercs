@@ -12,6 +12,8 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; BG = '배경'; GA = D
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
+  dict(id='bossin', open=1, rec='c', g=FX, name='보스 등장', game='now', o=abc('지금', '하늘에서 쿵 떨어지며 땅이 갈라짐', '어둠 속 그림자로 걸어 나와 포효', '비스듬한 판에 크게 잡고 등장'), src=each(*[D + f'effects/보스/in_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='bossout', open=1, rec='b', g=FX, name='보스 처치', game='now', o=abc('지금', '몸에서 빛이 새다가 폭발', '화면이 멎고 한칼에 두 동강', '재가 되어 날아가고 동전 비'), src=each(*[D + f'effects/보스/out_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='fevlogo2', g=FX, name='FEVER 글자에 연출 더하기', game='a', o=[('now', '더하기 전'), ('a', '떨어지고 뛰고 흩어진다')], src=each(D + 'effects/피버3/a.webp', D + 'effects/피버3/game.webp')),
   dict(id='atk2_ragnar', g='용병 공격 모션', name='라크노 기본 공격 (무기는 원본 그대로)', game='now', o=[('now', '지금'), ('a', '치켜들어 내려찍기')], src=each(D + 'mercs_atk/ragnar_now.webp', D + 'mercs_atk/ragnar_b.webp')),
   dict(id='atk2_ivar', g='용병 공격 모션', name='이바크 기본 공격 (무기는 원본 그대로)', game='now', o=[('now', '지금'), ('a', '파고들어 두 번 베기')], src=each(D + 'mercs_atk/ivar_now.webp', D + 'mercs_atk/ivar_b.webp')),

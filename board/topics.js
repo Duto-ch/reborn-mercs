@@ -1,6 +1,82 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "bossin",
+  "open": 1,
+  "rec": "c",
+  "g": "전투 이펙트",
+  "name": "보스 등장",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossin-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "하늘에서 쿵 떨어지며 땅이 갈라짐",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossin-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "어둠 속 그림자로 걸어 나와 포효",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossin-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "비스듬한 판에 크게 잡고 등장",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossin-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "bossout",
+  "open": 1,
+  "rec": "b",
+  "g": "전투 이펙트",
+  "name": "보스 처치",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossout-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "몸에서 빛이 새다가 폭발",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossout-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "화면이 멎고 한칼에 두 동강",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossout-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "재가 되어 날아가고 동전 비",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossout-c.webp"
+   }
+  ]
+ },
+ {
   "id": "fevlogo2",
   "g": "전투 이펙트",
   "name": "FEVER 글자에 연출 더하기",

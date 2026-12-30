@@ -6,11 +6,11 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798625002-b31a` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798626353-059b` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603714-846d` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798625004-2995` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798626355-6424` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
-| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798625008-16a2` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798626356-d458` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -43,7 +43,7 @@
 그림을 구울 때만 `pillow numpy scipy opencv-python-headless fonttools brotli`와 `sh tools/sources.sh`(재료 저장소 둘)가 더 필요합니다.
 
 1. 손으로 볼 때: `python3 -m http.server 8123 -d site`. 콘솔에서 `G.st.s` 상태, `G.B` 전투, `G.view` 화면.
-2. 화면 검사: `python3 tools/check.py [opening|regions|chain|ram|look|drag|deal|rebirth|trip|dungeon]`. 하나씩 돌립니다. 사진은 `shots/`에 남으니 눈으로 봅니다.
+2. 화면 검사: `python3 tools/check.py [opening|guide|regions|chain|ram|look|drag|deal|rebirth|trip|dungeon]`. 하나씩 돌립니다. 사진은 `shots/`에 남으니 눈으로 봅니다.
 3. 고친 곳에 따라 더 돌립니다.
    - 수치: `Q=1 node tools/sim.mjs 60 1`(분, 수동 1 / 자동 0. `Q`를 빼면 자세히). 기준은 첫 10회 모집 약 40초, 첫 환생 15~45분.
    - 전투 위치, 사거리, 화면 폭: `node tools/reach.mjs`. 폭 150~299도트에서 후열이 실제로 공격하는지.
@@ -185,6 +185,9 @@
 
 ### 진행
 
+- 튜토리얼(2026-12-30에 다시 짬): 켜자마자 스킬 셋이 차 있어 [스킬 셋 → 첫 총공격 → 훈련 → 돌격 → 1-3 → 첫 모집 → 출전 → 총공격 → 1-5 → 대장간] 순서로 임무가 가르칩니다(`QUESTS`). 손가락은 `ui.js`의 `guide`: 임무에 누를 것이 없으면 골드가 모였을 때 훈련을, 진 뒤에는 [보물 상자 → 훈련 → 도전]을 가리키고, 처음 막히면 환생까지 데려갑니다. 검사는 `check.py guide`.
+- 처음에는 쓸 것만 보입니다(`GATE`, `state.js`의 `gate`): 용병·모집은 1-2, 대장간·보물 상자는 1-5, 원정은 2-5 돌파 후, AUTO와 배속은 첫 임무 뒤. 환생해도 다시 잠기지 않습니다.
+- 임무 순서를 바꾸면 예전 저장의 번호도 옮깁니다(`QOLD`, 저장의 `qv`). 편성과 CHAIN 임무는 그 자리가 열린 뒤에 둡니다(`slots.mjs`가 봄).
 - 전멸하거나 보스 시간이 다 되면 앞 칸으로 물러나고, `도전` 버튼을 누를 때까지 그 칸만 되풀이합니다. 스스로 다시 도전하지 않습니다. 앞 칸이 보스면 그 앞의 일반 칸으로 갑니다(`battle.js`의 `lose`). 이기며 올라가는 동안에는 보스도 자동으로 들어갑니다.
 - 편성은 여섯 명까지. 4, 5, 6번째 자리는 2-5, 5-5, 8-5 보스를 잡으면 열립니다(`SLOTS`, 예전 저장은 `slot`이 지킴).
 - 스테이지 이름을 누르면 옆으로 끄는 한 줄 메뉴 `#stg`가 펴집니다(`ui.js`의 `stages`, `battle.js`의 `goto`). 이번 환생에서 깬 칸까지이고, 고른 칸은 `farm`으로 되풀이합니다.
@@ -229,7 +232,7 @@
 
 ### 화면과 조작
 
-- UI는 지금 디자인을 유지하며 다듬습니다. 봐도 아는 것(효과 수치, 누르는 법)은 설명하지 않습니다. 잠금 조건, 모집 확률, 스킬 설명, 되돌릴 수 없는 일의 경고만 적습니다. 타이밍 힌트는 한 번 성공할 때까지만.
+- UI는 지금 디자인을 유지하며 다듬습니다. 봐도 아는 것(효과 수치, 누르는 법)은 설명하지 않습니다. 잠금 조건, 모집 확률, 스킬 설명, 되돌릴 수 없는 일의 경고만 적습니다. 타이밍 힌트(`빛날 때 누르기!`, `이어서 누르기!`)는 한 번 성공할 때까지만.
 - 메뉴 높이는 손잡이 `#grip`, 임무 줄, 탭 줄을 끌어 정하고, 켜진 탭을 다시 누르면 끝까지 내려갑니다. 손잡이는 눌러서는 움직이지 않습니다. `ui.js`의 `slide` → `slid`(매 프레임) → `rest`, 비율은 `opt.low`에 저장. 바닥에서 80, 위에서 24 안쪽이면 자석처럼 붙습니다. 지평선과 배율은 `view.js`의 `aim`.
 - 왼쪽 위: 레벨·전투력 칸(누르면 튐, `.bump`) 옆에 보물 상자, 그 아래 줄에 `AUTO`와 배속을 가로로. 폭 384 아래에서는 여백을 줄여 한 줄을 지킵니다.
 - 스킬 버튼은 비스듬한 빗금 카드이고 돌격 버튼도 같은 모양입니다. 준비되면 먹선 자리가 금색으로 켜지고(CHAIN 4부터 주황), 스킬이 나갈 때 위로 속성 색 그라데이션이 켜집니다(`ui.glow`, `.up`). 그 높이와 움직임, 번쩍임(`sklit`)은 게임 페이지에서 직접 고친 값이라 되돌리지 않습니다.

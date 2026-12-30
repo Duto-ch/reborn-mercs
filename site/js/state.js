@@ -1,11 +1,11 @@
 // 저장 상태와 계산된 능력치
 import * as D from './data.js';
 const KEY = 'merc-idle-v1';
-export const fresh = () => ({ v: 1, gold: 0, gem: 0, stone: 0, fame: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, stars: {}, runs: 0, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
+export const fresh = () => ({ v: 1, qv: 1, gold: 0, gem: 0, stone: 0, fame: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, stars: {}, runs: 0, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
 export class State {
   constructor(art) { this.art = art; this.s = fresh(); this.on = {}; this.calc(); }
   load(o) {
-    const f = fresh(); if (o && o.v === 1) { if (o.slot === undefined) { /* 자리를 보스 보상으로 바꾸기 전 저장: 이미 열린 자리는 두고, 늘어난 임무만큼 번호를 민다 */ o.slot = o.top > 8 ? 5 : o.top > 3 ? 4 : 3; if (o.q > 21) o.q += o.q > 26 ? 2 : 1; } if (o.ten === undefined) o.ten = +(o.pulls >= 10); /* 첫 10회 할인을 썼는지 적기 전 저장 */ for (const k in f) if (o[k] === undefined) o[k] = f[k]; for (const k of ['train', 'gear', 'opt']) o[k] = { ...f[k], ...o[k] }; o.party = o.party.filter((i) => this.art.chars[i] && o.mercs[i]); if (!o.party.length) { o.party = [...D.START]; for (const i of D.START) o.mercs[i] ||= { s: 1, c: 0 }; } this.s = o; } else this.s = f; this.calc();
+    const f = fresh(); if (o && o.v === 1) { if (o.slot === undefined) { /* 자리를 보스 보상으로 바꾸기 전 저장: 이미 열린 자리는 두고, 늘어난 임무만큼 번호를 민다 */ o.slot = o.top > 8 ? 5 : o.top > 3 ? 4 : 3; if (o.q > 21) o.q += o.q > 26 ? 2 : 1; } if (o.qv === undefined) o.q = D.QOLD[o.q] ?? o.q; if (o.ten === undefined) o.ten = +(o.pulls >= 10); /* 첫 10회 할인을 썼는지 적기 전 저장 */ for (const k in f) if (o[k] === undefined) o[k] = f[k]; for (const k of ['train', 'gear', 'opt']) o[k] = { ...f[k], ...o[k] }; o.party = o.party.filter((i) => this.art.chars[i] && o.mercs[i]); if (!o.party.length) { o.party = [...D.START]; for (const i of D.START) o.mercs[i] ||= { s: 1, c: 0 }; } this.s = o; } else this.s = f; this.calc();
   }
   read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
   save() { this.s.last = Date.now(); this.s.t++; try { localStorage.setItem(KEY, JSON.stringify(this.s)); } catch { /* 저장 공간 없음 */ } }
@@ -57,6 +57,8 @@ export class State {
   rebirth() { const s = this.s, f = D.fameFor(s.best); s.fame += f; s.runs++; s.cur = 1 + (s.stars.start || 0) * 5; s.best = s.cur; s.picks = []; s.farm = 0; s.gold = 0; Object.assign(s.dun, { best: 1, cur: 1, farm: 0 }); for (const k in s.train) s.train[k] = 0; s.relics = {}; const ks = Object.keys(D.RELICS); for (let i = 0; i < (s.stars.relic || 0); i++) { const k = ks[Math.floor(Math.random() * ks.length)]; s.relics[k] = (s.relics[k] || 0) + 1; } this.calc(); return f; }
 
   // ── 원정 ──
+  /** 처음에 잠가 둔 탭과 버튼이 열렸는지. 환생해도 다시 잠기지 않는다 */
+  gate(k) { const s = this.s; return s.runs > 0 || (k === 'opt' ? s.q > 0 : s.top > (D.GATE[k] || 0)); }
   open(k) { return this.s.top > D.OPEN[k]; }
   /** 월요일이 지났으면 콜로세움과 탑을 처음으로 돌린다 */
   week() { const w = D.weekNo(), k = this.s.wk; if (k.w === w) return false; this.s.wk = { w, col: 1, tow: [1, 1, 1] }; return true; }

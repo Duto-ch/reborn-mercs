@@ -3,7 +3,7 @@ import fs from 'fs'; import { State } from '../site/js/state.js'; import { Battl
 const art = JSON.parse(fs.readFileSync(new URL('../site/art/art.json', import.meta.url))), MIN = +process.argv[2] || 60, MAN = process.argv[3] !== '0', V = process.argv[4] === 'v';
 if (process.env.BAL) Object.assign(D.BAL, JSON.parse(process.env.BAL));
 globalThis.localStorage = { getItem() { return null; }, setItem() {} };
-const st = new State(art), B = new Battle(st, {}), s = st.s; s.opt.auto = MAN ? 0 : 1; let T = 0, lastN = 0, lastF = 0, sumDt = 1 / 30, log = [], fails = 0, stuck = 0; B.fx.lose = () => fails++; const ts = {};
+const st = new State(art), B = new Battle(st, {}), s = st.s; s.opt.auto = MAN ? 0 : 1; if (!MAN) s.cnt.skill = 3; /* AUTO는 스킬을 세 번 눌러 본 뒤에 나온다 */ let T = 0, lastN = 0, lastF = 0, sumDt = 1 / 30, log = [], fails = 0, stuck = 0; B.fx.lose = () => fails++; const ts = {};
 const shop = () => {
   for (;;) { const o = Object.keys(D.TRAIN).filter((k) => s.train[k] < D.TRAIN[k].max && !st.locked(k)).map((k) => [k, st.trainCost(k, 1) / ({ atk: 1.25, hp: 1, crit: .8, cdmg: .6, sc: 1, sd: 1, rate: .8, skill: .5, gold: .6 }[k])]).sort((a, b) => a[1] - b[1])[0]; if (!st.train(o[0], 1)) break; }
   if (!s.pulls && s.gem >= 1350) { s.gem -= 1350; st.pull(10, true); } while (s.gem >= 2700) { s.gem -= 2700; st.pull(10); } for (const i in s.mercs) while (st.starUp(i));

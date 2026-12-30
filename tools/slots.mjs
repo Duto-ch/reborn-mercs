@@ -4,8 +4,10 @@ const art = JSON.parse(fs.readFileSync(new URL('../site/art/art.json', import.me
 const at = (top, o = {}) => { const st = new State(art); st.load({ ...fresh(), top, ...o }); return st; };
 for (const [top, n] of [[1, 3], [10, 3], [11, 4], [25, 4], [26, 5], [40, 5], [41, 6], [60, 6]]) assert.equal(at(top).slots(), n, `top ${top}`);
 for (const [top, n] of [[3, 3], [4, 4], [9, 5], [30, 5], [41, 6]]) assert.equal(at(top, { slot: undefined }).slots(), n, `예전 저장 top ${top}`);
-for (const [a, b] of [[3, 3], [10, 10], [20, 20], [21, 21], [22, 23], [26, 27], [27, 29]]) assert.equal(at(1, { slot: undefined, q: a }).s.q, b, `임무 ${a}`);
-assert.equal(D.QUESTS.length, 29);
+for (const [a, b] of [[0, 0], [2, 4], [3, 5], [7, 9], [10, 11], [13, 14], [14, 14], [20, 20], [21, 21], [22, 23], [26, 27], [27, 29]]) assert.equal(at(1, { slot: undefined, qv: undefined, q: a }).s.q, b, `임무 ${a}`);
+assert.equal(D.QUESTS.length, 29); assert.equal(at(1, { q: 7 }).s.q, 7);
+// 편성 임무와 CHAIN 임무는 그 자리가 열린 뒤에 나온다
+{ let top = 1; for (const [k, n, t] of D.QUESTS) { if (k === 'stage') top = n + 1; if (k === 'party' || k === 'chain') assert(n <= 3 + D.SLOTS.filter((q) => top > q).length, t); } }
 // 여섯 명이 이으면 6 CHAIN에서 총공격
 const st = at(41); for (const i of Object.keys(art.chars).slice(0, 9)) st.s.mercs[i] = { s: 1, c: 0 }; st.s.party = st.best5(); assert.equal(st.s.party.length, 6); st.s.train.hp = 900; st.s.cur = st.s.best = 41; st.s.farm = 1; st.calc();
 const top = []; let all = 0; const B = new Battle(st, { chain: (n) => top.push(n), all: () => all++ }); for (let i = 0; i < 400 && B.phase !== 'fight'; i++) B.step(1 / 30);

@@ -1,4 +1,4 @@
-"""실제 브라우저로 하는 검사. python3 tools/check.py [opening|regions|chain|ram|look|drag|deal|rebirth|trip|dungeon] ...  (안 적으면 전부)
+"""실제 브라우저로 하는 검사. python3 tools/check.py [opening|guide|regions|chain|ram|look|drag|deal|rebirth|trip|dungeon] ...  (안 적으면 전부)
 
   opening  새로 시작해서 임무 길잡이만 따라간다. 임무가 막히면 실패
   regions  1~10장 보스와 차례로 싸운다. 오류가 나면 실패
@@ -19,11 +19,22 @@ SHOTS = G / 'shots'
 SHOTS.mkdir(exist_ok=True)
 
 OPENING = r"""(async()=>{const {st,B,ui,view}=G,s=st.s,L=[];let q=-1,T=0;const wait=(m)=>new Promise(r=>setTimeout(r,m));
-for(let i=0;i<420&&s.q<13;i++){for(let k=0;k<30;k++){B.step(1/30);B.flush();if(B.gob&&k%5===0)B.tap(B.gob.x,B.gob.y);}T++;for(let z=0;z<12;z++)view.frame(B,.08,.08);ui.frame(.03);ui.live();
+for(let i=0;i<420&&s.q<14;i++){for(let k=0;k<30;k++){B.step(1/30);B.flush();if(B.gob&&k%5===0)B.tap(B.gob.x,B.gob.y);}T++;for(let z=0;z<12;z++)view.frame(B,.08,.08);ui.frame(.03);ui.live();
 if(s.q!==q){q=s.q;L.push([T,s.q,ui.st.qProg()?.t,s.best]);}
 const pk=document.querySelector('.pk');if(pk){pk.click();while(pk.isConnected)await wait(50);continue;}const op=document.querySelector('#open');if(op){for(let w=0;op.isConnected&&w<600;w++){op.firstChild.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));await wait(100);}continue;}
 ui.live();const e=ui.ge;if(e){if(e.dataset.hold){ui.buy('atk',e);ui.buy('hp',e);}else e.click();}else{st.train('atk',1);st.train('hp',1);if(s.q>6){const r=B.h.filter(h=>h.cd<=0).length;if(r>=B.h.length)B.h.forEach((h,i)=>B.cast(i,true));}}}
 return {q:s.q,best:s.best,sec:T,log:L}})()"""
+
+# 손가락이 때에 맞는 곳을 가리키는지, 잠긴 탭이 열리는지, 출전 해제가 되는지
+GUIDE = r"""(()=>{const {st,B,ui}=G,s=st.s,bad=[];const at=(n,f,w)=>{f();ui.go(ui.tab);ui.live();const e=ui.ge,g=e?e.id||e.dataset.hold||e.dataset.tab||e.dataset.a||e.classList[0]:'-';if(g!==w)bad.push(n+': '+g+', 기대 '+w);};B.step=()=>{};
+at('처음',()=>{B.h.forEach(h=>h.cd=0);ui.frame(.03);},'sk');
+if(!document.querySelector('[data-tab=trip]').matches('.lk')||!document.querySelector('#opt').hidden)bad.push('처음부터 열려 있음');document.querySelector('[data-tab=merc]').click();if(ui.tab!=='train')bad.push('잠긴 탭이 열림');
+at('훈련',()=>{s.q=1;s.gold=9;},'atk');
+at('다음 칸 앞에서 골드가 모임',()=>{s.q=3;s.gold=500;},'atk');at('골드 없음',()=>{s.gold=0;},'-');
+at('총공격, 하나가 덜 참',()=>{s.q=6;s.top=s.best=s.cur=4;B.h[0].cd=5;ui.frame(.03);},'-');at('총공격, 다 참',()=>{B.h[0].cd=0;ui.frame(.03);},'sk');at('자동을 켬',()=>{s.opt.auto=1;},'auto');s.opt.auto=0;
+at('짐, 상자를 안 씀',()=>{s.q=10;s.top=s.best=9;s.cur=8;s.farm=1;B.fails=1;},'quick');at('짐, 상자를 씀',()=>{s.quick.d='x';},'-');at('짐, 골드가 있음',()=>{s.gold=9e3;},'atk');at('짐, 훈련함',()=>{st.train('atk',1);s.gold=0;ui.frame(.03);},'chal');
+at('막힘',()=>{s.q=19;s.farm=0;s.top=s.best=s.cur=22;B.fails=3;},'trip');at('막힘, 원정 탭',()=>{ui.go('trip');},'rebirth');if(document.querySelector('.tab.lk'))bad.push('아직 잠김');
+const n=s.party.length;ui.info(s.party[0]);document.querySelector('#modal [data-a=rest]').click();if(s.party.length!==n-1)bad.push('출전 해제가 안 됨');return bad;})()"""
 
 REGIONS = r"""(async()=>{const {st,B,view,ui,D}=G;const s=st.s;const out=[];s.opt.auto=1;s.gem=99999;st.pull(10,true);st.pull(100);s.party=st.best5();s.train.atk=0;s.train.hp=100;s.top=60;st.calc();
 for(const n of [5,10,15,20,25,30,35,40,45,50]){s.cur=s.best=n;s.farm=0;s.train.atk=Math.round(n*5);s.train.hp=100+n*12;st.calc();B.begin();await view.biome(D.STG.bio(n),true);let t=0;for(let i=0;i<60*40;i++){B.step(1/60);B.flush();if(i%6===0){view.frame(B,.1,.1);ui.frame(.1);}if(i%30===0)ui.live();if(s.cur!==n)break;t=i/60;}
@@ -44,7 +55,7 @@ def serve():
 
 
 async def main():
-    want = sys.argv[1:] or ['opening', 'regions', 'chain', 'ram', 'look', 'drag', 'deal', 'rebirth', 'trip', 'dungeon']
+    want = sys.argv[1:] or ['opening', 'guide', 'regions', 'chain', 'ram', 'look', 'drag', 'deal', 'rebirth', 'trip', 'dungeon']
     url, bad = serve(), []
     css = (G / 'site/style.css').read_text(); lost = set(re.findall(r'animation:([a-z][\w-]*)', css)) - set(re.findall(r'@keyframes ([\w-]+)', css)) - {'none'}
     kf = re.findall(r'@keyframes ([\w-]+)', css); twice = {k for k in kf if kf.count(k) > 1}
@@ -66,7 +77,9 @@ async def main():
             if name == 'opening':
                 r = await pg.evaluate(OPENING)
                 for row in r['log']: print('  ', *row)
-                if r['q'] < 13: errs.append(f"임무 {r['q']}에서 막힘")
+                if r['q'] < 14: errs.append(f"임무 {r['q']}에서 막힘")
+            elif name == 'guide':
+                errs += await pg.evaluate(GUIDE); await shot('end')
             elif name == 'drag':
                 c2, party = await c.new_cdp_session(pg), lambda: pg.evaluate('G.st.s.party.join()')
                 mid = lambda q: pg.evaluate("(q) => { const r = document.querySelector(q).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }", q)
@@ -84,8 +97,8 @@ async def main():
                     if not wait: await pg.evaluate("document.querySelector('#panel').scrollTop = 0"); a = await spot(1); x = (await spot(k))[0]
                     await drag(a, [x, top], wait); p = await party(); print('  ', w, k, p)
                     if p != want_p: errs.append(f'{w} -> {k}: {p}, 기대 {want_p}')
-                await pg.evaluate("document.querySelector('#panel').scrollTop = 60"); a = await mid("#panel .grid5 [data-v='serena']"); await drag(a, [a[0], a[1] - 90], 0); await pg.wait_for_timeout(300)
-                if await party() != 'solveig,serena,elva' or await pg.evaluate("document.querySelector('#panel').scrollTop") < 100: errs.append('위로 쓸었는데 스크롤이 안 됨')
+                await pg.evaluate("document.querySelector('#panel').scrollTop = 160"); a = await mid("#panel .grid5 [data-v='serena']"); await drag(a, [a[0], a[1] - 90], 0); await pg.wait_for_timeout(300)
+                if await party() != 'solveig,serena,elva' or await pg.evaluate("document.querySelector('#panel').scrollTop") < 200: errs.append('위로 쓸었는데 스크롤이 안 됨')
             elif name == 'deal':
                 c2 = await c.new_cdp_session(pg)
                 async def swipe(y0, y1, n=14):

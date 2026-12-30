@@ -23,6 +23,236 @@ export default [
   ]
  },
  {
+  "id": "atk_ragnar",
+  "open": 1,
+  "g": "용병 공격 모션",
+  "name": "라크노 기본 공격",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_ragnar-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "도끼 내려찍기",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_ragnar-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "atk_richard",
+  "open": 1,
+  "g": "용병 공격 모션",
+  "name": "리켈트 기본 공격",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_richard-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "대검 휩쓸기",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_richard-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "atk_william",
+  "open": 1,
+  "g": "용병 공격 모션",
+  "name": "월레인 기본 공격",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_william-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "활 힘껏 당겨 쏘기",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_william-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "atk_bjorn",
+  "open": 1,
+  "g": "용병 공격 모션",
+  "name": "비오크 기본 공격",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_bjorn-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "활 힘껏 당겨 쏘기",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_bjorn-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "atk_isolde",
+  "open": 1,
+  "g": "용병 공격 모션",
+  "name": "이솔렌 기본 공격",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_isolde-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "불 구슬",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_isolde-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "atk_solveig",
+  "open": 1,
+  "g": "용병 공격 모션",
+  "name": "솔베나 기본 공격",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_solveig-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "얼음 구슬",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_solveig-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "atk_oberon",
+  "open": 1,
+  "g": "용병 공격 모션",
+  "name": "오벨린 기본 공격",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_oberon-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "꽃잎 구슬",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_oberon-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "atk_asta",
+  "open": 1,
+  "g": "용병 공격 모션",
+  "name": "아스테나 기본 공격",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_asta-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "오로라 구슬",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_asta-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "atk_eleanor",
+  "open": 1,
+  "g": "용병 공격 모션",
+  "name": "엘레나드 기본 공격",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_eleanor-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "빛 구슬",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_eleanor-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "atk_freydis",
+  "open": 1,
+  "g": "용병 공격 모션",
+  "name": "프레이엔 기본 공격",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_freydis-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "잎새 구슬",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk_freydis-a.webp"
+   }
+  ]
+ },
+ {
   "id": "numfont2",
   "open": 1,
   "rec": "a",

@@ -13,6 +13,16 @@ fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('�
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
   dict(id='fevlogo2', g=FX, name='FEVER 글자에 연출 더하기', game='a', o=[('now', '더하기 전'), ('a', '떨어지고 뛰고 흩어진다')], src=each(D + 'effects/피버3/a.webp', D + 'effects/피버3/game.webp')),
+  dict(id='atk_ragnar', open=1, g='용병 공격 모션', name='라크노 기본 공격', game='now', o=[('now', '지금'), ('a', '도끼 내려찍기')], src=each(D + 'mercs_atk/ragnar_now.webp', D + 'mercs_atk/ragnar_a.webp')),
+  dict(id='atk_richard', open=1, g='용병 공격 모션', name='리켈트 기본 공격', game='now', o=[('now', '지금'), ('a', '대검 휩쓸기')], src=each(D + 'mercs_atk/richard_now.webp', D + 'mercs_atk/richard_a.webp')),
+  dict(id='atk_william', open=1, g='용병 공격 모션', name='월레인 기본 공격', game='now', o=[('now', '지금'), ('a', '활 힘껏 당겨 쏘기')], src=each(D + 'mercs_atk/william_now.webp', D + 'mercs_atk/william_a.webp')),
+  dict(id='atk_bjorn', open=1, g='용병 공격 모션', name='비오크 기본 공격', game='now', o=[('now', '지금'), ('a', '활 힘껏 당겨 쏘기')], src=each(D + 'mercs_atk/bjorn_now.webp', D + 'mercs_atk/bjorn_a.webp')),
+  dict(id='atk_isolde', open=1, g='용병 공격 모션', name='이솔렌 기본 공격', game='now', o=[('now', '지금'), ('a', '불 구슬')], src=each(D + 'mercs_atk/isolde_now.webp', D + 'mercs_atk/isolde_a.webp')),
+  dict(id='atk_solveig', open=1, g='용병 공격 모션', name='솔베나 기본 공격', game='now', o=[('now', '지금'), ('a', '얼음 구슬')], src=each(D + 'mercs_atk/solveig_now.webp', D + 'mercs_atk/solveig_a.webp')),
+  dict(id='atk_oberon', open=1, g='용병 공격 모션', name='오벨린 기본 공격', game='now', o=[('now', '지금'), ('a', '꽃잎 구슬')], src=each(D + 'mercs_atk/oberon_now.webp', D + 'mercs_atk/oberon_a.webp')),
+  dict(id='atk_asta', open=1, g='용병 공격 모션', name='아스테나 기본 공격', game='now', o=[('now', '지금'), ('a', '오로라 구슬')], src=each(D + 'mercs_atk/asta_now.webp', D + 'mercs_atk/asta_a.webp')),
+  dict(id='atk_eleanor', open=1, g='용병 공격 모션', name='엘레나드 기본 공격', game='now', o=[('now', '지금'), ('a', '빛 구슬')], src=each(D + 'mercs_atk/eleanor_now.webp', D + 'mercs_atk/eleanor_a.webp')),
+  dict(id='atk_freydis', open=1, g='용병 공격 모션', name='프레이엔 기본 공격', game='now', o=[('now', '지금'), ('a', '잎새 구슬')], src=each(D + 'mercs_atk/freydis_now.webp', D + 'mercs_atk/freydis_a.webp')),
   dict(id='numfont2', open=1, rec='a', g=FX, name='피해 숫자 2차: 도트 숫자만', game='now', o=[('now', '갈무리 (획 고른 지금 게임)')] + list(zip('abcdef', ('통통한 숫자', '달리는 숫자 (기울임)', '갈무리에 명암', 'Press Start 2P', 'Jersey 10', 'Jersey 15'))), src=each(*[D + f'ui/숫자2/{k}.png' for k in ('now', *'abcdef')])),
   dict(id='numfont', g=UI, name='숫자 글꼴 (위는 피해 숫자, 아래는 메뉴)', game='now', o=[('now', '갈무리11')] + list(zip('abcdefg', ('카페24 당당해의 숫자', 'Lilita One', 'Russo One', 'Bangers', 'Anton', 'Jersey 25', 'Bungee'))), src=lambda k: (D + f'ui/숫자/{(["now"] + list("abcdefg"))[k]}.png',)),
   dict(id='rambtn3', live='ram3', g=UI, name='돌격 버튼 3차: 쇳물 + 두근거림', game='a', o=abc('불만 뺀 것', '쇳물이 심장처럼 뛴다', '넘쳐서 테두리로 흐른다', '하얗게 달아오른다'), src=each(*[D + f'ui/버튼연출/ram3_{k}.png' for k in ('now', 'a', 'b', 'c')])),

@@ -129,23 +129,28 @@ export default [
   "id": "castleair",
   "g": "배경",
   "name": "9장 대기 원근",
-  "game": "now",
-  "open": 1,
-  "rec": "a",
+  "game": "b",
   "o": [
    {
     "k": "now",
-    "n": "지금",
+    "n": "적용 전",
     "w": 1100,
     "h": 1470,
     "img": "img/castleair-now.webp"
    },
    {
     "k": "a",
-    "n": "적용",
+    "n": "전체 적용",
     "w": 1100,
     "h": 1470,
     "img": "img/castleair-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "벽과 회랑만",
+    "w": 1100,
+    "h": 1470,
+    "img": "img/castleair-b.webp"
    }
   ]
  },

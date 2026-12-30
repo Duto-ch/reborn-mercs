@@ -100,7 +100,7 @@ def castle():
     d[:20,:,3]=d[:20,:,3]*(np.arange(20)//2/10)[:,None]   # 위가 반듯하게 잘려 있어 뒤 회랑으로 스며들게 한다
     sh=cv2.blur(np.tile(d[-1:,:,3].astype(np.float32),(1,3)),(9,1))[:,L:2*L];d=np.concatenate([d]+[np.dstack([np.zeros((1,L,3)),sh*k]).astype(np.uint8) for k in (.6,.45,.3,.15)])   # 밑동 그림자
     f=(c[...,:3]/255.)**2.2;f=np.tile(f[:158][::-1]*(c[:158,:,3:]>0),(1,3,1));f=cv2.GaussianBlur(f,(0,0),sigmaX=1.6,sigmaY=11)[:110,L:2*L].max(2)   # 회랑의 불빛이 바닥에 비친다
-    c[...,:3]=(c[...,:3]*.7+np.array([20,6,18])*.3)*(c[...,3:]>0);w[...,:3]=np.minimum(w[...,:3]*1.3,255)   # 회랑은 어둡게 물리고 장미창은 밝혀 거리를 벌린다
+    air=np.array([112,34,58]);w[...,:3]=np.minimum(w[...,:3]*1.3,255)*.48+air*1.4*.52;c[...,:3]=(c[...,:3]*.68+air*.32)*(c[...,3:]>0)   # 대기 원근(사용자가 정함): 맨 뒤 벽이 가장 세고 회랑이 그다음, 무너진 회랑과 바닥은 없음
     al=np.round(((f/f.max())**.7*.5*np.linspace(1.6,0,110)[:,None].clip(0,1))*16)/16;g=np.dstack([np.full(al.shape,v) for v in (214,48,70)]+[al*255]).astype(np.uint8);g[al==0]=0
     return w[31:31+hz,:,:3],g,[(c,dict(y=-157,s=.4)),(d,dict(y=12-len(d)+4,s=.52))]
 only=sys.argv[1:]

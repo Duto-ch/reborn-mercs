@@ -16,7 +16,7 @@ T = [
   dict(id='castleprop', g=BG, name='9장 마왕의 성 소품', game='now', o=abc('소품 없음', 'GPT', '제미나이'), src=each(*[D + f'backgrounds/props/card_castle_{k}.webp' for k in ('now', 'a', 'b')])),
   dict(id='abyssbg', g=BG, name='8장 심연의 균열 배경', game='e', o=abc('예전', 'GPT', '제미나이') + [('d', '받은 그림, 네 층'), ('e', '받은 새 하늘')], src=each(*[D + f'backgrounds/card_abyss_{k}.webp' for k in ('now', 'a', 'b', 'd', 'e')])),
   dict(id='abyssair', g=BG, name='8장 대기 원근', game='now', open=1, rec='a', o=abc('지금', '적용'), src=each(*[D + f'backgrounds/air/card_abyss_{k}.webp' for k in ('now', 'a')])),
-  dict(id='castleair', g=BG, name='9장 대기 원근', game='now', open=1, rec='a', o=abc('지금', '적용'), src=each(*[D + f'backgrounds/air/card_castle_{k}.webp' for k in ('now', 'a')])),
+  dict(id='castleair', g=BG, name='9장 대기 원근', game='b', o=abc('적용 전', '전체 적용', '벽과 회랑만'), src=each(*[D + f'backgrounds/air/card_castle_{k}.webp' for k in ('now', 'a', 'b')])),
   dict(id='castlebg', g=BG, name='9장 마왕의 성 배경', game='d', o=abc('예전', 'GPT', '제미나이') + [('d', '받은 그림, 세 층')], src=each(*[D + f'backgrounds/card_castle_{k}.webp' for k in ('now', 'a', 'b', 'd')])),
   dict(id='orcatk', g=MON, name='오크 공격: 두 손과 한 손', game='now', o=[('now', '두 손 내려찍기'), ('a', '한 손 휘두르기')], src=each(*[D + f'monsters/orc/motion/픽셀랩/show_{k}.webp' for k in ('atk', 'atk_한손')])),
   dict(id='orcmove2', g=MON, name='오크 움직임, 픽셀랩', game='now', o=[('now', '걷기'), ('a', '도끼 내려찍기')], src=each(*[D + f'monsters/orc/motion/픽셀랩/show_{k}.webp' for k in ('walk', 'atk')])),

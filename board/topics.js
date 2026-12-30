@@ -34,8 +34,6 @@ export default [
   "g": "배경",
   "name": "9장 마왕의 성 소품",
   "game": "now",
-  "open": 1,
-  "rec": "now",
   "o": [
    {
     "k": "now",

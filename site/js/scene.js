@@ -39,9 +39,9 @@ const SCENE = {
   sky: { rail: 's_balustrade', far: [ // 난간은 끊기지 않고 끝까지 이어진다. 나머지는 모두 그 앞(깊이 1부터)에 선다
     's_urn 14 1, s_bush_pink 56 5, s_urn 98 1, arch 161 1, s_bush_green 194 5, s_urn 224 1, s_bush_pink 266 5, s_urn 308 1', // 구름바다를 내려다보는 테라스
     'cherry 62 1, birch1 132 3, birch2 166 1, s_bush_pink 106 5, s_bush_green 22 5, s_grass 150 6', // 벚꽃 동산
-    'column 17 1, wall 66 2, s_stones 112 5, column 146 1, s_rock 172 4', // 유적
-    's_crystal 18 1, ~s_crystal 46 4, s_rock 80 3'],
-  near: ['s_bush_green 18 0, s_bush_pink 46 4', 's_rock 19 0, s_stones 50 4', 's_grass 18 0, s_stones 46 5'] } };
+    'column 17 1, wall 66 2, s_stones 112 5, column 146 1, s_rock 181 4', // 유적
+    's_crystal 18 1, ~s_crystal 46 4, s_rock 89 3'],
+  near: ['s_bush_green 18 0, s_bush_pink 46 4', 's_rock 28 0, s_stones 68 4', 's_grass 18 0, s_stones 46 5'] } };
 /** 장면을 gap 만큼 띄워 한 줄로 잇는다. P 는 한 바퀴 길이 */
 export function lay(id, row, props, gap) {
   if (!SCENE[id]) return { P: 1e6, list: [] };   // 던전과 경기장에는 소품이 없다

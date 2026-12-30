@@ -6,11 +6,11 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798602218-bfd8` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798613761-1da6` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603714-846d` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798602219-4238` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798613763-395c` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
-| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798602220-e536` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798613766-8077` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -147,6 +147,7 @@
 - 옆에서 본 그림만 씁니다. 쿼터뷰나 탑뷰(비스듬한 울타리, 윗면이 보이는 그루터기, 속이 보이는 우물)는 안 맞습니다. 바닥은 평평하게, 작은 소품은 용병(약 26도트)보다 너무 크지 않게.
 - 거기 있을 이유가 있게 장면으로 묶습니다. 난간과 울타리는 길게 잇고, 버섯은 나무 밑에, 굴러 나온 돌은 돌담 옆에. 용병 바로 뒷줄에는 돌, 덤불, 풀 같은 자연물만.
 - 천공 성소의 난간은 스테이지 내내 끊기지 않습니다(사용자가 정함. `scene.js`의 `rail`). 기둥은 모양과 간격이 똑같아야 합니다(`art/drafts/props/난간/draw.py`가 14도트마다 찍음).
+- 7장 바위(`s_rock`)는 사용자가 준 돌입니다(56x33도트. 예전 것과 받은 파일은 `art/drafts/props/바위/`).
 - 떠 보이면 안 됩니다. 밑동이 놓인 바닥 띠(`bands`)와 같은 속도로 흘리고, 밑동은 풀이나 모래에 묻고, 그림자는 밑동에 붙입니다. 뒤집힌 그림자와 테두리 빛(`mode: 1`)은 쓰지 않고, 바람에는 식물만 흔들립니다. 화면 맨 앞을 지나가는 소품은 두지 않습니다.
 
 ### 이펙트

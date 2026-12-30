@@ -56,6 +56,8 @@
 5. 배경만: `python3 tools/backgrounds.py castle`(그것만 굽고 `art.json`까지 고침. 둘을 동시에 돌리지 않음) → `python3 tools/bgshot.py 접두어 38,43`(8-3, 9-3 사진을 `shots/`에).
 6. 게임 페이지: 바뀐 파일만 `site/` 기준 경로로 올립니다. 기능 선언은 `{"db":{},"user":{},"ui":{"claims":"all"}}`이고, 지우면 저장이 끊깁니다.
 
+도트를 Aseprite로 다듬을 때는 사용자 PC의 정품(스팀판)을 씁니다. 사용자가 PC를 연결해 주면 `D:\pixel-work`에서 `Aseprite.exe -b --script`로 돌리거나, 그 폴더의 `.mcp.json`에 등록한 Aseprite MCP를 `claude-test/mcp_test.py`처럼 부릅니다. 저장소와는 저절로 맞춰지지 않습니다.
+
 효과음 원본 `art/sfx/`(안 쓰는 것은 `old/`)는 재배포가 막혀 저장소에 없습니다. 새 소리를 묶을 때 사용자에게 압축 파일을 달라고 합니다. 없이 `tools/sfx.py`를 돌리면 멈춥니다.
 
 ### 시안 고르기 페이지

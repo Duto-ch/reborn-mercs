@@ -179,7 +179,12 @@ export class View {
   back(b, t, B) {
     const r = this.r, M = this.meta, vw = this.vw, hy = this.hy, s = b.scroll, top = M.hz - hy; if (top < 0) r.rect(r.A, -10, -10, vw + 20, -top + 11, rgba(...M.skyTop)); const y0 = Math.max(0, top); r.layer(r.A, 1, -8, y0, vw + 16, M.hz - y0, -8, y0 - top, b.bio.wall ? s * M.bands[0].s : s * .09 + t * .6);
     for (const m of M.mid || []) r.layer(r.A, 1, -8, m.sy, vw + 16, m.h, -8, hy + m.y + Math.round(Math.sin(t * .7) * (m.bob || 0) * r.S) / r.S, s * m.s); // 따로 흐르는 먼 층(8장)
+    const F = M.floor; if (F) { // 타일 바닥(9장): 줄마다 원근에 맞는 속도로 흘려 이음새가 이어진다
+      for (let y = 0; hy + y < this.vh + 8; y++) { const i = Math.min(y, F.n - 1), k = F.k + F.b * i, p = F.p * k / (i < F.cut ? 1 : 2), w = Math.ceil(p), o = vw / 2 - s * k; for (let n = Math.floor((-8 - o) / p); n * p + o < vw + 8; n++) r.layer(r.A, 1, 0, F.sy + i, w, 1, Math.round((n * p + o) * r.S) / r.S, hy + y, 0); }
+      r.layer(r.A, 1, -8, F.gy, vw + 16, F.gh, -8, hy, s * F.k);
+    } else {
     for (const d of M.bands) r.layer(r.A, 1, -8, d.sy, vw + 16, d.h, -8, hy + d.dy, s * d.s); const g = M.bands.at(-1); for (let y = hy + g.dy + g.h - 14, i = 1; y < this.vh + 8; y += g.h - 14, i++) r.layer(r.A, 1, -8, g.sy, vw + 16, g.h, -8, y, s * (g.s + i * .25) + i * 149);
+    }
     const row = ({ P, list }, y, sp, c) => { const o = Math.round(s * sp * r.S) / r.S; for (let k = Math.floor(o / P) - 1; k * P < o + vw + 80; k++) for (const q of list) { const x = k * P + q.x - o, yy = y + q.dy; if (x < -80 || x > vw + 80) continue; r.spr(r.A, 'x/shade', x + q.bx, yy - 3, rgba(18, 10, 32, B.sh * 1.4), { sx: (q.b + 2) / 44, sy: .05 + q.b / 1400, free: true }); r.spr(r.A, q.n, x, yy, c, { skew: q.sway ? Math.sin(t * .9 + q.x) * .012 : 0, flip: q.flip }); } };
     row(this.far, hy + 9, M.bands[1].s, rgba(226, 230, 240)); row(this.near, hy + 21, M.bands[2].s, rgba(238, 238, 244)); // 밑동이 놓인 바닥 띠와 같은 속도라야 미끄러지지 않는다
     if (['grass', 'autumn', 'sky', 'desert'].includes(B.id)) { const c = { grass: [255, 250, 200], autumn: [255, 190, 110], sky: [255, 240, 250], desert: [255, 214, 150] }[B.id]; for (let i = 0; i < 4; i++) { const x = ((i * 71 + t * 3) % (vw + 120)) - 60, a = .05 + .035 * Math.sin(t * .5 + i * 2); r.beam([x, -10, x + 40, -10, x - 84, this.vh * .84, x - 20, this.vh * .84], rgba(...c, a * 1.5)); } }

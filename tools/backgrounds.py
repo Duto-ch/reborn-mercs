@@ -60,10 +60,30 @@ def side(q,seed):
     return q
 def abyss():
     """8장: 사용자가 준 네 장(하늘, 산맥, 폐허, 땅)을 층마다 따로 흘린다. y는 지평선에서 층의 맨 위까지, s는 흐르는 빠르기, bob은 떠 있는 흔들림"""
-    sky=cut('abyss_1하늘.webp',480/1344,(0,58,1344,501),110)[...,:3];gr=cut('abyss_4땅.webp',480/1344,(0,484,1195,756),90)[...,:3]
+    sky=cut('abyss_1하늘.webp',.36,(0,170,1216,609),110)[...,:3];gr=cut('abyss_4땅.webp',480/1344,(0,484,1195,756),90)[...,:3]
     m=loop(cut('abyss_2산맥.webp',.33,(0,222,1195,560),90));f=cut('abyss_3폐허.webp',.235,(0,37,1344,573),90)
     f=side(side(f,3)[:,::-1],5)[:,::-1];f=np.pad(f,((0,0),(0,L-f.shape[1]),(0,0)))   # 남는 틈으로 하늘의 균열이 보인다
     return loop(sky),loop(gr),[(m,dict(y=-80,s=.17)),(f,dict(y=5-len(f),s=.28,bob=1.5))]
+U=[-1.484,-.864,-.312,.308,.864];VY=335;CX=768;Y1=828;Y0=738   # 마왕의 성 원화에서 잰 세로 이음새(기울기), 소실점, 맨 아래 두 가로 이음새
+def tiles():
+    """9장: 타일 바닥은 띠로 나눠 흘리면 선이 끊긴다. 줄마다 원근에 맞는 너비로 펴서, 네 칸이 한 바퀴인 줄을 줄마다 제 속도로 흘린다. 벽에서 비친 빛은 바닥에서 떼어 벽과 함께 흘린다"""
+    a=(np.array(Image.open(A/'bg_castle.png').convert('RGB')).astype(np.float32)/255)**2.2;hz=HZ['castle'];top=round(hz*3.2);f=a[top:]
+    e=np.maximum(f-np.median(f,1,keepdims=True),0);e=cv2.GaussianBlur(e,(0,0),sigmaX=5,sigmaY=26);e=np.maximum(e-.006,0)*1.15;a[top:]=np.maximum(f-e,f*.25)
+    k0,kb,P,N=.4,.4/44,250,293;cut=round(Y1/3.2)-hz;out=np.zeros((N,L,3),np.float32);sub=(np.arange(4)+.5)/4
+    def row(y,cols,w):
+        x=((np.arange(w)[:,None]+sub).ravel()/w)*(len(cols)-1);i=x.astype(int);c=np.array(cols);u=c[i]+(c[i+1]-c[i])*(x-i);z=[]
+        for v in y: m=(CX+u*(v-VY)).astype(np.float32)[None];z.append(cv2.remap(a,m,np.full_like(m,v),cv2.INTER_LINEAR)[0].reshape(w,4,3).mean(1))
+        return np.mean(z,0)
+    d=[1/(Y0-VY),1/(Y1-VY)];gap=d[0]-d[1]
+    for y in range(N):
+        k=k0+kb*y;ys=(hz+y+sub)*3.2
+        if y<cut: w=int(np.ceil(P*k));out[y,:w]=row(ys,U,w)
+        else:   # 원화 아래로는 맨 앞 타일 줄을 원근대로 키워 잇는다. 너비가 넘치니 두 칸이 한 바퀴
+            q=(d[1]-1/(ys-VY))/gap;n=int(q[1]);w=int(np.ceil(P/2*k));out[y,:w]=row(Y0+(q-n).clip(0,1)*(Y1-Y0),[U[1:4],U[2:5],U[0:3]][n%3],w)
+    out=out**(1/2.2);out=np.clip(out+(out-cv2.GaussianBlur(out,(0,0),.9))*.6,0,1)
+    g=cv2.resize(e,(W,H-hz),interpolation=cv2.INTER_AREA);v=np.maximum(g,0).max(2);v=((v+.02)**(1/2.2)-.17)/.67;al=np.round(np.clip(v,0,.75)*np.linspace(3,0,len(v))[:,None].clip(0,1)*16)/16
+    glow=np.dstack([np.full(v.shape,214),np.full(v.shape,62),np.full(v.shape,58),al*255]).astype(np.uint8);glow[al==0]=0
+    return quant(out,90),glow,dict(k=k0,b=kb,p=P,cut=cut,n=N)
 only=sys.argv[1:]
 if only: meta=json.load(open(BUILD/'bg.json'))
 for n,f in SRC.items():
@@ -83,10 +103,14 @@ for n,f in SRC.items():
             k=rng.random(L)*J;k=np.array([k[(np.arange(-1,2)+x)%L].mean() for x in range(L)]);k=(k-k.min())/(k.max()-k.min())*(J+.9)
             for x in range(L): img[:int(k[x]),x,3]=0
         bands.append(dict(sy=y,h=b-t0,dy=t0,s=sp[i]));rows.append(img);y+=b-t0
+    if n=='castle':
+        fl,glow,o=tiles();glow=loop(glow);o.update(sy=y,gy=y+len(fl),gh=len(glow));rows+=[np.dstack([fl,np.full(fl.shape[:2],255,np.uint8)]),glow];meta_f=dict(floor=o)
+        for b in bands: b['s']=round(o['k']+o['b']*b['dy'],3)   # 소품 줄이 이 값으로 흐른다
+    else: meta_f={}
     for z,o in mid: o.update(sy=y,h=len(z));rows.append(z);y+=len(z)
     im=np.concatenate(rows);im[im[...,3]==0]=0
     P=Image.fromarray(im);P.save(O/f'{n}.webp',lossless=True,quality=100,method=6)
     mean=lambda z:[int(v) for v in z.reshape(-1,3).mean(0)]
-    meta[n]=dict(w=L,h=im.shape[0],hz=hz,bands=bands,skyTop=mean(far[:12]),skyLow=mean(far[hz-50:hz-25]),ground=mean(gr),**(dict(mid=[o for _,o in mid]) if mid else {}))
+    meta[n]=dict(w=L,h=im.shape[0],hz=hz,bands=bands,skyTop=mean(far[:12]),skyLow=mean(far[hz-50:hz-25]),ground=mean(gr),**meta_f,**(dict(mid=[o for _,o in mid]) if mid else {}))
     print(n,hz,im.shape,(O/f'{n}.webp').stat().st_size//1024,'KB')
 json.dump(meta,open(BUILD/'bg.json','w'))

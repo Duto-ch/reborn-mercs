@@ -64,7 +64,7 @@ export default [
   "id": "abyssbg",
   "g": "배경",
   "name": "8장 심연의 균열 배경",
-  "game": "d",
+  "game": "e",
   "o": [
    {
     "k": "now",
@@ -93,6 +93,13 @@ export default [
     "w": 780,
     "h": 1097,
     "img": "img/abyssbg-d.webp"
+   },
+   {
+    "k": "e",
+    "n": "받은 새 하늘",
+    "w": 780,
+    "h": 1097,
+    "img": "img/abyssbg-e.webp"
    }
   ]
  },

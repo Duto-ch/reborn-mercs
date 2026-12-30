@@ -3,21 +3,21 @@
 // far 는 지평선 줄, near 는 용병 바로 뒷줄(자연물만). 두 줄은 흐르는 속도가 달라서 한 장면이 두 줄에 걸치면 안 된다.
 const SCENE = {
   grass: { far: [
-    's_fence 20 0 *7 28, oak 74 3, s_bush_flower 14 5, s_sign 204 5, cart 252 3', // 농장 길: 울타리 끝에 갈림길 표지와 수레
-    'birch2 26 1, birch1 62 4, ~birch2 100 0, s_bush_berry 42 6, s_stones 84 6', // 자작나무 숲
-    '~wall 31 0, wall 90 0, birch1 60 3, s_bush_berry 82 5, s_stones 134 4'], // 무너진 돌담, 굴러 나온 돌, 그 앞에 자란 나무(이음매를 가린다)
-  near: ['s_rock 19 1, s_stones 50 5', 's_bush_berry 18 0, s_bush_flower 46 4', 's_stones 19 3'] },
+    's_fence 20 0 *7 28, oak 80 3, s_bush_flower 30 4, s_sign 210 5, cart 264 3, s_barrel 312 4, s_wood 358 2', // 농장 길: 울타리 끝에 갈림길 표지와 수레, 나무통, 장작더미
+    's_bush_berry 30 3, birch2 72 1, birch1 106 4, ~birch2 142 0, s_log 186 4, s_stump 246 2, s_stones 284 5', // 자작나무 숲 끝에 베어 넘긴 나무와 그루터기
+    '~wall 31 0, wall 90 0, birch1 60 3, s_bush_berry 108 4, s_stones 152 5'], // 무너진 돌담, 굴러 나온 돌, 그 앞에 자란 나무(이음매를 가린다)
+  near: ['s_rock 19 1, s_stones 50 5', 's_bush_flower 30 0', 's_grass 29 0, s_stones 72 4'] },
   desert: { far: [
     'column 13 0, wall 60 2, s_jar 36 6, column 107 0, s_pots 88 5, s_fallen 152 3, column 196 0', // 신전 터: 쓰러진 기둥, 담 밑에 묻힌 항아리
     'cactus 20 0, s_cactus 50 5, ~cactus 100 2, s_grass 74 3, s_rock 146 4, s_cactus 180 5', // 선인장밭
     's_stones 29 1, s_shrub 80 0, s_skull 112 5, ~s_grass 146 1'], // 마른 덤불 밑의 소뼈
   near: ['s_rock 28 0, s_cactus 66 4', 's_stones 29 0', 's_cactus 16 1, s_grass 46 3'] },
   autumn: { far: [
-    'maple 55 0, shrine 104 3, s_leaves 58 5, s_bush_red 132 5, s_fence 164 0 *4 29', // 단풍나무 아래 길가 사당
-    's_fence 20 0 *6 29, s_pumpkin 44 5, ~s_pumpkin 88 6, s_pumpkin 130 5, oak 206 3', // 호박밭
-    'birch 25 1, ~birch 62 3, birch 96 0, s_mushroom 42 6, s_leaves 80 6', // 자작나무 숲과 버섯
-    '~wall 31 0, wall 91 0, birch 60 3, s_bush_red 38 5, s_stones 134 5'],
-  near: ['s_bush_orange 18 0, s_bush_red 46 4', 's_rock 19 0, s_leaves 52 5', 's_leaves 19 2, s_stones 50 5'] },
+    'maple 55 0, s_leaves 48 5, shrine 108 3, s_bush_red 154 4, s_fence 196 0 *4 29', // 단풍나무 아래 길가 사당
+    's_fence 20 0 *6 29, s_pumpkin 30 5, ~s_pumpkin 76 6, s_pumpkin 122 5, s_crate 164 5, oak 226 3', // 호박밭 끝에 거둔 사과 상자
+    'birch 25 1, ~birch 62 3, birch 96 0, s_mushroom 42 6, s_log 142 4, s_grass 196 2', // 자작나무 숲과 버섯, 쓰러진 나무
+    '~wall 31 0, wall 91 0, birch 60 3, s_bush_orange 136 3, s_stones 188 5'],
+  near: ['s_bush_orange 30 0', 's_rock 29 0, s_leaves 84 5', 's_grass 28 0, s_stones 80 5'] },
   snow: { far: [
     'fir1 30 1, sapling 74 4, fir2 108 0, ~fir3 150 2, s_drift 50 6, s_stones 132 6', // 전나무 숲
     's_bush 12 5, s_fence 22 0 *6 28, snowman 92 5, s_sign 184 4, fir3 216 2', // 농가 울타리와 눈사람

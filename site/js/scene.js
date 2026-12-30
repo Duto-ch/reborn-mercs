@@ -19,7 +19,7 @@ const SCENE = {
     '~wall 31 0, wall 91 0, birch 60 3, s_bush_orange 136 3, s_stones 188 5'],
   near: ['s_bush_orange 30 0', 's_rock 29 0, s_leaves 84 5', 's_grass 28 0, s_stones 80 5'] },
   snow: { far: [
-    'fir1 30 1, sapling 74 4, fir2 108 0, ~fir3 150 2, s_drift 50 6, s_stones 132 6', // 전나무 숲
+    'fir1 30 1, fir2 86 0, ~fir3 134 2, s_drift 56 6, s_stones 112 6', // 전나무 숲
     's_bush 12 5, s_fence 22 0 *6 28, snowman 92 5, s_sign 184 4, fir3 216 2', // 농가 울타리와 눈사람
     'ice 30 0, s_ice 66 4, s_shards 94 5, ~s_shards 6 5', // 얼음 수정
     '~wall 31 0, wall 91 0, fir1 62 3, s_stones 134 5, s_drift 104 5'],

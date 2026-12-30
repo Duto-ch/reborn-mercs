@@ -6,11 +6,11 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798615748-3aed` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798616652-f926` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603714-846d` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798615751-b10b` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798616654-2ea8` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
-| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798615810-9a3f` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798616656-2087` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -23,6 +23,8 @@
 - 서큐버스 그림은 사용자가 고쳐 준 PSD(`art/drafts/monsters/succubus/받은것/서큐버스.psd`)입니다. 그 옆 `parts.py`가 부위를 나누고 `compose.py`가 부위별 픽셀랩 움직임을 겹쳐 `art/figma/b_succubus.png`와 `art/walk/b_succubus*.png`를 만듭니다(공격은 불이 멀리 나가 216도트 칸). 의상은 가슴 앞과 골반이 덮여 있고 자세는 당당한 보스답게 둡니다.
 - 용병 70명도 PSD(`art/drafts/mercs_psd/mercs_70.psd`)로 달라고 해서 보냈고, 어디에 쓸지는 듣지 못했습니다. PSD는 용병 이름 폴더마다 [몸 · 방패 · 반짝임 · 무기 · 활시위] 레이어이고 손이 없으며 오른쪽을 봅니다(게임 아틀라스는 왼쪽).
 - 사용자가 아직 답하지 않은 제안(먼저 조르지 않음): 궁수가 쏘는 칸에 화살 하나 더, 흰 땅에서 눈송이 키우기, 수호견의 대기·공격 앞발 8→7도트, 사자와 늑대 걷기 본뜨기.
+- 큰 소품 자리: 사용자가 큰 소품을 필드 쪽에 놓는 안을 꺼내, 2장으로 [지금 · 뒤쪽 줄 · 필드 위] 비교를 만들어 보여 줬습니다(`art/drafts/props/큰소품자리/`). 고르면 다른 장에도 적용합니다.
+- 서큐버스 불길이 용병 머리 위로 지나가 맞는 느낌이 약합니다. 용병 쪽으로 기울일지 물었고 답을 기다립니다.
 - 확인한 적 없음: 실제 폰에서의 속도, 사람이 느끼는 난이도, 소리. 지금은 자동 검사와 사진뿐입니다.
 
 ## 사용자와 일하는 법
@@ -150,6 +152,7 @@
 - 거기 있을 이유가 있게 장면으로 묶습니다. 난간과 울타리는 길게 잇고, 버섯은 나무 밑에, 굴러 나온 돌은 돌담 옆에. 용병 바로 뒷줄에는 돌, 덤불, 풀 같은 자연물만.
 - 천공 성소의 난간은 스테이지 내내 끊기지 않습니다(사용자가 정함. `scene.js`의 `rail`). 기둥은 모양과 간격이 똑같아야 합니다(`art/drafts/props/난간/draw.py`가 14도트마다 찍음).
 - 1장, 2장, 3장, 6장, 7장 소품 여럿은 사용자가 준 그림입니다. 원본은 `art/drafts/props/{초원,사막과정원,단풍,묘지}/받은것/`, 바꾸기 전 것은 그 옆 `예전/`, 옮기는 코드는 `art/drafts/props/bake.py`(크거나 비스듬한 것은 밑동을 잘라 땅에 묻음. 2장의 항아리 둘과 소뼈는 사용자가 작게 해 달라고 해서 3분의 2로 줄였고, 나무통·버섯·호박·사과 상자처럼 실제로 작은 물건도 같이 줄임: `SMALL`, `shrink`. 새로 받은 것도 64도트 그림이면 이 기준으로 크기부터 봄).
+- 4장의 어린 전나무(`sapling`)는 다른 전나무와 그림 결이 달라 뺐습니다(사용자 지적). 소품은 옆에 서는 것과 결이 같은지 봅니다. 그림은 `art/drafts/props/뺀것/`.
 - 7장 바위(`s_rock`)도 사용자가 준 돌입니다(56x33도트. 예전 것과 받은 파일은 `art/drafts/props/바위/`).
 - 떠 보이면 안 됩니다. 밑동이 놓인 바닥 띠(`bands`)와 같은 속도로 흘리고, 밑동은 풀이나 모래에 묻고, 그림자는 밑동에 붙입니다. 뒤집힌 그림자와 테두리 빛(`mode: 1`)은 쓰지 않고, 바람에는 식물만 흔들립니다. 화면 맨 앞을 지나가는 소품은 두지 않습니다.
 

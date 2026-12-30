@@ -70,7 +70,7 @@ const G = '맨 앞 층과 땅에 끼어 있던 공기색을 뺐습니다', CH = 
   { p: [G], air: [['설산', 44, 45], ['얼음 성', 27, 28], ['전나무와 호수', 8, 0]] },
   { p: [G], air: [['화산', 38, 38], ['앞 바위와 성', 8, 0]] },
   { p: [G], air: [['먼 산과 성', 42, 42], ['성당', 9, 0]] },
-  { p: ['난간이 스테이지 끝까지 끊기지 않고 이어집니다', '난간 기둥의 모양과 간격을 똑같이 맞췄습니다', G], air: [['먼 섬', 52, 52], ['중간 섬', 40, 40], ['가까운 섬', 30, 30], ['신전', 10, 0]] },
+  { p: ['공중 정원의 물줄기가 흘러내립니다', '난간이 스테이지 끝까지 끊기지 않고 이어집니다', '난간 기둥의 모양과 간격을 똑같이 맞췄습니다', G], air: [['먼 섬', 52, 52], ['중간 섬', 40, 40], ['가까운 섬', 30, 30], ['신전', 10, 0]] },
   { p: ['뒷산의 대기 원근을 줄였습니다'], air: [['뒷산', 50, 38], ['떠 있는 폐허', 0, 0]] },
   { p: ['이번에 바뀐 것은 없습니다'], air: [['벽', 52, 52], ['회랑', 32, 32], ['무너진 회랑', 0, 0]], same: 1 }];
 const $ = (q) => document.querySelector(q), bio = (c) => D.STG.bio(c * 5 + 1), stage = $('#stage');
@@ -93,6 +93,7 @@ async function go(i, first) {
   cur = i; const my = ++ask; text(); paint(); if (!first) history.replaceState(null, '', '#ch' + (i + 1)); $('#tabs').children[i].scrollIntoView({ block: 'nearest', inline: 'center' });
   if (!N) return; ok = 0; paint(); $('#msg').textContent = '불러오는 중';
   try { await Promise.all([N, ...(CH[i].same ? [] : [O])].map((v) => v.biome(bio(i), true))); } catch { if (my === ask) $('#msg').textContent = '불러오지 못했습니다. 장을 다시 눌러 주세요'; return; }
+  if (bio(i).id === 'sky') { water ||= await loadImg('./bg/sky_water.webp').catch(() => null); if (water) N.r.setTexture(3, water, true); }
   if (my !== ask) return; const id = bio(i).id; if (!CH[i].same) { O.far = layOld(id, 'far', O.art.props[id], 120); O.near = layOld(id, 'near', O.art.props[id], 230); }
   b.bio = bio(i); b.scroll = 0; ok = 1; $('#msg').textContent = ''; paint(); draw(0);
 }
@@ -105,6 +106,12 @@ const view = (cv, art, im, dir) => {
   v.sky = (w, h) => { const S = Math.max(1, Math.round(h * v.dpr / 270)); return [S, Math.min(v.meta?.hz || 140, h * v.dpr / S - 100)]; };   // 게임보다 넓게, 하늘 맨 위부터 땅까지 다 보이게
   return v;
 };
+const FLOW = { n: 24, y: 40, h: 112, fps: 14 }; let water;   // 7장 물줄기: 하늘 그림을 그린 바로 다음, 같은 자리에 24장을 돌려 얹는다(bgview/water.py)
+function flow(v) {
+  const back = v.back; v.back = (...q) => {
+    if (v.bio.id !== 'sky' || !water) return back.apply(v, q); const r = v.r; r.layer = (...a) => { delete r.layer; r.layer(...a); r.layer(a[0], 3, a[2], Math.floor(v.t * FLOW.fps) % FLOW.n * FLOW.h, a[4], FLOW.h, a[6], FLOW.y + a[7] - a[3], a[8]); }; back.apply(v, q);
+  };
+}
 function size() { const w = stage.clientWidth, h = stage.clientHeight, d = Math.min(w > 700 ? 2 : 3, devicePixelRatio || 1); for (const v of [N, O]) { v.resize(w, h, d); v.put(...v.sky(w, h)); } draw(0); }
 
 const wipe = (x) => { cut = Math.max(0, Math.min(100, x)); paint(); };
@@ -122,7 +129,7 @@ addEventListener('hashchange', () => { if (from() !== cur) go(from()); });
 go(from(), 1);
 try {
   const get = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(u); return r.json(); }), [an, ao, a, o] = await Promise.all([get('./art/art.json'), get('./old/art.json'), loadImg('./art/a0.webp'), loadImg('./old/a0.webp')]);
-  const n = view($('#cv'), an, a, '.'); O = view($('#co'), ao, o, './old'); N = n; size(); new ResizeObserver(size).observe(stage); await go(cur, 1);
+  const n = view($('#cv'), an, a, '.'); O = view($('#co'), ao, o, './old'); flow(n); N = n; size(); new ResizeObserver(size).observe(stage); await go(cur, 1);
   const loop = (t) => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000); last = t; if (document.hidden || stop || drag || !ok) return; b.scroll += dt * 40; draw(dt); }; requestAnimationFrame(loop); window.S = { b, draw, go, get N() { return N; }, get O() { return O; }, set stop(v) { stop = v; } };
 } catch (e) { console.error(e); $('#msg').textContent = /webgl/i.test(e.message) ? '이 브라우저는 WebGL2를 지원하지 않습니다' : '불러오지 못했습니다. 새로고침해 주세요'; }
 </script>

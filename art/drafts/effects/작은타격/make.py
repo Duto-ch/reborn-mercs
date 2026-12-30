@@ -37,10 +37,10 @@ def scene(F, ms, cols, name, mons=('goblin', 'slime', 'bat')):
     out[0].save(O / f'{name}.webp', save_all=True, append_images=out[1:], duration=40, loop=0, lossless=True, method=4)
     return out
 COL = [(255, 120, 90), (130, 160, 255), (150, 220, 90)]
-S = [
-  ('마법탄_now', *now('hit_magic'), COL), ('마법탄_a', *cand('impacts/magic-hit', 1, 9, 45), COL), ('마법탄_b', *cand('projectiles/arcane-bolt-impact', 1, 8, 50), COL),
-  ('저격_now', *now('hit_snipe'), None), ('저격_a', *cand('impacts/metal-clang', 1, 9, 45), None), ('저격_b', *cand('scifi/bullet-impact', 1, 10, 45), None), ('저격_c', *cand('px-impacts/hit-spark', 1, 12, 33), None)]
-if __name__ == '__main__':
+if __name__ == '__main__':   # '지금'은 바꾸기 전 아틀라스(커밋 e68ed1f의 site/art)에만 있다
+    S = [
+      ('마법탄_now', *now('hit_magic'), COL), ('마법탄_a', *cand('impacts/magic-hit', 1, 9, 45), COL), ('마법탄_b', *cand('projectiles/arcane-bolt-impact', 1, 8, 50), COL),
+      ('저격_now', *now('hit_snipe'), None), ('저격_a', *cand('impacts/metal-clang', 1, 9, 45), None), ('저격_b', *cand('scifi/bullet-impact', 1, 10, 45), None), ('저격_c', *cand('px-impacts/hit-spark', 1, 12, 33), None)]
     sh = Image.new('RGB', (6 * 316, len(S) * 156))
     for r, (n, F, ms, c) in enumerate(S):
         o = scene(F, ms, c, n)

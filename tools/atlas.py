@@ -55,8 +55,7 @@ def sheet(key,path,w,h,n,ax,ay,ms,start=0,cols=None):
         if y+h>s.height+0 or x+w>s.width: break
         add(f'f/{key}/{k-start}',s.crop((x,y,x+w,y+h)),int(ax),int(ay));fr.append(k)
     fx[key]=dict(n=len(fr),ms=ms if isinstance(ms,list) else [ms]*len(fr))
-B=dict(hit_magic=(48,48,5,16,.5,.5),hit_snipe=(44,48,5,18,.45,.42),
-  buff=(54,62,12,10,.48,.81),debuff=(54,74,12,10,.48,.78),
+B=dict(buff=(54,62,12,10,.48,.81),debuff=(54,74,12,10,.48,.78),
   arrow_red=(28,16,4,12,.93,.5),arrow_blue=(28,16,4,12,.93,.5),arrow_green=(28,16,4,12,.93,.5),arrow_gold=(28,16,4,12,.93,.5))
 for k,(w,h,n,fps,ox,oy) in B.items(): sheet(k,FXD/f'{k}.png',w,h,n,w*ox,h*oy,1000/fps)
 for k,d in D['FX_SETS'].items():

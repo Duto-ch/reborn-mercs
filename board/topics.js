@@ -2,11 +2,9 @@
 export default [
  {
   "id": "magichit",
-  "open": 1,
-  "rec": "a",
   "g": "전투 이펙트",
   "name": "마법사의 기본 공격이 맞을 때",
-  "game": "now",
+  "game": "b",
   "o": [
    {
     "k": "now",
@@ -33,11 +31,9 @@ export default [
  },
  {
   "id": "snipehit",
-  "open": 1,
-  "rec": "c",
   "g": "전투 이펙트",
   "name": "저격수의 기본 공격이 맞을 때",
-  "game": "now",
+  "game": "c",
   "o": [
    {
     "k": "now",
@@ -262,7 +258,7 @@ export default [
   "id": "abyssair",
   "g": "배경",
   "name": "8장 대기 원근",
-  "game": "b",
+  "game": "now",
   "o": [
    {
     "k": "now",

@@ -51,19 +51,24 @@ def epx(a):                                   # 도트 모양을 살려 두 배�
 def lean(a, at, deg=0, z=1):                  # 손끝을 축으로 불을 아래로 기울이고 z 배로 줄인다. 여덟 배로 키워 돌리고 도로 집어 선이 깨지지 않는다
     b = epx(epx(epx(a))); y, x = np.mgrid[:C2, :C2]; px, py = at[0] + O[0], at[1] + O[1]; t = np.deg2rad(deg); dx, dy = (x - px) / z, (y - py) / z
     u = ((px + dx * np.cos(t) - dy * np.sin(t) + .5) * 8).astype(int); w = ((py + dx * np.sin(t) + dy * np.cos(t) + .5) * 8).astype(int); ok = (u >= 0) & (w >= 0) & (u < C2 * 8) & (w < C2 * 8); o = np.zeros_like(a); o[ok] = b[w[ok], u[ok]]; return o
-LEAN = {4: (50, .82), 6: (44, .82)}           # 뿜는 불과 부서지는 불만. 보스 바로 앞에 붙은 앞줄 용병의 몸에 떨어지는 각도와 길이
+LEAN = {4: (50, .82)}                         # 뿜는 불만. 보스 바로 앞에 붙은 앞줄 용병의 몸에 떨어지는 각도와 길이
 def big(a): o = np.zeros((C2, C2, 4), 'u1'); o[O[1]:, O[0]:O[0] + C] = a; return o
 sml = lambda a: a[O[1]:, O[0]:O[0] + C]
 WALK = [over(wings(w, head(b)), b) for b, w in zip(walk, (0, 1, 2, 2, 1, 1, 0, 0))]
 home = 40, 54
 IDLE = [over(wings(w), OUT['nofire'], sml(fire(f, home)) if f else OUT['fire']) for w, f in zip((0, 0, 1, 2, 2, 2, 1, 0), (0, 1, 8, 1, 0, 1, 8, 1))]
 #        몸, 날개, 불 칸, 불의 오른쪽 끝(112 칸 좌표)
-ATK = [(0, 0, None, None), (1, 1, 1, (37, 52)), (2, 2, 1, (37, 50)), (4, 2, 2, (43, 66)), (4, 2, 2, (42, 66)), (3, 0, 4, (26, 61)), (6, 0, 6, (28, 61)), (7, 1, 1, (31, 52))]
+ATK = [(0, 0, None, None), (1, 1, 1, (37, 52)), (2, 2, 1, (37, 50)), (4, 2, 2, (43, 66)), (4, 2, 2, (42, 66)), (3, 0, 4, (26, 61)), (6, 0, 1, (28, 61)), (7, 1, 1, (31, 52))]
 A = []
 for b, w, f, at in ATK:
     q = [big(wings(w, head(atk[b]))), big(atk[b])]; q.append(lean(fire(f, at), at, *LEAN.get(f, ())) if f is not None else big(OUT['fire'])); A.append(over2 := q[0])
     for a in q[1:]: k = a[..., 3] > 0; over2[k] = a[k]
 for n, q in (('', WALK), ('_idle', IDLE), ('_atk', A)): Image.fromarray(np.concatenate(q, 1)).save(GAME / f'walk/b_succubus{n}.png'); print(n, [int((a[..., 3] > 0).sum()) for a in q])
+# 땅에서 터지는 불: 사용자가 준 불폭발.gif. 첫 칸은 위의 뿜는 불과 같은 그림(216 칸의 왼쪽 아래 130x74)이라 나머지 여덟 칸만 이펙트로 뺀다. 타격 칸이 끝나면 view.js 의 mon 이 튼다
+g = Image.open(P / '불폭발.gif'); B = []
+for i in range(g.n_frames): g.seek(i); B.append(np.array(g.convert('RGBA')))
+t = lean(fire(4, (26, 61)), (26, 61), *LEAN[4])[142:, :130]; k = t[..., 3] > 0; assert (k == (B[0][..., 3] > 0)).all() and abs(t[k].astype(int) - B[0][k]).max() < 9
+Image.fromarray(np.concatenate(B[1:], 1)).save(GAME / 'fx/b_succubus_atk.png')
 Image.fromarray(WALK[0][40:104, 12:100]).save(GAME / 'figma/b_succubus.png')
 print('발', [int(foot(b)) for b in walk[:8]], '빈 옆', int(min(np.where(a[..., 3])[1].min() for a in A))); print('머리', [head(b) for b in walk[:8]], [head(atk[b]) for b, *_ in ATK])
 

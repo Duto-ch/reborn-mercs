@@ -115,7 +115,7 @@ for b in ('grass','autumn','desert','snow','volcano','grave','sky'):
             for i,c in enumerate(F): add(f'p/{b}/{f.stem}'+(f'/{i}' if i else ''),c,c.width//2,c.height)
         else: F=[0];o=op(f);im=plant(o,b,k);add(f'p/{b}/{f.stem}',im,im.width//2,im.height)
         x=np.where(np.array(im)[-6:,:,3].any(0))[0]
-        props[b][f.stem]=[o.width,int(x[-1]+x[0])//2-im.width//2,int(x[-1]-x[0]+1),int(any(s in f.stem for s in SWAY))]+[len(F)]*(len(F)>1)  # 폭, 바닥에 닿는 곳의 가운데와 폭, 바람에 흔들리나, 움직이면 칸 수
+        props[b][f.stem]=[o.width,int(x[-1]+x[0])//2-im.width//2,int(x[-1]-x[0]+1),int(len(F)<2 and any(s in f.stem for s in SWAY))]+[len(F)]*(len(F)>1)  # 폭, 바닥에 닿는 곳의 가운데와 폭, 바람에 흔들리나(GIF는 스스로 흔들린다), 움직이면 칸 수
 # ── 글자 (Galmuri11 Bold, 외곽선) ──
 from fontTools.ttLib import TTFont
 f=TTFont(RTD/'public/assets/fonts/Galmuri11-Bold.woff2');f.flavor=None;f.save(G/'build/galmuri.ttf')

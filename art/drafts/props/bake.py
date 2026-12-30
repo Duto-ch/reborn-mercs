@@ -28,7 +28,7 @@ for n, (to, sink) in dict(barrel_cactus=('desert/s_cactus', 0), sandstone_rocks=
     amphora=('desert/s_jar', 4), clay_pots=('desert/s_pots', 4), cattle_skull=('desert/s_skull', 5), fallen_sandstone_column=('desert/s_fallen', 8),
     white_stones=('sky/s_stones', 0), green_grass=('sky/s_grass', 0), fallen_marble_column=('sky/s_fallen', 0),
     teal_grass=('grave/s_grass', 0), dark_boulder=('grave/s_rock', 0), small_tombstone=('grave/s_tomb3', 0), dead_shrub=('grave/s_shrub', 0), stone_cross=('grave/s_cross', 0),
-    berry_bush=('grass/s_bush_berry', 0), white_bush=('grass/s_bush_flower', 0), signpost=('grass/s_sign', 0), daisy_grass=('grass/s_grass', 0), fallen_log=('grass/s_log', 0), mossy_stump=('grass/s_stump', 4), barrel=('grass/s_barrel', 0), firewood=('grass/s_wood', 0),
+    berry_bush=('grass/s_bush_berry', 0), white_bush=('grass/s_bush_flower', 0), signpost=('grass/s_sign', 0), fallen_log=('grass/s_log', 0), mossy_stump=('grass/s_stump', 4), barrel=('grass/s_barrel', 0), firewood=('grass/s_wood', 0),
     orange_bush=('autumn/s_bush_orange', 0), red_bush=('autumn/s_bush_red', 0), leafy_boulder=('autumn/s_rock', 0), brown_stones=('autumn/s_stones', 0), leaf_pile=('autumn/s_leaves', 0), orange_grass=('autumn/s_grass', 0),
     mushroom_log=('autumn/s_log', 0), red_mushrooms=('autumn/s_mushroom', 0), apple_crate=('autumn/s_crate', 0), pumpkins=('autumn/s_pumpkin', 0)).items():
     a = Image.open(next(P.glob(f'*/받은것/{n}.png'))).convert('RGBA'); a = shrink(a, SMALL[n]) if n in SMALL else a; x0, y0, x1, y1 = a.getbbox(); a = a.crop((x0, y0, x1, y1 - sink)); a.crop(a.getbbox()).save(O / f'{to}.png')

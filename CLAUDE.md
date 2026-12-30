@@ -6,11 +6,11 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798618587-d647` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798619140-67ff` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603714-846d` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798618590-3cf0` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798619142-4433` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
-| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798618592-2b57` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798619144-3115` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -20,7 +20,7 @@
 ## 남은 일
 
 - **10장 만들기**: 사용자가 나중에 10장을 만들어 서큐버스를 그 보스로 옮기기로 했습니다. 그때까지는 던전 다섯째 `금지된 제단`(5, 10, 15층)의 보스 `b_succubus`입니다. 옮기면 제단의 보스를 다시 정합니다(전에는 `b_abyss` '제단 아래의 것'). 특성 `매혹`은 심연의 군주의 침묵과 같은 규칙입니다.
-- 서큐버스 그림은 사용자가 고쳐 준 PSD(`art/drafts/monsters/succubus/받은것/서큐버스.psd`)입니다. 그 옆 `parts.py`가 부위를 나누고 `compose.py`가 부위별 픽셀랩 움직임을 겹쳐 `art/figma/b_succubus.png`와 `art/walk/b_succubus*.png`를 만듭니다(공격은 불이 멀리 나가 216도트 칸. 불은 사용자 요청으로 앞줄 용병 쪽으로 기울임: `LEAN`). 의상은 가슴 앞과 골반이 덮여 있고 자세는 당당한 보스답게 둡니다.
+- 서큐버스 그림은 사용자가 고쳐 준 PSD(`art/drafts/monsters/succubus/받은것/서큐버스.psd`)입니다. 그 옆 `parts.py`가 부위를 나누고 `compose.py`가 부위별 픽셀랩 움직임을 겹쳐 `art/figma/b_succubus.png`와 `art/walk/b_succubus*.png`를 만듭니다(공격은 불이 멀리 나가 216도트 칸. 불은 사용자 요청으로 앞줄 용병 쪽으로 기울임: `LEAN`. 뿜은 뒤 땅에서 터지는 불은 사용자가 준 `불폭발.gif`이고, 이펙트 `b_succubus_atk`로 따로 틉니다). 의상은 가슴 앞과 골반이 덮여 있고 자세는 당당한 보스답게 둡니다.
 - 용병 70명도 PSD(`art/drafts/mercs_psd/mercs_70.psd`)로 달라고 해서 보냈고, 어디에 쓸지는 듣지 못했습니다. PSD는 용병 이름 폴더마다 [몸 · 방패 · 반짝임 · 무기 · 활시위] 레이어이고 손이 없으며 오른쪽을 봅니다(게임 아틀라스는 왼쪽).
 - 사용자가 아직 답하지 않은 제안(먼저 조르지 않음): 궁수가 쏘는 칸에 화살 하나 더, 흰 땅에서 눈송이 키우기, 수호견의 대기·공격 앞발 8→7도트, 사자와 늑대 걷기 본뜨기.
 - 큰 소품 자리: 사용자가 큰 소품을 필드 쪽에 놓는 안을 꺼내, 2장으로 [지금 · 뒤쪽 줄 · 필드 위] 비교를 만들어 보여 줬습니다(`art/drafts/props/큰소품자리/`). 고르면 다른 장에도 적용합니다. 그 뒤로 사용자가 직접 놓아 보겠다고 해서 배경 확인 페이지에 `배치 고치기`를 만들었습니다.
@@ -104,7 +104,7 @@
 | `art/figma/` | 몬스터, 보스, 배경 원화. 장비와 원정 그림 `it_*.png`를 고치면 `tools/items.py` |
 | `art/walk/` | 몬스터 움직임. 가로 여덟 칸, 첫 칸은 원화(수호견 걷기만 예외). 이름만 있으면 걷기, `_idle`은 서 있는 보스, `_atk`는 공격(준비 넷, 타격 하나, 거두기 둘). 황금 고블린은 공격이 없습니다. 고치면 `tools/atlas.py` |
 | `art/fx/` | 이펙트 띠 그림과 `fx.json`(칸 크기, 발밑 기준점). 고치면 `tools/atlas.py` |
-| `art/props/지역/` | 필드 소품 원화. 고치면 `tools/atlas.py`(밑동 묻기는 `plant`), 놓을 자리는 `scene.js`. PNG 대신 GIF를 두면 움직이는 소품이 됩니다(5장 화로 `brazier.gif`, 6장 등불 `lantern.gif`, 5장 불씨 통나무 `s_log.gif`, 한 칸 0.15초) |
+| `art/props/지역/` | 필드 소품 원화. 고치면 `tools/atlas.py`(밑동 묻기는 `plant`), 놓을 자리는 `scene.js`. PNG 대신 GIF를 두면 움직이는 소품이 됩니다(5장 화로 `brazier.gif`, 6장 등불 `lantern.gif`, 5장 불씨 통나무 `s_log.gif`, 1장 들꽃 풀 `s_grass.gif`, 한 칸 0.15초) |
 | `art/ui/` | 메뉴와 모집 그림. 고치면 `tools/ui.py` |
 | `art/drafts/` | 시안 전부. 게임은 쓰지 않습니다 |
 | `tools/` | `sprites.py` 몬스터, `backgrounds.py` 배경, `ui.py` 메뉴 틀, `ult.py` 총공격 그림, `sfx.py` 효과음, `bgm.py` 음악 자르기, `atlas.py` 한 장으로 묶기 |
@@ -163,6 +163,7 @@
 
 - 새 이펙트는 빛번짐에 하얗게 뭉개지지 않게 맨 위 묶음 `N`에 그립니다(레벨 업만 용병 뒤).
 - 화면이 덜 어지럽게 스킬 타격과 빛기둥은 44도트 넘게 떨어진 적에게만 냅니다. 솔베이그의 눈보라에는 공용 얼음 타격을 겹치지 않습니다(`view.js`의 `castOwn`).
+- `몬스터 이름_atk`라는 이펙트를 넣으면 그 몬스터의 타격 칸이 끝날 때 저절로 나옵니다(`view.js`의 `mon`. 지금은 서큐버스만).
 - 거품 `bubble`은 바람 속성의 독과 전갈 보스의 독에만, 불 속성 화상은 붉은 조각입니다. 처치 연기는 닮은 셋을 무작위로 틉니다(`view.js`의 `die`).
 - 날리는 단풍과 눈은 사용자가 준 그림입니다(`view.js`의 `FALL`, `fall`). 사용자가 준 이펙트를 굽는 코드는 `art/drafts/effects/*_받은것/bake.py`.
 - 마법탄 `hit_magic`, 저격 `hit_snipe`, 강화 실패 조각은 아직 RTD 것입니다. 바꾸려면 시안부터 보여 줍니다.
@@ -263,7 +264,7 @@
 - 피해와 맞춰야 하는 연출은 `setTimeout`이 아니라 `v.b.later(초, fn)`. 연계 때 시간이 느려져서 어긋납니다.
 - 몬스터가 때리는 시간은 `battle.js`의 `SWING`(전체, 맞은 뒤 남는 시간)이고 `view.js`의 `swing`이 공격 칸을 고릅니다. 전체를 늘리면 `m.at`을 그만큼 줄여야 난이도가 그대로입니다. 보스가 힘을 모을 때는 준비 자세로 버팁니다(`m.sl`).
 - 섞기는 프리멀티플라이드 하나이고, 더하기는 알파 0으로 합니다. 정점 `misc`는 `flash | tex<<8 | mode<<16 | flip<<24`.
-- 텍스처: 0 아틀라스 `a0`, 1 배경, 2 `a1`(걷고 때리는 그림), 3 단풍·눈·물줄기와 보기 페이지 후보, 4 `a2`. 넷째 아틀라스가 생기면 `gl.js`에 6번 칸을 더합니다. `a1`은 `r.spr`로만 그리고, 메뉴의 `ui.img`는 `a0`만 봅니다. 그림은 `loadImg`(fetch → blob)로만 읽습니다.
+- 텍스처: 0 아틀라스 `a0`, 1 배경, 2 `a1`(걷고 때리는 그림), 3 단풍·눈·물줄기와 보기 페이지 후보, 4 `a2`. 넷째 아틀라스가 생기면 `gl.js`에 6번 칸을 더합니다(2026-12-30에 셋째 장이 2,048줄 가운데 2,008줄까지 참. 움직이는 그림을 더 넣으면 `atlas.py`가 `page 3`을 찍는지 봄). `a1`은 `r.spr`로만 그리고, 메뉴의 `ui.img`는 `a0`만 봅니다. 그림은 `loadImg`(fetch → blob)로만 읽습니다.
 - 비스듬한 카드의 기울기는 `transform:skewX`라 움직임은 `scale`, `translate` 속성으로 줍니다. `transform`으로 주면 기울기가 풀립니다.
 - 저장은 `localStorage`의 `merc-idle-v1`에 5초마다, 게임 페이지에서는 `data/users/<id>/save`에 1분마다. 이름을 바꾸면 진행이 사라집니다.
 - 한글 글꼴은 자주 쓰는 2,350자만 들어 있습니다.

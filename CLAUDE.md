@@ -7,7 +7,7 @@
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
 | 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798602218-bfd8` |
-| 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798599449-20a2` |
+| 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603179-d566` |
 | 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798602219-4238` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
 | 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798602220-e536` |
@@ -19,7 +19,7 @@
 
 ## 남은 일
 
-- 서큐버스 보스: 사용자가 그림을 줄 때까지 기다립니다. 오면 등록만 합니다.
+- 서큐버스 보스: 원본 시안 셋을 시안 페이지(`succubus`)에 올렸고 사용자가 고르기를 기다립니다(`art/drafts/monsters/succubus/`, 추천 B). 고르면 보스 크기(높이 70~84도트)로 옮기고 움직임을 만들어 등록합니다. 어느 장에 넣을지는 아직 정하지 않았습니다. 의상은 가슴 앞과 골반이 덮여 있고, 자세는 싸우거나 당당히 선 보스다운 것으로 합니다.
 - 사용자가 아직 답하지 않은 제안(먼저 조르지 않음): 궁수가 쏘는 칸에 화살 하나 더, 흰 땅에서 눈송이 키우기, 수호견의 대기·공격 앞발 8→7도트, 사자와 늑대 걷기 본뜨기.
 - 확인한 적 없음: 실제 폰에서의 속도, 사람이 느끼는 난이도, 소리. 지금은 자동 검사와 사진뿐입니다.
 

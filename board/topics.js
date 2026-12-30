@@ -1,6 +1,44 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "succubus",
+  "open": 1,
+  "rec": "b",
+  "g": "몬스터",
+  "name": "서큐버스 보스 원본",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금 보스",
+    "w": 750,
+    "h": 600,
+    "img": "img/succubus-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "여왕 드레스 (피그마 GPT)",
+    "w": 750,
+    "h": 600,
+    "img": "img/succubus-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "보디슈트와 타이츠 (제미나이)",
+    "w": 750,
+    "h": 600,
+    "img": "img/succubus-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "가죽 재킷 (피그마 GPT)",
+    "w": 750,
+    "h": 600,
+    "img": "img/succubus-c.webp"
+   }
+  ]
+ },
+ {
   "id": "abyssprop",
   "g": "배경",
   "name": "8장 심연의 균열 소품",

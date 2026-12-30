@@ -6,11 +6,11 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798617829-f165` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798618587-d647` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603714-846d` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798617831-4e18` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798618590-3cf0` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
-| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798617405-d95a` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798618592-2b57` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -104,7 +104,7 @@
 | `art/figma/` | 몬스터, 보스, 배경 원화. 장비와 원정 그림 `it_*.png`를 고치면 `tools/items.py` |
 | `art/walk/` | 몬스터 움직임. 가로 여덟 칸, 첫 칸은 원화(수호견 걷기만 예외). 이름만 있으면 걷기, `_idle`은 서 있는 보스, `_atk`는 공격(준비 넷, 타격 하나, 거두기 둘). 황금 고블린은 공격이 없습니다. 고치면 `tools/atlas.py` |
 | `art/fx/` | 이펙트 띠 그림과 `fx.json`(칸 크기, 발밑 기준점). 고치면 `tools/atlas.py` |
-| `art/props/지역/` | 필드 소품 원화. 고치면 `tools/atlas.py`(밑동 묻기는 `plant`), 놓을 자리는 `scene.js`. PNG 대신 GIF를 두면 움직이는 소품이 됩니다(5장 화로 `brazier.gif`, 6장 등불 `lantern.gif`, 한 칸 0.15초) |
+| `art/props/지역/` | 필드 소품 원화. 고치면 `tools/atlas.py`(밑동 묻기는 `plant`), 놓을 자리는 `scene.js`. PNG 대신 GIF를 두면 움직이는 소품이 됩니다(5장 화로 `brazier.gif`, 6장 등불 `lantern.gif`, 5장 불씨 통나무 `s_log.gif`, 한 칸 0.15초) |
 | `art/ui/` | 메뉴와 모집 그림. 고치면 `tools/ui.py` |
 | `art/drafts/` | 시안 전부. 게임은 쓰지 않습니다 |
 | `tools/` | `sprites.py` 몬스터, `backgrounds.py` 배경, `ui.py` 메뉴 틀, `ult.py` 총공격 그림, `sfx.py` 효과음, `bgm.py` 음악 자르기, `atlas.py` 한 장으로 묶기 |

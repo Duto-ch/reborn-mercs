@@ -84,7 +84,8 @@ def plant(im,b,seed,bits=False):
     lim=max(2,round(h*.14));top=max(span[-lim:]);q=q[:h-next(d for d in range(lim) if span[h-1-d]>=top*.92)];h=len(q)
     r=np.random.default_rng(seed);up=h-1-np.arange(h)[:,None]
     k=np.clip(1-up/(h*.45),0,1)**2*.42
-    q[...,:3]=(q[...,:3]*(1-k[...,None])+np.array(BG[b]['ground'])*k[...,None])*np.where(up<3,.72,np.where(up<5,.87,1))[...,None]
+    k=np.broadcast_to(k,q.shape[:2])*~(lit:=bits&(q[...,:3].max(2)>200))      # 움직이는 소품의 불씨는 흙빛으로 죽이지 않는다
+    q[...,:3]=(q[...,:3]*(1-k[...,None])+np.array(BG[b]['ground'])*k[...,None])*np.where(lit,1,np.where(up<3,.72,np.where(up<5,.87,1)))[...,None]
     q=np.pad(q,((0,0),(6,6),(0,0)));W=w+12
     m=BG[b];g=np.array(Image.open(G/f'site/bg/{b}.webp').convert('RGB'))[m['bands'][2]['sy']+6:][:14].reshape(-1,3).astype(float)
     if b=='sky': g=g[(g[:,1]>g[:,0]+6)&(g[:,1]>g[:,2]+20)]   # 돌바닥 색은 뺀다

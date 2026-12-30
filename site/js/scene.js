@@ -25,7 +25,7 @@ const SCENE = {
     '~wall 31 0, wall 91 0, fir1 62 3, s_stones 134 5, s_drift 104 5'],
   near: ['s_drift 19 0, s_stones 50 4', 's_rock 19 0, s_bush 50 3', 's_shrub 17 0, s_drift 42 5'] },
   volcano: { far: [
-    'dead1 34 0, dead3 86 3, ~dead2 146 0, s_shrub 60 5, s_rock 116 5, s_stones 176 5', // 타 죽은 숲
+    'dead1 34 0, dead3 86 3, ~dead2 146 0, s_shrub 60 5, s_rock 116 5, s_log 200 4, s_stones 246 5', // 타 죽은 숲. 쓰러진 통나무에 불씨가 남았다
     'column 16 1, brazier 56 4, column 96 1, wall 142 0, s_stones 184 5', // 불 제단
     'pillar 30 0, s_ridge 66 3, s_obsidian 94 4, s_crystal 122 2', // 흑요석 바위
     'skull 30 2, s_ribs 74 4, s_ribs 98 4, s_stones 126 5'], // 거대한 짐승의 뼈

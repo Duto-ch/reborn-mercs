@@ -10,6 +10,7 @@
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798599449-20a2` |
 | 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798601330-b942` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798601743-7d24` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -72,6 +73,10 @@
 ### 소리 고르기 페이지
 
 `tools/soundlist/`로 만듭니다. 공격음, 타격음은 무기별로, 스킬 소리는 종류별로(`data.js`의 `SKILL_KIND`를 읽음), 총공격은 솟구침과 대폭발을 고릅니다. 여럿을 고르면 게임처럼 한꺼번에 납니다. 고른 것은 댓글로 옵니다.
+
+### 배경 확인 페이지
+
+장마다 배경을 게임 코드로 흘리며 고치기 전과 후를 가운데 막대로 비교합니다. 배경이나 소품을 고치면 여기도 올려 사용자가 확인하게 합니다. `bgview/index.html`의 `CH`에 장마다 바뀐 점과 층별 세기를 적고(안 바뀐 장은 `same: 1`) `python3 tools/bgview.py <고치기 전 커밋>`이 모은 `build/bgview/`를 같은 경로로 올립니다. 지금 견주는 커밋은 `464f48e`입니다.
 
 ## 어디에 무엇이 있나
 

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>스테이지 배경 확인</title>
+<meta name="claude:search" content="용병단 키우기 게임의 1장부터 9장까지 배경을 게임 코드로 실제처럼 흘려 보며, 고치기 전과 고친 뒤를 가운데 막대로 비교하는 페이지. 대기 원근 세기와 난간처럼 장마다 바뀐 점을 함께 적는다. 배경 전후 비교, 패럴랙스 배경 미리보기.">
+<style>
+@font-face{font-family:Sun;src:url(./font/sunflower-kr.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Sun;src:url(./font/sunflower-la.woff2) format('woff2');font-display:swap;unicode-range:U+0-FF,U+2000-206F,U+D7,U+2212}
+:root,:root[data-theme]{color-scheme:light;--ink:#2b1d2f;--txt:#3b2a3a;--sub:#6d5862;--bg:#e9dab6;--plum:#3d2c45}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.45 Sun,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0;font-weight:400}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+main :focus-visible{outline-color:#2f6fd0}
+header{background:var(--plum);color:#f6ead0;padding:12px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+h1{font-size:20px;color:#fff;max-width:1240px;margin:0 auto}
+#tabs{display:flex;gap:6px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:10px 3px 12px;scrollbar-width:thin}
+#tabs button{flex:1 0 auto;min-height:44px;padding:0 12px;background:#54405d;color:#f6ead0;white-space:nowrap}
+#tabs [aria-pressed=true]{background:#ffd76a;color:var(--ink)}
+#stage{position:relative;height:clamp(300px,62vh,620px);background:#241a2b;border-block:4px solid var(--ink);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage.drag{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;top:12px;padding:3px 12px;background:var(--ink);color:#fff;pointer-events:none}
+#ta{left:12px}#tb{right:12px;background:#ffd76a;color:var(--ink)}
+#bar{position:absolute;inset:0 auto 0 50%;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none}
+#bar::before{content:"";position:absolute;inset:0 auto 0 20px;width:4px;background:#fff;box-shadow:0 0 0 2px var(--ink)}
+#bar::after{content:"◀ ▶";position:absolute;top:50%;left:0;width:44px;height:44px;margin-top:-22px;background:#fff;border:3px solid var(--ink);color:var(--ink);font-size:13px;line-height:38px;text-align:center;white-space:nowrap}
+#msg{position:absolute;inset:auto 16px 16px;color:#fff;text-align:center;pointer-events:none}
+main{max-width:1240px;margin:0 auto;padding:16px 16px 40px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{flex:1 1 70px;border:6px solid transparent;border-bottom-width:10px;border-image:url(./ui/sky.png) 18 18 30 18 fill/6px 6px 10px 6px stretch;color:#fffbea;min-height:50px;padding:2px;line-height:1.15;text-shadow:0 1px 0 #0005;image-rendering:pixelated}
+.btn[aria-pressed=true]{border-image-source:url(./ui/honey.png);color:#40260a;text-shadow:none}
+h2{font-size:28px;line-height:1.15;color:var(--ink);margin:24px 0 6px}
+#note p{margin-top:4px;max-width:46em}
+#air{display:grid;gap:10px;margin-top:16px;max-width:760px}
+#air div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 7em;gap:12px;align-items:center}
+#air i{display:block;position:relative;height:18px;background:#d3c094}
+#air i b{position:absolute;inset:0 auto 0 0;background:#a99668}
+#air i b+b{background:#4b6f9c}
+#air span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#key{display:flex;gap:18px;color:var(--sub);font-size:15px;margin-top:12px}
+#key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;background:#a99668;vertical-align:-2px}
+#key span+span::before{background:#4b6f9c}
+@media(max-width:520px){#air div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}#air i{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header><h1>스테이지 배경 확인</h1><div id="tabs" role="group" aria-label="장 고르기"></div></header>
+<div id="stage"><canvas id="cv" role="img" aria-label="고친 뒤 배경"></canvas><canvas id="co" role="img" aria-label="고치기 전 배경"></canvas><span id="ta" class="tag" hidden>고치기 전</span><span id="tb" class="tag" hidden>고친 뒤</span><div id="bar" role="slider" tabindex="0" aria-label="비교 막대" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden></div><p id="msg" role="status">불러오는 중</p></div>
+<main>
+<div class="row"><button class="btn" id="m-old" type="button" aria-pressed="false">고치기 전</button><button class="btn" id="m-cmp" type="button" aria-pressed="true">반반</button><button class="btn" id="m-new" type="button" aria-pressed="false">고친 뒤</button><button class="btn" id="stop" type="button" aria-pressed="false">멈춤</button></div>
+<h2 id="nm"></h2>
+<div id="note"></div>
+<div id="air"></div>
+<div id="key"><span>고치기 전</span><span>고친 뒤</span></div>
+</main>
+<script type="module">
+import { View, loadImg } from './js/view.js';
+import { lay as layOld } from './old/scene.js';
+import * as D from './js/data.js';
+// 장마다 바뀐 점. air: [층, 고치기 전 %, 고친 뒤 %]. old 가 0이면 이번에 바뀌지 않은 장이다
+const G = '맨 앞 층과 땅에 끼어 있던 공기색을 뺐습니다', CH = [
+  { p: [G], air: [['먼 산', 54, 52], ['성과 들판', 34, 32], ['마을 언덕', 15, 0]] },
+  { p: [G], air: [['바위산', 43, 43], ['석상과 유적', 13, 0]] },
+  { p: [G], air: [['먼 산', 48, 48], ['수도원', 20, 22], ['단풍 숲', 7, 0]] },
+  { p: [G], air: [['설산', 44, 45], ['얼음 성', 27, 28], ['전나무와 호수', 8, 0]] },
+  { p: [G], air: [['화산', 38, 38], ['앞 바위와 성', 8, 0]] },
+  { p: [G], air: [['먼 산과 성', 42, 42], ['성당', 9, 0]] },
+  { p: ['난간이 스테이지 끝까지 끊기지 않고 이어집니다', '난간 기둥의 모양과 간격을 똑같이 맞췄습니다', G], air: [['먼 섬', 52, 52], ['중간 섬', 40, 40], ['가까운 섬', 30, 30], ['신전', 10, 0]] },
+  { p: ['뒷산의 대기 원근을 줄였습니다'], air: [['뒷산', 50, 38], ['떠 있는 폐허', 0, 0]] },
+  { p: ['이번에 바뀐 것은 없습니다'], air: [['벽', 52, 52], ['회랑', 32, 32], ['무너진 회랑', 0, 0]], same: 1 }];
+const $ = (q) => document.querySelector(q), bio = (c) => D.STG.bio(c * 5 + 1), stage = $('#stage');
+let cur = 0, mode = 'cmp', cut = 50, stop = matchMedia('(prefers-reduced-motion: reduce)').matches, N, O, ok = 0, ask = 0, drag = null, last = 0;
+const b = { h: [], m: [], pj: [], gob: null, scroll: 0, sv: 0, fevT: 0, ram: null, phase: 'march', near: () => [] };   // 용병도 몬스터도 없는 빈 전장
+const real = () => (CH[cur].same ? 'new' : mode);
+
+$('#tabs').append(...CH.map((_, i) => Object.assign(document.createElement('button'), { type: 'button', textContent: `${i + 1}장 ${bio(i).n}`, onclick: () => go(i) })));
+function paint() {
+  const m = real(), same = !!CH[cur].same; [...$('#tabs').children].forEach((e, i) => e.setAttribute('aria-pressed', i === cur));
+  for (const k of ['old', 'cmp', 'new']) { $('#m-' + k).setAttribute('aria-pressed', k === m); $('#m-' + k).hidden = same; }
+  $('#stop').setAttribute('aria-pressed', stop); $('#cv').hidden = m === 'old'; $('#co').hidden = m === 'new';
+  $('#co').style.clipPath = m === 'cmp' ? `inset(0 ${100 - cut}% 0 0)` : ''; $('#bar').hidden = !ok || m !== 'cmp'; $('#bar').style.left = cut + '%'; $('#bar').setAttribute('aria-valuenow', Math.round(cut)); $('#ta').hidden = !ok || same || m === 'new'; $('#tb').hidden = !ok || same || m === 'old';
+}
+function text() {
+  const c = CH[cur], el = (t, s) => Object.assign(document.createElement(t), { textContent: s || '' }); $('#nm').textContent = `${cur + 1}장 ${bio(cur).n}`; $('#note').replaceChildren(...c.p.map((s) => el('p', s)));
+  $('#air').replaceChildren(...c.air.map(([n, x, y]) => { const r = el('div'), i = el('i'), p = el('b'), q = el('b'); p.style.width = x / .6 + '%'; q.style.width = y / .6 + '%'; i.append(...(x > y ? [p, q] : [q])); r.append(el('span', n), i, el('span', Math.abs(x - y) < 3 ? `${y}%` : `${x}% → ${y}%`)); return r; }));
+}
+async function go(i, first) {
+  cur = i; const my = ++ask; text(); paint(); if (!first) history.replaceState(null, '', '#ch' + (i + 1)); $('#tabs').children[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (!N) return; ok = 0; paint(); $('#msg').textContent = '불러오는 중';
+  try { await Promise.all([N, ...(CH[i].same ? [] : [O])].map((v) => v.biome(bio(i), true))); } catch { if (my === ask) $('#msg').textContent = '불러오지 못했습니다. 장을 다시 눌러 주세요'; return; }
+  if (my !== ask) return; const id = bio(i).id; if (!CH[i].same) { O.far = layOld(id, 'far', O.art.props[id], 120); O.near = layOld(id, 'near', O.art.props[id], 230); }
+  b.bio = bio(i); b.scroll = 0; ok = 1; $('#msg').textContent = ''; paint(); draw(0);
+}
+function draw(dt) {
+  if (!ok) return; const m = real(); b.sv = dt ? 40 : 0; N.frame(b, dt, dt);
+  if (m !== 'new') { O.t = N.t; O.amb = N.amb; O.frame(b, 0, 0); }   // 꽃잎과 불티까지 같은 순간을 그린다
+}
+const view = (cv, art, im, dir) => {
+  const v = new View(cv, art, im, im, im); v.b = b; v.loadBg = (id) => (v.bios[id] ||= loadImg(`${dir}/bg/${id}.webp`).catch((e) => { delete v.bios[id]; throw e; }));
+  v.sky = (w, h) => { const S = Math.max(1, Math.round(h * v.dpr / 270)); return [S, Math.min(v.meta?.hz || 140, h * v.dpr / S - 100)]; };   // 게임보다 넓게, 하늘 맨 위부터 땅까지 다 보이게
+  return v;
+};
+function size() { const w = stage.clientWidth, h = stage.clientHeight, d = Math.min(w > 700 ? 2 : 3, devicePixelRatio || 1); for (const v of [N, O]) { v.resize(w, h, d); v.put(...v.sky(w, h)); } draw(0); }
+
+const wipe = (x) => { cut = Math.max(0, Math.min(100, x)); paint(); };
+$('#bar').onpointerdown = (e) => { e.stopPropagation(); e.preventDefault(); $('#bar').focus({ preventScroll: true }); $('#bar').setPointerCapture(e.pointerId); };
+$('#bar').onpointermove = (e) => { if ($('#bar').hasPointerCapture(e.pointerId)) { const r = stage.getBoundingClientRect(); wipe((e.clientX - r.left) / r.width * 100); } };
+$('#bar').onkeydown = (e) => { const d = { ArrowLeft: -4, ArrowRight: 4 }[e.key]; if (d) { e.preventDefault(); wipe(cut + d); } };
+stage.onpointerdown = (e) => { if (!N || e.button) return; drag = { x: e.clientX, s: b.scroll }; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); };
+stage.onpointermove = (e) => { if (drag) { b.scroll = Math.max(0, drag.s - (e.clientX - drag.x) * N.dpr / N.r.S); draw(0); } };
+stage.onpointerup = stage.onpointercancel = () => { drag = null; stage.classList.remove('drag'); };
+for (const k of ['old', 'cmp', 'new']) $('#m-' + k).onclick = () => { mode = k; paint(); draw(0); };
+$('#stop').onclick = () => { stop = !stop; paint(); };
+const from = () => { const n = +(/^#ch([1-9])$/.exec(location.hash)?.[1] || 0); return n ? n - 1 : 6; };
+addEventListener('hashchange', () => { if (from() !== cur) go(from()); });
+
+go(from(), 1);
+try {
+  const get = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(u); return r.json(); }), [an, ao, a, o] = await Promise.all([get('./art/art.json'), get('./old/art.json'), loadImg('./art/a0.webp'), loadImg('./old/a0.webp')]);
+  const n = view($('#cv'), an, a, '.'); O = view($('#co'), ao, o, './old'); N = n; size(); new ResizeObserver(size).observe(stage); await go(cur, 1);
+  const loop = (t) => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000); last = t; if (document.hidden || stop || drag || !ok) return; b.scroll += dt * 40; draw(dt); }; requestAnimationFrame(loop); window.S = { b, draw, go, get N() { return N; }, get O() { return O; }, set stop(v) { stop = v; } };
+} catch (e) { console.error(e); $('#msg').textContent = /webgl/i.test(e.message) ? '이 브라우저는 WebGL2를 지원하지 않습니다' : '불러오지 못했습니다. 새로고침해 주세요'; }
+</script>
+</body>
+</html>

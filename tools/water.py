@@ -1,9 +1,10 @@
-"""7장 공중 정원의 물줄기가 흐르게: 배경(site/bg/sky.webp)의 폭포 자리에만 얹을 24장짜리 띠를 굽는다 → bgview/sky_water.webp. python3 bgview/water.py
+"""7장 공중 정원의 물줄기가 흐르게: 배경(site/bg/sky.webp)의 폭포 자리에만 얹을 24장짜리 띠를 굽는다 → site/bg/sky_water.webp. backgrounds.py 다음에 python3 tools/water.py. 장수와 자리는 view.js의 FLOW와 같아야 한다
 색은 폭포마다 제 색에서 밝게, 어둡게만 바꾸고 결은 세로로만 내린다. 한 바퀴(24장)가 끝나면 처음과 이어진다."""
 from PIL import Image
-import numpy as np, pathlib
+import numpy as np
 from scipy.ndimage import binary_closing
-G = pathlib.Path(__file__).resolve().parents[1]; N, Y, H = 24, 40, 112   # 장수, 띠가 시작하는 줄, 띠의 높이
+from paths import G
+N, Y, H = 24, 40, 112   # 장수, 띠가 시작하는 줄, 띠의 높이
 im = np.array(Image.open(G / 'site/bg/sky.webp').convert('RGB')).astype(np.float32); W = im.shape[1]
 # x0, x1, 위, 아래, 한 장에 내려가는 도트, 결의 세기(먼 것일수록 느리고 옅게)
 FALLS = [(51, 55, 48, 77, 1, .4), (59, 65, 45, 104, 2, .5), (66, 72, 72, 104, 1, .25), (103, 113, 46, 126, 2, .6), (138, 140, 95, 109, 1, .4), (153, 157, 82, 114, 2, .55), (173, 174, 62, 92, 1, .45), (188, 190, 63, 96, 1, .5), (230, 237, 91, 134, 2, .7), (316, 327, 102, 149, 3, .8), (344, 354, 102, 148, 3, .8), (381, 387, 102, 144, 3, .8)]
@@ -33,4 +34,4 @@ for i, (x0, x1, y0, y1, st, k) in enumerate(FALLS):
                 for z in range(s):
                     if 0 <= Yy - z < H: out[f, Yy - z, (X + q) % W] = (246, 252, 255, 255)
 o = out.reshape(-1, W, 4).round().astype(np.uint8); o[o[..., 3] == 0] = 0
-Image.fromarray(o).save(G / 'bgview/sky_water.webp', lossless=True, quality=100, method=6); print(o.shape, (G / 'bgview/sky_water.webp').stat().st_size // 1024, 'KB')
+Image.fromarray(o).save(G / 'site/bg/sky_water.webp', lossless=True, quality=100, method=6); print(o.shape, (G / 'site/bg/sky_water.webp').stat().st_size // 1024, 'KB')

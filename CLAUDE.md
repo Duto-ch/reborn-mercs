@@ -6,11 +6,11 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798601328-7bc3` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798602218-bfd8` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798599449-20a2` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798601330-b942` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798602219-4238` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
-| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798602026-ac13` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798602220-e536` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -76,7 +76,7 @@
 
 ### 배경 확인 페이지
 
-장마다 배경을 게임 코드로 흘리며 고치기 전과 후를 가운데 막대로 비교합니다. 배경이나 소품을 고치면 여기도 올려 사용자가 확인하게 합니다. `bgview/index.html`의 `CH`에 장마다 바뀐 점과 층별 세기를 적고(안 바뀐 장은 `same: 1`) `python3 tools/bgview.py <고치기 전 커밋>`이 모은 `build/bgview/`를 같은 경로로 올립니다. 지금 견주는 커밋은 `464f48e`입니다. 7장의 흐르는 물줄기(`bgview/water.py`, 페이지의 `flow`)는 이 페이지에만 있고, 게임에 넣을지 사용자의 답을 기다립니다.
+장마다 배경을 게임 코드로 흘리며 고치기 전과 후를 가운데 막대로 비교합니다. 배경이나 소품을 고치면 여기도 올려 사용자가 확인하게 합니다. `bgview/index.html`의 `CH`에 장마다 바뀐 점과 층별 세기를 적고(안 바뀐 장은 `same: 1`) `python3 tools/bgview.py <고치기 전 커밋>`이 모은 `build/bgview/`를 같은 경로로 올립니다. 지금 견주는 커밋은 `464f48e`입니다.
 
 ## 어디에 무엇이 있나
 
@@ -136,6 +136,7 @@
 - 8장 심연(`abyss`)과 9장 마왕의 성(`castle`)은 사용자가 준 층을 다른 속도로 흘립니다(`backgrounds.py`가 굽고 `view.js`의 `back`이 `M.mid`를 그림). 메뉴를 올린 화면은 지평선 위로 80도트만 보입니다. 둘 다 소품이 없습니다. 마왕의 성은 실내라 `wall: 1`(먼 벽이 저절로 흐르지 않음).
 - 이음새가 있는 타일 바닥(마왕의 성, 던전 다섯)은 띠로 나눠 흘리면 선이 끊깁니다. 줄마다 원근에 맞는 속도로 흘리고, 바닥에 비친 빛은 떼어 벽과 함께 흘립니다(`backgrounds.py`의 `tiles`와 `ROWS`, `view.js`의 `M.floor`). 빛을 덜 떼면 비스듬한 가짜 선이 남습니다.
 - 던전과 경기장은 막힌 방이라 벽이 바닥과 같은 속도로 흐르고(`wall: 1`) 소품이 없습니다.
+- 7장 공중 정원의 물줄기는 흐릅니다(사용자 요청). `tools/water.py`가 폭포 자리만 24장으로 구운 `site/bg/sky_water.webp`를 `view.js`의 `FLOW`가 하늘 그림 바로 위에 겹칩니다. 먼 것일수록 느리고 옅게. 7장 배경을 다시 구우면 이것도 다시 굽습니다.
 - 배경을 뽑을 때 "차분하게, 대비 낮게"라고 시키면 휑해집니다.
 
 ### 필드 소품
@@ -249,7 +250,7 @@
 - 피해와 맞춰야 하는 연출은 `setTimeout`이 아니라 `v.b.later(초, fn)`. 연계 때 시간이 느려져서 어긋납니다.
 - 몬스터가 때리는 시간은 `battle.js`의 `SWING`(전체, 맞은 뒤 남는 시간)이고 `view.js`의 `swing`이 공격 칸을 고릅니다. 전체를 늘리면 `m.at`을 그만큼 줄여야 난이도가 그대로입니다. 보스가 힘을 모을 때는 준비 자세로 버팁니다(`m.sl`).
 - 섞기는 프리멀티플라이드 하나이고, 더하기는 알파 0으로 합니다. 정점 `misc`는 `flash | tex<<8 | mode<<16 | flip<<24`.
-- 텍스처: 0 아틀라스 `a0`, 1 배경, 2 `a1`(걷고 때리는 그림), 3 단풍과 보기 페이지 후보, 4 `a2`. 넷째 아틀라스가 생기면 `gl.js`에 6번 칸을 더합니다. `a1`은 `r.spr`로만 그리고, 메뉴의 `ui.img`는 `a0`만 봅니다. 그림은 `loadImg`(fetch → blob)로만 읽습니다.
+- 텍스처: 0 아틀라스 `a0`, 1 배경, 2 `a1`(걷고 때리는 그림), 3 단풍·눈·물줄기와 보기 페이지 후보, 4 `a2`. 넷째 아틀라스가 생기면 `gl.js`에 6번 칸을 더합니다. `a1`은 `r.spr`로만 그리고, 메뉴의 `ui.img`는 `a0`만 봅니다. 그림은 `loadImg`(fetch → blob)로만 읽습니다.
 - 비스듬한 카드의 기울기는 `transform:skewX`라 움직임은 `scale`, `translate` 속성으로 줍니다. `transform`으로 주면 기울기가 풀립니다.
 - 저장은 `localStorage`의 `merc-idle-v1`에 5초마다, 게임 페이지에서는 `data/users/<id>/save`에 1분마다. 이름을 바꾸면 진행이 사라집니다.
 - 한글 글꼴은 자주 쓰는 2,350자만 들어 있습니다.

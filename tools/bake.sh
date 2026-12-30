@@ -5,5 +5,6 @@ cd "$(dirname "$0")/.."
 node tools/roster.mjs
 python3 tools/sprites.py
 python3 tools/backgrounds.py
+python3 tools/water.py
 python3 tools/ui.py
 python3 tools/atlas.py

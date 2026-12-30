@@ -4,6 +4,7 @@ import { Renderer, lens, rgba, hexc } from './gl.js';
 import { LANE, SWING } from './battle.js';
 import { lay } from './scene.js';
 const FALL = { leaf: 'leaves', snow: 'snowfall' }; // 날리는 것: 128칸 타일 96장짜리 그림(site/bg)
+const FLOW = { sky: { im: 'sky_water', n: 24, y: 40, h: 112, fps: 14 } }; // 흐르는 물: 하늘 그림의 폭포 자리에 겹치는 n장짜리 띠(tools/water.py)
 export const HIT = 1.8; // 총공격(ult.js)의 대폭발까지 걸리는 시간
 const R = Math.random, PI = Math.PI, cl = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
 const hash = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
@@ -27,7 +28,7 @@ export class View {
   /** top: 메뉴를 끄는 동안 메뉴 위로 보이는 높이 */
   aim(w, h) { const b = this.sky(w, this.top || h), t = this.tw; if (t && t.b[0] === b[0]) t.b = b; else if (!t && b[0] === this.r.S && (this.top || Math.round(b[1]) === this.hy)) this.put(...b); else this.tw = { k: 0, a: [this.r.S, this.hy], b }; }
   async biome(b, now) {
-    this.want = b; if (this.bio === b) { this.swap = () => {}; return; } const [im, lf] = await Promise.all([this.loadBg(b.id), FALL[b.pt] && this.loadBg(FALL[b.pt]).catch(() => 0)]); if (this.want !== b) return; const set = () => { if (lf) this.r.setTexture(3, lf); this.fxs = []; this.p = []; this.r.setTexture(1, im, true); this.bio = b; this.meta = this.art.bg[b.id]; this.far = lay(b.id, 'far', this.art.props[b.id], 120); this.near = lay(b.id, 'near', this.art.props[b.id], 230); this.put(this.r.S, this.sky(this.r.W / this.dpr, this.r.H / this.dpr)[1]); };
+    this.want = b; if (this.bio === b) { this.swap = () => {}; return; } const w = FLOW[b.id], ex = w?.im || FALL[b.pt], [im, lf] = await Promise.all([this.loadBg(b.id), ex && this.loadBg(ex).catch(() => 0)]); if (this.want !== b) return; const set = () => { if (lf) this.r.setTexture(3, lf, !!w); this.flow = lf && w; this.fxs = []; this.p = []; this.r.setTexture(1, im, true); this.bio = b; this.meta = this.art.bg[b.id]; this.far = lay(b.id, 'far', this.art.props[b.id], 120); this.near = lay(b.id, 'near', this.art.props[b.id], 230); this.put(this.r.S, this.sky(this.r.W / this.dpr, this.r.H / this.dpr)[1]); };
     if (now || !this.bio) set(); else { this.trans = this.fxs.some((f) => f.key === 'boss_death') ? -1.1 : .001; this.swap = set; } // 보스 폭발을 보고 나서 넘어간다
   }
   loadBg(id) { return this.bios[id] ||= loadImg(`./bg/${id}.webp`).catch((e) => { delete this.bios[id]; throw e; }); }
@@ -178,6 +179,7 @@ export class View {
   }
   back(b, t, B) {
     const r = this.r, M = this.meta, vw = this.vw, hy = this.hy, s = b.scroll, top = M.hz - hy; if (top < 0) r.rect(r.A, -10, -10, vw + 20, -top + 11, rgba(...M.skyTop)); const y0 = Math.max(0, top); r.layer(r.A, 1, -8, y0, vw + 16, M.hz - y0, -8, y0 - top, b.bio.wall ? s * (M.wall || M.bands[0].s) : s * .09 + t * .6);
+    const w = this.flow; if (w) r.layer(r.A, 3, -8, Math.floor(t * w.fps) % w.n * w.h, vw + 16, w.h, -8, w.y - top, s * .09 + t * .6);
     const F = M.floor;
     const mid = () => { for (const m of M.mid || []) r.layer(r.A, 1, -8, m.sy, vw + 16, m.h, -8, hy + m.y + Math.round(Math.sin(t * .7) * (m.bob || 0) * r.S) / r.S, s * m.s); }; if (!F) mid(); // 따로 흐르는 층. 9장은 기둥이 바닥을 딛고 서니 바닥 다음에 그린다
     if (F) { // 타일 바닥(9장): 줄마다 원근에 맞는 속도로 흘려 이음새가 이어진다

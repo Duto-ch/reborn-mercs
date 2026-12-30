@@ -43,7 +43,7 @@ export const BIOMES = [
 export const MN = { slime: '새싹 슬라임', bat: '보라 박쥐', mushroom: '심술 버섯', goblin: '몽둥이 고블린', boar: '꼬마 멧돼지', mandrake: '성난 만드라고라', scorpion: '모래 전갈', cactus: '꽃선인장', mummy: '사막 미라', beetle: '청동 투구벌레', skeleton: '해골 검병', wolf: '잿빛 늑대', imp: '불꽃 임프', golem: '바위 골렘', flame: '도깨비불', frost: '서리 요정', yeti: '새끼 설인', penguin: '고드름 기사', ghost: '떠도는 유령', crow: '두건 까마귀', spider: '보라 거미', eye: '날개 눈알', armor: '망령 갑옷', void: '공허 방울', hound: '대리석 수호견' };
 export const FLY = { bat: 20, ghost: 8, eye: 18, frost: 13, flame: 9, void: 7 }, HOP = { slime: 1, mandrake: 1, cactus: 1, mushroom: 1, penguin: 1 };
 // 보스 특성: [이름, 설명]
-export const TRAIT = { b_slime: ['분열', '체력이 줄면 새끼 슬라임 소환'], b_scorpion: ['맹독', '맞은 용병은 6초 동안 중독'], b_treant: ['재생', '계속 회복 · 돌격 중에는 멈춤'], b_dragon: ['빙결', '강공격에 맞으면 재사용 시간 +3초'], b_lava: ['화염 지대', '가까이 선 용병이 불에 탐'], b_lich: ['소환', '해골 병사를 계속 부름'], b_lion: ['보호막', '돌격에 부딪히면 깨짐'], b_abyss: ['침묵', '용병 한 명의 스킬을 봉인'], b_demon: ['광폭', '체력 40%부터 공격력 1.7배'] };
+export const TRAIT = { b_slime: ['분열', '체력이 줄면 새끼 슬라임 소환'], b_scorpion: ['맹독', '맞은 용병은 6초 동안 중독'], b_treant: ['재생', '계속 회복 · 돌격 중에는 멈춤'], b_dragon: ['빙결', '강공격에 맞으면 재사용 시간 +3초'], b_lava: ['화염 지대', '가까이 선 용병이 불에 탐'], b_lich: ['소환', '해골 병사를 계속 부름'], b_lion: ['보호막', '돌격에 부딪히면 깨짐'], b_abyss: ['침묵', '용병 한 명의 스킬을 봉인'], b_succubus: ['매혹', '용병 한 명의 스킬을 봉인'], b_demon: ['광폭', '체력 40%부터 공격력 1.7배'] };
 
 export const BAL = { h0: 4.4, h: 1.43, a0: .75, a: 1.33, g: 1.215, f0: 7, f: 1.17 };
 // ── 스테이지: 장마다 5칸, 5번째가 보스 ──
@@ -162,7 +162,7 @@ export const DUN = [
   P({ id: 'dungeon2', wall: 1, n: '뼈무덤 지하묘', mons: ['skeleton', 'mummy', 'ghost', 'bat'], boss: 'b_scorpion', bn: '묘혈의 전갈', amb: [.96, .86, .74], rim: [1, .75, .4], pt: 'dust', pc: ['#c8a878', '#8a7050'], sh: .4, bloom: .8, vig: .72 }),
   P({ id: 'dungeon3', wall: 1, n: '독안개 하수도', mons: ['slime', 'mushroom', 'spider', 'bat'], boss: 'b_slime', bn: '하수도를 메운 것', amb: [.84, .96, .72], rim: [.7, 1, .4], pt: 'fly', pc: ['#b8e84a', '#7aa83a'], sh: .4, bloom: .8, vig: .7 }),
   P({ id: 'dungeon4', wall: 1, n: '핏빛 용광로', mons: ['imp', 'flame', 'golem', 'armor'], boss: 'b_lava', bn: '용광로의 심장', amb: [1, .76, .72], rim: [1, .4, .25], pt: 'ember', pc: ['#ff6a3a', '#c0302a'], sh: .42, heat: .0014, bloom: .85, vig: .72 }),
-  P({ id: 'dungeon5', wall: 1, n: '금지된 제단', mons: ['void', 'eye', 'ghost', 'imp'], boss: 'b_abyss', bn: '제단 아래의 것', amb: [.86, .76, 1.04], rim: [.7, .4, 1], pt: 'fly', pc: ['#c07aff', '#7a4ae0'], sh: .42, bloom: .8, vig: .74 })
+  P({ id: 'dungeon5', wall: 1, n: '금지된 제단', mons: ['void', 'eye', 'ghost', 'imp'], boss: 'b_succubus', bn: '제단의 서큐버스', amb: [.86, .76, 1.04], rim: [.7, .4, 1], pt: 'fly', pc: ['#c07aff', '#7a4ae0'], sh: .42, bloom: .8, vig: .74 })
 ];
 export const ARENA = P({ id: 'arena', wall: 1, n: '콜로세움', mons: ['armor', 'goblin', 'wolf', 'boar', 'golem', 'skeleton'], amb: [1.02, .98, .92], rim: [1, .88, .6], pt: 'dust', pc: ['#ffe2a8', '#ffcf80'], sh: .32 });
 export const TOWER = ['red', 'blue', 'green'].map((ban, i) => P({ ...DUN[[3, 0, 2][i]], ban, n: ['진홍의 탑', '자청의 탑', '늪빛의 탑'][i], mons: [['imp', 'flame', 'beetle', 'golem'], ['frost', 'penguin', 'ghost', 'armor'], ['mandrake', 'mushroom', 'spider', 'slime']][i], boss: ['b_demon', 'b_dragon', 'b_treant'][i], bn: ['불타는 문지기', '얼어붙은 문지기', '뿌리내린 문지기'][i] }));

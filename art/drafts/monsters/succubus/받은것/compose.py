@@ -1,10 +1,10 @@
-"""부위별로 뽑은 픽셀랩 움직임(픽셀랩/*.png, 아홉 칸)을 겹쳐 게임 규격 여덟 칸으로. python3 compose.py → walk·idle·atk.png, 보기.gif
+"""부위별로 뽑은 픽셀랩 움직임(픽셀랩/*.png, 아홉 칸)을 겹쳐 게임 규격 여덟 칸으로. python3 compose.py → art/walk/b_succubus*.png, art/figma/b_succubus.png, 보기.gif
 날개는 뿌리를 몸에 맞추고, 몸이 움직인 만큼(머리로 잼) 같이 옮긴다. 불은 손끝에 둔다"""
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 from parts import OUT, P, over, S as C
-C2 = 216; O = (C2 - C) // 2, C2 - C          # 불이 멀리 나가는 공격만 큰 칸
+GAME = P.parents[3]; C2 = 216; O = (C2 - C) // 2, C2 - C          # 불이 멀리 나가는 공격만 큰 칸
 PAL = np.unique(np.concatenate([a[a[..., 3] > 0][:, :3] for a in OUT.values()]), axis=0).astype(int)
 def strip(n, keep=6, pal=True):
     s = np.array(Image.open(P / f'픽셀랩/{n}.png').convert('RGBA')); q = []
@@ -55,18 +55,19 @@ A = []
 for b, w, f, at in ATK:
     q = [big(wings(w, head(atk[b]))), big(atk[b])]; q.append(fire(f, at) if f is not None else big(OUT['fire'])); A.append(over2 := q[0])
     for a in q[1:]: k = a[..., 3] > 0; over2[k] = a[k]
-for n, q in (('walk', WALK), ('idle', IDLE), ('atk', A)): Image.fromarray(np.concatenate(q, 1)).save(P / f'{n}.png'); print(n, [int((a[..., 3] > 0).sum()) for a in q])
+for n, q in (('', WALK), ('_idle', IDLE), ('_atk', A)): Image.fromarray(np.concatenate(q, 1)).save(GAME / f'walk/b_succubus{n}.png'); print(n, [int((a[..., 3] > 0).sum()) for a in q])
+Image.fromarray(WALK[0][40:104, 12:100]).save(GAME / 'figma/b_succubus.png')
 print('발', [int(foot(b)) for b in walk[:8]], '빈 옆', int(min(np.where(a[..., 3])[1].min() for a in A))); print('머리', [head(b) for b in walk[:8]], [head(atk[b]) for b, *_ in ATK])
 
 # 보기: 게임과 같은 빠르기(대기 .55, 걷기 .8바퀴/초, 공격 .72초)와 세 배 느린 공격
-def cells(n): i = Image.open(P / f'{n}.png'); c = i.height; return [i.crop((k * c, 0, k * c + c, c)) for k in range(8)]
-w, d, k = cells('walk'), cells('idle'), cells('atk'); G = (150, 190, 140, 255)
+def cells(n): i = Image.open(GAME / f'walk/b_succubus{n}.png'); c = i.height; return [i.crop((k * c, 0, k * c + c, c)) for k in range(8)]
+w, d, k = cells(''), cells('_idle'), cells('_atk'); G = (150, 190, 140, 255)
 def swing(t): return d[int(t * .55 * 8) % 8] if t < 0 else k[min(4, 1 + int(t / .48 * 6))] if t < .48 else k[5] if t < .612 else k[6] if t < .672 else k[7] if t < .72 else d[int((t - .72) * .55 * 8) % 8]
 R = []
 for f in range(125):
     t = f * .04; B = Image.new('RGBA', (470, 190), G)
     for q, x, y in ((d[int(t * .55 * 8) % 8], 50, 90), (w[int(t * .8 * 8) % 8], 165, 90), (swing(t % 1.67 - .5), 355, 90), (swing((t % 5) / 3 - .3), 355, 185)): B.alpha_composite(q, (x - q.width // 2, y + 8 - q.height)) if y + 8 >= q.height else B.alpha_composite(q.crop((0, q.height - y - 8, q.width, q.height)), (x - q.width // 2, 0))
     R.append(B.resize((1410, 570), 0).convert('RGB'))
-p = R[0].quantize(200); R[60].save('/tmp/claude-0/s/732362400762/scratchpad/prev.png')
+p = R[0].quantize(200);
 m = Image.new('RGB', (1410, 570 * 3)); [m.paste(R[j], (0, 570 * i)) for i, j in enumerate((0, 30, 70))]; p = m.quantize(200)
 [r.quantize(palette=p, dither=0) for r in R][0].save(P / '보기.gif', save_all=True, append_images=[r.quantize(palette=p, dither=0) for r in R[1:]], duration=40, loop=0)

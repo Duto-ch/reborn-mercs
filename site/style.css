@@ -16,7 +16,7 @@ img.px,canvas{image-rendering:pixelated}img.px{display:block;flex:none}h1,h2,h3,
 .soft{border-image-source:url(./ui/soft.png)}.dark{border-image-source:url(./ui/dark.png);color:#f6ead0}.slot{border-image-source:url(./ui/slot.png)}
 .gr1{border-image-source:url(./ui/g1.png)}.gr2{border-image-source:url(./ui/g2.png)}.gr3{border-image-source:url(./ui/g3.png)}.gr4{border-image-source:url(./ui/g4.png)}
 .btn{border:6px solid transparent;border-bottom-width:10px;border-image:url(./ui/sage.png) 18 18 30 18 fill/6px 6px 10px 6px stretch;color:#fffbea;text-align:center;min-height:44px;padding:1px 8px;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1.15;text-shadow:0 1px 0 #0005;transition:transform .06s,filter .15s;white-space:nowrap}
-.btn:active,.btn.on{transform:translateY(2px);filter:brightness(1.08)}.honey{border-image-source:url(./ui/honey.png);color:#40260a;text-shadow:0 1px 0 #fff6}.rose{border-image-source:url(./ui/rose.png)}.sky{border-image-source:url(./ui/sky.png)}
+.btn:active,.btn.on{filter:brightness(1.08)}.btn.on{transform:translateY(2px)}button{transform-origin:50% 100%}.row:has(.gn){position:relative}.row h3 small{display:inline-block;transform-origin:0 60%}.gn{position:absolute;left:34px;top:2px;font:16px/1 Gal;color:#fff;text-shadow:var(--ol);pointer-events:none;z-index:2}.honey{border-image-source:url(./ui/honey.png);color:#40260a;text-shadow:0 1px 0 #fff6}.rose{border-image-source:url(./ui/rose.png)}.sky{border-image-source:url(./ui/sky.png)}
 .btn.off{border-image-source:url(./ui/grey.png);color:#f2ecdf;text-shadow:0 1px 0 #0004}
 /* 전투 */
 #field{position:relative;flex:0 1 calc(clamp(292px,48dvh,470px) + 13px + var(--low,0px));background:#3a2b40;border-bottom:4px solid var(--ink)}

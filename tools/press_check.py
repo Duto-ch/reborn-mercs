@@ -1,0 +1,29 @@
+"""버튼을 눌렀을 때의 반응: python3 tools/press_check.py. 눌림이 풀리는지, 사는 줄에 +n 이 뜨는지, 모든 탭에서 눌린 채 남는 버튼이 없는지 본다"""
+import asyncio, functools, http.server, os, sys, threading
+from playwright.async_api import async_playwright
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+sv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=R + '/site')); threading.Thread(target=sv.serve_forever, daemon=True).start()
+SET = """(()=>{const s=G.st.s;s.top=s.best=45;s.gold=1e9;s.gem=1e4;s.stone=1e4;s.q=99;for(const i of ['arthur','isolde'])s.mercs[i]={s:1,c:0};G.st.calc();G.ui.go('train');
+window.SP=()=>document.getAnimations().filter(a=>a.effect.getKeyframes().some(k=>k.scale)).map(a=>a.effect.target.className+'|'+a.effect.getTiming().duration+'|'+getComputedStyle(a.effect.target).scale)})()"""
+bad = 0
+def ok(v, m):
+    global bad; bad += not v; print('OK ' if v else 'BAD', m)
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or '/opt/pw-browsers/chromium'); c = await b.new_context(viewport=dict(width=390, height=844), device_scale_factor=2); g = await c.new_page(); er = []; g.on('pageerror', lambda e: er.append(str(e)))
+        await g.goto(f'http://127.0.0.1:{sv.server_port}/index.html'); await g.wait_for_function('window.ok', timeout=30000); await g.wait_for_timeout(700); await g.evaluate(SET)
+        async def down(q, n=0):
+            r = await g.locator(q).nth(n).bounding_box(); await g.mouse.move(r['x'] + r['width'] / 2, r['y'] + r['height'] / 2); await g.mouse.down()
+        scale = lambda q: g.evaluate(f"getComputedStyle(document.querySelector('{q}')).scale")
+        await down('[data-hold=atk]'); await g.wait_for_timeout(220); a = await g.evaluate('SP()'); ok(any('0.94 0.84' in x for x in a), '누르면 납작해짐 ' + str(a)[:90]); await g.mouse.up(); await g.wait_for_timeout(60)
+        ok(await g.locator('.gn').count() > 0, '+n 이 뜸'); await g.screenshot(path=R + '/shots/press_2.png'); await g.wait_for_timeout(1000)
+        ok(await scale('[data-hold=atk]') == 'none' and not await g.locator('.gn').count(), '끝나면 제자리')
+        await down('.seg button', 1); await g.wait_for_timeout(60); await g.mouse.up(); await g.wait_for_timeout(50); a = await g.evaluate('SP()'); ok(any('|300|' in x for x in a), '목록을 새로 그려도 튄다 ' + str(a)[:80])
+        await down('[data-hold=hp]'); await g.wait_for_timeout(60); await g.mouse.move(195, 300); await g.mouse.up(); await g.wait_for_timeout(60); ok(await scale('[data-hold=hp]') == 'none', '밖에서 떼면 풀림')
+        for t in ('train', 'merc', 'forge', 'gacha', 'trip'):
+            await g.locator(f'[data-tab={t}]').click(); await g.wait_for_timeout(420); await g.screenshot(path=f'{R}/shots/press_{t}.png')
+            ok(not await g.evaluate("[...document.querySelectorAll('button')].some(b=>getComputedStyle(b).scale!=='none')"), t + ': 눌린 채 남은 버튼 없음')
+        ok(not er, '오류 ' + str(er)[:200]); await b.close()
+asyncio.run(main()); sys.exit(bool(bad))

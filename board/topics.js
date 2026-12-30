@@ -1,12 +1,167 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "rambtn",
+  "id": "rambtn2",
   "open": 1,
   "rec": "a",
+  "live": "ram2",
+  "g": "화면",
+  "name": "돌격 버튼 2차 (눌러 보기)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "불만 뺀 것",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "용병들이 안에서 뛴다",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "쇳물이 차올라 끓는다",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "두근거리며 커진다",
+    "w": 285,
+    "h": 314,
+    "img": "img/rambtn2-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "fever3",
+  "open": 1,
+  "rec": "b",
+  "g": "전투 이펙트",
+  "name": "피버 2차",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever3-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "축제의 밤",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "금빛 각성",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "오락실",
+    "w": 390,
+    "h": 377,
+    "img": "img/fever3-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "font2",
+  "open": 1,
+  "rec": "c",
+  "g": "화면",
+  "name": "글꼴 2차: 게임에 입힌 화면",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "해바라기",
+    "w": 564,
+    "h": 1170,
+    "img": "img/font2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "메이플스토리체",
+    "w": 564,
+    "h": 1170,
+    "img": "img/font2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "배찌체",
+    "w": 564,
+    "h": 1170,
+    "img": "img/font2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "여기어때 잘난체",
+    "w": 564,
+    "h": 1170,
+    "img": "img/font2-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "카페24 써라운드",
+    "w": 564,
+    "h": 1170,
+    "img": "img/font2-d.webp"
+   },
+   {
+    "k": "e",
+    "n": "원스토어 모바일POP",
+    "w": 564,
+    "h": 1170,
+    "img": "img/font2-e.webp"
+   },
+   {
+    "k": "f",
+    "n": "던파 비트비트체",
+    "w": 564,
+    "h": 1170,
+    "img": "img/font2-f.webp"
+   },
+   {
+    "k": "g",
+    "n": "카페24 당당해",
+    "w": 564,
+    "h": 1170,
+    "img": "img/font2-g.webp"
+   },
+   {
+    "k": "h",
+    "n": "넥슨 풋볼고딕",
+    "w": 564,
+    "h": 1170,
+    "img": "img/font2-h.webp"
+   },
+   {
+    "k": "i",
+    "n": "G마켓 산스",
+    "w": 564,
+    "h": 1170,
+    "img": "img/font2-i.webp"
+   }
+  ]
+ },
+ {
+  "id": "rambtn",
   "live": "ram",
   "g": "화면",
-  "name": "돌격 버튼: 불 대신 (눌러 보기)",
+  "name": "돌격 버튼 1차: 불 대신",
   "game": "now",
   "o": [
    {
@@ -41,12 +196,10 @@ export default [
  },
  {
   "id": "press",
-  "open": 1,
-  "rec": "a",
   "live": "press",
   "g": "화면",
-  "name": "버튼 누르는 맛 (눌러 보기)",
-  "game": "now",
+  "name": "버튼 누르는 맛",
+  "game": "a",
   "o": [
    {
     "k": "now",
@@ -80,10 +233,8 @@ export default [
  },
  {
   "id": "fever2",
-  "open": 1,
-  "rec": "a",
   "g": "전투 이펙트",
-  "name": "피버",
+  "name": "피버 1차",
   "game": "now",
   "o": [
    {
@@ -118,10 +269,8 @@ export default [
  },
  {
   "id": "font",
-  "open": 1,
-  "rec": "a",
   "g": "화면",
-  "name": "글꼴",
+  "name": "글꼴 1차",
   "game": "now",
   "o": [
    {

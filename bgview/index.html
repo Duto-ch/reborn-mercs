@@ -45,6 +45,7 @@ h2{font-size:28px;line-height:1.15;color:var(--ink);margin:24px 0 6px}
 #stage.edit{touch-action:none}
 #sel{position:absolute;border:3px solid #ffd76a;outline:2px solid var(--ink);pointer-events:none}
 #sel.near{border-color:#7fe0ff}
+#sel.field{border-color:#ff9ad5}
 #ed{margin-top:14px}
 #what{font-size:20px;color:var(--ink);min-height:1.45em}
 #tools{margin-top:8px}
@@ -99,10 +100,10 @@ const G = '맨 앞 층과 땅에 끼어 있던 공기색을 뺐습니다', CH = 
   { p: ['뒷산의 대기 원근을 줄였습니다'], air: [['뒷산', 50, 38], ['떠 있는 폐허', 0, 0]] },
   { p: ['이번에 바뀐 것은 없습니다'], air: [['벽', 52, 52], ['회랑', 32, 32], ['무너진 회랑', 0, 0]], same: 1 }];
 const $ = (q) => document.querySelector(q), bio = (c) => D.STG.bio(c * 5 + 1), stage = $('#stage');
-let cur = 0, mode = 'cmp', cut = 50, stop = matchMedia('(prefers-reduced-motion: reduce)').matches, N, O, ok = 0, ask = 0, drag = null, last = 0;
+let cur = 0, mode = 'cmp', cut = 50, up = 0, stop = matchMedia('(prefers-reduced-motion: reduce)').matches, N, O, ok = 0, ask = 0, drag = null, last = 0;
 const b = { h: [], m: [], pj: [], gob: null, scroll: 0, sv: 0, fevT: 0, ram: null, phase: 'march', near: () => [] };   // 용병도 몬스터도 없는 빈 전장
 const real = () => (CH[cur].same || E.on ? 'new' : mode);
-const E = editor({ $, b, draw: (d) => draw(d), repaint: (on) => { if (on) stop = true; paint(); E.paint(); }, name: (id) => { const i = CH.findIndex((_, k) => bio(k).id === id); return `${i + 1}장 ${bio(i).n}`; } });
+const E = editor({ $, b, draw: (d) => draw(d), pan: (d) => tilt(up + d), repaint: (on) => { if (on) stop = true; tilt(on ? 130 - N.vh + horizon(N, N.vh) : 0); paint(); E.paint(); }, name: (id) => { const i = CH.findIndex((_, k) => bio(k).id === id); return `${i + 1}장 ${bio(i).n}`; } });
 
 $('#tabs').append(...CH.map((_, i) => Object.assign(document.createElement('button'), { type: 'button', textContent: `${i + 1}장 ${bio(i).n}`, onclick: () => go(i) })));
 function paint() {
@@ -119,17 +120,20 @@ async function go(i, first) {
   cur = i; const my = ++ask; text(); paint(); if (!first) history.replaceState(null, '', '#ch' + (i + 1)); $('#tabs').children[i].scrollIntoView({ block: 'nearest', inline: 'center' });
   if (!N) return; ok = 0; paint(); $('#msg').textContent = '불러오는 중';
   try { await Promise.all([N, ...(CH[i].same ? [] : [O])].map((v) => v.biome(bio(i), true))); } catch { if (my === ask) $('#msg').textContent = '불러오지 못했습니다. 장을 다시 눌러 주세요'; return; }
-  if (my !== ask) return; const id = bio(i).id; if (!CH[i].same) { O.far = layOld(id, 'far', O.art.props[id], 120); O.near = layOld(id, 'near', O.art.props[id], 230); }
-  b.bio = bio(i); b.scroll = 0; ok = 1; E.chapter(id); $('#msg').textContent = ''; paint(); draw(0);
+  if (my !== ask) return; const id = bio(i).id; if (!CH[i].same) { O.far = layOld(id, 'far', O.art.props[id], 120); O.near = layOld(id, 'near', O.art.props[id], 230); O.field = []; }
+  b.bio = bio(i); b.scroll = 0; ok = 1; E.chapter(id); $('#msg').textContent = ''; paint(); if (E.on) tilt(up); else draw(0);
 }
 function draw(dt) {
   if (!ok) return; const m = real(); b.sv = dt ? 40 : 0; N.frame(b, dt, dt);
   if (m !== 'new') { O.t = N.t; O.amb = N.amb; O.frame(b, 0, 0); }   // 꽃잎과 불티까지 같은 순간을 그린다
   E.box();
 }
+const horizon = (v, H) => Math.min(v.meta?.hz || 140, H - 100);
+/** 고칠 때만: 땅을 끌어 올려 맨 앞 필드(지평선에서 222도트)까지 본다 */
+function tilt(n) { up = Math.max(0, Math.min(222 - N.vh + horizon(N, N.vh), n)); N.put(...N.sky(stage.clientWidth, stage.clientHeight)); draw(0); }
 const view = (cv, art, im, dir) => {
   const v = new View(cv, art, im, im, im); v.b = b; v.loadBg = (id) => (v.bios[id] ||= loadImg(`${dir}/bg/${id}.webp`).catch((e) => { delete v.bios[id]; throw e; }));
-  v.sky = (w, h) => { const S = Math.max(1, Math.round(h * v.dpr / 270)); return [S, Math.min(v.meta?.hz || 140, h * v.dpr / S - 100)]; };   // 게임보다 넓게, 하늘 맨 위부터 땅까지 다 보이게
+  v.sky = (w, h) => { const S = Math.max(1, Math.round(h * v.dpr / 270)); return [S, Math.round(horizon(v, h * v.dpr / S) - (E.on ? up : 0))]; };   // 게임보다 넓게, 하늘 맨 위부터 땅까지 다 보이게
   return v;
 };
 function size() { const w = stage.clientWidth, h = stage.clientHeight, d = Math.min(w > 700 ? 2 : 3, devicePixelRatio || 1); for (const v of [N, O]) { v.resize(w, h, d); v.put(...v.sky(w, h)); } draw(0); }
@@ -138,8 +142,8 @@ const wipe = (x) => { cut = Math.max(0, Math.min(100, x)); paint(); };
 $('#bar').onpointerdown = (e) => { e.stopPropagation(); e.preventDefault(); $('#bar').focus({ preventScroll: true }); $('#bar').setPointerCapture(e.pointerId); };
 $('#bar').onpointermove = (e) => { if ($('#bar').hasPointerCapture(e.pointerId)) { const r = stage.getBoundingClientRect(); wipe((e.clientX - r.left) / r.width * 100); } };
 $('#bar').onkeydown = (e) => { const d = { ArrowLeft: -4, ArrowRight: 4 }[e.key]; if (d) { e.preventDefault(); wipe(cut + d); } };
-stage.onpointerdown = (e) => { if (!N || !ok || e.button) return; if (E.down(e)) { stop = true; paint(); stage.setPointerCapture(e.pointerId); return; } drag = { x: e.clientX, s: b.scroll }; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); };
-stage.onpointermove = (e) => { if (E.move(e)) return; if (drag) { b.scroll = Math.max(0, drag.s - (e.clientX - drag.x) * N.dpr / N.r.S); draw(0); } };
+stage.onpointerdown = (e) => { if (!N || !ok || e.button) return; if (E.down(e)) { stop = true; paint(); stage.setPointerCapture(e.pointerId); return; } drag = { x: e.clientX, y: e.clientY, s: b.scroll, up }; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); };
+stage.onpointermove = (e) => { if (E.move(e)) return; if (drag) { b.scroll = Math.max(0, drag.s - (e.clientX - drag.x) * N.dpr / N.r.S); if (E.on) tilt(drag.up - (e.clientY - drag.y) * N.dpr / N.r.S); else draw(0); } };
 stage.onpointerup = stage.onpointercancel = () => { E.up(); drag = null; stage.classList.remove('drag'); };
 for (const k of ['old', 'cmp', 'new']) $('#m-' + k).onclick = () => { mode = k; paint(); draw(0); };
 $('#stop').onclick = () => { stop = !stop; paint(); };

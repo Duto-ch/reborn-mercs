@@ -6,11 +6,11 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798619140-67ff` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798622153-7547` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603714-846d` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798619142-4433` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798622154-4cc2` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
-| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798619144-3115` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798622172-94e9` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -81,9 +81,9 @@
 
 장마다 배경을 게임 코드로 흘리며 고치기 전과 후를 가운데 막대로 비교합니다. 배경이나 소품을 고치면 여기도 올려 사용자가 확인하게 합니다. `bgview/index.html`의 `CH`에 장마다 바뀐 점과 층별 세기를 적고(안 바뀐 장은 `same: 1`) `python3 tools/bgview.py <고치기 전 커밋>`이 모은 `build/bgview/`를 같은 경로로 올립니다. 지금 견주는 커밋은 `464f48e`입니다.
 
-- `배치 고치기`(`bgview/edit.js`)로 사용자가 소품을 직접 옮기고, 더하고, 빼고, 크기를 바꿔 댓글로 보냅니다. 전체 배치는 DB `layout/<지역>`의 `far`, `near`에 `scene.js`와 같은 글(`이름 x 깊이`, 이름 뒤 `@66`은 크기 %)로 있습니다. x는 한 바퀴 전체에서 센 값이고 `base`는 고치기 시작한 때의 게임 배치입니다.
+- `배치 고치기`(`bgview/edit.js`)로 사용자가 소품을 직접 옮기고, 더하고, 빼고, 크기를 바꿔 댓글로 보냅니다. 전체 배치는 DB `layout/<지역>`의 `far`(뒷줄), `near`(앞줄), `field`(필드)에 `scene.js`와 같은 글(`이름 x 깊이`, 이름 뒤 `@66`은 크기 %)로 있습니다. `field`의 깊이는 지평선에서 밑동까지의 도트(38~216)이고, `scene.js`의 그 지역 `field: '...'`에 그대로 옮기면 됩니다(장면으로 나누지 않음). x는 한 바퀴 전체에서 센 값이고 `base`는 고치기 시작한 때의 게임 배치입니다.
 - 받은 배치를 게임에 넣을 때는 그 글을 `scene.js`에 장면으로 나눠 옮기고(한 바퀴 길이가 그대로인지 봄), 크기를 바꾼 것은 `art/drafts/props/bake.py`의 `SMALL`로 다시 굽습니다.
-- 줄의 자리와 속도(`edit.js`의 `ROW`)는 `view.js`의 `row`와 같아야 합니다. 기능 선언은 `{"db":{"rules":[{"path":"layout","read":"view","write":"owner"}]},"comments":{}}`. 검사는 `python3 tools/bgview_check.py`(약 15초).
+- 줄의 자리와 속도(`edit.js`의 `ROW`)는 `view.js`의 `row`와 같아야 합니다. 필드의 속도는 `scene.js`의 `speed`가 정합니다(땅 띠와 같음). 메뉴를 올린 게임에서는 깊이 85쯤부터 스킬 버튼에 가립니다. 기능 선언은 `{"db":{"rules":[{"path":"layout","read":"view","write":"owner"}]},"comments":{}}`. 검사는 `python3 tools/bgview_check.py`(약 15초).
 
 ## 어디에 무엇이 있나
 
@@ -157,13 +157,13 @@
 - 1장, 2장, 3장, 6장, 7장 소품 여럿은 사용자가 준 그림입니다. 원본은 `art/drafts/props/{초원,사막과정원,단풍,묘지}/받은것/`, 바꾸기 전 것은 그 옆 `예전/`, 옮기는 코드는 `art/drafts/props/bake.py`(크거나 비스듬한 것은 밑동을 잘라 땅에 묻음. 2장의 항아리 둘과 소뼈는 사용자가 작게 해 달라고 해서 3분의 2로 줄였고, 나무통·버섯·호박·사과 상자처럼 실제로 작은 물건도 같이 줄임: `SMALL`, `shrink`. 새로 받은 것도 64도트 그림이면 이 기준으로 크기부터 봄).
 - 4장의 어린 전나무(`sapling`)는 다른 전나무와 그림 결이 달라 뺐습니다(사용자 지적). 소품은 옆에 서는 것과 결이 같은지 봅니다. 그림은 `art/drafts/props/뺀것/`.
 - 7장 바위(`s_rock`)도 사용자가 준 돌입니다(56x33도트. 예전 것과 받은 파일은 `art/drafts/props/바위/`).
-- 떠 보이면 안 됩니다. 밑동이 놓인 바닥 띠(`bands`)와 같은 속도로 흘리고, 밑동은 풀이나 모래에 묻고, 그림자는 밑동에 붙입니다. 뒤집힌 그림자와 테두리 빛(`mode: 1`)은 쓰지 않고, 바람에는 식물만 흔들립니다. 화면 맨 앞을 지나가는 소품은 두지 않습니다.
+- 떠 보이면 안 됩니다. 밑동이 놓인 바닥 띠(`bands`)와 같은 속도로 흘리고, 밑동은 풀이나 모래에 묻고, 그림자는 밑동에 붙입니다. 뒤집힌 그림자와 테두리 빛(`mode: 1`)은 쓰지 않고, 바람에는 식물만 흔들립니다. 용병이 싸우는 곳부터 화면 맨 앞까지(`scene.js`의 `field`, 용병과 앞뒤를 맞춰 그림)는 사용자가 배치를 보낸 것만 놓고, Claude가 먼저 놓지 않습니다.
 
 ### 이펙트
 
 - 새 이펙트는 빛번짐에 하얗게 뭉개지지 않게 맨 위 묶음 `N`에 그립니다(레벨 업만 용병 뒤).
 - 화면이 덜 어지럽게 스킬 타격과 빛기둥은 44도트 넘게 떨어진 적에게만 냅니다. 솔베이그의 눈보라에는 공용 얼음 타격을 겹치지 않습니다(`view.js`의 `castOwn`).
-- `몬스터 이름_atk`라는 이펙트를 넣으면 그 몬스터의 타격 칸이 끝날 때 저절로 나옵니다(`view.js`의 `mon`. 지금은 서큐버스만).
+- `몬스터 이름_atk`라는 이펙트를 넣으면 그 몬스터의 타격 칸이 끝날 때 용병 뒤에 저절로 나옵니다(`view.js`의 `mon`. 지금은 서큐버스만. 뒤로 보내는 것은 사용자 요청).
 - 거품 `bubble`은 바람 속성의 독과 전갈 보스의 독에만, 불 속성 화상은 붉은 조각입니다. 처치 연기는 닮은 셋을 무작위로 틉니다(`view.js`의 `die`).
 - 날리는 단풍과 눈은 사용자가 준 그림입니다(`view.js`의 `FALL`, `fall`). 사용자가 준 이펙트를 굽는 코드는 `art/drafts/effects/*_받은것/bake.py`.
 - 마법탄 `hit_magic`, 저격 `hit_snipe`, 강화 실패 조각은 아직 RTD 것입니다. 바꾸려면 시안부터 보여 줍니다.

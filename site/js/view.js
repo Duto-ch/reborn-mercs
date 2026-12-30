@@ -2,7 +2,7 @@
 import * as D from './data.js';
 import { Renderer, lens, rgba, hexc } from './gl.js';
 import { LANE, SWING } from './battle.js';
-import { lay } from './scene.js';
+import { lay, field } from './scene.js';
 const FALL = { leaf: 'leaves', snow: 'snowfall' }; // 날리는 것: 128칸 타일 96장짜리 그림(site/bg)
 const FLOW = { sky: { im: 'sky_water', n: 24, y: 40, h: 112, fps: 14 } }; // 흐르는 물: 하늘 그림의 폭포 자리에 겹치는 n장짜리 띠(tools/water.py)
 export const HIT = 1.8; // 총공격(ult.js)의 대폭발까지 걸리는 시간
@@ -28,7 +28,7 @@ export class View {
   /** top: 메뉴를 끄는 동안 메뉴 위로 보이는 높이 */
   aim(w, h) { const b = this.sky(w, this.top || h), t = this.tw; if (t && t.b[0] === b[0]) t.b = b; else if (!t && b[0] === this.r.S && (this.top || Math.round(b[1]) === this.hy)) this.put(...b); else this.tw = { k: 0, a: [this.r.S, this.hy], b }; }
   async biome(b, now) {
-    this.want = b; if (this.bio === b) { this.swap = () => {}; return; } const w = FLOW[b.id], ex = w?.im || FALL[b.pt], [im, lf] = await Promise.all([this.loadBg(b.id), ex && this.loadBg(ex).catch(() => 0)]); if (this.want !== b) return; const set = () => { if (lf) this.r.setTexture(3, lf, !!w); this.flow = lf && w; this.fxs = []; this.p = []; this.r.setTexture(1, im, true); this.bio = b; this.meta = this.art.bg[b.id]; this.far = lay(b.id, 'far', this.art.props[b.id], 120); this.near = lay(b.id, 'near', this.art.props[b.id], 230); this.put(this.r.S, this.sky(this.r.W / this.dpr, this.r.H / this.dpr)[1]); };
+    this.want = b; if (this.bio === b) { this.swap = () => {}; return; } const w = FLOW[b.id], ex = w?.im || FALL[b.pt], [im, lf] = await Promise.all([this.loadBg(b.id), ex && this.loadBg(ex).catch(() => 0)]); if (this.want !== b) return; const set = () => { if (lf) this.r.setTexture(3, lf, !!w); this.flow = lf && w; this.fxs = []; this.p = []; this.r.setTexture(1, im, true); this.bio = b; this.meta = this.art.bg[b.id]; this.far = lay(b.id, 'far', this.art.props[b.id], 120); this.near = lay(b.id, 'near', this.art.props[b.id], 230); this.field = field(b.id, this.meta, this.art.props[b.id]); this.put(this.r.S, this.sky(this.r.W / this.dpr, this.r.H / this.dpr)[1]); };
     if (now || !this.bio) set(); else { this.trans = this.fxs.some((f) => f.key === 'boss_death') ? -1.1 : .001; this.swap = set; } // 보스 폭발을 보고 나서 넘어간다
   }
   loadBg(id) { return this.bios[id] ||= loadImg(`./bg/${id}.webp`).catch((e) => { delete this.bios[id]; throw e; }); }
@@ -170,8 +170,10 @@ export class View {
     this.kx *= Math.exp(-real * 22); this.ky *= Math.exp(-real * 22); this.cam.x = Math.sin(this.rt * 61) * this.sh * .55 - this.kx; this.cam.y = Math.cos(this.rt * 53) * this.sh * .55 - this.ky; this.cam.z = this.zoom * (1 + this.sh * .004);
     this.cs += (this.cl - this.cs) * Math.min(1, real * (this.cl > this.cs ? 10 : 4)); this.cam.z *= 1 + Math.max(0, this.cs - 1) * .016;
     if (this.ult) { const u = this.ult, C = this.cam, at = (p, c, w, q) => (p - c - w * (1 - 1 / C.z) * q) * C.z; if (!u.up) u.wx = (u.wx ?? u.x) - ds; /* 폭발은 따로 겹친 캔버스라 카메라와 땅이 움직인 만큼 옮겨 준다 */ this.ult = u.step(still ? 0 : real, at(u.wx ?? u.x, C.x, vw, C.px) - u.x, at(u.y, C.y, vh, C.py) - u.y); }
-    this.back(b, t, B); this.feverDraw(b, dt); this.rays(); const E = []; for (const h of b.h) E.push([this.sy(h), 0, h]); for (const m of b.m) E.push([this.sy(m), 1, m]); if (b.gob) E.push([this.ly + b.gob.y, 2, b.gob]); E.sort((p, q) => p[0] - q[0]);
-    for (const [y, k, e] of E) this.shadow(k, e, y); for (const f of this.fxs) if (f.back) this.sheet(f, dt); for (const [y, k, e] of E) k === 0 ? this.hero(e, y, dt, b) : k === 1 ? this.mon(e, y, dt, b) : this.gobl(e, y);
+    this.back(b, t, B); this.feverDraw(b, dt); this.rays(); const E = []; for (const h of b.h) E.push([this.sy(h), 0, h]); for (const m of b.m) E.push([this.sy(m), 1, m]); if (b.gob) E.push([this.ly + b.gob.y, 2, b.gob]);
+    for (const q of this.field) if (q.dy < vh - this.hy + 70) { const o = Math.round(b.scroll * q.s * r.S) / r.S; for (let k = Math.floor((o - q.x - 80) / q.P) + 1, x; (x = k * q.P + q.x - o) < vw + 80; k++) E.push([this.hy + q.dy, 3, { q, x }]); } // 필드 소품은 용병, 몬스터와 앞뒤를 맞춰 그린다
+    E.sort((p, q) => p[0] - q[0]);
+    for (const [y, k, e] of E) this.shadow(k, e, y); for (const f of this.fxs) if (f.back) this.sheet(f, dt); for (const [y, k, e] of E) k === 0 ? this.hero(e, y, dt, b) : k === 1 ? this.mon(e, y, dt, b) : k === 2 ? this.gobl(e, y) : this.prop(e.q, e.x, y, rgba(248, 248, 252));
     this.ramDraw(b, dt); this.chainDraw(dt); for (const p of b.pj) this.proj(p, dt); this.fxs = this.fxs.filter((f) => { if (!f.back) this.sheet(f, f.real ? real : dt); return !f.end; }); this.parts(dt); this.coinz(dt, real); this.ambient(real, B, b); this.numbers(real); if (this.trans > 0) this.diamond();
     { const d = 1 - (B.amb[0] + B.amb[1] + B.amb[2]) / 3; if (d > .05) for (const h of b.h) if (!h.dead) r.light(h.x + 4, this.sy(h) - 10, 62, rgba(255, 226, 190, Math.min(.2, d))); }
     if (this.lights) this.lights = this.lights.filter((l) => { l.t += dt; const k = 1 - l.t / l.life; if (k <= 0) return false; r.light(l.x, l.y, l.r, rgba(...l.c, k)); return true; });
@@ -188,12 +190,14 @@ export class View {
     } else {
     for (const d of M.bands) r.layer(r.A, 1, -8, d.sy, vw + 16, d.h, -8, hy + d.dy, s * d.s); const g = M.bands.at(-1); for (let y = hy + g.dy + g.h - 14, i = 1; y < this.vh + 8; y += g.h - 14, i++) r.layer(r.A, 1, -8, g.sy, vw + 16, g.h, -8, y, s * (g.s + i * .25) + i * 149);
     }
-    const row = ({ P, list }, y, sp, c) => { const o = Math.round(s * sp * r.S) / r.S; for (let k = Math.floor(o / P) - 1; k * P < o + vw + 80; k++) for (const q of list) { const x = k * P + q.x - o, yy = y + q.dy; if (x < -80 || x > vw + 80) continue; r.spr(r.A, 'x/shade', x + q.bx, yy - 3, rgba(18, 10, 32, B.sh * 1.4), { sx: (q.b + 2) / 44, sy: .05 + q.b / 1400, free: true }); const i = q.fr ? Math.floor(t * 6.67 + q.x) % q.fr : 0; r.spr(r.A, i ? `${q.n}/${i}` : q.n, x, yy, c, { skew: q.sway ? Math.sin(t * .9 + q.x) * .012 : 0, flip: q.flip }); } };
+    const row = ({ P, list }, y, sp, c) => { const o = Math.round(s * sp * r.S) / r.S; for (let k = Math.floor(o / P) - 1; k * P < o + vw + 80; k++) for (const q of list) { const x = k * P + q.x - o, yy = y + q.dy; if (x < -80 || x > vw + 80) continue; this.shade(q, x, yy); this.prop(q, x, yy, c); } };
     row(this.far, hy + 9, M.bands[1].s, rgba(226, 230, 240)); row(this.near, hy + 21, M.bands[2].s, rgba(238, 238, 244)); // 밑동이 놓인 바닥 띠와 같은 속도라야 미끄러지지 않는다
     if (['grass', 'autumn', 'sky', 'desert'].includes(B.id)) { const c = { grass: [255, 250, 200], autumn: [255, 190, 110], sky: [255, 240, 250], desert: [255, 214, 150] }[B.id]; for (let i = 0; i < 4; i++) { const x = ((i * 71 + t * 3) % (vw + 120)) - 60, a = .05 + .035 * Math.sin(t * .5 + i * 2); r.beam([x, -10, x + 40, -10, x - 84, this.vh * .84, x - 20, this.vh * .84], rgba(...c, a * 1.5)); } }
   }
+  shade(q, x, y) { this.r.spr(this.r.A, 'x/shade', x + q.bx, y - 3, rgba(18, 10, 32, this.bio.sh * 1.4), { sx: (q.b + 2) / 44, sy: .05 + q.b / 1400, free: true }); }
+  prop(q, x, y, c) { const t = this.t, i = q.fr ? Math.floor(t * 6.67 + q.x) % q.fr : 0; this.r.spr(this.r.A, i ? `${q.n}/${i}` : q.n, x, y, c, { skew: q.sway ? Math.sin(t * .9 + q.x) * .012 : 0, flip: q.flip }); }
   shadow(k, e, y) {
-    const r = this.r, sh = this.bio.sh; let x = e.x, w, z = 0; if (k === 0) { if (e.dead > .6) return; w = 9; z = Math.sin(PI * e.hop) * 13 + (e.ball?.z || 0); x -= e.kb; } else { w = k === 1 ? e.w * .42 : 13; z = e.fly || 0; if (k === 1) { z += e.jz || 0; x += e.ox || 0; } }
+    if (k === 3) return this.shade(e.q, e.x, y); const r = this.r, sh = this.bio.sh; let x = e.x, w, z = 0; if (k === 0) { if (e.dead > .6) return; w = 9; z = Math.sin(PI * e.hop) * 13 + (e.ball?.z || 0); x -= e.kb; } else { w = k === 1 ? e.w * .42 : 13; z = e.fly || 0; if (k === 1) { z += e.jz || 0; x += e.ox || 0; } }
     const s = 1 - Math.min(.45, z / 60); r.quadShade ? 0 : 0; const f = 'x/shade'; r.spr(r.A, f, x + 1, y - .5, rgba(18, 10, 32, sh * 1.25 * s), { sx: w * s / 24, sy: w * s / 24 * .34, free: true });
     if (k === 0) { const n = `c/${e.id}/${e.fr ?? e.c.idle[0]}`; r.spr(r.A, n, x + z * .5, y - 1 + z * .16, rgba(18, 10, 32, sh * .8), { sy: -.42, skew: .85, mode: 2, flip: e.face > 0 }); } else if (!z || e.boss) r.spr(r.A, e.fr || 'm/' + e.k, x, y - 1, rgba(18, 10, 32, sh * .8), { sy: -.38, skew: .85, mode: 2 });
   }
@@ -233,7 +237,7 @@ export class View {
     const r = this.r, t = (m.ph += dt * (m.slow > 0 ? .5 : 1)); let z = m.fly, sx = 1, sy = 1, sk = 0, X = m.x; m.jz = 0; const ent = Math.min(1, m.born * 4), st = m.stun > 0, mv = m.mv || b.phase === 'march', sw = this.swing(m, dt); let u = 0, q = '';
     if (m.boss) { const k = Math.sin(t * 2.2); sy = 1 + k * .018; sx = 1 - k * .012; if (m.mv) { u = t * .8; m.jz = Math.abs(Math.sin(t * 5)) * 2; if (m.jz < .2) this.shake(1.6); } else if (!st) { u = t * .55; q = CALM.has(m.k) ? '' : 'i'; } if (m.charge > 0) { const w = 1 - m.charge / m.cht; sy *= 1 - w * .07; sx *= 1 + w * .05; X += (R() - .5) * w * 2.4; } if (st) { sk = Math.sin(t * 3) * .05; sy *= .95; } }
     else { if (m.fly) { u = t * 1.5; z += Math.sin(t * 4.2) * 3; sy = 1 + Math.sin(t * 9) * .05; sx = 1 - Math.sin(t * 9) * .05; } else if (m.hop) { const p = (t * 1.9) % 1, k = Math.sin(PI * p); if (mv) { u = p; m.jz = k * 8; sy = p < .12 || p > .9 ? .84 : 1 + k * .10; sx = 2 - sy; sx = lerp(1, sx, .8); } else { sy = 1 + Math.sin(t * 5) * .06; sx = 1 - Math.sin(t * 5) * .05; } } else if (mv) { u = t * 1.45; m.jz = Math.abs(Math.sin(t * 9)) * 1.2; } else { sy = 1 + Math.sin(t * 3.6) * .035; sx = 1 - Math.sin(t * 3.6) * .02; } if (m.flash > .3) { sy *= .9; sx *= 1.1; } if (st) sk = Math.sin(t * 6) * .06; }
-    if (sw !== 5 && m.fr === `m/${m.k}/a5`) this.play(m.k + '_atk', X, y); // 타격 칸이 끝나면 땅에 남는 불. 그 이름의 이펙트가 있는 몬스터(서큐버스)만
+    if (sw === 5 && m.fr !== `m/${m.k}/a5`) this.play(m.k + '_atk', X, y, { back: 1, d: .116 }); // 타격 칸(.132초)이 끝날 때 땅에 남는 불. 용병 뒤에 그린다. 그 이름의 이펙트가 있는 몬스터(서큐버스)만
     if (sw) { u = sw / 8; q = 'a'; if (!m.charge) { if (m.fly || m.hop) { X -= [0, 0, 0, 0, 11, 7, 3][sw - 1]; if (m.hop) m.jz = [0, 0, 0, 0, 3, 5, 2][sw - 1]; } sk = [-.03, -.06, -.09, -.11, .15, .08, .03][sw - 1]; } }
     m.ox = 0; if (m.rt < 1) { const e = Math.max(0, m.rt), k = m.rs * (Math.exp(-4.5 * e) * Math.cos(9 * e) + (m.rt < 0 ? Math.sin(m.rt * 50) * .1 : 0)); m.rt += dt; m.ox = 11 * k; X += m.ox; sk -= .2 * k; sy *= 1 - .06 * Math.abs(k); }
     z += m.jz; const Y = y - z, n = m.fr = this.step(m.k, u, q), col = m.slow > 0 ? (m.boss ? rgba(205, 228, 255) : rgba(150, 200, 255)) : m.charge > 0 && Math.sin(this.t * 34) > 0 ? rgba(255, 150, 130) : m.vul > 0 ? rgba(255, 222, 255) : W; sy *= .4 + .6 * ent;

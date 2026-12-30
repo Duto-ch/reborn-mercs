@@ -1,6 +1,7 @@
 // 필드 소품 배치. 소품을 하나씩 흩뿌리지 않고, 거기 있을 이유가 있는 장면으로 묶는다.
 // "이름 x 깊이 *개수 간격", 이름 앞 ~는 좌우 뒤집기. x는 장면 왼쪽에서 물건 가운데까지, 깊이 0~6은 클수록 앞.
 // far 는 지평선 줄, near 는 용병 바로 뒷줄(자연물만). 두 줄은 흐르는 속도가 달라서 한 장면이 두 줄에 걸치면 안 된다.
+// field 는 그 앞, 용병이 싸우는 곳부터 화면 맨 앞까지. 장면으로 나누지 않은 글 하나이고 깊이는 지평선에서 밑동까지의 도트(38부터)다. 예: field: 's_rock 300 60, ~s_log 700 96'
 const SCENE = {
   grass: { far: [
     's_fence 20 0 *7 28, oak 80 3, s_bush_flower 30 4, s_sign 210 5, cart 264 3, s_barrel 300 4, s_wood 340 2', // 농장 길: 울타리 끝에 갈림길 표지와 수레, 나무통, 장작더미
@@ -42,6 +43,11 @@ const SCENE = {
     'column 17 1, wall 66 2, s_fallen 126 4, column 176 1, s_rock 214 4', // 유적: 부러진 기둥 옆에 쓰러진 윗동
     's_crystal 18 1, ~s_crystal 46 4, s_rock 89 3'],
   near: ['s_bush_green 18 0, s_bush_pink 46 4', 's_rock 28 0, s_stones 78 4', 's_grass 30 0, s_stones 76 5'] } };
+const item = (id, k, flip, p, x, dy) => { if (!p) throw Error(`소품 없음: ${id}/${k}`); return { n: `p/${id}/${k}`, x, dy, flip, bx: flip ? -p[1] : p[1], b: p[2], sway: p[3], fr: p[4] }; };
+/** 지평선에서 y 도트 아래 땅이 흐르는 속도. view.js 의 back 이 바닥 띠를 까는 순서와 같다 */
+export function speed(M, y) { const g = M.bands.at(-1), h = g.h - 14, i = Math.floor((y - 5 - g.dy) / h); return i > 0 ? g.s + i * .25 : M.bands.filter((d) => d.dy <= y - 5).at(-1).s; }
+export const lap = (s) => Math.round(1200 * s);   // 필드 소품의 한 바퀴. 속도가 달라도 같은 때에 돌아온다
+export const field = (id, M, props) => (SCENE[id]?.field || '').split(',').filter(Boolean).map((t) => { const [k, x, y] = t.trim().split(/\s+/), f = k[0] === '~', n = f ? k.slice(1) : k, s = speed(M, +y); return { ...item(id, n, f, props[n], +x, +y), s, P: lap(s) }; });
 /** 장면을 gap 만큼 띄워 한 줄로 잇는다. P 는 한 바퀴 길이 */
 export function lay(id, row, props, gap) {
   if (!SCENE[id]) return { P: 1e6, list: [] };   // 던전과 경기장에는 소품이 없다
@@ -50,8 +56,7 @@ export function lay(id, row, props, gap) {
     let end = 0;
     for (const s of sc.split(',')) {
       const [name, x, dy, n = '*1', step = 0] = s.trim().split(/\s+/), flip = name[0] === '~', k = flip ? name.slice(1) : name, p = props[k];
-      if (!p) throw Error(`소품 없음: ${id}/${k}`);
-      for (let i = 0; i < +n.slice(1); i++) { const at = +x + i * step; end = Math.max(end, at + p[0] / 2); out.push({ n: `p/${id}/${k}`, x: P + at, dy: +dy, flip, bx: flip ? -p[1] : p[1], b: p[2], sway: p[3], fr: p[4] }); }
+      for (let i = 0; i < +n.slice(1); i++) { const at = +x + i * step; out.push(item(id, k, flip, p, P + at, +dy)); end = Math.max(end, at + p[0] / 2); }
     }
     P += Math.ceil(end) + gap;
   }

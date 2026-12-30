@@ -6,11 +6,11 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798616652-f926` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798617400-a32e` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603714-846d` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798616654-2ea8` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798617402-b8df` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
-| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798616656-2087` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798617405-d95a` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -23,7 +23,7 @@
 - 서큐버스 그림은 사용자가 고쳐 준 PSD(`art/drafts/monsters/succubus/받은것/서큐버스.psd`)입니다. 그 옆 `parts.py`가 부위를 나누고 `compose.py`가 부위별 픽셀랩 움직임을 겹쳐 `art/figma/b_succubus.png`와 `art/walk/b_succubus*.png`를 만듭니다(공격은 불이 멀리 나가 216도트 칸). 의상은 가슴 앞과 골반이 덮여 있고 자세는 당당한 보스답게 둡니다.
 - 용병 70명도 PSD(`art/drafts/mercs_psd/mercs_70.psd`)로 달라고 해서 보냈고, 어디에 쓸지는 듣지 못했습니다. PSD는 용병 이름 폴더마다 [몸 · 방패 · 반짝임 · 무기 · 활시위] 레이어이고 손이 없으며 오른쪽을 봅니다(게임 아틀라스는 왼쪽).
 - 사용자가 아직 답하지 않은 제안(먼저 조르지 않음): 궁수가 쏘는 칸에 화살 하나 더, 흰 땅에서 눈송이 키우기, 수호견의 대기·공격 앞발 8→7도트, 사자와 늑대 걷기 본뜨기.
-- 큰 소품 자리: 사용자가 큰 소품을 필드 쪽에 놓는 안을 꺼내, 2장으로 [지금 · 뒤쪽 줄 · 필드 위] 비교를 만들어 보여 줬습니다(`art/drafts/props/큰소품자리/`). 고르면 다른 장에도 적용합니다.
+- 큰 소품 자리: 사용자가 큰 소품을 필드 쪽에 놓는 안을 꺼내, 2장으로 [지금 · 뒤쪽 줄 · 필드 위] 비교를 만들어 보여 줬습니다(`art/drafts/props/큰소품자리/`). 고르면 다른 장에도 적용합니다. 그 뒤로 사용자가 직접 놓아 보겠다고 해서 배경 확인 페이지에 `배치 고치기`를 만들었습니다.
 - 서큐버스 불길이 용병 머리 위로 지나가 맞는 느낌이 약합니다. 용병 쪽으로 기울일지 물었고 답을 기다립니다.
 - 확인한 적 없음: 실제 폰에서의 속도, 사람이 느끼는 난이도, 소리. 지금은 자동 검사와 사진뿐입니다.
 
@@ -82,6 +82,10 @@
 
 장마다 배경을 게임 코드로 흘리며 고치기 전과 후를 가운데 막대로 비교합니다. 배경이나 소품을 고치면 여기도 올려 사용자가 확인하게 합니다. `bgview/index.html`의 `CH`에 장마다 바뀐 점과 층별 세기를 적고(안 바뀐 장은 `same: 1`) `python3 tools/bgview.py <고치기 전 커밋>`이 모은 `build/bgview/`를 같은 경로로 올립니다. 지금 견주는 커밋은 `464f48e`입니다.
 
+- `배치 고치기`(`bgview/edit.js`)로 사용자가 소품을 직접 옮기고, 더하고, 빼고, 크기를 바꿔 댓글로 보냅니다. 전체 배치는 DB `layout/<지역>`의 `far`, `near`에 `scene.js`와 같은 글(`이름 x 깊이`, 이름 뒤 `@66`은 크기 %)로 있습니다. x는 한 바퀴 전체에서 센 값이고 `base`는 고치기 시작한 때의 게임 배치입니다.
+- 받은 배치를 게임에 넣을 때는 그 글을 `scene.js`에 장면으로 나눠 옮기고(한 바퀴 길이가 그대로인지 봄), 크기를 바꾼 것은 `art/drafts/props/bake.py`의 `SMALL`로 다시 굽습니다.
+- 줄의 자리와 속도(`edit.js`의 `ROW`)는 `view.js`의 `row`와 같아야 합니다. 기능 선언은 `{"db":{"rules":[{"path":"layout","read":"view","write":"owner"}]},"comments":{}}`. 검사는 `python3 tools/bgview_check.py`(약 15초).
+
 ## 어디에 무엇이 있나
 
 | 파일 | 내용 |
@@ -101,7 +105,7 @@
 | `art/figma/` | 몬스터, 보스, 배경 원화. 장비와 원정 그림 `it_*.png`를 고치면 `tools/items.py` |
 | `art/walk/` | 몬스터 움직임. 가로 여덟 칸, 첫 칸은 원화(수호견 걷기만 예외). 이름만 있으면 걷기, `_idle`은 서 있는 보스, `_atk`는 공격(준비 넷, 타격 하나, 거두기 둘). 황금 고블린은 공격이 없습니다. 고치면 `tools/atlas.py` |
 | `art/fx/` | 이펙트 띠 그림과 `fx.json`(칸 크기, 발밑 기준점). 고치면 `tools/atlas.py` |
-| `art/props/지역/` | 필드 소품 원화. 고치면 `tools/atlas.py`(밑동 묻기는 `plant`), 놓을 자리는 `scene.js` |
+| `art/props/지역/` | 필드 소품 원화. 고치면 `tools/atlas.py`(밑동 묻기는 `plant`), 놓을 자리는 `scene.js`. PNG 대신 GIF를 두면 움직이는 소품이 됩니다(5장 화로 `brazier.gif`, 6장 등불 `lantern.gif`, 한 칸 0.15초) |
 | `art/ui/` | 메뉴와 모집 그림. 고치면 `tools/ui.py` |
 | `art/drafts/` | 시안 전부. 게임은 쓰지 않습니다 |
 | `tools/` | `sprites.py` 몬스터, `backgrounds.py` 배경, `ui.py` 메뉴 틀, `ult.py` 총공격 그림, `sfx.py` 효과음, `bgm.py` 음악 자르기, `atlas.py` 한 장으로 묶기 |

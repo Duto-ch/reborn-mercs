@@ -42,6 +42,21 @@ h2{font-size:28px;line-height:1.15;color:var(--ink);margin:24px 0 6px}
 #air i b{position:absolute;inset:0 auto 0 0;background:#a99668}
 #air i b+b{background:#4b6f9c}
 #air span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#stage.edit{touch-action:none}
+#sel{position:absolute;border:3px solid #ffd76a;outline:2px solid var(--ink);pointer-events:none}
+#sel.near{border-color:#7fe0ff}
+#ed{margin-top:14px}
+#what{font-size:20px;color:var(--ink);min-height:1.45em}
+#tools{margin-top:8px}
+#tools .btn{flex:0 1 92px}
+.btn:disabled{filter:grayscale(1) opacity(.5);cursor:default}
+#pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#pal button{min-width:56px;height:80px;padding:6px;background:#cdb98b;display:flex;align-items:flex-end;justify-content:center}
+#pal button:hover{background:#ffd76a}
+#pal canvas{max-height:68px;max-width:84px;image-rendering:pixelated}
+#memo{display:block;width:100%;max-width:760px;margin-top:14px;padding:10px 12px;font:inherit;color:inherit;background:#fff8e4;border:3px solid var(--ink);border-radius:0;resize:vertical}
+#out{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+#send{flex:0 0 200px}
 #key{display:flex;gap:18px;color:var(--sub);font-size:15px;margin-top:12px}
 #key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;background:#a99668;vertical-align:-2px}
 #key span+span::before{background:#4b6f9c}
@@ -50,37 +65,48 @@ h2{font-size:28px;line-height:1.15;color:var(--ink);margin:24px 0 6px}
 </head>
 <body>
 <header><h1>스테이지 배경 확인</h1><div id="tabs" role="group" aria-label="장 고르기"></div></header>
-<div id="stage"><canvas id="cv" role="img" aria-label="고친 뒤 배경"></canvas><canvas id="co" role="img" aria-label="고치기 전 배경"></canvas><span id="ta" class="tag" hidden>고치기 전</span><span id="tb" class="tag" hidden>고친 뒤</span><div id="bar" role="slider" tabindex="0" aria-label="비교 막대" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden></div><p id="msg" role="status">불러오는 중</p></div>
+<div id="stage"><canvas id="cv" role="img" aria-label="고친 뒤 배경"></canvas><canvas id="co" role="img" aria-label="고치기 전 배경"></canvas><span id="ta" class="tag" hidden>고치기 전</span><span id="tb" class="tag" hidden>고친 뒤</span><div id="bar" role="slider" tabindex="0" aria-label="비교 막대" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden></div><div id="sel" hidden></div><p id="msg" role="status">불러오는 중</p></div>
 <main>
-<div class="row"><button class="btn" id="m-old" type="button" aria-pressed="false">고치기 전</button><button class="btn" id="m-cmp" type="button" aria-pressed="true">반반</button><button class="btn" id="m-new" type="button" aria-pressed="false">고친 뒤</button><button class="btn" id="stop" type="button" aria-pressed="false">멈춤</button></div>
+<div class="row"><button class="btn" id="m-old" type="button" aria-pressed="false">고치기 전</button><button class="btn" id="m-cmp" type="button" aria-pressed="true">반반</button><button class="btn" id="m-new" type="button" aria-pressed="false">고친 뒤</button><button class="btn" id="stop" type="button" aria-pressed="false">멈춤</button><button class="btn" id="edit" type="button" aria-pressed="false" hidden>배치 고치기</button></div>
+<section id="ed" aria-label="배치 고치기" hidden>
+<p id="what" role="status"></p>
+<div class="row" id="tools"><button class="btn" id="e-flip" type="button">뒤집기</button><button class="btn" id="e-less" type="button">작게</button><button class="btn" id="e-more" type="button">크게</button><button class="btn" id="e-copy" type="button">복제</button><button class="btn" id="e-del" type="button">빼기</button><button class="btn" id="e-undo" type="button">되돌리기</button><button class="btn" id="e-reset" type="button">처음으로</button></div>
+<div id="pal" role="group" aria-label="더할 소품"></div>
+<textarea id="memo" rows="2" maxlength="600" aria-label="메모" placeholder="메모"></textarea>
+<div id="out"><button class="btn" id="send" type="button" hidden>Claude에게 보내기</button><p id="state" role="status"></p></div>
+</section>
+<div id="info">
 <h2 id="nm"></h2>
 <div id="note"></div>
 <div id="air"></div>
 <div id="key"><span>고치기 전</span><span>고친 뒤</span></div>
+</div>
 </main>
 <script type="module">
 import { View, loadImg } from './js/view.js';
 import { lay as layOld } from './old/scene.js';
 import * as D from './js/data.js';
+import { editor } from './edit.js';
 // 장마다 바뀐 점. air: [층, 고치기 전 %, 고친 뒤 %]. old 가 0이면 이번에 바뀌지 않은 장이다
 const G = '맨 앞 층과 땅에 끼어 있던 공기색을 뺐습니다', CH = [
   { p: ['받은 소품으로 바꿨습니다: 빨간 열매 덤불, 흰 꽃 덤불, 표지판', '새로 놓았습니다: 통나무, 그루터기, 나무통, 장작더미, 데이지 풀', G], air: [['먼 산', 54, 52], ['성과 들판', 34, 32], ['마을 언덕', 15, 0]] },
   { p: ['받은 소품으로 바꿨습니다: 둥근 선인장, 바위 둘, 마른 풀, 덤불, 항아리(작게)', '새로 놓았습니다: 깨진 항아리(작게), 쓰러진 기둥, 소뼈(작게)', '대기 원근은 예전으로 되돌렸습니다'], air: [['바위산', 43, 43], ['석상과 유적', 13, 13]] },
   { p: ['받은 소품으로 바꿨습니다: 덤불 둘, 바위, 돌, 낙엽 더미, 버섯, 호박', '새로 놓았습니다: 통나무, 마른 풀, 사과 상자', '대기 원근은 예전으로 되돌렸습니다'], air: [['먼 산', 48, 48], ['수도원', 20, 20], ['단풍 숲', 7, 7]] },
   { p: ['그림 결이 다른 어린 전나무를 뺐습니다', G], air: [['설산', 44, 45], ['얼음 성', 27, 28], ['전나무와 호수', 8, 0]] },
-  { p: [G], air: [['화산', 38, 38], ['앞 바위와 성', 8, 0]] },
-  { p: ['받은 소품으로 바꿨습니다: 바위, 풀, 덤불, 작은 묘비, 돌 십자가', G], air: [['먼 산과 성', 42, 42], ['성당', 9, 0]] },
+  { p: ['화로의 불이 타오르게 했습니다', G], air: [['화산', 38, 38], ['앞 바위와 성', 8, 0]] },
+  { p: ['받은 소품으로 바꿨습니다: 바위, 풀, 덤불, 작은 묘비, 돌 십자가', '등불의 불이 일렁이게 했습니다', G], air: [['먼 산과 성', 42, 42], ['성당', 9, 0]] },
   { p: ['받은 소품으로 바꿨습니다: 이끼 바위, 흰 돌, 꽃 핀 풀', '유적에 쓰러진 흰 기둥을 새로 놓았습니다', '공중 정원의 물줄기가 흘러내립니다', '난간이 스테이지 끝까지 끊기지 않고 이어집니다', '난간 기둥의 모양과 간격을 똑같이 맞췄습니다', G], air: [['먼 섬', 52, 52], ['중간 섬', 40, 40], ['가까운 섬', 30, 30], ['신전', 10, 0]] },
   { p: ['뒷산의 대기 원근을 줄였습니다'], air: [['뒷산', 50, 38], ['떠 있는 폐허', 0, 0]] },
   { p: ['이번에 바뀐 것은 없습니다'], air: [['벽', 52, 52], ['회랑', 32, 32], ['무너진 회랑', 0, 0]], same: 1 }];
 const $ = (q) => document.querySelector(q), bio = (c) => D.STG.bio(c * 5 + 1), stage = $('#stage');
 let cur = 0, mode = 'cmp', cut = 50, stop = matchMedia('(prefers-reduced-motion: reduce)').matches, N, O, ok = 0, ask = 0, drag = null, last = 0;
 const b = { h: [], m: [], pj: [], gob: null, scroll: 0, sv: 0, fevT: 0, ram: null, phase: 'march', near: () => [] };   // 용병도 몬스터도 없는 빈 전장
-const real = () => (CH[cur].same ? 'new' : mode);
+const real = () => (CH[cur].same || E.on ? 'new' : mode);
+const E = editor({ $, b, draw: (d) => draw(d), repaint: (on) => { if (on) stop = true; paint(); E.paint(); }, name: (id) => { const i = CH.findIndex((_, k) => bio(k).id === id); return `${i + 1}장 ${bio(i).n}`; } });
 
 $('#tabs').append(...CH.map((_, i) => Object.assign(document.createElement('button'), { type: 'button', textContent: `${i + 1}장 ${bio(i).n}`, onclick: () => go(i) })));
 function paint() {
-  const m = real(), same = !!CH[cur].same; [...$('#tabs').children].forEach((e, i) => e.setAttribute('aria-pressed', i === cur));
+  const m = real(), same = !!CH[cur].same || E.on; [...$('#tabs').children].forEach((e, i) => e.setAttribute('aria-pressed', i === cur));
   for (const k of ['old', 'cmp', 'new']) { $('#m-' + k).setAttribute('aria-pressed', k === m); $('#m-' + k).hidden = same; }
   $('#stop').setAttribute('aria-pressed', stop); $('#cv').hidden = m === 'old'; $('#co').hidden = m === 'new';
   $('#co').style.clipPath = m === 'cmp' ? `inset(0 ${100 - cut}% 0 0)` : ''; $('#bar').hidden = !ok || m !== 'cmp'; $('#bar').style.left = cut + '%'; $('#bar').setAttribute('aria-valuenow', Math.round(cut)); $('#ta').hidden = !ok || same || m === 'new'; $('#tb').hidden = !ok || same || m === 'old';
@@ -94,11 +120,12 @@ async function go(i, first) {
   if (!N) return; ok = 0; paint(); $('#msg').textContent = '불러오는 중';
   try { await Promise.all([N, ...(CH[i].same ? [] : [O])].map((v) => v.biome(bio(i), true))); } catch { if (my === ask) $('#msg').textContent = '불러오지 못했습니다. 장을 다시 눌러 주세요'; return; }
   if (my !== ask) return; const id = bio(i).id; if (!CH[i].same) { O.far = layOld(id, 'far', O.art.props[id], 120); O.near = layOld(id, 'near', O.art.props[id], 230); }
-  b.bio = bio(i); b.scroll = 0; ok = 1; $('#msg').textContent = ''; paint(); draw(0);
+  b.bio = bio(i); b.scroll = 0; ok = 1; E.chapter(id); $('#msg').textContent = ''; paint(); draw(0);
 }
 function draw(dt) {
   if (!ok) return; const m = real(); b.sv = dt ? 40 : 0; N.frame(b, dt, dt);
   if (m !== 'new') { O.t = N.t; O.amb = N.amb; O.frame(b, 0, 0); }   // 꽃잎과 불티까지 같은 순간을 그린다
+  E.box();
 }
 const view = (cv, art, im, dir) => {
   const v = new View(cv, art, im, im, im); v.b = b; v.loadBg = (id) => (v.bios[id] ||= loadImg(`${dir}/bg/${id}.webp`).catch((e) => { delete v.bios[id]; throw e; }));
@@ -111,9 +138,9 @@ const wipe = (x) => { cut = Math.max(0, Math.min(100, x)); paint(); };
 $('#bar').onpointerdown = (e) => { e.stopPropagation(); e.preventDefault(); $('#bar').focus({ preventScroll: true }); $('#bar').setPointerCapture(e.pointerId); };
 $('#bar').onpointermove = (e) => { if ($('#bar').hasPointerCapture(e.pointerId)) { const r = stage.getBoundingClientRect(); wipe((e.clientX - r.left) / r.width * 100); } };
 $('#bar').onkeydown = (e) => { const d = { ArrowLeft: -4, ArrowRight: 4 }[e.key]; if (d) { e.preventDefault(); wipe(cut + d); } };
-stage.onpointerdown = (e) => { if (!N || e.button) return; drag = { x: e.clientX, s: b.scroll }; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); };
-stage.onpointermove = (e) => { if (drag) { b.scroll = Math.max(0, drag.s - (e.clientX - drag.x) * N.dpr / N.r.S); draw(0); } };
-stage.onpointerup = stage.onpointercancel = () => { drag = null; stage.classList.remove('drag'); };
+stage.onpointerdown = (e) => { if (!N || !ok || e.button) return; if (E.down(e)) { stop = true; paint(); stage.setPointerCapture(e.pointerId); return; } drag = { x: e.clientX, s: b.scroll }; stage.setPointerCapture(e.pointerId); stage.classList.add('drag'); };
+stage.onpointermove = (e) => { if (E.move(e)) return; if (drag) { b.scroll = Math.max(0, drag.s - (e.clientX - drag.x) * N.dpr / N.r.S); draw(0); } };
+stage.onpointerup = stage.onpointercancel = () => { E.up(); drag = null; stage.classList.remove('drag'); };
 for (const k of ['old', 'cmp', 'new']) $('#m-' + k).onclick = () => { mode = k; paint(); draw(0); };
 $('#stop').onclick = () => { stop = !stop; paint(); };
 const from = () => { const n = +(/^#ch([1-9])$/.exec(location.hash)?.[1] || 0); return n ? n - 1 : 6; };
@@ -123,8 +150,8 @@ go(from(), 1);
 try {
   const get = (u) => fetch(u).then((r) => { if (!r.ok) throw Error(u); return r.json(); }), [an, ao, a, o] = await Promise.all([get('./art/art.json'), get('./old/art.json'), loadImg('./art/a0.webp'), loadImg('./old/a0.webp')]);
   for (const k in ao.props) ao.props[k] = { ...an.props[k], ...ao.props[k] };   // biome 이 먼저 새 배치를 읽어, 예전에 없던 소품이 있으면 멈춘다
-  const n = view($('#cv'), an, a, '.'); O = view($('#co'), ao, o, './old'); N = n; size(); new ResizeObserver(size).observe(stage); await go(cur, 1);
-  const loop = (t) => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000); last = t; if (document.hidden || stop || drag || !ok) return; b.scroll += dt * 40; draw(dt); }; requestAnimationFrame(loop); window.S = { b, draw, go, get N() { return N; }, get O() { return O; }, set stop(v) { stop = v; } };
+  const n = view($('#cv'), an, a, '.'); O = view($('#co'), ao, o, './old'); N = n; E.attach(n, a); size(); new ResizeObserver(size).observe(stage); await go(cur, 1);
+  const loop = (t) => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000); last = t; if (document.hidden || stop || drag || !ok) return; b.scroll += dt * 40; draw(dt); }; requestAnimationFrame(loop); window.S = { b, E, draw, go, get N() { return N; }, get O() { return O; }, set stop(v) { stop = v; } };
 } catch (e) { console.error(e); $('#msg').textContent = /webgl/i.test(e.message) ? '이 브라우저는 WebGL2를 지원하지 않습니다' : '불러오지 못했습니다. 새로고침해 주세요'; }
 </script>
 </body>

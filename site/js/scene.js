@@ -3,7 +3,7 @@
 // far 는 지평선 줄, near 는 용병 바로 뒷줄(자연물만). 두 줄은 흐르는 속도가 달라서 한 장면이 두 줄에 걸치면 안 된다.
 const SCENE = {
   grass: { far: [
-    's_fence 20 0 *7 28, oak 80 3, s_bush_flower 30 4, s_sign 210 5, cart 264 3, s_barrel 312 4, s_wood 358 2', // 농장 길: 울타리 끝에 갈림길 표지와 수레, 나무통, 장작더미
+    's_fence 20 0 *7 28, oak 80 3, s_bush_flower 30 4, s_sign 210 5, cart 264 3, s_barrel 300 4, s_wood 340 2', // 농장 길: 울타리 끝에 갈림길 표지와 수레, 나무통, 장작더미
     's_bush_berry 30 3, birch2 72 1, birch1 106 4, ~birch2 142 0, s_log 186 4, s_stump 246 2, s_stones 284 5', // 자작나무 숲 끝에 베어 넘긴 나무와 그루터기
     '~wall 31 0, wall 90 0, birch1 60 3, s_bush_berry 108 4, s_stones 152 5'], // 무너진 돌담, 굴러 나온 돌, 그 앞에 자란 나무(이음매를 가린다)
   near: ['s_rock 19 1, s_stones 50 5', 's_bush_flower 30 0', 's_grass 29 0, s_stones 72 4'] },
@@ -51,7 +51,7 @@ export function lay(id, row, props, gap) {
     for (const s of sc.split(',')) {
       const [name, x, dy, n = '*1', step = 0] = s.trim().split(/\s+/), flip = name[0] === '~', k = flip ? name.slice(1) : name, p = props[k];
       if (!p) throw Error(`소품 없음: ${id}/${k}`);
-      for (let i = 0; i < +n.slice(1); i++) { const at = +x + i * step; end = Math.max(end, at + p[0] / 2); out.push({ n: `p/${id}/${k}`, x: P + at, dy: +dy, flip, bx: flip ? -p[1] : p[1], b: p[2], sway: p[3] }); }
+      for (let i = 0; i < +n.slice(1); i++) { const at = +x + i * step; end = Math.max(end, at + p[0] / 2); out.push({ n: `p/${id}/${k}`, x: P + at, dy: +dy, flip, bx: flip ? -p[1] : p[1], b: p[2], sway: p[3], fr: p[4] }); }
     }
     P += Math.ceil(end) + gap;
   }

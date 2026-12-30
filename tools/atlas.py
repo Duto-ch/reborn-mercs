@@ -75,11 +75,11 @@ for f in sorted(glob.glob(str(ET/'game/art/icons/*.png'))):
     if not n.startswith('relic_'): add('i/e_'+n,op(f))
 # ── 지역 장식: 옆에서 본 그림만 쓴다 (art/props/지역/이름.png, 투명 여백 없음) ──
 BG=json.load(open(G/'build/bg.json'));SWAY='birch oak fir maple willow cherry sapling bush grass'.split()
-def plant(im,b,seed):
+def plant(im,b,seed,bits=False):
     """밑동을 땅에 묻는다: 아래로 좁아지는 부분을 평평하게 자르고, 밑으로 갈수록 바닥색을 섞고, 그 바닥색으로 풀포기나 모래더미를 앞에 덮는다."""
     q=np.array(im).astype(float);lb,n=ndimage.label(q[...,3]>0,np.ones((3,3)))
     for i in range(1,n+1):
-        if (lb==i).sum()<14: q[lb==i]=0        # 허공에 박힌 낙엽, 불티
+        if (lb==i).sum()<14 and not bits: q[lb==i]=0        # 허공에 박힌 낙엽, 불티. 움직이는 그림이면 날아가는 불티라 둔다
     h,w=q.shape[:2];span=[np.ptp(np.where(r)[0])+1 if r.any() else 0 for r in q[...,3]>0]
     lim=max(2,round(h*.14));top=max(span[-lim:]);q=q[:h-next(d for d in range(lim) if span[h-1-d]>=top*.92)];h=len(q)
     r=np.random.default_rng(seed);up=h-1-np.arange(h)[:,None]
@@ -106,10 +106,15 @@ def plant(im,b,seed):
 props={}
 for b in ('grass','autumn','desert','snow','volcano','grave','sky'):
     props[b]={}
-    for k,f in enumerate(sorted((G/'art/props'/b).glob('*.png'))):
-        o=op(f);im=plant(o,b,k);add(f'p/{b}/{f.stem}',im,im.width//2,im.height)
+    for k,f in enumerate(sorted((G/'art/props'/b).glob('*.*'),key=lambda f:f.stem)):
+        if f.suffix=='.gif':                                  # 움직이는 소품: 받은 GIF 그대로. 칸마다 같은 자리로 자르고 같은 씨앗으로 묻어 밑동이 떨리지 않는다
+            g=Image.open(f);F=[]
+            for i in range(g.n_frames): g.seek(i);F.append(g.convert('RGBA'))
+            bb=[c.getbbox() for c in F];bb=[m(v) for m,v in zip((min,min,max,max),zip(*bb))];F=[plant(c.crop(bb),b,k,True) for c in F];o=F[0].crop((6,0,F[0].width-6,F[0].height));im=F[0]
+            for i,c in enumerate(F): add(f'p/{b}/{f.stem}'+(f'/{i}' if i else ''),c,c.width//2,c.height)
+        else: F=[0];o=op(f);im=plant(o,b,k);add(f'p/{b}/{f.stem}',im,im.width//2,im.height)
         x=np.where(np.array(im)[-6:,:,3].any(0))[0]
-        props[b][f.stem]=[o.width,int(x[-1]+x[0])//2-im.width//2,int(x[-1]-x[0]+1),int(any(s in f.stem for s in SWAY))]  # 폭, 바닥에 닿는 곳의 가운데와 폭, 바람에 흔들리나
+        props[b][f.stem]=[o.width,int(x[-1]+x[0])//2-im.width//2,int(x[-1]-x[0]+1),int(any(s in f.stem for s in SWAY))]+[len(F)]*(len(F)>1)  # 폭, 바닥에 닿는 곳의 가운데와 폭, 바람에 흔들리나, 움직이면 칸 수
 # ── 글자 (Galmuri11 Bold, 외곽선) ──
 from fontTools.ttLib import TTFont
 f=TTFont(RTD/'public/assets/fonts/Galmuri11-Bold.woff2');f.flavor=None;f.save(G/'build/galmuri.ttf')

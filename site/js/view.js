@@ -178,6 +178,7 @@ export class View {
   }
   back(b, t, B) {
     const r = this.r, M = this.meta, vw = this.vw, hy = this.hy, s = b.scroll, top = M.hz - hy; if (top < 0) r.rect(r.A, -10, -10, vw + 20, -top + 11, rgba(...M.skyTop)); const y0 = Math.max(0, top); r.layer(r.A, 1, -8, y0, vw + 16, M.hz - y0, -8, y0 - top, b.bio.wall ? s * M.bands[0].s : s * .09 + t * .6);
+    for (const m of M.mid || []) r.layer(r.A, 1, -8, m.sy, vw + 16, m.h, -8, hy + m.y + Math.round(Math.sin(t * .7) * (m.bob || 0) * r.S) / r.S, s * m.s); // 따로 흐르는 먼 층(8장)
     for (const d of M.bands) r.layer(r.A, 1, -8, d.sy, vw + 16, d.h, -8, hy + d.dy, s * d.s); const g = M.bands.at(-1); for (let y = hy + g.dy + g.h - 14, i = 1; y < this.vh + 8; y += g.h - 14, i++) r.layer(r.A, 1, -8, g.sy, vw + 16, g.h, -8, y, s * (g.s + i * .25) + i * 149);
     const row = ({ P, list }, y, sp, c) => { const o = Math.round(s * sp * r.S) / r.S; for (let k = Math.floor(o / P) - 1; k * P < o + vw + 80; k++) for (const q of list) { const x = k * P + q.x - o, yy = y + q.dy; if (x < -80 || x > vw + 80) continue; r.spr(r.A, 'x/shade', x + q.bx, yy - 3, rgba(18, 10, 32, B.sh * 1.4), { sx: (q.b + 2) / 44, sy: .05 + q.b / 1400, free: true }); r.spr(r.A, q.n, x, yy, c, { skew: q.sway ? Math.sin(t * .9 + q.x) * .012 : 0, flip: q.flip }); } };
     row(this.far, hy + 9, M.bands[1].s, rgba(226, 230, 240)); row(this.near, hy + 21, M.bands[2].s, rgba(238, 238, 244)); // 밑동이 놓인 바닥 띠와 같은 속도라야 미끄러지지 않는다

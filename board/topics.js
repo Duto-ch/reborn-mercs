@@ -5,8 +5,6 @@ export default [
   "g": "배경",
   "name": "8장 심연의 균열 소품",
   "game": "now",
-  "open": 1,
-  "rec": "a",
   "o": [
    {
     "k": "now",
@@ -66,11 +64,11 @@ export default [
   "id": "abyssbg",
   "g": "배경",
   "name": "8장 심연의 균열 배경",
-  "game": "a",
+  "game": "d",
   "o": [
    {
     "k": "now",
-    "n": "지금",
+    "n": "예전",
     "w": 780,
     "h": 1097,
     "img": "img/abyssbg-now.webp"
@@ -88,6 +86,13 @@ export default [
     "w": 780,
     "h": 1097,
     "img": "img/abyssbg-b.webp"
+   },
+   {
+    "k": "d",
+    "n": "받은 그림, 네 층",
+    "w": 780,
+    "h": 1097,
+    "img": "img/abyssbg-d.webp"
    }
   ]
  },

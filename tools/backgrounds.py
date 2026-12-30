@@ -1,12 +1,12 @@
-"""배경 원화 -> 480x270 도트 -> 가로로 이어지는 원경 + 시차 띠로 나눈 땅. python3 tools/backgrounds.py"""
+"""배경 원화 -> 480x270 도트 -> 가로로 이어지는 원경 + 시차 띠로 나눈 땅. python3 tools/backgrounds.py [이름만 다시 구울 곳]"""
 from PIL import Image
-import numpy as np, cv2, json
+import numpy as np, cv2, json, sys
 from paths import G,RTD,BUILD
 A=G/'art/figma';O=G/'site/bg';O.mkdir(parents=True,exist_ok=True)
 W,H,OV=480,270,96;L=W-OV;J=5
 HZ=dict(grass=187,desert=140,autumn=144,snow=141,volcano=145,grave=142,sky=153,
-    dungeon1=148,dungeon2=145,dungeon3=135,dungeon4=142,dungeon5=143,arena=154,abyss=158,castle=149)
-SRC=dict(grass=RTD/'public/assets/lobby/lobby_key.webp',desert='bg_desert.png',autumn='bg_autumn.png',snow='bg_snow.png',volcano='bg_volcano.png',grave='bg_grave.png',sky='bg_sky.png',**{k:f'bg_{k}.png' for k in ['dungeon1','dungeon2','dungeon3','dungeon4','dungeon5','arena','abyss','castle']})
+    dungeon1=148,dungeon2=145,dungeon3=135,dungeon4=142,dungeon5=143,arena=154,castle=149,abyss=158)
+SRC=dict(grass=RTD/'public/assets/lobby/lobby_key.webp',desert='bg_desert.png',autumn='bg_autumn.png',snow='bg_snow.png',volcano='bg_volcano.png',grave='bg_grave.png',sky='bg_sky.png',**{k:f'bg_{k}.png' for k in ['dungeon1','dungeon2','dungeon3','dungeon4','dungeon5','arena','castle']},abyss=None)
 def small(f):
     im=np.array(Image.open(A/f).convert('RGB')).astype(np.float32)/255
     s=cv2.resize(im**2.2,(W,H),interpolation=cv2.INTER_AREA)**(1/2.2)
@@ -17,10 +17,10 @@ def quant(s,k):
     cv2.setRNGSeed(5);_,_,c=cv2.kmeans(sub,k,None,(3,25,.5),1,cv2.KMEANS_PP_CENTERS)
     idx=np.concatenate([((p[:,None]-c[None])**2).sum(2).argmin(1) for p in np.array_split(lab,20)])
     pal=cv2.cvtColor(np.clip(c,0,255).astype(np.uint8).reshape(-1,1,3),cv2.COLOR_LAB2RGB).reshape(-1,3)
-    return pal[idx].reshape(H,W,3)
+    return pal[idx].reshape(s.shape)
 def loop(p):
     """오른쪽 OV 픽셀을 왼쪽 위에 겹치고 차이가 가장 작은 길로 잘라 이음매를 없앤다"""
-    a=p[:,L:].astype(np.float32);b=p[:,:OV].astype(np.float32);e=((a-b)**2).sum(2);h=len(p)
+    OV=p.shape[1]-L;a=p[:,L:].astype(np.float32);b=p[:,:OV].astype(np.float32);e=((a-b)**2).sum(2);h=len(p)
     e=e+np.abs(np.arange(OV)-OV/2)[None]*4
     c=e.copy()
     for y in range(1,h):
@@ -45,15 +45,37 @@ def haze(far,gr,n):
     k=(.16*(1-np.arange(len(gr))/20).clip(0,1))[:,None,None]   # 지평선 가까운 땅도 조금
     return far.round().astype(np.uint8),(gr*(1-k)+sky[-1]*k).round().astype(np.uint8)
 meta={}
+def cut(f,sc,box,k):
+    """투명한 층 하나를 sc배 도트로. box는 원화에서 쓸 곳(x0,y0,x1,y1)"""
+    a=np.array(Image.open(A/f).convert('RGBA').crop(box)).astype(np.float32)/255;w,h=[round(v*sc) for v in (box[2]-box[0],box[3]-box[1])]
+    al=a[...,3:];z=cv2.resize(np.dstack([a[...,:3]**2.2*al,al]),(w,h),interpolation=cv2.INTER_AREA);v=z[...,3]>.5
+    c=(z[...,:3]/np.maximum(z[...,3:],.01)).clip(0,1)**(1/2.2);c=np.clip(c+(c-cv2.GaussianBlur(c,(0,0),.9))*.6,0,1);c[~v]=c[v].mean(0)
+    return np.dstack([quant(c,k),v*np.uint8(255)])*v[...,None]
+def side(q,seed):
+    """원화 끝에서 반듯하게 잘린 섬의 옆면을 바위처럼 들쭉날쭉하게 깎고 어두운 선을 두른다"""
+    r=np.random.default_rng(seed);h=len(q);d=np.repeat(r.integers(1,7,h//4+1),4)[:h];d=np.round(np.convolve(np.pad(d,2,mode='edge'),np.ones(5)/5,'valid')+np.linspace(0,5,h)).astype(int)
+    for y in range(h):
+        on=q[y,0,3]>0;q[y,:d[y]]=0
+        if on and q[y,d[y],3]: q[y,d[y],:3]=(28,20,38)
+    return q
+def abyss():
+    """8장: 사용자가 준 네 장(하늘, 산맥, 폐허, 땅)을 층마다 따로 흘린다. y는 지평선에서 층의 맨 위까지, s는 흐르는 빠르기, bob은 떠 있는 흔들림"""
+    sky=cut('abyss_1하늘.webp',480/1344,(0,58,1344,501),110)[...,:3];gr=cut('abyss_4땅.webp',480/1344,(0,484,1195,756),90)[...,:3]
+    m=loop(cut('abyss_2산맥.webp',.33,(0,222,1195,560),90));f=cut('abyss_3폐허.webp',.235,(0,37,1344,573),90)
+    f=side(side(f,3)[:,::-1],5)[:,::-1];f=np.pad(f,((0,0),(0,L-f.shape[1]),(0,0)))   # 남는 틈으로 하늘의 균열이 보인다
+    return loop(sky),loop(gr),[(m,dict(y=-80,s=.17)),(f,dict(y=5-len(f),s=.28,bob=1.5))]
+only=sys.argv[1:]
+if only: meta=json.load(open(BUILD/'bg.json'))
 for n,f in SRC.items():
-    s=small(f);hz=HZ[n]
-    q=quant(s,110)
-    far=loop(q[:hz]);gr=loop(q[hz:]);GH=134
+    if only and n not in only: continue
+    hz=HZ[n];GH=134;mid=[]
+    if f: q=quant(small(f),110);far=loop(q[:hz]);gr=loop(q[hz:])
+    else: far,gr,mid=abyss();assert len(far)==hz;GH=len(gr)   # 땅이 짧다. 뒤집어 잇지 않고 view.js가 마지막 띠를 겹쳐 잇는다
     if (A/f'haze_{n}.png').exists(): far,gr=haze(far,gr,n)   # 막힌 방(던전)과 경기장은 먼 곳이 없다
     if len(gr)<GH: gr=np.concatenate([gr,gr[::-1][1:GH-len(gr)+1]])
     gh=GH
     # 땅을 다섯 띠로: 멀수록 느리게
-    edges=[0,8,20,38,(83 if n=='grass' else 72),gh];sp=[.40,.56,.76,1.0,1.3]
+    edges=[0,8,20,38,(83 if n=='grass' else 58 if n=='abyss' else 72),gh];sp=[.40,.56,.76,1.0,1.3]
     rng=np.random.default_rng(7);rows=[np.dstack([far,np.full(far.shape[:2],255,np.uint8)])];bands=[];y=hz
     for i in range(5):
         t,b=edges[i],edges[i+1];t0=max(0,t-(J if i else 0));img=np.dstack([gr[t0:b],np.full((b-t0,L),255,np.uint8)])
@@ -61,9 +83,10 @@ for n,f in SRC.items():
             k=rng.random(L)*J;k=np.array([k[(np.arange(-1,2)+x)%L].mean() for x in range(L)]);k=(k-k.min())/(k.max()-k.min())*(J+.9)
             for x in range(L): img[:int(k[x]),x,3]=0
         bands.append(dict(sy=y,h=b-t0,dy=t0,s=sp[i]));rows.append(img);y+=b-t0
+    for z,o in mid: o.update(sy=y,h=len(z));rows.append(z);y+=len(z)
     im=np.concatenate(rows);im[im[...,3]==0]=0
     P=Image.fromarray(im);P.save(O/f'{n}.webp',lossless=True,quality=100,method=6)
     mean=lambda z:[int(v) for v in z.reshape(-1,3).mean(0)]
-    meta[n]=dict(w=L,h=im.shape[0],hz=hz,bands=bands,skyTop=mean(far[:12]),skyLow=mean(far[hz-50:hz-25]),ground=mean(gr))
+    meta[n]=dict(w=L,h=im.shape[0],hz=hz,bands=bands,skyTop=mean(far[:12]),skyLow=mean(far[hz-50:hz-25]),ground=mean(gr),**(dict(mid=[o for _,o in mid]) if mid else {}))
     print(n,hz,im.shape,(O/f'{n}.webp').stat().st_size//1024,'KB')
 json.dump(meta,open(BUILD/'bg.json','w'))

@@ -8,10 +8,10 @@ const SCENE = {
     '~wall 31 0, wall 90 0, birch1 60 3, s_bush_berry 82 5, s_stones 134 4'], // 무너진 돌담, 굴러 나온 돌, 그 앞에 자란 나무(이음매를 가린다)
   near: ['s_rock 19 1, s_stones 50 5', 's_bush_berry 18 0, s_bush_flower 46 4', 's_stones 19 3'] },
   desert: { far: [
-    'column 13 0, wall 60 2, column 107 0, s_stones 84 6, s_jar 30 6, column 150 1, s_stones 176 5', // 신전 터
-    'cactus 20 0, s_cactus 50 5, ~cactus 96 2, s_grass 74 5, s_rock 128 4', // 선인장밭
-    's_rock 19 0, ~s_rock 46 4, s_shrub 80 1, s_stones 106 5'],
-  near: ['s_rock 19 0, s_stones 50 4', 's_shrub 18 0, s_grass 46 4', 's_cactus 12 1, s_stones 38 4'] },
+    'column 13 0, wall 60 2, s_jar 36 6, column 107 0, s_pots 88 5, s_fallen 152 3, column 196 0', // 신전 터: 쓰러진 기둥, 담 밑에 묻힌 항아리
+    'cactus 20 0, s_cactus 50 5, ~cactus 100 2, s_grass 74 3, s_rock 146 4, s_cactus 180 5', // 선인장밭
+    's_stones 29 1, s_shrub 80 0, s_skull 112 5, ~s_grass 146 1'], // 마른 덤불 밑의 소뼈
+  near: ['s_rock 28 0, s_cactus 66 4', 's_stones 29 0', 's_cactus 16 1, s_grass 46 3'] },
   autumn: { far: [
     'maple 55 0, shrine 104 3, s_leaves 58 5, s_bush_red 132 5, s_fence 164 0 *4 29', // 단풍나무 아래 길가 사당
     's_fence 20 0 *6 29, s_pumpkin 44 5, ~s_pumpkin 88 6, s_pumpkin 130 5, oak 206 3', // 호박밭
@@ -31,17 +31,17 @@ const SCENE = {
     'skull 30 2, s_ribs 74 4, s_ribs 98 4, s_stones 126 5'], // 거대한 짐승의 뼈
   near: ['s_rock 19 0, s_stones 50 4', 's_obsidian 18 0, s_ridge 50 3', 's_shrub 16 1, s_stones 42 5'] },
   grave: { far: [
-    'fence 31 0 *4 54, s_tomb1 32 5, s_cross 72 6, s_tomb3 108 5, s_tomb2 146 6, s_crosses 186 5, lantern 236 2', // 울타리 친 묘역
+    'fence 31 0 *4 54, s_tomb1 32 5, s_cross 74 4, s_tomb3 114 5, s_tomb2 152 6, s_crosses 190 5, lantern 236 2', // 울타리 친 묘역
     'urn 16 2, angel 62 1, urn 108 2, ~dead2 168 0', // 천사상
-    'willow 40 0, s_mushroom 16 6, s_tomb1 92 4, s_tomb3 126 5',
-    'column 16 0, wall 62 2, column 108 0, s_skulls 82 6, dead3 160 1, s_rock 136 5'], // 예배당 터
-  near: ['s_grass 18 0, s_rock 50 4', 's_mushroom 18 0, s_grass 48 4', 's_shrub 17 0, s_grass 44 4'] },
+    'willow 40 0, s_mushroom 16 6, s_tomb1 92 4, s_tomb3 132 5',
+    'column 16 0, wall 62 2, column 108 0, s_skulls 82 6, dead3 156 1, s_rock 202 4'], // 예배당 터
+  near: ['s_rock 30 0', 's_mushroom 18 0, s_grass 60 4', 's_shrub 26 0, s_grass 72 4'] },
   sky: { rail: 's_balustrade', far: [ // 난간은 끊기지 않고 끝까지 이어진다. 나머지는 모두 그 앞(깊이 1부터)에 선다
     's_urn 14 1, s_bush_pink 56 5, s_urn 98 1, arch 161 1, s_bush_green 194 5, s_urn 224 1, s_bush_pink 266 5, s_urn 308 1', // 구름바다를 내려다보는 테라스
-    'cherry 62 1, birch1 132 3, birch2 166 1, s_bush_pink 106 5, s_bush_green 22 5, s_grass 150 6', // 벚꽃 동산
-    'column 17 1, wall 66 2, s_stones 112 5, column 146 1, s_rock 181 4', // 유적
+    'cherry 62 1, birch1 132 3, birch2 166 1, s_bush_pink 106 5, s_bush_green 22 5, s_grass 150 5', // 벚꽃 동산
+    'column 17 1, wall 66 2, s_fallen 126 4, column 176 1, s_rock 214 4', // 유적: 부러진 기둥 옆에 쓰러진 윗동
     's_crystal 18 1, ~s_crystal 46 4, s_rock 89 3'],
-  near: ['s_bush_green 18 0, s_bush_pink 46 4', 's_rock 28 0, s_stones 68 4', 's_grass 18 0, s_stones 46 5'] } };
+  near: ['s_bush_green 18 0, s_bush_pink 46 4', 's_rock 28 0, s_stones 78 4', 's_grass 30 0, s_stones 76 5'] } };
 /** 장면을 gap 만큼 띄워 한 줄로 잇는다. P 는 한 바퀴 길이 */
 export function lay(id, row, props, gap) {
   if (!SCENE[id]) return { P: 1e6, list: [] };   // 던전과 경기장에는 소품이 없다

@@ -33,8 +33,9 @@ def loop(p,L=L):
     for y in range(h): o[y,:cut[y]]=p[y,L:L+cut[y]]
     return o
 MIST=dict(autumn=(240,136,122),grave=(46,108,146))   # 하늘색을 그대로 쓰면 탁해지는 두 곳
-AIR=dict(grass=[(128,.52),(81,.32)],desert=[(104,.43)],autumn=[(115,.48),(46,.22)],snow=[(107,.45),(67,.28)],volcano=[(87,.38)],grave=[(102,.42)],sky=[(133,.52),(102,.4),(76,.3)])   # 층마다 (지도 값 이만큼부터, 세기). 맨 뒤가 가장 세고, 여기 없는 맨 앞 층과 땅에는 넣지 않는다(사용자가 정한 규칙)
-def haze(far,n):
+AIR=dict(grass=[(128,.52),(81,.32)],snow=[(107,.45),(67,.28)],volcano=[(87,.38)],grave=[(102,.42)],sky=[(133,.52),(102,.4),(76,.3)])   # 층마다 (지도 값 이만큼부터, 세기). 맨 뒤가 가장 세고, 여기 없는 맨 앞 층과 땅에는 넣지 않는다(사용자가 정한 규칙)
+SOFT='desert autumn'.split()   # 층으로 가르지 않고 지도 값 그대로 서서히 묻는 두 곳(사용자가 예전 것으로 되돌림). 지평선 가까운 땅에도 조금
+def haze(far,gr,n):
     """대기 원근: 먼 층일수록 같은 높이의 하늘색에 묻는다. art/figma/haze_지역.png의 값으로 층을 가르고(0은 하늘) 세기는 AIR"""
     a=np.array(Image.open(A/f'haze_{n}.png')).astype(np.float32)/255;sky=[];c=None
     for y in range(len(far)):
@@ -43,8 +44,10 @@ def haze(far,n):
         sky.append(c)
     sky=cv2.GaussianBlur(np.array(sky,np.float32)[:,None],(1,31),0).reshape(-1,1,3)
     if n in MIST: sky=np.full_like(sky,MIST[n])
-    a=np.select([a*255>v-.5 for v,_ in AIR[n]],[k for _,k in AIR[n]],0)[...,None]
-    return (far*(1-a)+sky*a).round().astype(np.uint8)
+    if n in SOFT:
+        a=np.round(a*32)[...,None]/32;k=(.16*(1-np.arange(len(gr))/20).clip(0,1))[:,None,None];gr=(gr*(1-k)+sky[-1]*k).round().astype(np.uint8)
+    else: a=np.select([a*255>v-.5 for v,_ in AIR[n]],[k for _,k in AIR[n]],0)[...,None]
+    return (far*(1-a)+sky*a).round().astype(np.uint8),gr
 meta={}
 def cut(f,sc,box,k,holes=()):
     """투명한 층 하나를 sc배 도트로. box는 원화에서 쓸 곳(x0,y0,x1,y1)"""
@@ -116,7 +119,7 @@ for n,f in SRC.items():
     elif n in ROWS: q=quant(small(f),110);z=loop(np.concatenate([np.dstack([q[:hz],np.full((hz,W),255,np.uint8)]),glow]));far,glow=z[:hz,:,:3],z[hz:];gr=loop(q[hz:])
     elif f: q=quant(small(f),110);far=loop(q[:hz]);gr=loop(q[hz:])
     else: far,gr,mid=abyss();assert len(far)==hz;GH=len(gr)   # 땅이 짧다. 뒤집어 잇지 않고 view.js가 마지막 띠를 겹쳐 잇는다
-    if (A/f'haze_{n}.png').exists(): far=haze(far,n)   # 막힌 방(던전)과 경기장은 먼 곳이 없다
+    if (A/f'haze_{n}.png').exists(): far,gr=haze(far,gr,n)   # 막힌 방(던전)과 경기장은 먼 곳이 없다
     if len(gr)<GH: gr=np.concatenate([gr,gr[::-1][1:GH-len(gr)+1]])
     gh=GH
     # 땅을 다섯 띠로: 멀수록 느리게

@@ -44,6 +44,14 @@ foot = lambda a: np.where(a[70:, 38:66, 3])[0].max() + 70
 for q in (walk, atk): q[:] = [mv(a, 0, 103 - foot(a)) for a in q]   # 가장 낮은 발을 늘 같은 바닥에
 def fire(i, at):                              # 불꽃의 오른쪽 끝(원래 자리 x 91, y 58)을 at 으로, 큰 칸에
     o = np.zeros((C2, C2, 4), 'u1'); o[:C, :C] = F[i]; return mv(o, at[0] - 91 + O[0], at[1] - 58 + O[1])
+def epx(a):                                   # 도트 모양을 살려 두 배로(Scale2x)
+    p = np.pad(a, ((1, 1), (1, 1), (0, 0)), 'edge'); e = lambda u, v: (u == v).all(-1); A, B, C_, D = p[:-2, 1:-1], p[1:-1, 2:], p[1:-1, :-2], p[2:, 1:-1]; o = np.repeat(np.repeat(a, 2, 0), 2, 1)
+    for (y, x), m, v in (((0, 0), e(C_, A) & ~e(C_, D) & ~e(A, B), A), ((0, 1), e(A, B) & ~e(A, C_) & ~e(B, D), B), ((1, 0), e(D, C_) & ~e(D, B) & ~e(C_, A), C_), ((1, 1), e(B, D) & ~e(B, A) & ~e(D, C_), D)): t = o[y::2, x::2]; t[m] = v[m]
+    return o
+def lean(a, at, deg=0, z=1):                  # 손끝을 축으로 불을 아래로 기울이고 z 배로 줄인다. 여덟 배로 키워 돌리고 도로 집어 선이 깨지지 않는다
+    b = epx(epx(epx(a))); y, x = np.mgrid[:C2, :C2]; px, py = at[0] + O[0], at[1] + O[1]; t = np.deg2rad(deg); dx, dy = (x - px) / z, (y - py) / z
+    u = ((px + dx * np.cos(t) - dy * np.sin(t) + .5) * 8).astype(int); w = ((py + dx * np.sin(t) + dy * np.cos(t) + .5) * 8).astype(int); ok = (u >= 0) & (w >= 0) & (u < C2 * 8) & (w < C2 * 8); o = np.zeros_like(a); o[ok] = b[w[ok], u[ok]]; return o
+LEAN = {4: (50, .82), 6: (44, .82)}           # 뿜는 불과 부서지는 불만. 보스 바로 앞에 붙은 앞줄 용병의 몸에 떨어지는 각도와 길이
 def big(a): o = np.zeros((C2, C2, 4), 'u1'); o[O[1]:, O[0]:O[0] + C] = a; return o
 sml = lambda a: a[O[1]:, O[0]:O[0] + C]
 WALK = [over(wings(w, head(b)), b) for b, w in zip(walk, (0, 1, 2, 2, 1, 1, 0, 0))]
@@ -53,7 +61,7 @@ IDLE = [over(wings(w), OUT['nofire'], sml(fire(f, home)) if f else OUT['fire']) 
 ATK = [(0, 0, None, None), (1, 1, 1, (37, 52)), (2, 2, 1, (37, 50)), (4, 2, 2, (43, 66)), (4, 2, 2, (42, 66)), (3, 0, 4, (26, 61)), (6, 0, 6, (28, 61)), (7, 1, 1, (31, 52))]
 A = []
 for b, w, f, at in ATK:
-    q = [big(wings(w, head(atk[b]))), big(atk[b])]; q.append(fire(f, at) if f is not None else big(OUT['fire'])); A.append(over2 := q[0])
+    q = [big(wings(w, head(atk[b]))), big(atk[b])]; q.append(lean(fire(f, at), at, *LEAN.get(f, ())) if f is not None else big(OUT['fire'])); A.append(over2 := q[0])
     for a in q[1:]: k = a[..., 3] > 0; over2[k] = a[k]
 for n, q in (('', WALK), ('_idle', IDLE), ('_atk', A)): Image.fromarray(np.concatenate(q, 1)).save(GAME / f'walk/b_succubus{n}.png'); print(n, [int((a[..., 3] > 0).sum()) for a in q])
 Image.fromarray(WALK[0][40:104, 12:100]).save(GAME / 'figma/b_succubus.png')

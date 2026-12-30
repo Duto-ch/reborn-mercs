@@ -6,9 +6,9 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798617400-a32e` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798617829-f165` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603714-846d` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798617402-b8df` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798617831-4e18` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
 | 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798617405-d95a` |
 
@@ -20,11 +20,10 @@
 ## 남은 일
 
 - **10장 만들기**: 사용자가 나중에 10장을 만들어 서큐버스를 그 보스로 옮기기로 했습니다. 그때까지는 던전 다섯째 `금지된 제단`(5, 10, 15층)의 보스 `b_succubus`입니다. 옮기면 제단의 보스를 다시 정합니다(전에는 `b_abyss` '제단 아래의 것'). 특성 `매혹`은 심연의 군주의 침묵과 같은 규칙입니다.
-- 서큐버스 그림은 사용자가 고쳐 준 PSD(`art/drafts/monsters/succubus/받은것/서큐버스.psd`)입니다. 그 옆 `parts.py`가 부위를 나누고 `compose.py`가 부위별 픽셀랩 움직임을 겹쳐 `art/figma/b_succubus.png`와 `art/walk/b_succubus*.png`를 만듭니다(공격은 불이 멀리 나가 216도트 칸). 의상은 가슴 앞과 골반이 덮여 있고 자세는 당당한 보스답게 둡니다.
+- 서큐버스 그림은 사용자가 고쳐 준 PSD(`art/drafts/monsters/succubus/받은것/서큐버스.psd`)입니다. 그 옆 `parts.py`가 부위를 나누고 `compose.py`가 부위별 픽셀랩 움직임을 겹쳐 `art/figma/b_succubus.png`와 `art/walk/b_succubus*.png`를 만듭니다(공격은 불이 멀리 나가 216도트 칸. 불은 사용자 요청으로 앞줄 용병 쪽으로 기울임: `LEAN`). 의상은 가슴 앞과 골반이 덮여 있고 자세는 당당한 보스답게 둡니다.
 - 용병 70명도 PSD(`art/drafts/mercs_psd/mercs_70.psd`)로 달라고 해서 보냈고, 어디에 쓸지는 듣지 못했습니다. PSD는 용병 이름 폴더마다 [몸 · 방패 · 반짝임 · 무기 · 활시위] 레이어이고 손이 없으며 오른쪽을 봅니다(게임 아틀라스는 왼쪽).
 - 사용자가 아직 답하지 않은 제안(먼저 조르지 않음): 궁수가 쏘는 칸에 화살 하나 더, 흰 땅에서 눈송이 키우기, 수호견의 대기·공격 앞발 8→7도트, 사자와 늑대 걷기 본뜨기.
 - 큰 소품 자리: 사용자가 큰 소품을 필드 쪽에 놓는 안을 꺼내, 2장으로 [지금 · 뒤쪽 줄 · 필드 위] 비교를 만들어 보여 줬습니다(`art/drafts/props/큰소품자리/`). 고르면 다른 장에도 적용합니다. 그 뒤로 사용자가 직접 놓아 보겠다고 해서 배경 확인 페이지에 `배치 고치기`를 만들었습니다.
-- 서큐버스 불길이 용병 머리 위로 지나가 맞는 느낌이 약합니다. 용병 쪽으로 기울일지 물었고 답을 기다립니다.
 - 확인한 적 없음: 실제 폰에서의 속도, 사람이 느끼는 난이도, 소리. 지금은 자동 검사와 사진뿐입니다.
 
 ## 사용자와 일하는 법

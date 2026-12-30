@@ -22,11 +22,12 @@ export class State {
     const add = (e, m = 1) => { for (const k in e) b[k] = (b[k] || 0) + e[k] * m; };
     const P = this.party, tl = this.traits(P); for (const t of tl) if (t.e) add({ ...t.e, cd: 0 }); this.warr = tl.find((t) => t.k === 'warrior' && t.e)?.e.cd || 0;
     for (const k in s.relics) add(D.RELICS[k][2], s.relics[k]); for (const k in s.eq) { const i = s.eq[k], o = s.items[k + i]; if (o) add(D.ITEMS[k][i][1], D.itemMul(o.l)); } for (const i of P) add(D.AURA(this.art.chars[i].tr));
+    const X = { atk: 1, hp: 1, gold: 1, skill: 1 }; for (const n of D.STARS) if (n.t && st[n.id]) { if (n.pow) X[n.k] *= n.v ** st[n.id]; else add({ [n.k]: n.v }, st[n.id]); }
     const g = (k) => D.GEAR[k].per ** s.gear[k].p, S = (k) => st[k] || 0, lv = 1.028 ** (s.lv - 1);
     this.m = {
-      atk: D.trainPow(T.atk) * g('weapon') * 1.35 ** S('atk') * (1 + b.atk) * lv, hp: D.trainPow(T.hp) * g('helmet') * g('armor') * 1.35 ** S('hp') * (1 + b.hp) * lv,
-      crit: Math.min(1, .05 + T.crit * .005 + b.crit), cdmg: 1.5 + T.cdmg * .02 + b.cdmg + (g('ring') - 1), sc: Math.min(1, T.sc * .005 + (b.sc || 0)), sd: 1.5 + T.sd * .03 + (b.sd || 0), rate: (1 + T.rate * .0075) * g('helmet') * (1 + b.rate), skill: (1 + T.skill * .02) * g('neck') * 1.3 ** S('skill') * (1 + b.skill),
-      gold: (1 + T.gold * .015) * g('boots') * 1.3 ** S('gold') * (1 + b.gold), stone: 1 + b.stone, boss: 1 + b.boss, cool: Math.max(.35, 1 - b.cool), vuln: 1 + b.vuln, regen: b.regen, guard: Math.max(.3, 1 - b.guard), chain: .3 * (1 + b.chain + S('chain') * .1), all: 1 + b.all, lucky: 1 + b.lucky, red: 1 + b.red, blue: 1 + b.blue, green: 1 + b.green,
+      atk: D.trainPow(T.atk) * g('weapon') * 1.35 ** S('atk') * X.atk * (1 + b.atk) * lv, hp: D.trainPow(T.hp) * g('helmet') * g('armor') * 1.35 ** S('hp') * X.hp * (1 + b.hp) * lv,
+      crit: Math.min(1, .05 + T.crit * .005 + b.crit), cdmg: 1.5 + T.cdmg * .02 + b.cdmg + (g('ring') - 1), sc: Math.min(1, T.sc * .005 + (b.sc || 0)), sd: 1.5 + T.sd * .03 + (b.sd || 0), rate: (1 + T.rate * .0075) * g('helmet') * (1 + b.rate), skill: (1 + T.skill * .02) * g('neck') * 1.3 ** S('skill') * X.skill * (1 + b.skill),
+      gold: (1 + T.gold * .015) * g('boots') * 1.3 ** S('gold') * X.gold * (1 + b.gold), stone: 1 + b.stone, boss: 1 + b.boss, cool: Math.max(.35, 1 - b.cool), vuln: 1 + b.vuln, regen: b.regen, guard: Math.max(.3, 1 - b.guard), chain: .3 * (1 + b.chain + S('chain') * .1), all: 1 + b.all, lucky: 1 + b.lucky, red: 1 + b.red, blue: 1 + b.blue, green: 1 + b.green,
       low: b.low || 0, first: b.first || 0, dotx: b.dotx || 0, stunp: b.stunp || 0, dbl: b.dbl || 0, ramx: b.ramx || 0, start: Math.min(1, b.start || 0), weak: Math.min(.5, b.weak || 0), revive: b.revive || 0, thorn: b.thorn || 0, leech: b.leech || 0, fevx: b.fevx || 0
     };
     this.power = Math.round(P.reduce((a, i) => a + this.unit(i).cp, 0));

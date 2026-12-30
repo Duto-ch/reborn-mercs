@@ -105,7 +105,8 @@ def castle():
     al=np.round(((f/f.max())**.7*.5*np.linspace(1.6,0,110)[:,None].clip(0,1))*16)/16;g=np.dstack([np.full(al.shape,v) for v in (214,48,70)]+[al*255]).astype(np.uint8);g[al==0]=0
     return w[31:31+hz,:,:3],g,[(c,dict(y=-157,s=.4)),(d,dict(y=12-len(d)+4,s=.52))]
 only=sys.argv[1:]
-if only: meta=json.load(open(BUILD/'bg.json'))
+ART=G/'site/art/art.json';art=json.loads(ART.read_text())
+if only: meta=art['bg']
 for n,f in SRC.items():
     if only and n not in only: continue
     hz=HZ[n];GH=134;mid=[]
@@ -137,4 +138,4 @@ for n,f in SRC.items():
     mean=lambda z:[int(v) for v in z.reshape(-1,3).mean(0)]
     meta[n]=dict(w=L,h=im.shape[0],hz=hz,bands=bands,skyTop=mean(far[:12]),skyLow=mean(far[hz-50:hz-25]),ground=mean(gr),**meta_f,**(dict(mid=[o for _,o in mid]) if mid else {}))
     print(n,hz,im.shape,(O/f'{n}.webp').stat().st_size//1024,'KB')
-json.dump(meta,open(BUILD/'bg.json','w'))
+json.dump(meta,open(BUILD/'bg.json','w'));art['bg']=meta;ART.write_text(json.dumps(art,ensure_ascii=False,separators=(',',':')))

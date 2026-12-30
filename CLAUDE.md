@@ -6,9 +6,9 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798599448-08f6` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798600552-6734` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798599449-20a2` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798598866-0fbb` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798600553-0076` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
@@ -127,7 +127,7 @@
 
 ### 배경
 
-- **대기 원근은 레이어마다 세기를 다르게** 줍니다(사용자가 정한 규칙, 앞으로 모든 배경에). 맨 뒤가 가장 세고 그 앞이 다음, 맨 앞 레이어와 바닥에는 넣지 않습니다. 9장 [벽 52% · 회랑 32% · 무너진 회랑과 바닥 없음], 8장 [산맥 50% · 떠 있는 폐허와 땅 없음]. 한 장짜리 배경은 `art/figma/haze_지역.png`(0 그대로, 255 하늘색)를 `backgrounds.py`의 `haze`가 섞습니다.
+- **대기 원근은 레이어마다 세기를 다르게** 줍니다(사용자가 정한 규칙, 앞으로 모든 배경에). 맨 뒤가 가장 세고 그 앞이 다음, 맨 앞 레이어와 바닥에는 넣지 않습니다. 9장 [벽 52% · 회랑 32% · 무너진 회랑과 바닥 없음], 8장 [산맥 38% · 떠 있는 폐허와 땅 없음](50%는 조금 세다고 함). 1~7장은 한 장짜리 그림이라 `art/figma/haze_지역.png`의 값으로 층을 가르고, 층마다 세기는 `backgrounds.py`의 `AIR`에 적습니다(맨 뒤 38~52%, 가운데 22~40%).
 - 8장 심연(`abyss`)과 9장 마왕의 성(`castle`)은 사용자가 준 층을 다른 속도로 흘립니다(`backgrounds.py`가 굽고 `view.js`의 `back`이 `M.mid`를 그림). 메뉴를 올린 화면은 지평선 위로 80도트만 보입니다. 둘 다 소품이 없습니다. 마왕의 성은 실내라 `wall: 1`(먼 벽이 저절로 흐르지 않음).
 - 이음새가 있는 타일 바닥(마왕의 성, 던전 다섯)은 띠로 나눠 흘리면 선이 끊깁니다. 줄마다 원근에 맞는 속도로 흘리고, 바닥에 비친 빛은 떼어 벽과 함께 흘립니다(`backgrounds.py`의 `tiles`와 `ROWS`, `view.js`의 `M.floor`). 빛을 덜 떼면 비스듬한 가짜 선이 남습니다.
 - 던전과 경기장은 막힌 방이라 벽이 바닥과 같은 속도로 흐르고(`wall: 1`) 소품이 없습니다.

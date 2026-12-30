@@ -33,8 +33,9 @@ def loop(p,L=L):
     for y in range(h): o[y,:cut[y]]=p[y,L:L+cut[y]]
     return o
 MIST=dict(autumn=(240,136,122),grave=(46,108,146))   # 하늘색을 그대로 쓰면 탁해지는 두 곳
-def haze(far,gr,n):
-    """대기 원근: 먼 것일수록 같은 높이의 하늘색에 묻는다. 세기는 art/figma/haze_지역.png (0=그대로, 255=하늘색)"""
+AIR=dict(grass=[(128,.52),(81,.32)],desert=[(104,.43)],autumn=[(115,.48),(46,.22)],snow=[(107,.45),(67,.28)],volcano=[(87,.38)],grave=[(102,.42)],sky=[(133,.52),(102,.4),(76,.3)])   # 층마다 (지도 값 이만큼부터, 세기). 맨 뒤가 가장 세고, 여기 없는 맨 앞 층과 땅에는 넣지 않는다(사용자가 정한 규칙)
+def haze(far,n):
+    """대기 원근: 먼 층일수록 같은 높이의 하늘색에 묻는다. art/figma/haze_지역.png의 값으로 층을 가르고(0은 하늘) 세기는 AIR"""
     a=np.array(Image.open(A/f'haze_{n}.png')).astype(np.float32)/255;sky=[];c=None
     for y in range(len(far)):
         p=far[y][a[y]==0]
@@ -42,9 +43,8 @@ def haze(far,gr,n):
         sky.append(c)
     sky=cv2.GaussianBlur(np.array(sky,np.float32)[:,None],(1,31),0).reshape(-1,1,3)
     if n in MIST: sky=np.full_like(sky,MIST[n])
-    a=np.round(a*32)[...,None]/32;far=far*(1-a)+sky*a
-    k=(.16*(1-np.arange(len(gr))/20).clip(0,1))[:,None,None]   # 지평선 가까운 땅도 조금
-    return far.round().astype(np.uint8),(gr*(1-k)+sky[-1]*k).round().astype(np.uint8)
+    a=np.select([a*255>v-.5 for v,_ in AIR[n]],[k for _,k in AIR[n]],0)[...,None]
+    return (far*(1-a)+sky*a).round().astype(np.uint8)
 meta={}
 def cut(f,sc,box,k,holes=()):
     """투명한 층 하나를 sc배 도트로. box는 원화에서 쓸 곳(x0,y0,x1,y1)"""
@@ -65,7 +65,7 @@ def abyss():
     """8장: 사용자가 준 네 장(하늘, 산맥, 폐허, 땅)을 층마다 따로 흘린다. y는 지평선에서 층의 맨 위까지, s는 흐르는 빠르기, bob은 떠 있는 흔들림"""
     sky=cut('abyss_1하늘.webp',.36,(0,170,1216,609),110)[...,:3];gr=cut('abyss_4땅.webp',480/1344,(0,484,1195,756),90)[...,:3]
     m=loop(cut('abyss_2산맥.webp',.33,(0,222,1195,560),90));f=cut('abyss_3폐허.webp',.235,(0,37,1344,573),90)
-    m[...,:3]=(m[...,:3]*.5+np.array([92,86,190])*.5)*(m[...,3:]>0)   # 대기 원근: 하늘이 곧 공기색이라 산맥만 세게 묻고, 떠 있는 폐허와 땅은 없음
+    m[...,:3]=(m[...,:3]*.62+np.array([92,86,190])*.38)*(m[...,3:]>0)   # 대기 원근: 하늘이 곧 공기색이라 산맥만 묻고, 떠 있는 폐허와 땅은 없음
     f=side(side(f,3)[:,::-1],5)[:,::-1];f=np.pad(f,((0,0),(0,L-f.shape[1]),(0,0)))   # 남는 틈으로 하늘의 균열이 보인다
     return loop(sky),loop(gr),[(m,dict(y=-80,s=.17)),(f,dict(y=5-len(f),s=.28,bob=1.5))]
 U=[-1.484,-.864,-.312,.308,.864]   # 마왕의 성 원화에서 잰 세로 이음새의 기울기. 네 칸 너비를 똑같이 편다
@@ -116,7 +116,7 @@ for n,f in SRC.items():
     elif n in ROWS: q=quant(small(f),110);z=loop(np.concatenate([np.dstack([q[:hz],np.full((hz,W),255,np.uint8)]),glow]));far,glow=z[:hz,:,:3],z[hz:];gr=loop(q[hz:])
     elif f: q=quant(small(f),110);far=loop(q[:hz]);gr=loop(q[hz:])
     else: far,gr,mid=abyss();assert len(far)==hz;GH=len(gr)   # 땅이 짧다. 뒤집어 잇지 않고 view.js가 마지막 띠를 겹쳐 잇는다
-    if (A/f'haze_{n}.png').exists(): far,gr=haze(far,gr,n)   # 막힌 방(던전)과 경기장은 먼 곳이 없다
+    if (A/f'haze_{n}.png').exists(): far=haze(far,n)   # 막힌 방(던전)과 경기장은 먼 곳이 없다
     if len(gr)<GH: gr=np.concatenate([gr,gr[::-1][1:GH-len(gr)+1]])
     gh=GH
     # 땅을 다섯 띠로: 멀수록 느리게

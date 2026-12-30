@@ -1,5 +1,6 @@
 """배경 원화 -> 480x270 도트 -> 가로로 이어지는 원경 + 시차 띠로 나눈 땅. python3 tools/backgrounds.py [이름만 다시 구울 곳]"""
 from PIL import Image
+from scipy.ndimage import median_filter
 import numpy as np, cv2, json, sys
 from paths import G,RTD,BUILD
 A=G/'art/figma';O=G/'site/bg';O.mkdir(parents=True,exist_ok=True)
@@ -18,7 +19,7 @@ def quant(s,k):
     idx=np.concatenate([((p[:,None]-c[None])**2).sum(2).argmin(1) for p in np.array_split(lab,20)])
     pal=cv2.cvtColor(np.clip(c,0,255).astype(np.uint8).reshape(-1,1,3),cv2.COLOR_LAB2RGB).reshape(-1,3)
     return pal[idx].reshape(s.shape)
-def loop(p):
+def loop(p,L=L):
     """오른쪽 OV 픽셀을 왼쪽 위에 겹치고 차이가 가장 작은 길로 잘라 이음매를 없앤다"""
     OV=p.shape[1]-L;a=p[:,L:].astype(np.float32);b=p[:,:OV].astype(np.float32);e=((a-b)**2).sum(2);h=len(p)
     e=e+np.abs(np.arange(OV)-OV/2)[None]*4
@@ -66,24 +67,31 @@ def abyss():
     m=loop(cut('abyss_2산맥.webp',.33,(0,222,1195,560),90));f=cut('abyss_3폐허.webp',.235,(0,37,1344,573),90)
     f=side(side(f,3)[:,::-1],5)[:,::-1];f=np.pad(f,((0,0),(0,L-f.shape[1]),(0,0)))   # 남는 틈으로 하늘의 균열이 보인다
     return loop(sky),loop(gr),[(m,dict(y=-80,s=.17)),(f,dict(y=5-len(f),s=.28,bob=1.5))]
-U=[-1.484,-.864,-.312,.308,.864];VY=335;CX=768;Y1=828;Y0=738   # 마왕의 성 원화에서 잰 세로 이음새(기울기), 소실점, 맨 아래 두 가로 이음새
-def tiles():
-    """9장: 타일 바닥은 띠로 나눠 흘리면 선이 끊긴다. 줄마다 원근에 맞는 너비로 펴서, 네 칸이 한 바퀴인 줄을 줄마다 제 속도로 흘린다. 벽에서 비친 빛은 바닥에서 떼어 벽과 함께 흘린다"""
-    a=(np.array(Image.open(A/'bg_castle.png').convert('RGB')).astype(np.float32)/255)**2.2;hz=HZ['castle'];top=round(hz*3.2);f=a[top:]
-    e=np.maximum(f-np.median(f,1,keepdims=True),0);e=cv2.GaussianBlur(e,(0,0),sigmaX=5,sigmaY=26);e=np.maximum(e-.006,0)*1.15;a[top:]=np.maximum(f-e,f*.25)
-    k0,kb,P,N=.4,.4/44,250,293;cut=round(Y1/3.2)-hz;out=np.zeros((N,L,3),np.float32);sub=(np.arange(4)+.5)/4
-    def row(y,cols,w):
-        x=((np.arange(w)[:,None]+sub).ravel()/w)*(len(cols)-1);i=x.astype(int);c=np.array(cols);u=c[i]+(c[i+1]-c[i])*(x-i);z=[]
-        for v in y: m=(CX+u*(v-VY)).astype(np.float32)[None];z.append(cv2.remap(a,m,np.full_like(m,v),cv2.INTER_LINEAR)[0].reshape(w,4,3).mean(1))
-        return np.mean(z,0)
-    d=[1/(Y0-VY),1/(Y1-VY)];gap=d[0]-d[1]
+U=[-1.484,-.864,-.312,.308,.864]   # 마왕의 성 원화에서 잰 세로 이음새의 기울기. 네 칸 너비를 똑같이 편다
+ROWS=dict(castle=[616,666,738,828],dungeon1=[742,818],dungeon2=[737,808],dungeon3=[716,826],dungeon4=[700,808],dungeon5=[669,758])   # 원화의 가로 이음새. 이 타일 줄을 되풀이해 원화에 없는 아래쪽을 잇는다
+def tiles(n):
+    """타일 바닥은 띠로 나눠 흘리면 선이 끊긴다. 소실점에서 부챗살로 편 뒤 줄마다 원근에 맞는 너비로 줄여, 줄마다 제 속도로 흘린다. 벽에서 비친 빛은 떼어 돌려준다"""
+    a=(np.array(Image.open(A/SRC[n]).convert('RGB')).astype(np.float32)/255)**2.2;hz=HZ[n];top=round(hz*3.2);V=(hz-44)*3.2;k0,kb,P,N,M=.4,.4/44,250,293,1400;Y=ROWS[n];mine=n=='castle'
+    e=a[top:];e=median_filter(cv2.resize(e,(384,len(e)//4),interpolation=cv2.INTER_AREA),(15,1,1),mode='nearest');e=cv2.GaussianBlur(cv2.resize(e,(1536,len(a)-top)),(0,0),sigmaX=2,sigmaY=4);t=np.percentile(e,35,1)[:,None];a[top:]*=np.minimum(1,t/np.maximum(e,1e-5));e=np.maximum(e-t,0)
+    def flat(y0,y1,u,ov):   # y0~y1 줄을 u만큼 편 그림. ov가 있으면 좌우를 잇는다
+        y=np.arange(y0,y1,dtype=np.float32)[:,None];m=(768+u[None]*(y-V)).astype(np.float32);f=cv2.remap(a,m,np.broadcast_to(y,m.shape).copy(),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+        return loop(f,len(u)-ov) if ov else f
+    lin=lambda u0,w,ov:u0+np.arange(w+ov)*2.27/M
+    full=np.interp(np.arange(M)/M*4,range(5),U) if mine else lin(-1.4,M,330);ov=0 if mine else 330
+    src=flat(top,H*16//5,full,ov);blk=[flat(Y[i],Y[i+1],full,ov) for i in range(len(Y)-1)] if mine else []
+    half=[flat(Y[-2],Y[-1],np.interp(np.arange(M//2)/M*4+j,range(5),U) if mine else lin(-1.2+.4*j,M//2,200),0 if mine else 200) for j in (1,2,0)]
+    d1=1/(Y[-1]-V);gap=1/(Y[-2]-V)-d1;cut=round(Y[-1]/3.2)-hz;out=np.zeros((N,L,3),np.float32);sub=(np.arange(8)+.5)/8
     for y in range(N):
-        k=k0+kb*y;ys=(hz+y+sub)*3.2
-        if y<cut: w=int(np.ceil(P*k));out[y,:w]=row(ys,U,w)
-        else:   # 원화 아래로는 맨 앞 타일 줄을 원근대로 키워 잇는다. 너비가 넘치니 두 칸이 한 바퀴
-            q=(d[1]-1/(ys-VY))/gap;n=int(q[1]);w=int(np.ceil(P/2*k));out[y,:w]=row(Y0+(q-n).clip(0,1)*(Y1-Y0),[U[1:4],U[2:5],U[0:3]][n%3],w)
+        k=k0+kb*y;w=int(np.ceil(P*k/(1 if y<cut else 2)));ys=(hz+y+sub)*3.2;q=(d1-1/(ys-V))/gap;m=int(np.floor(q.mean()))
+        if y>=cut: z=half[m%3];z=z[((q-m).clip(0,.999)*len(z)).astype(int)]
+        elif mine and y>5: z=np.roll(blk[m%3],(m//3)*M//4,1);z=z[((q-m).clip(0,.999)*len(z)).astype(int)]
+        else: z=src[(ys-top).astype(int).clip(0,len(src)-1)]
+        out[y,:w]=cv2.resize(z.mean(0)[None],(w,1),interpolation=cv2.INTER_AREA)[0]
     out=out**(1/2.2);out=np.clip(out+(out-cv2.GaussianBlur(out,(0,0),.9))*.6,0,1)
-    return quant(out,90),dict(k=k0,b=kb,p=P,cut=cut,n=N)
+    small=lambda z:cv2.resize(z,(W,H-hz),interpolation=cv2.INTER_AREA);b=small(np.broadcast_to(t,e.shape).copy());g=small(e)
+    i=g.max(2);c=g[i>=np.percentile(i,99.5)].mean(0);c=(c/c.max())**(1/2.2)*max(.5,float((g+b).max())**(1/2.2));v=((g+b)**(1/2.2)).max(2);b=(b**(1/2.2)).max(2)
+    al=np.round(((v-b)/np.maximum(c.max()-b,.05)).clip(0,.9)*np.linspace(3,0,len(v))[:,None].clip(0,1)*16)/16;glow=np.dstack([np.full(al.shape,x*255) for x in c.clip(0,1)]+[al*255]).astype(np.uint8);glow[al==0]=0
+    return quant(out,90),glow,dict(k=k0,b=kb,p=P,cut=cut,n=N)
 def castle():
     """9장: 사용자가 준 세 장(벽, 회랑, 무너진 회랑)을 바닥 위에 세워 따로 흘린다. 셋 다 좌우가 이어지는 그림이라 너비만 맞춘다"""
     sc=L/1344;hz=HZ['castle'];w=cut('castle_1벽.webp',sc,(0,0,1344,756),110)
@@ -100,7 +108,10 @@ if only: meta=json.load(open(BUILD/'bg.json'))
 for n,f in SRC.items():
     if only and n not in only: continue
     hz=HZ[n];GH=134;mid=[]
+    fl=None
+    if n in ROWS: fl,glow,o=tiles(n)
     if n=='castle': far,glow,mid=castle();gr=loop(quant(small(f),110)[hz:])
+    elif n in ROWS: q=quant(small(f),110);z=loop(np.concatenate([np.dstack([q[:hz],np.full((hz,W),255,np.uint8)]),glow]));far,glow=z[:hz,:,:3],z[hz:];gr=loop(q[hz:])
     elif f: q=quant(small(f),110);far=loop(q[:hz]);gr=loop(q[hz:])
     else: far,gr,mid=abyss();assert len(far)==hz;GH=len(gr)   # 땅이 짧다. 뒤집어 잇지 않고 view.js가 마지막 띠를 겹쳐 잇는다
     if (A/f'haze_{n}.png').exists(): far,gr=haze(far,gr,n)   # 막힌 방(던전)과 경기장은 먼 곳이 없다
@@ -115,8 +126,8 @@ for n,f in SRC.items():
             k=rng.random(L)*J;k=np.array([k[(np.arange(-1,2)+x)%L].mean() for x in range(L)]);k=(k-k.min())/(k.max()-k.min())*(J+.9)
             for x in range(L): img[:int(k[x]),x,3]=0
         bands.append(dict(sy=y,h=b-t0,dy=t0,s=sp[i]));rows.append(img);y+=b-t0
-    if n=='castle':
-        fl,o=tiles();o.update(sy=y,gy=y+len(fl),gh=len(glow));rows+=[np.dstack([fl,np.full(fl.shape[:2],255,np.uint8)]),glow];y+=len(fl)+len(glow);meta_f=dict(floor=o,wall=.24)
+    if fl is not None:
+        o.update(sy=y,gy=y+len(fl),gh=len(glow));rows+=[np.dstack([fl,np.full(fl.shape[:2],255,np.uint8)]),glow];y+=len(fl)+len(glow);meta_f=dict(floor=o,**(dict(wall=.24) if n=='castle' else {}))
         for b in bands: b['s']=round(o['k']+o['b']*b['dy'],3)   # 소품 줄이 이 값으로 흐른다
     else: meta_f={}
     for z,o in mid: o.update(sy=y,h=len(z));rows.append(z);y+=len(z)

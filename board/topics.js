@@ -102,6 +102,54 @@ export default [
   ]
  },
  {
+  "id": "abyssair",
+  "g": "배경",
+  "name": "8장 대기 원근",
+  "game": "now",
+  "open": 1,
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 1100,
+    "h": 1470,
+    "img": "img/abyssair-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "적용",
+    "w": 1100,
+    "h": 1470,
+    "img": "img/abyssair-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "castleair",
+  "g": "배경",
+  "name": "9장 대기 원근",
+  "game": "now",
+  "open": 1,
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 1100,
+    "h": 1470,
+    "img": "img/castleair-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "적용",
+    "w": 1100,
+    "h": 1470,
+    "img": "img/castleair-a.webp"
+   }
+  ]
+ },
+ {
   "id": "castlebg",
   "g": "배경",
   "name": "9장 마왕의 성 배경",

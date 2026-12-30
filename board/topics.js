@@ -23,10 +23,11 @@ export default [
   ]
  },
  {
-  "id": "atk_ragnar",
+  "id": "atk2_ragnar",
   "open": 1,
+  "rec": "a",
   "g": "용병 공격 모션",
-  "name": "라크노 기본 공격",
+  "name": "라크노 기본 공격 (무기는 원본 그대로)",
   "game": "now",
   "o": [
    {
@@ -34,22 +35,23 @@ export default [
     "n": "지금",
     "w": 312,
     "h": 208,
-    "img": "img/atk_ragnar-now.webp"
+    "img": "img/atk2_ragnar-now.webp"
    },
    {
     "k": "a",
-    "n": "도끼 내려찍기",
+    "n": "치켜들어 내려찍기",
     "w": 312,
     "h": 208,
-    "img": "img/atk_ragnar-a.webp"
+    "img": "img/atk2_ragnar-a.webp"
    }
   ]
  },
  {
-  "id": "atk_richard",
+  "id": "atk2_ivar",
   "open": 1,
+  "rec": "a",
   "g": "용병 공격 모션",
-  "name": "리켈트 기본 공격",
+  "name": "이바크 기본 공격 (무기는 원본 그대로)",
   "game": "now",
   "o": [
    {
@@ -57,22 +59,23 @@ export default [
     "n": "지금",
     "w": 312,
     "h": 208,
-    "img": "img/atk_richard-now.webp"
+    "img": "img/atk2_ivar-now.webp"
    },
    {
     "k": "a",
-    "n": "대검 휩쓸기",
+    "n": "파고들어 두 번 베기",
     "w": 312,
     "h": 208,
-    "img": "img/atk_richard-a.webp"
+    "img": "img/atk2_ivar-a.webp"
    }
   ]
  },
  {
-  "id": "atk_william",
+  "id": "atk2_richard",
   "open": 1,
+  "rec": "a",
   "g": "용병 공격 모션",
-  "name": "월레인 기본 공격",
+  "name": "리켈트 기본 공격 (무기는 원본 그대로)",
   "game": "now",
   "o": [
    {
@@ -80,22 +83,23 @@ export default [
     "n": "지금",
     "w": 312,
     "h": 208,
-    "img": "img/atk_william-now.webp"
+    "img": "img/atk2_richard-now.webp"
    },
    {
     "k": "a",
-    "n": "활 힘껏 당겨 쏘기",
+    "n": "크게 휘둘러 베기",
     "w": 312,
     "h": 208,
-    "img": "img/atk_william-a.webp"
+    "img": "img/atk2_richard-a.webp"
    }
   ]
  },
  {
-  "id": "atk_bjorn",
+  "id": "atk2_william",
   "open": 1,
+  "rec": "a",
   "g": "용병 공격 모션",
-  "name": "비오크 기본 공격",
+  "name": "월레인 기본 공격 (무기는 원본 그대로)",
   "game": "now",
   "o": [
    {
@@ -103,22 +107,23 @@ export default [
     "n": "지금",
     "w": 312,
     "h": 208,
-    "img": "img/atk_bjorn-now.webp"
+    "img": "img/atk2_william-now.webp"
    },
    {
     "k": "a",
-    "n": "활 힘껏 당겨 쏘기",
+    "n": "힘껏 당겨 쏘기",
     "w": 312,
     "h": 208,
-    "img": "img/atk_bjorn-a.webp"
+    "img": "img/atk2_william-a.webp"
    }
   ]
  },
  {
-  "id": "atk_isolde",
+  "id": "atk2_bjorn",
   "open": 1,
+  "rec": "a",
   "g": "용병 공격 모션",
-  "name": "이솔렌 기본 공격",
+  "name": "비오크 기본 공격 (무기는 원본 그대로)",
   "game": "now",
   "o": [
    {
@@ -126,22 +131,23 @@ export default [
     "n": "지금",
     "w": 312,
     "h": 208,
-    "img": "img/atk_isolde-now.webp"
+    "img": "img/atk2_bjorn-now.webp"
    },
    {
     "k": "a",
-    "n": "불 구슬",
+    "n": "힘껏 당겨 쏘기",
     "w": 312,
     "h": 208,
-    "img": "img/atk_isolde-a.webp"
+    "img": "img/atk2_bjorn-a.webp"
    }
   ]
  },
  {
-  "id": "atk_solveig",
+  "id": "atk2_isolde",
   "open": 1,
+  "rec": "a",
   "g": "용병 공격 모션",
-  "name": "솔베나 기본 공격",
+  "name": "이솔렌 기본 공격 (무기는 원본 그대로)",
   "game": "now",
   "o": [
    {
@@ -149,22 +155,23 @@ export default [
     "n": "지금",
     "w": 312,
     "h": 208,
-    "img": "img/atk_solveig-now.webp"
+    "img": "img/atk2_isolde-now.webp"
    },
    {
     "k": "a",
-    "n": "얼음 구슬",
+    "n": "불을 모아 뿜기",
     "w": 312,
     "h": 208,
-    "img": "img/atk_solveig-a.webp"
+    "img": "img/atk2_isolde-a.webp"
    }
   ]
  },
  {
-  "id": "atk_oberon",
+  "id": "atk2_solveig",
   "open": 1,
+  "rec": "a",
   "g": "용병 공격 모션",
-  "name": "오벨린 기본 공격",
+  "name": "솔베나 기본 공격 (무기는 원본 그대로)",
   "game": "now",
   "o": [
    {
@@ -172,22 +179,23 @@ export default [
     "n": "지금",
     "w": 312,
     "h": 208,
-    "img": "img/atk_oberon-now.webp"
+    "img": "img/atk2_solveig-now.webp"
    },
    {
     "k": "a",
-    "n": "꽃잎 구슬",
+    "n": "얼음을 모아 뿜기",
     "w": 312,
     "h": 208,
-    "img": "img/atk_oberon-a.webp"
+    "img": "img/atk2_solveig-a.webp"
    }
   ]
  },
  {
-  "id": "atk_asta",
+  "id": "atk2_oberon",
   "open": 1,
+  "rec": "a",
   "g": "용병 공격 모션",
-  "name": "아스테나 기본 공격",
+  "name": "오벨린 기본 공격 (무기는 원본 그대로)",
   "game": "now",
   "o": [
    {
@@ -195,22 +203,23 @@ export default [
     "n": "지금",
     "w": 312,
     "h": 208,
-    "img": "img/atk_asta-now.webp"
+    "img": "img/atk2_oberon-now.webp"
    },
    {
     "k": "a",
-    "n": "오로라 구슬",
+    "n": "날개 펴고 꽃빛 모으기",
     "w": 312,
     "h": 208,
-    "img": "img/atk_asta-a.webp"
+    "img": "img/atk2_oberon-a.webp"
    }
   ]
  },
  {
-  "id": "atk_eleanor",
+  "id": "atk2_asta",
   "open": 1,
+  "rec": "a",
   "g": "용병 공격 모션",
-  "name": "엘레나드 기본 공격",
+  "name": "아스테나 기본 공격 (무기는 원본 그대로)",
   "game": "now",
   "o": [
    {
@@ -218,22 +227,23 @@ export default [
     "n": "지금",
     "w": 312,
     "h": 208,
-    "img": "img/atk_eleanor-now.webp"
+    "img": "img/atk2_asta-now.webp"
    },
    {
     "k": "a",
-    "n": "빛 구슬",
+    "n": "땋은 머리 펄럭, 저주 모으기",
     "w": 312,
     "h": 208,
-    "img": "img/atk_eleanor-a.webp"
+    "img": "img/atk2_asta-a.webp"
    }
   ]
  },
  {
-  "id": "atk_freydis",
+  "id": "atk2_eleanor",
   "open": 1,
+  "rec": "a",
   "g": "용병 공격 모션",
-  "name": "프레이엔 기본 공격",
+  "name": "엘레나드 기본 공격 (무기는 원본 그대로)",
   "game": "now",
   "o": [
    {
@@ -241,21 +251,102 @@ export default [
     "n": "지금",
     "w": 312,
     "h": 208,
-    "img": "img/atk_freydis-now.webp"
+    "img": "img/atk2_eleanor-now.webp"
    },
    {
     "k": "a",
-    "n": "잎새 구슬",
+    "n": "빛을 모아 뿜기",
     "w": 312,
     "h": 208,
-    "img": "img/atk_freydis-a.webp"
+    "img": "img/atk2_eleanor-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "atk2_freydis",
+  "open": 1,
+  "rec": "a",
+  "g": "용병 공격 모션",
+  "name": "프레이엔 기본 공격 (무기는 원본 그대로)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk2_freydis-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "양갈래 펄럭, 잎빛 모으기",
+    "w": 312,
+    "h": 208,
+    "img": "img/atk2_freydis-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "numfont3",
+  "open": 1,
+  "rec": "a",
+  "g": "화면",
+  "name": "숫자 3차: 게임 곳곳에 넣어 본 모습",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "갈무리 (지금 게임)",
+    "w": 1572,
+    "h": 1230,
+    "img": "img/numfont3-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "통통한 숫자",
+    "w": 1572,
+    "h": 1230,
+    "img": "img/numfont3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "달리는 숫자 (기울임)",
+    "w": 1572,
+    "h": 1230,
+    "img": "img/numfont3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "갈무리, 필드만 명암",
+    "w": 1572,
+    "h": 1230,
+    "img": "img/numfont3-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "Press Start 2P",
+    "w": 1572,
+    "h": 1230,
+    "img": "img/numfont3-d.webp"
+   },
+   {
+    "k": "e",
+    "n": "Jersey 10",
+    "w": 1572,
+    "h": 1230,
+    "img": "img/numfont3-e.webp"
+   },
+   {
+    "k": "f",
+    "n": "Jersey 15",
+    "w": 1572,
+    "h": 1230,
+    "img": "img/numfont3-f.webp"
    }
   ]
  },
  {
   "id": "numfont2",
-  "open": 1,
-  "rec": "a",
   "g": "전투 이펙트",
   "name": "피해 숫자 2차: 도트 숫자만",
   "game": "now",

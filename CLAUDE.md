@@ -6,11 +6,11 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798622500-274f` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798625002-b31a` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798603714-846d` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798622501-1dea` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798625004-2995` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
-| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798622502-0e8f` |
+| 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798625008-16a2` |
 
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
@@ -81,8 +81,8 @@
 
 장마다 배경을 게임 코드로 흘리며 고치기 전과 후를 가운데 막대로 비교합니다. 배경이나 소품을 고치면 여기도 올려 사용자가 확인하게 합니다. `bgview/index.html`의 `CH`에 장마다 바뀐 점과 층별 세기를 적고(안 바뀐 장은 `same: 1`) `python3 tools/bgview.py <고치기 전 커밋>`이 모은 `build/bgview/`를 같은 경로로 올립니다. 지금 견주는 커밋은 `464f48e`입니다.
 
-- `배치 고치기`(`bgview/edit.js`)로 사용자가 소품을 직접 옮기고, 더하고, 빼고, 크기를 바꿔 댓글로 보냅니다. 전체 배치는 DB `layout/<지역>`의 `far`(뒷줄), `near`(앞줄), `field`(필드)에 `scene.js`와 같은 글(`이름 x 깊이`, 이름 뒤 `@66`은 크기 %)로 있습니다. `field`의 깊이는 지평선에서 밑동까지의 도트(38~216)이고, `scene.js`의 그 지역 `field: '...'`에 그대로 옮기면 됩니다(장면으로 나누지 않음). x는 한 바퀴 전체에서 센 값이고 `base`는 고치기 시작한 때의 게임 배치입니다.
-- 받은 배치를 게임에 넣을 때는 그 글을 `scene.js`에 장면으로 나눠 옮기고(한 바퀴 길이가 그대로인지 봄), 크기를 바꾼 것은 `art/drafts/props/bake.py`의 `SMALL`로 다시 굽습니다.
+- `배치 고치기`(`bgview/edit.js`)로 사용자가 소품을 직접 옮기고, 더하고, 빼고, 크기를 바꿔 댓글로 보냅니다. 전체 배치는 DB `layout/<지역>`의 `far`(뒷줄), `near`(앞줄), `field`(필드)에 `scene.js`와 같은 글(`이름 x 깊이`, 이름 뒤 `@66`은 크기 %)로 있습니다. `field`의 깊이는 지평선에서 밑동까지의 도트(38~216)입니다. x는 한 바퀴 전체에서 센 값이고 `base`는 고치기 시작한 때의 게임 배치입니다.
+- 받은 배치를 게임에 넣을 때는 그 글을 `scene.js`의 `far`, `near`, `field`에 그대로 옮깁니다(같은 꼴. `P`는 바꾸지 않음). `이름@66`처럼 줄인 것은 `art/drafts/props/bake.py`의 `VAR`에 적어 그 크기 그림을 구운 뒤(`이름@66.png`) `atlas.py`를 돌립니다. 2026-12-30에 일곱 장 모두 사용자가 보낸 배치로 바꿨습니다.
 - 줄의 자리와 속도(`edit.js`의 `ROW`)는 `view.js`의 `row`와 같아야 합니다. 필드의 속도는 `scene.js`의 `speed`가 정합니다(땅 띠와 같음). 메뉴를 올린 게임에서는 깊이 85쯤부터 스킬 버튼에 가립니다. 기능 선언은 `{"db":{"rules":[{"path":"layout","read":"view","write":"owner"}]},"comments":{}}`. 검사는 `python3 tools/bgview_check.py`(약 15초).
 
 ## 어디에 무엇이 있나
@@ -93,7 +93,7 @@
 | `site/js/battle.js` | 전투 규칙(돌격은 `charge`, `ball`, `flip`). 그리기를 모르므로 node에서 그대로 돕니다 |
 | `site/js/state.js` | 저장, 능력치 계산, 모집, 강화, 환생 |
 | `site/js/view.js` | 전투 화면. 이펙트, 피해 숫자(`num`), 연계(`chainUp`, `chainFx`, `chainDraw`, `rays`), 돌격(`ballDraw`, `ramDraw`, `ramHit`), 피버(`feverDraw`) |
-| `site/js/scene.js` | 필드 소품 배치. 지역마다 장면을 글로 적어 둡니다 |
+| `site/js/scene.js` | 필드 소품 배치. 일곱 장 모두 사용자가 놓은 자리라 Claude가 먼저 옮기지 않습니다 |
 | `site/js/gl.js` | 렌더러: 장면, 조명맵, 이펙트, 빛번짐, 색보정 |
 | `site/js/ui.js` | 메뉴, 스킬 칸, 돌격 버튼 `#ram`, 피버 막대 `#fev`(둘 다 `meter`), 연계 글자 `#chain`, 길잡이 손가락 |
 | `site/js/ult.js` | 총공격 연출. 게임 위에 겹치는 도트 캔버스 `#cut` |
@@ -147,6 +147,7 @@
 - 이음새가 있는 타일 바닥(마왕의 성, 던전 다섯)은 띠로 나눠 흘리면 선이 끊깁니다. 줄마다 원근에 맞는 속도로 흘리고, 바닥에 비친 빛은 떼어 벽과 함께 흘립니다(`backgrounds.py`의 `tiles`와 `ROWS`, `view.js`의 `M.floor`). 빛을 덜 떼면 비스듬한 가짜 선이 남습니다.
 - 던전과 경기장은 막힌 방이라 벽이 바닥과 같은 속도로 흐르고(`wall: 1`) 소품이 없습니다.
 - 7장 공중 정원의 물줄기는 흐릅니다(사용자 요청). `tools/water.py`가 폭포 자리만 24장으로 구운 `site/bg/sky_water.webp`를 `view.js`의 `FLOW`가 하늘 그림 바로 위에 겹칩니다. 먼 것일수록 느리고 옅게. 7장 배경을 다시 구우면 이것도 다시 굽습니다.
+- 원화의 땅이 짧으면(1장은 83도트) 앞쪽을 옆으로 밀어 같은 방향으로 이어 붙입니다. 위아래로 뒤집어 잇지 않습니다(돌이 거꾸로 서서 사용자가 지적함. `backgrounds.py`의 `len(gr)<GH`).
 - 배경을 뽑을 때 "차분하게, 대비 낮게"라고 시키면 휑해집니다.
 
 ### 필드 소품
@@ -264,7 +265,7 @@
 - 피해와 맞춰야 하는 연출은 `setTimeout`이 아니라 `v.b.later(초, fn)`. 연계 때 시간이 느려져서 어긋납니다.
 - 몬스터가 때리는 시간은 `battle.js`의 `SWING`(전체, 맞은 뒤 남는 시간)이고 `view.js`의 `swing`이 공격 칸을 고릅니다. 전체를 늘리면 `m.at`을 그만큼 줄여야 난이도가 그대로입니다. 보스가 힘을 모을 때는 준비 자세로 버팁니다(`m.sl`).
 - 섞기는 프리멀티플라이드 하나이고, 더하기는 알파 0으로 합니다. 정점 `misc`는 `flash | tex<<8 | mode<<16 | flip<<24`.
-- 텍스처: 0 아틀라스 `a0`, 1 배경, 2 `a1`(걷고 때리는 그림), 3 단풍·눈·물줄기와 보기 페이지 후보, 4 `a2`. 넷째 아틀라스가 생기면 `gl.js`에 6번 칸을 더합니다(2026-12-30에 셋째 장이 2,048줄 가운데 2,008줄까지 참. 움직이는 그림을 더 넣으면 `atlas.py`가 `page 3`을 찍는지 봄). `a1`은 `r.spr`로만 그리고, 메뉴의 `ui.img`는 `a0`만 봅니다. 그림은 `loadImg`(fetch → blob)로만 읽습니다.
+- 텍스처: 0 아틀라스 `a0`, 1 배경, 2 `a1`(걷고 때리는 그림), 3 단풍·눈·물줄기와 보기 페이지 후보, 4 `a2`. 넷째 아틀라스가 생기면 `gl.js`에 6번 칸을 더합니다(2026-12-30에 셋째 장이 2,048줄 가운데 2,016줄까지 참. 움직이는 그림을 더 넣으면 `atlas.py`가 `page 3`을 찍는지 봄). `a1`은 `r.spr`로만 그리고, 메뉴의 `ui.img`는 `a0`만 봅니다. 그림은 `loadImg`(fetch → blob)로만 읽습니다.
 - 비스듬한 카드의 기울기는 `transform:skewX`라 움직임은 `scale`, `translate` 속성으로 줍니다. `transform`으로 주면 기울기가 풀립니다.
 - 저장은 `localStorage`의 `merc-idle-v1`에 5초마다, 게임 페이지에서는 `data/users/<id>/save`에 1분마다. 이름을 바꾸면 진행이 사라집니다.
 - 한글 글꼴은 자주 쓰는 2,350자만 들어 있습니다.

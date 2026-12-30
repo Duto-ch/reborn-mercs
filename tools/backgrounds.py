@@ -120,7 +120,9 @@ for n,f in SRC.items():
     elif f: q=quant(small(f),110);far=loop(q[:hz]);gr=loop(q[hz:])
     else: far,gr,mid=abyss();assert len(far)==hz;GH=len(gr)   # 땅이 짧다. 뒤집어 잇지 않고 view.js가 마지막 띠를 겹쳐 잇는다
     if (A/f'haze_{n}.png').exists(): far,gr=haze(far,gr,n)   # 막힌 방(던전)과 경기장은 먼 곳이 없다
-    if len(gr)<GH: gr=np.concatenate([gr,gr[::-1][1:GH-len(gr)+1]])
+    if len(gr)<GH:                                            # 원화의 땅이 모자라면 앞쪽을 옆으로 밀어 같은 방향으로 잇는다(뒤집으면 돌과 풀이 거꾸로 선다). 이음새는 들쭉날쭉하게
+        e=len(gr);z=np.roll(gr[2*e-GH-J:],149,1);k=np.random.default_rng(8).random(L)*J;gr=np.concatenate([gr,z[J:]])
+        for x in range(L): gr[e-J+int(k[x]):e,x]=z[int(k[x]):J,x]
     gh=GH
     # 땅을 다섯 띠로: 멀수록 느리게
     edges=[0,8,20,38,(83 if n=='grass' else 58 if n=='abyss' else 72),gh];sp=[.40,.56,.76,1.0,1.3]

@@ -1,0 +1,7 @@
+피그마 generate_image, 1024x1024. gpt-image-2.5-sunburst(*_gpt)와 gemini-3.1-flash-image(*_gemini)에 같은 글을 넣었다.
+결과(perfect-pixel로 잰 그림 전체의 칸 수, 몸 크기): 제미나이 100칸(72x96, 69x90), GPT 160~190칸(111x157, 122x176, 127x174). 제미나이는 거의 지키고 GPT는 두 배로 촘촘하게 그린다. 제미나이는 방향(왼쪽 보기)을 자주 어긴다.
+가죽 재킷의 제미나이 판은 피그마 크레딧이 떨어져 못 뽑았다(2026-12-31 0시 UTC에 채워짐).
+
+ABSOLUTE RULE, OBEY ABOVE EVERYTHING ELSE: this is a true 84x84 pixel sprite, exactly 84 columns by 84 rows. One sprite pixel = one 1x1 cell of that 84x84 grid, shown here enlarged with nearest-neighbour so every cell is one big solid square of a single flat colour (about 12 screen pixels wide). Every cell is aligned to the same grid. Nothing may be smaller than one cell: no half cells, no sub-pixels, no thin lines, no anti-aliasing, no blending, no gradients, no glow. The outline is exactly one cell thick. The figure is 80 cells tall from horns to soles. At this size the face is only about 9 cells wide: each eye is 2 cells, the mouth 2 cells. Leave out any detail that does not fit in whole cells. At most 20 colours.
+SUBJECT: (인물과 의상은 ../prompt.txt와 같은 내용을 줄여 적음)
+VIEW: body turned about 45 degrees, facing LEFT, eye level, feet flat. About four heads tall, large head, chunky limbs, bold simple silhouette, very dark purple outline (#2b1d2f), light from the upper left, flat shadow shapes. One full-body character centred, plain solid light grey background (#eeeeee), no floor, no shadow, no text, no grid lines.

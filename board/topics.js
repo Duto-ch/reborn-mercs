@@ -1,11 +1,63 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "succubus84",
+  "open": 1,
+  "rec": "a",
+  "g": "몬스터",
+  "name": "서큐버스 보스 2차, 84x84로 뽑은 것",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금 보스",
+    "w": 750,
+    "h": 600,
+    "img": "img/succubus84-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "보디슈트, 72x96 (제미나이)",
+    "w": 750,
+    "h": 600,
+    "img": "img/succubus84-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "여왕 드레스, 69x90 (제미나이)",
+    "w": 750,
+    "h": 600,
+    "img": "img/succubus84-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "보디슈트, 111x157 (피그마 GPT)",
+    "w": 750,
+    "h": 600,
+    "img": "img/succubus84-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "여왕 드레스, 122x176 (피그마 GPT)",
+    "w": 750,
+    "h": 600,
+    "img": "img/succubus84-d.webp"
+   },
+   {
+    "k": "e",
+    "n": "가죽 재킷, 127x174 (피그마 GPT)",
+    "w": 750,
+    "h": 600,
+    "img": "img/succubus84-e.webp"
+   }
+  ]
+ },
+ {
   "id": "succubus",
   "open": 1,
   "rec": "b",
   "g": "몬스터",
-  "name": "서큐버스 보스 원본",
+  "name": "서큐버스 보스 1차",
   "game": "now",
   "o": [
    {

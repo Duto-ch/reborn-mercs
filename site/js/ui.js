@@ -62,7 +62,9 @@ export class UI {
   }
   main(n) { $('#tip').textContent = ''; const w = $('#where'), b = STG.bio(n), lp = STG.loop(n); const nm = `<b>${lp ? '악몽 ' : ''}${b.n} ${STG.name(n)}</b>`; w.innerHTML = `${this.st.s.best > 1 ? `<button data-a="stages" aria-label="스테이지 고르기">${nm}<i></i></button>` : nm}<span>${[1, 2, 3].map((i) => `<i class="${i === 3 && STG.boss(n) ? 'bs' : ''}"></i>`).join('')}</span>`; w.hidden = false; $('#bossbar').hidden = true; this.wave(0); const c = $('#chal'), s = this.st.s; c.hidden = !s.farm; this.chal(STG.bio(s.best), STG.boss(s.best), STG.name(s.best)); if (!$('#stg').hidden) this.stages(1); this.wmark = -1; }
   wave() { }
-  boss(m, b) { $('#where').hidden = true; const o = $('#bossbar'); o.hidden = false; const t = D.TRAIT[b.boss]; $('b', o).textContent = `${b.bn} · ${t[0]}`; const w = b.weak && (D.CLS[b.weak] || D.ORG[b.weak]); if (w) $('b', o).insertAdjacentHTML('beforeend', `<span class="wk ${m.weak > 1 ? 'on' : ''}">약점 ${this.img('i/' + w[2], 1.2)}</span>`); this.big(`<div class="warn"><div><small>보스 출현</small>${b.bn}<p>${t[0]} : ${t[1]}</p>${w ? `<p>약점 : ${w[0]} 시너지</p>` : ''}</div></div>`, 1900); }
+  boss(m, b) { $('#where').hidden = true; const o = $('#bossbar'); o.hidden = false; const t = D.TRAIT[b.boss]; $('b', o).textContent = `${b.bn} · ${t[0]}`; const w = b.weak && (D.CLS[b.weak] || D.ORG[b.weak]); if (w) $('b', o).insertAdjacentHTML('beforeend', `<span class="wk ${m.weak > 1 ? 'on' : ''}">약점 ${this.img('i/' + w[2], 1.2)}</span>`); }
+  /** 떨어질 때까지 감췄다가 왼쪽부터 켠다 */
+  bossBar(on) { const o = $('#bossbar'); o.hidden = !on; o.classList.toggle('in', !!on); }
   bossEnd() { $('#bossbar').hidden = true; }
   big(h, t) { const o = $('#big'); o.innerHTML = h; clearTimeout(this.bgT); this.bgT = setTimeout(() => o.innerHTML = '', t); }
   // 스킬 버튼에서 위로 솟는 빛: 직접 쓸 때, 자동으로 나갈 때, 자동 중에 버튼을 누를 때
@@ -197,7 +199,7 @@ ${row(this.img('i/r_golden_grail', 2.4), '환생', s.best < 15 ? LOCK + '3-5' : 
     for (const b of document.querySelectorAll('.tab')) { const on = !!dots[b.dataset.tab] && this.st.gate(b.dataset.tab); if (on !== !!b.__d) { b.__d = on; if (on) b.append(el('<em>!</em>')); else $('em', b)?.remove(); } } const qf = this.quickFree(), q = $('#hud .sb'); if (qf !== q.__d) { q.__d = qf; $('em', q)?.remove(); if (qf) q.append(el('<em>1</em>')); }
     if (this.st.week() && this.tab === 'trip') this.render(); const wl = $('#wkl'); if (wl) { const n = new Date(), e = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 7 - (n.getDay() + 6) % 7) - n, h = Math.ceil(e / 36e5); set(wl, h > 24 ? `${Math.floor(h / 24)}일 ${h % 24}시간` : `${h}시간`); }
     for (const e of document.querySelectorAll('[data-job]')) { const l = this.st.jobLeft(s.guild.l[e.dataset.job]); if (!l) { this.jobs(); break; } set(e, this.clock(l)); }
-    this.gates(); this.guide(); if (this.qd) { this.qd = 0; this.quest(); } if (s.picks.length && !$('#modal').firstChild && !$('#open') && !this.B.boss) this.picker(); if (this.lvUp) { this.lvUp = 0; if (s.lv < 4 || s.lv % 5 === 0) this.toast(`용병단 레벨 ${s.lv}`, 'i/r_estate_deed'); if (!this.deal && this.V.rt - this.V.bk > 3) audio.levelUp(); this.B.refresh(); for (const h of this.B.h) this.V.play('levelup', h.x, this.V.sy(h), { fol: h, back: 1 }); }
+    this.gates(); this.guide(); if (this.qd) { this.qd = 0; this.quest(); } if (s.picks.length && !$('#modal').firstChild && !$('#open') && !this.B.boss && !this.V.dy) this.picker(); if (this.lvUp) { this.lvUp = 0; if (s.lv < 4 || s.lv % 5 === 0) this.toast(`용병단 레벨 ${s.lv}`, 'i/r_estate_deed'); if (!this.deal && this.V.rt - this.V.bk > 3) audio.levelUp(); this.B.refresh(); for (const h of this.B.h) this.V.play('levelup', h.x, this.V.sy(h), { fol: h, back: 1 }); }
   }
   /** 처음 몇 임무는 눌러야 할 곳을 손가락으로 가리킨다. 임무에 할 일이 없으면 [모인 골드로 훈련 · 진 뒤에는 보물 상자, 훈련, 도전] */
   guide() {

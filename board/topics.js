@@ -1,9 +1,89 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "bossin",
+  "id": "bossin2",
+  "open": 1,
+  "g": "전투 이펙트",
+  "name": "보스 등장 2차 (A는 게임에 있음)",
+  "game": "a",
+  "o": [
+   {
+    "k": "a",
+    "n": "대각선으로 떨어져 쿵 → 비스듬한 판에 소개",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossin2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "소개를 먼저 하고 불꼬리를 끌며 낙하",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossin2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "떨어지다 멈춰 소개하고 마저 떨어짐",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossin2-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "땅을 뚫고 솟구쳐 내려찍고 소개",
+    "w": 390,
+    "h": 377,
+    "img": "img/bossin2-d.webp"
+   }
+  ]
+ },
+ {
+  "id": "uniqcut",
   "open": 1,
   "rec": "c",
+  "g": "전투 이펙트",
+  "name": "유니크 스킬: 화면이 잘린다",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/uniqcut-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "한칼에 화면이 두 쪽",
+    "w": 390,
+    "h": 377,
+    "img": "img/uniqcut-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "세 번 베어 조각조각",
+    "w": 390,
+    "h": 377,
+    "img": "img/uniqcut-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "갈라진 틈에 그 용병이 크게",
+    "w": 390,
+    "h": 377,
+    "img": "img/uniqcut-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "유리처럼 깨짐",
+    "w": 390,
+    "h": 377,
+    "img": "img/uniqcut-d.webp"
+   }
+  ]
+ },
+ {
+  "id": "bossin",
   "g": "전투 이펙트",
   "name": "보스 등장",
   "game": "now",
@@ -40,11 +120,9 @@ export default [
  },
  {
   "id": "bossout",
-  "open": 1,
-  "rec": "b",
   "g": "전투 이펙트",
   "name": "보스 처치",
-  "game": "now",
+  "game": "a",
   "o": [
    {
     "k": "now",

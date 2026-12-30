@@ -6,8 +6,8 @@ void main(){ uv=t; col=c; ms=m*255.; gl_Position=vec4((p.x-V.x)*V.z-1., 1.-(p.y-
 // ms: x 흰빛, y 텍스처, z 방식(0 보통 1 테두리빛 2 실루엣 3 더하기), w 뒤집힘
 const FS = `#version 300 es
 precision highp float; in vec2 uv; in vec4 col; flat in vec4 ms; out vec4 o;
-uniform sampler2D t0,t1,t2,t3,t4; uniform vec2 px; uniform vec3 rim;
-vec4 tx(vec2 p){ return ms.y<.5 ? texture(t0,p) : ms.y<1.5 ? texture(t1,p) : ms.y<2.5 ? texture(t2,p) : ms.y<3.5 ? texture(t3,p) : texture(t4,p); }
+uniform sampler2D t0,t1,t2,t3,t4,t6; uniform vec2 px; uniform vec3 rim;
+vec4 tx(vec2 p){ return ms.y<.5 ? texture(t0,p) : ms.y<1.5 ? texture(t1,p) : ms.y<2.5 ? texture(t2,p) : ms.y<3.5 ? texture(t3,p) : ms.y<4.5 ? texture(t4,p) : texture(t6,p); }
 void main(){
   vec4 c = tx(uv);
   if(ms.z>1.5&&ms.z<2.5) c.rgb=vec3(1.);
@@ -122,7 +122,7 @@ export class Renderer {
   end(g, cam) {
     const gl = this.gl, V = { x: this.view.x + cam.x, y: this.view.y + cam.y, w: this.view.w / cam.z, h: this.view.h / cam.z }; V.x += (this.view.w - V.w) * cam.px; V.y += (this.view.h - V.h) * cam.py;
     for (const b of [this.A, this.L, this.F, this.N]) b.upload();
-    const use = () => { gl.useProgram(this.P.p); for (let i = 0; i < 5; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, this.tex[i] || this.tex[0]); gl.uniform1i(this.P.u['t' + i], i); } gl.uniform2f(this.P.u.px, 1 / this.art.size, 1 / this.art.size); gl.uniform3fv(this.P.u.rim, g.rim); };
+    const use = () => { gl.useProgram(this.P.p); for (const i of [0, 1, 2, 3, 4, 6]) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, this.tex[i] || this.tex[0]); gl.uniform1i(this.P.u['t' + i], i); } gl.uniform2f(this.P.u.px, 1 / this.art.size, 1 / this.art.size); gl.uniform3fv(this.P.u.rim, g.rim); };
     use(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fs.b); gl.viewport(0, 0, this.W, this.H); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); this.pass(this.A, V);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fl.b); gl.viewport(0, 0, this.fl.w, this.fl.h); gl.clearColor(g.amb[0] / 2, g.amb[1] / 2, g.amb[2] / 2, 1); gl.clear(gl.COLOR_BUFFER_BIT); this.pass(this.L, V);
     gl.disable(gl.BLEND); this.full(this.pl, this.fm, { a: this.fs, l: this.fl }); gl.enable(gl.BLEND);

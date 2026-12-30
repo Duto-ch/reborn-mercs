@@ -12,8 +12,10 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; BG = '배경'; GA = D
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='bossin', open=1, rec='c', g=FX, name='보스 등장', game='now', o=abc('지금', '하늘에서 쿵 떨어지며 땅이 갈라짐', '어둠 속 그림자로 걸어 나와 포효', '비스듬한 판에 크게 잡고 등장'), src=each(*[D + f'effects/보스/in_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
-  dict(id='bossout', open=1, rec='b', g=FX, name='보스 처치', game='now', o=abc('지금', '몸에서 빛이 새다가 폭발', '화면이 멎고 한칼에 두 동강', '재가 되어 날아가고 동전 비'), src=each(*[D + f'effects/보스/out_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='bossin2', open=1, g=FX, name='보스 등장 2차 (A는 게임에 있음)', game='a', o=[('a', '대각선으로 떨어져 쿵 → 비스듬한 판에 소개'), ('b', '소개를 먼저 하고 불꼬리를 끌며 낙하'), ('c', '떨어지다 멈춰 소개하고 마저 떨어짐'), ('d', '땅을 뚫고 솟구쳐 내려찍고 소개')], src=each(*[D + f'effects/보스/in2_{k}.webp' for k in 'abcd'])),
+  dict(id='uniqcut', open=1, rec='c', g=FX, name='유니크 스킬: 화면이 잘린다', game='now', o=[('now', '지금'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')], src=each(*[D + f'effects/화면베기/{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
+  dict(id='bossin', g=FX, name='보스 등장', game='now', o=abc('지금', '하늘에서 쿵 떨어지며 땅이 갈라짐', '어둠 속 그림자로 걸어 나와 포효', '비스듬한 판에 크게 잡고 등장'), src=each(*[D + f'effects/보스/in_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='bossout', g=FX, name='보스 처치', game='a', o=abc('지금', '몸에서 빛이 새다가 폭발', '화면이 멎고 한칼에 두 동강', '재가 되어 날아가고 동전 비'), src=each(*[D + f'effects/보스/out_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='fevlogo2', g=FX, name='FEVER 글자에 연출 더하기', game='a', o=[('now', '더하기 전'), ('a', '떨어지고 뛰고 흩어진다')], src=each(D + 'effects/피버3/a.webp', D + 'effects/피버3/game.webp')),
   dict(id='atk2_ragnar', g='용병 공격 모션', name='라크노 기본 공격 (무기는 원본 그대로)', game='now', o=[('now', '지금'), ('a', '치켜들어 내려찍기')], src=each(D + 'mercs_atk/ragnar_now.webp', D + 'mercs_atk/ragnar_b.webp')),
   dict(id='atk2_ivar', g='용병 공격 모션', name='이바크 기본 공격 (무기는 원본 그대로)', game='now', o=[('now', '지금'), ('a', '파고들어 두 번 베기')], src=each(D + 'mercs_atk/ivar_now.webp', D + 'mercs_atk/ivar_b.webp')),

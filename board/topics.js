@@ -105,11 +105,11 @@ export default [
   "id": "castlebg",
   "g": "배경",
   "name": "9장 마왕의 성 배경",
-  "game": "a",
+  "game": "d",
   "o": [
    {
     "k": "now",
-    "n": "지금",
+    "n": "예전",
     "w": 780,
     "h": 1097,
     "img": "img/castlebg-now.webp"
@@ -127,6 +127,13 @@ export default [
     "w": 780,
     "h": 1097,
     "img": "img/castlebg-b.webp"
+   },
+   {
+    "k": "d",
+    "n": "받은 그림, 세 층",
+    "w": 780,
+    "h": 1097,
+    "img": "img/castlebg-d.webp"
    }
   ]
  },

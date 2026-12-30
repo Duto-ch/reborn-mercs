@@ -45,9 +45,11 @@ def haze(far,gr,n):
     k=(.16*(1-np.arange(len(gr))/20).clip(0,1))[:,None,None]   # 지평선 가까운 땅도 조금
     return far.round().astype(np.uint8),(gr*(1-k)+sky[-1]*k).round().astype(np.uint8)
 meta={}
-def cut(f,sc,box,k):
+def cut(f,sc,box,k,holes=()):
     """투명한 층 하나를 sc배 도트로. box는 원화에서 쓸 곳(x0,y0,x1,y1)"""
     a=np.array(Image.open(A/f).convert('RGBA').crop(box)).astype(np.float32)/255;w,h=[round(v*sc) for v in (box[2]-box[0],box[3]-box[1])]
+    for x0,y0,x1,y1 in holes:   # 새까만 틈을 뚫는다
+        b=a[y0:y1,x0:x1];m=(cv2.GaussianBlur(b[...,:3].max(2),(0,0),1.5)<.155).astype(np.uint8);b[...,3]*=1-cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
     al=a[...,3:];z=cv2.resize(np.dstack([a[...,:3]**2.2*al,al]),(w,h),interpolation=cv2.INTER_AREA);v=z[...,3]>.5
     c=(z[...,:3]/np.maximum(z[...,3:],.01)).clip(0,1)**(1/2.2);c=np.clip(c+(c-cv2.GaussianBlur(c,(0,0),.9))*.6,0,1);c[~v]=c[v].mean(0)
     return np.dstack([quant(c,k),v*np.uint8(255)])*v[...,None]
@@ -81,15 +83,25 @@ def tiles():
         else:   # 원화 아래로는 맨 앞 타일 줄을 원근대로 키워 잇는다. 너비가 넘치니 두 칸이 한 바퀴
             q=(d[1]-1/(ys-VY))/gap;n=int(q[1]);w=int(np.ceil(P/2*k));out[y,:w]=row(Y0+(q-n).clip(0,1)*(Y1-Y0),[U[1:4],U[2:5],U[0:3]][n%3],w)
     out=out**(1/2.2);out=np.clip(out+(out-cv2.GaussianBlur(out,(0,0),.9))*.6,0,1)
-    g=cv2.resize(e,(W,H-hz),interpolation=cv2.INTER_AREA);v=np.maximum(g,0).max(2);v=((v+.02)**(1/2.2)-.17)/.67;al=np.round(np.clip(v,0,.75)*np.linspace(3,0,len(v))[:,None].clip(0,1)*16)/16
-    glow=np.dstack([np.full(v.shape,214),np.full(v.shape,62),np.full(v.shape,58),al*255]).astype(np.uint8);glow[al==0]=0
-    return quant(out,90),glow,dict(k=k0,b=kb,p=P,cut=cut,n=N)
+    return quant(out,90),dict(k=k0,b=kb,p=P,cut=cut,n=N)
+def castle():
+    """9장: 사용자가 준 세 장(벽, 회랑, 무너진 회랑)을 바닥 위에 세워 따로 흘린다. 셋 다 좌우가 이어지는 그림이라 너비만 맞춘다"""
+    sc=L/1344;hz=HZ['castle'];w=cut('castle_1벽.webp',sc,(0,0,1344,756),110)
+    w[170:194,336:364]=w[170:194,16:44]   # 오른쪽 아래 별 마크를 같은 자리의 기둥으로 덮는다
+    c=cut('castle_2회랑.webp',sc,(0,0,1344,580),110,[(575,230,636,336),(1112,178,1166,284),(1250,158,1306,264),(690,110,1036,374)]);d=cut('castle_3무너진회랑.webp',sc,(0,127,1344,573),100)
+    d[:20,:,3]=d[:20,:,3]*(np.arange(20)//2/10)[:,None]   # 위가 반듯하게 잘려 있어 뒤 회랑으로 스며들게 한다
+    sh=cv2.blur(np.tile(d[-1:,:,3].astype(np.float32),(1,3)),(9,1))[:,L:2*L];d=np.concatenate([d]+[np.dstack([np.zeros((1,L,3)),sh*k]).astype(np.uint8) for k in (.6,.45,.3,.15)])   # 밑동 그림자
+    f=(c[...,:3]/255.)**2.2;f=np.tile(f[:158][::-1]*(c[:158,:,3:]>0),(1,3,1));f=cv2.GaussianBlur(f,(0,0),sigmaX=1.6,sigmaY=11)[:110,L:2*L].max(2)   # 회랑의 불빛이 바닥에 비친다
+    c[...,:3]=(c[...,:3]*.7+np.array([20,6,18])*.3)*(c[...,3:]>0);w[...,:3]=np.minimum(w[...,:3]*1.3,255)   # 회랑은 어둡게 물리고 장미창은 밝혀 거리를 벌린다
+    al=np.round(((f/f.max())**.7*.5*np.linspace(1.6,0,110)[:,None].clip(0,1))*16)/16;g=np.dstack([np.full(al.shape,v) for v in (214,48,70)]+[al*255]).astype(np.uint8);g[al==0]=0
+    return w[31:31+hz,:,:3],g,[(c,dict(y=-157,s=.4)),(d,dict(y=12-len(d)+4,s=.52))]
 only=sys.argv[1:]
 if only: meta=json.load(open(BUILD/'bg.json'))
 for n,f in SRC.items():
     if only and n not in only: continue
     hz=HZ[n];GH=134;mid=[]
-    if f: q=quant(small(f),110);far=loop(q[:hz]);gr=loop(q[hz:])
+    if n=='castle': far,glow,mid=castle();gr=loop(quant(small(f),110)[hz:])
+    elif f: q=quant(small(f),110);far=loop(q[:hz]);gr=loop(q[hz:])
     else: far,gr,mid=abyss();assert len(far)==hz;GH=len(gr)   # 땅이 짧다. 뒤집어 잇지 않고 view.js가 마지막 띠를 겹쳐 잇는다
     if (A/f'haze_{n}.png').exists(): far,gr=haze(far,gr,n)   # 막힌 방(던전)과 경기장은 먼 곳이 없다
     if len(gr)<GH: gr=np.concatenate([gr,gr[::-1][1:GH-len(gr)+1]])
@@ -104,7 +116,7 @@ for n,f in SRC.items():
             for x in range(L): img[:int(k[x]),x,3]=0
         bands.append(dict(sy=y,h=b-t0,dy=t0,s=sp[i]));rows.append(img);y+=b-t0
     if n=='castle':
-        fl,glow,o=tiles();glow=loop(glow);o.update(sy=y,gy=y+len(fl),gh=len(glow));rows+=[np.dstack([fl,np.full(fl.shape[:2],255,np.uint8)]),glow];meta_f=dict(floor=o)
+        fl,o=tiles();o.update(sy=y,gy=y+len(fl),gh=len(glow));rows+=[np.dstack([fl,np.full(fl.shape[:2],255,np.uint8)]),glow];y+=len(fl)+len(glow);meta_f=dict(floor=o,wall=.24)
         for b in bands: b['s']=round(o['k']+o['b']*b['dy'],3)   # 소품 줄이 이 값으로 흐른다
     else: meta_f={}
     for z,o in mid: o.update(sy=y,h=len(z));rows.append(z);y+=len(z)

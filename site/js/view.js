@@ -177,11 +177,12 @@ export class View {
     const amb = B.amb, cs = Math.max(0, this.cs - 1), q = 1 - Math.max(this.dim, cs * .19) * .55; r.end({ ed: this.fk > .1 && cs < 2 ? [1, .78, .25, this.fk * (.34 + .08 * Math.sin(t * 8))] : [...this.cc.l.map((c) => c / 255), cs * .14 * (1 + .18 * Math.sin(t * 9))], amb: amb.map((a) => a * q), tint: B.tint, rim: B.rim, sat: B.sat + this.fk * .1, vig: B.vig, bloom: B.bloom * (1 - cs * .12), flash: Math.min(.95, this.fl), fl: this.flc, ca: this.ca, dim: 0, time: t, heat: B.heat || 0, heatY: 1 - this.hy / vh, glowK: { volcano: .55, grave: .5, snow: .2, sky: .16, autumn: .25 }[B.id] || 0, glowT: { volcano: .78, grave: .76, snow: .95, sky: .95, autumn: .93 }[B.id] || 1 }, this.cam);
   }
   back(b, t, B) {
-    const r = this.r, M = this.meta, vw = this.vw, hy = this.hy, s = b.scroll, top = M.hz - hy; if (top < 0) r.rect(r.A, -10, -10, vw + 20, -top + 11, rgba(...M.skyTop)); const y0 = Math.max(0, top); r.layer(r.A, 1, -8, y0, vw + 16, M.hz - y0, -8, y0 - top, b.bio.wall ? s * M.bands[0].s : s * .09 + t * .6);
-    for (const m of M.mid || []) r.layer(r.A, 1, -8, m.sy, vw + 16, m.h, -8, hy + m.y + Math.round(Math.sin(t * .7) * (m.bob || 0) * r.S) / r.S, s * m.s); // 따로 흐르는 먼 층(8장)
-    const F = M.floor; if (F) { // 타일 바닥(9장): 줄마다 원근에 맞는 속도로 흘려 이음새가 이어진다
+    const r = this.r, M = this.meta, vw = this.vw, hy = this.hy, s = b.scroll, top = M.hz - hy; if (top < 0) r.rect(r.A, -10, -10, vw + 20, -top + 11, rgba(...M.skyTop)); const y0 = Math.max(0, top); r.layer(r.A, 1, -8, y0, vw + 16, M.hz - y0, -8, y0 - top, b.bio.wall ? s * (M.wall || M.bands[0].s) : s * .09 + t * .6);
+    const F = M.floor;
+    const mid = () => { for (const m of M.mid || []) r.layer(r.A, 1, -8, m.sy, vw + 16, m.h, -8, hy + m.y + Math.round(Math.sin(t * .7) * (m.bob || 0) * r.S) / r.S, s * m.s); }; if (!F) mid(); // 따로 흐르는 층. 9장은 기둥이 바닥을 딛고 서니 바닥 다음에 그린다
+    if (F) { // 타일 바닥(9장): 줄마다 원근에 맞는 속도로 흘려 이음새가 이어진다
       for (let y = 0; hy + y < this.vh + 8; y++) { const i = Math.min(y, F.n - 1), k = F.k + F.b * i, p = F.p * k / (i < F.cut ? 1 : 2), w = Math.ceil(p), o = vw / 2 - s * k; for (let n = Math.floor((-8 - o) / p); n * p + o < vw + 8; n++) r.layer(r.A, 1, 0, F.sy + i, w, 1, Math.round((n * p + o) * r.S) / r.S, hy + y, 0); }
-      r.layer(r.A, 1, -8, F.gy, vw + 16, F.gh, -8, hy, s * F.k);
+      r.layer(r.A, 1, -8, F.gy, vw + 16, F.gh, -8, hy, s * F.k); mid();
     } else {
     for (const d of M.bands) r.layer(r.A, 1, -8, d.sy, vw + 16, d.h, -8, hy + d.dy, s * d.s); const g = M.bands.at(-1); for (let y = hy + g.dy + g.h - 14, i = 1; y < this.vh + 8; y += g.h - 14, i++) r.layer(r.A, 1, -8, g.sy, vw + 16, g.h, -8, y, s * (g.s + i * .25) + i * 149);
     }

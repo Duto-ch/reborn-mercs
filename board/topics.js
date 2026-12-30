@@ -1,8 +1,76 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "succubus84",
+  "id": "magichit",
   "open": 1,
+  "rec": "a",
+  "g": "전투 이펙트",
+  "name": "마법사의 기본 공격이 맞을 때",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 624,
+    "h": 304,
+    "img": "img/magichit-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "별빛이 터지고 고리",
+    "w": 624,
+    "h": 304,
+    "img": "img/magichit-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "얇은 마법진",
+    "w": 624,
+    "h": 304,
+    "img": "img/magichit-b.webp"
+   }
+  ]
+ },
+ {
+  "id": "snipehit",
+  "open": 1,
+  "rec": "c",
+  "g": "전투 이펙트",
+  "name": "저격수의 기본 공격이 맞을 때",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 624,
+    "h": 304,
+    "img": "img/snipehit-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "쇳소리 나는 불티",
+    "w": 624,
+    "h": 304,
+    "img": "img/snipehit-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "총알 자국과 연기",
+    "w": 624,
+    "h": 304,
+    "img": "img/snipehit-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "뚫고 지나가는 불꽃",
+    "w": 624,
+    "h": 304,
+    "img": "img/snipehit-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "succubus84",
   "rec": "a",
   "g": "몬스터",
   "name": "서큐버스 보스 2차, 84x84로 뽑은 것",
@@ -54,7 +122,6 @@ export default [
  },
  {
   "id": "succubus",
-  "open": 1,
   "rec": "b",
   "g": "몬스터",
   "name": "서큐버스 보스 1차",

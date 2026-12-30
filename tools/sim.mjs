@@ -9,7 +9,7 @@ const shop = () => {
   if (!s.pulls && s.gem >= 1350) { s.gem -= 1350; st.pull(10, true); } while (s.gem >= 2700) { s.gem -= 2700; st.pull(10); } for (const i in s.mercs) while (st.starUp(i));
   for (let g = 0; g < 40; g++) { const k = Object.keys(D.GEAR).sort((a, b) => (s.gear[a].p + (a === 'weapon' ? -2 : a === 'boots' ? 2 : 0)) - (s.gear[b].p + (b === 'weapon' ? -2 : b === 'boots' ? 2 : 0)))[0]; if (st.forge(k, MAN ? .08 : 0) === null) break; }
   while (s.picks.length) { const o = s.picks.shift(); const k = o.sort((a, b) => ['hero_sword', 'war_drum', 'royal_seal_box', 'hexer_doll', 'golden_grail'].indexOf(b) - ['hero_sword', 'war_drum', 'royal_seal_box', 'hexer_doll', 'golden_grail'].indexOf(a))[0]; s.relics[k] = (s.relics[k] || 0) + 1; }
-  const q = st.qProg(); if (q?.ok) { s.gem += q.r.gem || 0; s.stone += q.r.stone || 0; s.q++; } const b = st.best5(); if (b.join() !== s.party.join()) { s.party = b; st.calc(); B.refresh(); } else { st.calc(); B.refresh(); }
+  const q = st.qProg(); if (q.ok) st.qNext(); const b = st.best5(); if (b.join() !== s.party.join()) { s.party = b; st.calc(); B.refresh(); } else { st.calc(); B.refresh(); }
   let any = 1; while (any) { any = 0; for (const n of D.STARS) { const l = s.stars[n.id] || 0; if (l < n.max && (!n.req || s.stars[n.req]) && ['atk', 'gold', 'hp', 'start', 'relic', 'skill', 'chain', 'idle'].includes(n.id) && n.c(l) <= s.fame) { s.fame -= n.c(l); s.stars[n.id] = l + 1; any = 1; } } }
 };
 let prev = 1, pt = 0;

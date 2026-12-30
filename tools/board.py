@@ -12,8 +12,10 @@ FX = '전투 이펙트'; UI = '화면'; MON = '몬스터'; BG = '배경'; GA = D
 fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('예전', *n), src=grid('effects/' + f, 2, 2, 34))
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 T = [
-  dict(id='succubus84', open=1, rec='a', g=MON, name='서큐버스 보스 2차, 84x84로 뽑은 것', game='now', o=abc('지금 보스', '보디슈트, 72x96 (제미나이)', '여왕 드레스, 69x90 (제미나이)', '보디슈트, 111x157 (피그마 GPT)') + [('d', '여왕 드레스, 122x176 (피그마 GPT)'), ('e', '가죽 재킷, 127x174 (피그마 GPT)')], src=each(D + 'monsters/succubus/card_now.png', *[D + f'monsters/succubus/84/card_{k}.png' for k in 'abcde'])),
-  dict(id='succubus', open=1, rec='b', g=MON, name='서큐버스 보스 1차', game='now', o=abc('지금 보스', '여왕 드레스 (피그마 GPT)', '보디슈트와 타이츠 (제미나이)', '가죽 재킷 (피그마 GPT)'), src=each(*[D + f'monsters/succubus/card_{k}.png' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='magichit', open=1, rec='a', g=FX, name='마법사의 기본 공격이 맞을 때', game='now', o=abc('지금', '별빛이 터지고 고리', '얇은 마법진'), src=each(*[D + f'effects/작은타격/마법탄_{k}.webp' for k in ('now', 'a', 'b')])),
+  dict(id='snipehit', open=1, rec='c', g=FX, name='저격수의 기본 공격이 맞을 때', game='now', o=abc('지금', '쇳소리 나는 불티', '총알 자국과 연기', '뚫고 지나가는 불꽃'), src=each(*[D + f'effects/작은타격/저격_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='succubus84', rec='a', g=MON, name='서큐버스 보스 2차, 84x84로 뽑은 것', game='now', o=abc('지금 보스', '보디슈트, 72x96 (제미나이)', '여왕 드레스, 69x90 (제미나이)', '보디슈트, 111x157 (피그마 GPT)') + [('d', '여왕 드레스, 122x176 (피그마 GPT)'), ('e', '가죽 재킷, 127x174 (피그마 GPT)')], src=each(D + 'monsters/succubus/card_now.png', *[D + f'monsters/succubus/84/card_{k}.png' for k in 'abcde'])),
+  dict(id='succubus', rec='b', g=MON, name='서큐버스 보스 1차', game='now', o=abc('지금 보스', '여왕 드레스 (피그마 GPT)', '보디슈트와 타이츠 (제미나이)', '가죽 재킷 (피그마 GPT)'), src=each(*[D + f'monsters/succubus/card_{k}.png' for k in ('now', 'a', 'b', 'c')])),
   dict(id='abyssprop', g=BG, name='8장 심연의 균열 소품', game='now', o=abc('소품 없음', 'GPT', '제미나이'), src=each(*[D + f'backgrounds/props/card_abyss_{k}.webp' for k in ('now', 'a', 'b')])),
   dict(id='castleprop', g=BG, name='9장 마왕의 성 소품', game='now', o=abc('소품 없음', 'GPT', '제미나이'), src=each(*[D + f'backgrounds/props/card_castle_{k}.webp' for k in ('now', 'a', 'b')])),
   dict(id='abyssbg', g=BG, name='8장 심연의 균열 배경', game='e', o=abc('예전', 'GPT', '제미나이') + [('d', '받은 그림, 네 층'), ('e', '받은 새 하늘')], src=each(*[D + f'backgrounds/card_abyss_{k}.webp' for k in ('now', 'a', 'b', 'd', 'e')])),

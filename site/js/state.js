@@ -1,7 +1,7 @@
 // 저장 상태와 계산된 능력치
 import * as D from './data.js';
 const KEY = 'merc-idle-v1';
-export const fresh = () => ({ v: 1, qv: 1, gold: 0, gem: 0, stone: 0, fame: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, stars: {}, runs: 0, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
+export const fresh = () => ({ v: 1, qv: 1, qb: 0, gold: 0, gem: 0, stone: 0, fame: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, stars: {}, runs: 0, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
 export class State {
   constructor(art) { this.art = art; this.s = fresh(); this.on = {}; this.calc(); }
   load(o) {
@@ -10,7 +10,9 @@ export class State {
   read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
   save() { this.s.last = Date.now(); this.s.t++; try { localStorage.setItem(KEY, JSON.stringify(this.s)); } catch { /* 저장 공간 없음 */ } }
   count(k, n = 1, max) { const c = this.s.cnt; c[k] = max ? Math.max(c[k] || 0, n) : (c[k] || 0) + n; this.on.quest?.(); }
-  qProg() { const q = D.QUESTS[this.s.q]; if (!q) return null; const s = this.s, k = q[0]; const v = k === 'stage' ? s.top - 1 : k === 'party' ? s.party.length : k === 'field' ? +s.party.some((i) => !D.START.includes(i)) : k === 'pull' ? s.pulls : k === 'forgelv' ? Math.max(...Object.values(s.gear).map((g) => g.p)) : k === 'rebirth' ? s.runs : s.cnt[k] || 0; return { v: Math.min(v, q[1]), n: q[1], t: q[2], r: q[3], ok: v >= q[1], k }; }
+  qProg() { const s = this.s, i = s.q - D.QUESTS.length, q = D.QUESTS[s.q] || D.QLOOP[i % D.QLOOP.length], k = q[0]; const v = i >= 0 ? (s.cnt[k] || 0) - s.qb : k === 'stage' ? s.top - 1 : k === 'party' ? s.party.length : k === 'field' ? +s.party.some((i) => !D.START.includes(i)) : k === 'pull' ? s.pulls : k === 'forgelv' ? Math.max(...Object.values(s.gear).map((g) => g.p)) : k === 'rebirth' ? s.runs : s.cnt[k] || 0; return { v: Math.min(v, q[1]), n: q[1], t: q[2], r: q[3], ok: v >= q[1], k }; }
+  /** 임무 보상을 받고 다음 임무로 */
+  qNext() { const s = this.s, { r } = this.qProg(); s.gem += r.gem || 0; s.stone += r.stone || 0; s.q++; s.qb = s.cnt[this.qProg().k] || 0; }
   /** 지금 싸우는 편성. 원정 중이면 그 원정의 편성(mp) */
   get party() { return this.mp || this.s.party; }
   slots() { return Math.max(this.s.slot, 3 + D.SLOTS.filter((n) => this.s.top > n).length); }

@@ -130,6 +130,11 @@ export const QUESTS = [
   ['stage', 25, '용암 군주 처치', { gem: 600, stone: 300 }], ['party', 5, '용병 5명 편성', { gem: 150 }], ['pull', 60, '용병 60명 모집', { gem: 600 }], ['forgelv', 12, '장비 하나 +12 만들기', { gem: 500 }], ['stage', 30, '리치 왕 처치', { gem: 800, stone: 500 }],
   ['stage', 35, '구름사자 네펠로 처치', { gem: 1000 }], ['stage', 40, '심연의 군주 처치', { gem: 1200 }], ['party', 6, '용병 6명 편성', { gem: 300 }], ['stage', 45, '마왕 발가스 처치', { gem: 3000 }]
 ];
+/** 길잡이 임무를 다 마친 뒤 차례로 되풀이하는 임무. 받은 때부터 센다. 언제든 할 수 있는 것만(스테이지나 별 승급은 막히면 줄이 멈춘다) */
+export const QLOOP = [
+  ['kill', 500, '몬스터 500마리 처치', { gem: 100 }], ['all', 10, '총공격 10번', { gem: 120 }], ['forge', 15, '대장간에서 강화 15번', { stone: 120 }], ['ram', 10, '돌격 10번', { gem: 100 }],
+  ['goblin', 2, '보물 고블린 2번 잡기', { gem: 120 }], ['flip', 15, '돌격 중 튕기기 15번', { gem: 100 }], ['job', 3, '길드 의뢰 3번 마치기', { gem: 120 }]
+];
 const U = ['', '만', '억', '조', '경', '해', '자', '양', '구', '간', '정', '재', '극'];
 export function fmt(n, d = 0) {
   if (!isFinite(n)) return '∞'; if (n < 0) return '-' + fmt(-n, d); if (n < 1e4) return d && n < 100 ? (+n.toFixed(d)).toString() : Math.floor(n).toString();

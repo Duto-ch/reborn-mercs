@@ -24,6 +24,6 @@ async def main():
         await down('[data-hold=hp]'); await g.wait_for_timeout(60); await g.mouse.move(195, 300); await g.mouse.up(); await g.wait_for_timeout(60); ok(await scale('[data-hold=hp]') == 'none', '밖에서 떼면 풀림')
         for t in ('train', 'merc', 'forge', 'gacha', 'trip'):
             await g.locator(f'[data-tab={t}]').click(); await g.wait_for_timeout(420); await g.screenshot(path=f'{R}/shots/press_{t}.png')
-            ok(not await g.evaluate("[...document.querySelectorAll('button')].some(b=>getComputedStyle(b).scale!=='none')"), t + ': 눌린 채 남은 버튼 없음')
+            ok(not await g.evaluate("[...document.querySelectorAll('button:not(#ram)')].some(b=>getComputedStyle(b).scale!=='none')"), t + ': 눌린 채 남은 버튼 없음')
         ok(not er, '오류 ' + str(er)[:200]); await b.close()
 asyncio.run(main()); sys.exit(bool(bad))

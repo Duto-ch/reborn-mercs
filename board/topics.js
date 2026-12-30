@@ -1,13 +1,101 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "rambtn3",
+  "id": "fevlogo2",
   "open": 1,
   "rec": "a",
+  "g": "전투 이펙트",
+  "name": "FEVER 글자에 연출 더하기",
+  "game": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "더하기 전",
+    "w": 390,
+    "h": 377,
+    "img": "img/fevlogo2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "떨어지고 뛰고 흩어진다",
+    "w": 390,
+    "h": 377,
+    "img": "img/fevlogo2-a.webp"
+   }
+  ]
+ },
+ {
+  "id": "numfont",
+  "open": 1,
+  "rec": "c",
+  "g": "화면",
+  "name": "숫자 글꼴 (위는 피해 숫자, 아래는 메뉴)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "갈무리11",
+    "w": 752,
+    "h": 600,
+    "img": "img/numfont-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "카페24 당당해의 숫자",
+    "w": 752,
+    "h": 600,
+    "img": "img/numfont-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "Lilita One",
+    "w": 752,
+    "h": 600,
+    "img": "img/numfont-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "Russo One",
+    "w": 752,
+    "h": 600,
+    "img": "img/numfont-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "Bangers",
+    "w": 752,
+    "h": 600,
+    "img": "img/numfont-d.webp"
+   },
+   {
+    "k": "e",
+    "n": "Anton",
+    "w": 752,
+    "h": 600,
+    "img": "img/numfont-e.webp"
+   },
+   {
+    "k": "f",
+    "n": "Jersey 25",
+    "w": 752,
+    "h": 600,
+    "img": "img/numfont-f.webp"
+   },
+   {
+    "k": "g",
+    "n": "Bungee",
+    "w": 752,
+    "h": 600,
+    "img": "img/numfont-g.webp"
+   }
+  ]
+ },
+ {
+  "id": "rambtn3",
   "live": "ram3",
   "g": "화면",
-  "name": "돌격 버튼 3차: 쇳물 + 두근거림 (눌러 보기)",
-  "game": "now",
+  "name": "돌격 버튼 3차: 쇳물 + 두근거림",
+  "game": "a",
   "o": [
    {
     "k": "now",
@@ -41,11 +129,9 @@ export default [
  },
  {
   "id": "fever4",
-  "open": 1,
-  "rec": "a",
   "g": "전투 이펙트",
   "name": "피버 3차: 축제의 밤 + 오락실",
-  "game": "now",
+  "game": "a",
   "o": [
    {
     "k": "now",
@@ -79,11 +165,9 @@ export default [
  },
  {
   "id": "fevlogo",
-  "open": 1,
-  "rec": "a",
   "g": "전투 이펙트",
-  "name": "FEVER 글자 (장면과 따로 골라도 됨)",
-  "game": "now",
+  "name": "FEVER 글자",
+  "game": "a",
   "o": [
    {
     "k": "now",
@@ -117,11 +201,9 @@ export default [
  },
  {
   "id": "font3",
-  "open": 1,
-  "rec": "d",
   "g": "화면",
-  "name": "글꼴 3차 (A·B·C는 네가 남긴 후보)",
-  "game": "now",
+  "name": "글꼴 3차",
+  "game": "c",
   "o": [
    {
     "k": "now",

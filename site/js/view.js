@@ -9,6 +9,7 @@ export const HIT = 1.8; // 총공격(ult.js)의 대폭발까지 걸리는 시간
 const R = Math.random, PI = Math.PI, cl = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
 const hash = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const W = 0xffffffff, INK = hexc('#2b1d2f'), HOT = ['', '#ffe27a', '#ffb03a', '#ff5a3a'];
+const NIGHT = ['#ffd23a', '#ff6aa8', '#7fd4ff', '#ffffff', '#b98aff'];  // 피버의 불꽃과 바닥 색
 // 원경에서 빛나는 자리 [원경 x, 지평선 위 높이, 크기, 색, 깜빡임]
 const SPOTS = { grass: [], desert: [], autumn: [], snow: [], volcano: [], grave: [], sky: [] };
 /** 걷는 그림이 가만히 서 있어도 어울리는 보스 */
@@ -141,11 +142,17 @@ export class View {
     const r = this.r, q = this.btn; if (q?.l) { r.glow(q.x, q.y - q.h * .4, 20 + q.l * 8, hexc(HOT[q.l], .12 * q.l));  }
     this.walls = this.walls.filter((w) => { w.t += dt / .22; const k = 1 - w.t; if (k <= 0) return false; const L = 26 * (1 - k * .4), c = hexc(w.c, k); if (w.s === 'l' || w.s === 'r') r.rect(r.F, w.s === 'l' ? 0 : this.vw - 3, w.y - L, 3, L * 2, c, 3); else r.rect(r.F, w.x - L, w.y - (w.s === 't' ? 8 : -8), L * 2, 2, c, 3); r.glow(w.x, w.y, 18 * k + 6, hexc(w.c, k * .4)); return true; });
   }
-  /** 피버: 용병마다 금빛이 감돌고 불티가 피어오른다 */
+  /** 피버: 밤하늘에 불꽃놀이가 터지고 바닥이 춤판처럼 켜진다 */
   feverDraw(b, dt) {
-    const r = this.r, k = this.fk; if (k < .02) return;
-    for (const h of b.h) { if (h.dead) continue; const y = this.sy(h), z = h.ball ? h.ball.z : 0; r.glow(h.x, y - z - 9, 21 + Math.sin(this.t * 9 + h.y) * 2, hexc('#ffb83a', .34 * k), r.A); if (R() < dt * 16 * k) this.part({ x: h.x + (R() - .5) * 18, y, z: z + R() * 8, vz: 34 + R() * 34, c: hexc(R() < .35 ? '#fff3c8' : '#ffb83a'), add: 1, s: R() < .4 ? 2 : 1, life: .8 }); }
-    if (R() < dt * 22 * k) this.part({ x: R() * this.vw, y: this.ly + R() * 70, vz: 26 + R() * 40, vx: -8, c: hexc(R() < .3 ? '#fff3c8' : '#ff9a3a', .9), add: 1, s: R() < .3 ? 2 : 1, life: 1.3 });
+    const r = this.r, k = this.fk, t = this.t, vw = this.vw, vh = this.vh, hy = this.hy, W = Math.round, F = this.fw ||= []; if (k < .02) { F.length = 0; return; } const box = (x, y, w, h, c, a = 1) => r.rect(r.A, x, y, w, h, hexc(c, a * k));
+    box(-10, -10, vw + 20, hy + 10, '#0e1236', .94); for (let i = 0; i < 26; i++) box((i * 47.3) % vw, 6 + (i * 29 % Math.max(20, hy - 14)), 1, 1, '#dfe8ff', .35 + .35 * Math.sin(t * 3 + i * 2));
+    this.fwt = (this.fwt || 0) - dt; if (this.fwt <= 0 && b.fevT > .5) { this.fwt = b.fevT > D.FEVER.dur - 1 ? .11 : .22 + R() * .18; F.push({ x: 14 + R() * (vw - 28), y: hy - 48 + R() * 34, t: -.3, c: NIGHT[Math.floor(R() * 5)], n: 14 + Math.floor(R() * 8), s: 30 + R() * 20, a: R() }); }
+    let hit = 0; this.fw = F.filter((f) => { f.t += dt; if (f.t < 0) { box(W(f.x), W(hy + (f.y - hy) * (1 + f.t / .3)), 1, 6, '#ffffff', .9); return true; } const p = f.t / 1.05; if (p >= 1) return false; if (p < .3) hit = Math.max(hit, 1 - p / .3); const rad = f.s * (1 - (1 - p) ** 3); r.glow(f.x, f.y, 34 * (1 - p) + 8, hexc(f.c, .55 * (1 - p) * k), r.A);
+      for (let g = 0; g < 2; g++) for (let i = 0; i < f.n; i++) { const a = (i / f.n + f.a) * Math.PI * 2, q = rad * (g ? .55 : 1); if (p > .6 && (i + Math.floor(t * 20)) % 2) continue; for (let j = 0; j < 4; j++) { const e = q * (1 - j * .11), z = j ? 1 : 2; box(W(f.x + Math.cos(a) * e), W(f.y + Math.sin(a) * e + p * p * 16), z, z, j ? f.c : '#fffbe8', (1 - p) * (1 - j * .22)); } } return true; });
+    // 바닥은 땅과 같은 속도로 흐르고, 불꽃이 터질 때 켜진 칸이 더 밝아진다
+    const cw = 21, j0 = Math.floor(b.scroll / cw), o = b.scroll - j0 * cw, beat = Math.floor(t * 4), z = (y) => 1 + y / 42, X = (j, y) => vw / 2 + (j * cw - o) * z(y); for (let y = 0, i = 0; y < vh - hy; i++) { const y1 = y + 5 + i * 3; for (let j = Math.floor(-vw / 2 / cw) - 1; X(j, y) < vw + 70; j++) { const n = j + j0, v = hash(n * 7 + i * 31 + beat * 3), Q = [X(j, y), hy + y, X(j + 1, y), hy + y, X(j, y1), hy + y1, X(j + 1, y1), hy + y1]; r.poly(r.A, Q, hexc(n + i & 1 ? '#4a2a8c' : '#2a2f7a', .93 * k), 0); if (v > .62) r.poly(r.A, Q, hexc(NIGHT[Math.floor(v * 97) % 5], (.42 + hit * .4) * k), 0); } y = y1; }
+    box(-10, hy - 1, vw + 20, 2, '#ff8ac0', .9);
+    for (const h of b.h) { if (h.dead) continue; const y = this.sy(h); r.light(h.x, y - 10, 44, 0x77ffc0ff); if (R() < dt * 7 * k) this.part({ x: h.x + (R() - .5) * 18, y, z: 10 + R() * 10 + (h.ball ? h.ball.z : 0), vz: 40 + R() * 30, c: hexc(NIGHT[Math.floor(R() * 5)]), s: 2, life: .6 }); }
   }
   seg(B, x0, y0, x1, y1, w, c, mode) { const d = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / d * w / 2, ny = (x1 - x0) / d * w / 2; this.r.poly(B, [x0 + nx, y0 + ny, x1 + nx, y1 + ny, x0 - nx, y0 - ny, x1 - nx, y1 - ny], c, mode); }
   bolt(x0, y0, x1, y1, c, w, id) { const F = this.r.F, k = Math.floor(this.t * 18), d = Math.hypot(x1 - x0, y1 - y0) || 1, N = Math.max(4, Math.ceil(d / 9)), nx = -(y1 - y0) / d, ny = (x1 - x0) / d; let px = x0, py = y0; for (let i = 1; i <= N; i++) { const j = i === N ? 0 : (hash(i * 7.3 + k * 1.7 + id * 31) - .5) * 11, x = lerp(x0, x1, i / N) + nx * j, y = lerp(y0, y1, i / N) + ny * j; this.seg(F, px, py, x, y, w + 2.4, hexc(c, .55), 3); this.seg(F, px, py, x, y, w, hexc('#ffffff', .95), 0); px = x; py = y; } }
@@ -177,7 +184,7 @@ export class View {
     this.ramDraw(b, dt); this.chainDraw(dt); for (const p of b.pj) this.proj(p, dt); this.fxs = this.fxs.filter((f) => { if (!f.back) this.sheet(f, f.real ? real : dt); return !f.end; }); this.parts(dt); this.coinz(dt, real); this.ambient(real, B, b); this.numbers(real); for (const a of this.hb.splice(0)) this.bar(...a); /* 용병 체력 바는 이펙트와 숫자보다도 위에 */ if (this.trans > 0) this.diamond();
     { const d = 1 - (B.amb[0] + B.amb[1] + B.amb[2]) / 3; if (d > .05) for (const h of b.h) if (!h.dead) r.light(h.x + 4, this.sy(h) - 10, 62, rgba(255, 226, 190, Math.min(.2, d))); }
     if (this.lights) this.lights = this.lights.filter((l) => { l.t += dt; const k = 1 - l.t / l.life; if (k <= 0) return false; r.light(l.x, l.y, l.r, rgba(...l.c, k)); return true; });
-    const amb = B.amb, cs = Math.max(0, this.cs - 1), q = 1 - Math.max(this.dim, cs * .19) * .55; r.end({ ed: this.fk > .1 && cs < 2 ? [1, .78, .25, this.fk * (.34 + .08 * Math.sin(t * 8))] : [...this.cc.l.map((c) => c / 255), cs * .14 * (1 + .18 * Math.sin(t * 9))], amb: amb.map((a) => a * q), tint: B.tint, rim: B.rim, sat: B.sat + this.fk * .1, vig: B.vig, bloom: B.bloom * (1 - cs * .12), flash: Math.min(.95, this.fl), fl: this.flc, ca: this.ca, dim: 0, time: t, heat: B.heat || 0, heatY: 1 - this.hy / vh, glowK: { volcano: .55, grave: .5, snow: .2, sky: .16, autumn: .25 }[B.id] || 0, glowT: { volcano: .78, grave: .76, snow: .95, sky: .95, autumn: .93 }[B.id] || 1 }, this.cam);
+    const amb = B.amb, cs = Math.max(0, this.cs - 1), q = 1 - Math.max(this.dim, cs * .19) * .55; r.end({ ed: this.fk > .1 && cs < 2 ? [.7, .35, .95, this.fk * .22] : [...this.cc.l.map((c) => c / 255), cs * .14 * (1 + .18 * Math.sin(t * 9))], amb: amb.map((a, i) => (a + ([.88, .86, 1.04][i] - a) * this.fk) * q), tint: B.tint, rim: B.rim, sat: B.sat + this.fk * .1, vig: B.vig, bloom: B.bloom * (1 - cs * .12), flash: Math.min(.95, this.fl), fl: this.flc, ca: this.ca, dim: 0, time: t, heat: B.heat || 0, heatY: 1 - this.hy / vh, glowK: { volcano: .55, grave: .5, snow: .2, sky: .16, autumn: .25 }[B.id] || 0, glowT: { volcano: .78, grave: .76, snow: .95, sky: .95, autumn: .93 }[B.id] || 1 }, this.cam);
   }
   back(b, t, B) {
     const r = this.r, M = this.meta, vw = this.vw, hy = this.hy, s = b.scroll, top = M.hz - hy; if (top < 0) r.rect(r.A, -10, -10, vw + 20, -top + 11, rgba(...M.skyTop)); const y0 = Math.max(0, top); r.layer(r.A, 1, -8, y0, vw + 16, M.hz - y0, -8, y0 - top, b.bio.wall ? s * (M.wall || M.bands[0].s) : s * .09 + t * .6);

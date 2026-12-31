@@ -5,7 +5,7 @@ from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(D+'/../../../../site'); FPS=20; N=int(os.environ.get('N',20)); LAB='/tmp/claude-0/s/732362400762/scratchpad/lab'
 import json,base64
 MOD=os.environ.get('MOD','mod.js'); V2=MOD!='mod.js'; META=json.load(open(D+'/조각/meta.json')); PIECE=[META,{k:'data:image/png;base64,'+base64.b64encode(open(f'{D}/조각/{k}.png','rb').read()).decode() for k in META}]   # MOD=mod2.js 면 2차
-A=open(D+'/mod.js').read(); SRC=A.split('const ST = {')[0]+open(D+'/mod2.js').read()+A.split('// == 거는 곳 ==')[1] if V2 else A   # MOD=mod2.js 면 앞뒤는 mod.js 것을 쓴다
+A=open(D+'/mod.js').read(); SRC=A.split('const ST = {')[0]+open(D+'/'+MOD).read()+A.split('// == 거는 곳 ==')[1] if V2 else A   # MOD=mod2.js 면 앞뒤는 mod.js 것을 쓴다
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R)); threading.Thread(target=sv.serve_forever,daemon=True).start(); U=f'http://127.0.0.1:{sv.server_port}/index.html'
@@ -25,10 +25,10 @@ async def one(b,k):
             await g.clock.run_for(1000//FPS); await g.evaluate(f'ANI({1000//FPS})'); F.append(Image.open(io.BytesIO(await g.screenshot(clip=dict(x=0,y=0,width=box[0],height=int(box[1])),type='png'))).convert('RGB'))
         return F
     def save(n,F,at):
-        n+='2'*V2
+        n+=MOD[3:-3]
         s=Image.new('RGB',(10*F[0].width//2,2*F[0].height//2)); [s.paste(F[min(j,len(F)-1)].resize((F[0].width//2,F[0].height//2)),(i%10*F[0].width//2,i//10*F[0].height//2)) for i,j in enumerate(at)]; s.save(f'{LAB}/{n}_{k}.png')
         if not os.environ.get('STILL'): F[0].save(f'{D}/{n}_{k}.webp',save_all=True,append_images=F[1:],duration=1000//FPS,loop=0,quality=50,method=3); print(n,k,len(F),os.path.getsize(f'{D}/{n}_{k}.webp')//1024,'KB')
-    for tag,n,c in (('st',int(os.environ.get('S',7)),46),('ch',int(os.environ.get('C',5)),64)):
+    for tag,n,c in [q for q in (('st',int(os.environ.get('S',7)),46),('ch',int(os.environ.get('C',5)),64)) if q[0] in os.environ.get('ONLY','st ch')]:
         await g.evaluate('(n)=>{const B=G.B,s=B.st.s;s.best=s.cur=n;s.farm=0;B.begin();const o=B.mob.bind(B);B.mob=(...a)=>{const m=o(...a);m.hp=m.max=1e15;return m}}',n); await g.clock.run_for(3800); await g.evaluate('G.B.m=[];G.B.boss=null;document.querySelector("#big").innerHTML="";G.B.clear()'); F=await shot(c); save(tag,F,[int(i*c/20) for i in range(20)])
     print(k,er[:3]); await c0.close()
 async def main():

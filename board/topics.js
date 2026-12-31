@@ -1,12 +1,48 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "stgnext2",
+  "id": "chnext3",
   "open": 1,
-  "rec": "a",
+  "rec": "b",
+  "g": "전투 이펙트",
+  "name": "스테이지 넘어가기 3차: 새로운 장",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext3-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "튀어 나가면 땅이 색 줄기로 번지며 바뀜 (1.4초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "크게 다가와 내달리다 한꺼번에 튀어 나감 (2초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "멈추지 않고 달려 새 땅의 경계를 넘음 (1.8초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext3-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "stgnext2",
   "g": "전투 이펙트",
   "name": "스테이지 넘어가기 2차: 일반 칸",
-  "game": "now",
+  "game": "c",
   "o": [
    {
     "k": "now",
@@ -40,8 +76,6 @@ export default [
  },
  {
   "id": "chnext2",
-  "open": 1,
-  "rec": "b",
   "g": "전투 이펙트",
   "name": "스테이지 넘어가기 2차: 새로운 장",
   "game": "now",

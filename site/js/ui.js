@@ -72,7 +72,7 @@ export class UI {
   cast(h, sk, ch) { this.glow(this.B.h.indexOf(h)); const u = h.c.g >= 4, o = $('#ribbon'); while (o.children.length > 2) o.firstChild.remove(); const e = el(`<div class="rb ${u ? 'u' : ''}" style="--c:${D.ATTR[h.c.at].hx}"><div class="por">${this.merc(h.id, u ? 3 : 1.3)}</div><div>${u ? `<small>${h.c.t} ${h.c.n}</small>` : ''}${sk.n}</div></div>`); o.append(e); setTimeout(() => e.remove(), u ? 1350 : 950); }
   chain(n) { if (!this.st.s.cnt.all) $('#tip').textContent = n ? '이어서 누르기!' : ''; const o = $('#chain'), l = n > 1 ? Math.min(6, n) : 0; $('#field').dataset.ch = l; if (!l) { o.innerHTML = ''; return; } o.dataset.l = l; o.innerHTML = `<b>${n}</b>CHAIN<i><u></u></i>`; o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); }
   all(hs, W, X, Y) { this.chain(0); return ult(this, $('#field'), W, hs, X, Y); }
-  clear(n, first, rw) { if (first && rw) { if (!STG.boss(n)) this.big(`<div class="word y">${STG.name(n)} 돌파<small>다이아 ${rw.gem} · 강화석 ${F(rw.stone)}</small></div>`, 1100); else this.toast(`${STG.name(n)} 첫 돌파 · 다이아 ${rw.gem} · 강화석 ${F(rw.stone)}`, 'x/gem'); } }
+  clear(n, first, rw) { if (first && rw && STG.boss(n)) this.toast(`${STG.name(n)} 첫 돌파 · 다이아 ${rw.gem} · 강화석 ${F(rw.stone)}`, 'x/gem'); } // 일반 칸은 stage.js 가 보여 준다
   lose(time, boss) { this.big(`<div class="word r">${time ? '시간 초과' : '전멸'}</div>`, 1500); }
   won(m, r, go) {
     const a = [r.gem && `다이아 ${r.gem}`, r.stone && `강화석 ${F(r.stone)}`, r.mat && `${D.MAT[r.mat[0]]} ${r.mat[1]}`].filter(Boolean).join(' · '), U = m.k === 'col' ? '라운드' : '층';

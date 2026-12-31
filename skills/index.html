@@ -52,6 +52,8 @@ textarea{display:block;width:100%;margin-top:10px;font:inherit;color:var(--ink);
 #grid [aria-current=true] small{color:#5a3a12}
 #grid i{position:absolute;top:0;right:0;font-style:normal;font-size:13px;line-height:1.3;padding:1px 6px 2px;color:#fff;background:#4b7a3f}
 #grid i.fix{background:#8a3b12}
+b.at{font-weight:400;font-size:13px;line-height:1.3;padding:1px 6px 2px;color:#fff}
+#grid b.at{position:absolute;top:0;left:0}
 #none{margin-top:18px}
 #bar{position:fixed;inset:auto 0 0;z-index:6;background:var(--plum);border-top:4px solid var(--ink);color:#f6ead0;padding:0 max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px}
 #bar p{flex:1;max-height:4.2em;overflow:auto}
@@ -154,12 +156,13 @@ function size() { const r = $('#cv').getBoundingClientRect(); view.resize(r.widt
 // ── 목록 ──
 const FL = [['all', '전체', () => 1], ['new', '안 본 것', (i) => !P[i]?.k], ['fix', '고칠 것', (i) => P[i]?.k === 'fix'], ...[4, 3, 2, 1].map((g) => ['g' + g, D.GRADES[g].n, (i) => C[i].g === g])];
 let L = [];
+const attr = (i) => { const a = D.ATTR[C[i].at], b = el('b', { className: 'at', textContent: a.n }); b.style.background = a.hx; return b; };
 function list() {
   L = ids.filter(FL.find((f) => f[0] === flt)[2]);
-  $('#grid').replaceChildren(...L.map((i) => { const b = el('button', { type: 'button', onclick: () => go(i) }, face(i), el('span', { textContent: C[i].n }), el('small', { textContent: C[i].sk.n }), el('i', { hidden: true })); b._i = i; return b; })); $('#none').hidden = !!L.length; paint();
+  $('#grid').replaceChildren(...L.map((i) => { const b = el('button', { type: 'button', onclick: () => go(i) }, face(i), el('span', { textContent: C[i].n }), el('small', { textContent: C[i].sk.n }), attr(i), el('i', { hidden: true })); b._i = i; return b; })); $('#none').hidden = !!L.length; paint();
 }
 function face(i) { const f = view.art.fr[`c/${i}/${C[i].idle[0]}`], c = el('canvas', { width: 32, height: 28 }), g = c.getContext('2d'); if (f) g.drawImage(view.atl[f[0]], f[1], f[2], f[3], f[4], Math.round(16 - f[3] / 2), 27 - f[4], f[3], f[4]); return c; }
-function go(i) { save(); undo(); undo = () => {}; cur = i; const q = pickOf(i), j = wear(q); opts(1); const c = C[i]; $('#nm').textContent = c.sk.n; $('#mt').textContent = `${c.n} · ${D.GRADES[c.g].n}`; $('#note').value = P[i]?.note || ''; setup(); paint(); j.then(() => { if (q && cur === i) setup(); }); }
+function go(i) { save(); undo(); undo = () => {}; cur = i; const q = pickOf(i), j = wear(q); opts(1); const c = C[i]; $('#nm').textContent = c.sk.n; $('#mt').replaceChildren(attr(i), ` ${c.n} · ${D.GRADES[c.g].n}`); $('#note').value = P[i]?.note || ''; setup(); paint(); j.then(() => { if (q && cur === i) setup(); }); }
 const move = (d) => { const l = L.length ? L : ids, k = l.indexOf(cur); go(l[k < 0 ? 0 : (k + d + l.length) % l.length]); };
 function paint() {
   if (!C) { $('#sum').textContent = bad || '불러오는 중'; return; }

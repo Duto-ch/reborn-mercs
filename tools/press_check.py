@@ -5,7 +5,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 sv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=R + '/site')); threading.Thread(target=sv.serve_forever, daemon=True).start()
-SET = """(()=>{const s=G.st.s;s.top=s.best=45;s.gold=1e9;s.gem=1e4;s.stone=1e4;s.q=99;for(const i of ['arthur','isolde'])s.mercs[i]={s:1,c:0};G.st.calc();G.ui.go('train');
+SET = """(()=>{const s=G.st.s;s.top=s.best=45;s.gold=1e9;s.gem=1e4;s.stone=1e4;s.q=99;s.day.d=new Date().toDateString();for(const i of ['arthur','isolde'])s.mercs[i]={s:1,c:0};G.st.calc();G.ui.go('train');
 window.SP=()=>document.getAnimations().filter(a=>a.effect.getKeyframes().some(k=>k.scale)).map(a=>a.effect.target.className+'|'+a.effect.getTiming().duration+'|'+getComputedStyle(a.effect.target).scale)})()"""
 bad = 0
 def ok(v, m):

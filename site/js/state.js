@@ -1,7 +1,7 @@
 // 저장 상태와 계산된 능력치
 import * as D from './data.js';
-const KEY = 'merc-idle-v1';
-export const fresh = () => ({ v: 1, qv: 1, qb: 0, gold: 0, gem: 0, stone: 0, fame: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, stars: {}, runs: 0, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
+const KEY = 'merc-idle-v1', today = () => new Date().toDateString();
+export const fresh = () => ({ v: 1, qv: 1, qb: 0, gold: 0, gem: 0, stone: 0, fame: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, stars: {}, runs: 0, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, ad: { d: '' }, noad: 0, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
 export class State {
   constructor(art) { this.art = art; this.s = fresh(); this.on = {}; this.calc(); }
   load(o) {
@@ -17,13 +17,16 @@ export class State {
   get party() { return this.mp || this.s.party; }
   slots() { return Math.max(this.s.slot, 3 + D.SLOTS.filter((n) => this.s.top > n).length); }
   traits(p = this.s.party) { const n = {}; for (const i of p) { const c = this.art.chars[i]; n[c.cls] = (n[c.cls] || 0) + 1; n[c.org] = (n[c.org] || 0) + 1; } return Object.entries(n).map(([k, v]) => { const t = D.SYN[k]; let l = -1; t.forEach((x, i) => { if (v >= x[0]) l = i; }); return { k, v, l, next: t[Math.min(l + 1, 1)][0], txt: t[Math.max(0, l)][1], e: l >= 0 ? t[l][2] : null }; }).sort((a, b) => b.l - a.l || b.v - a.v); }
+  /** 유물이 키운 시너지 k의 효과 배수, 그만큼 숫자를 고친 설명 */
+  synMul(k) { const o = D.CLS[k] ? 'scls' : 'sorg'; let m = 1; for (const r in this.s.relics) m += (D.RELICS[r][2][o] || 0) * this.s.relics[r]; return m; }
+  synTxt(k, t) { const m = this.synMul(k); return m === 1 ? t : t.replace(/[\d.]+(?=%)/g, (v) => +(v * m).toFixed(1)); }
   calc() {
     const s = this.s, T = s.train, st = s.stars, b = { atk: 0, hp: 0, crit: 0, cdmg: 0, rate: 0, skill: 0, gold: 0, boss: 0, cool: 0, vuln: 0, regen: 0, guard: 0, chain: 0, stone: 0, lucky: 0, all: 0, red: 0, blue: 0, green: 0, cd: 0 };
     const add = (e, m = 1) => { for (const k in e) b[k] = (b[k] || 0) + e[k] * m; };
-    const P = this.party, tl = this.traits(P); for (const t of tl) if (t.e) add({ ...t.e, cd: 0 }); this.warr = tl.find((t) => t.k === 'warrior' && t.e)?.e.cd || 0;
+    const P = this.party, tl = this.traits(P); for (const t of tl) if (t.e) add({ ...t.e, cd: 0 }, this.synMul(t.k)); this.warr = (tl.find((t) => t.k === 'warrior' && t.e)?.e.cd || 0) * this.synMul('warrior');
     for (const k in s.relics) add(D.RELICS[k][2], s.relics[k]); for (const k in s.eq) { const i = s.eq[k], o = s.items[k + i]; if (o) add(D.ITEMS[k][i][1], D.itemMul(o.l)); } for (const i of P) add(D.AURA(this.art.chars[i].tr));
     const X = { atk: 1, hp: 1, gold: 1, skill: 1 }; for (const n of D.STARS) if (n.t && st[n.id]) { if (n.pow) X[n.k] *= n.v ** st[n.id]; else add({ [n.k]: n.v }, st[n.id]); }
-    const g = (k) => D.GEAR[k].per ** s.gear[k].p, S = (k) => st[k] || 0, lv = 1.028 ** (s.lv - 1);
+    const g = (k) => D.GEAR[k].per ** s.gear[k].p, S = (k) => st[k] || 0, lv = 1.028 ** (s.lv - 1) * D.rosterMul(s.mercs);
     this.m = {
       atk: D.trainPow(T.atk) * g('weapon') * 1.35 ** S('atk') * X.atk * (1 + b.atk) * lv, hp: D.trainPow(T.hp) * g('helmet') * g('armor') * 1.35 ** S('hp') * X.hp * (1 + b.hp) * lv,
       crit: Math.min(1, .05 + T.crit * .005 + b.crit), cdmg: 1.5 + T.cdmg * .02 + b.cdmg + (g('ring') - 1), sc: Math.min(1, T.sc * .005 + (b.sc || 0)), sd: 1.5 + T.sd * .03 + (b.sd || 0), rate: (1 + T.rate * .0075) * g('helmet') * (1 + b.rate), skill: (1 + T.skill * .02) * g('neck') * 1.3 ** S('skill') * X.skill * (1 + b.skill),
@@ -58,6 +61,13 @@ export class State {
   /** 자동 편성. ban 속성은 빼고, weak 시너지가 있으면 세 명까지 먼저 채운다 */
   best5({ ban, weak } = {}) { const C = this.art.chars; const l = Object.keys(this.s.mercs).filter((i) => !this.busy(i) && C[i].at !== ban).sort((a, b) => this.unit(b).cp - this.unit(a).cp); if (weak) { const w = l.filter((i) => C[i].cls === weak || C[i].org === weak).slice(0, 3); if (w.length > 1) return [...w, ...l.filter((i) => !w.includes(i))].slice(0, this.slots()); } return l.slice(0, this.slots()); }
   rebirth() { const s = this.s, f = D.fameFor(s.best); s.fame += f; s.runs++; s.cur = 1 + (s.stars.start || 0) * 5; s.best = s.cur; s.picks = []; s.farm = 0; s.gold = 0; Object.assign(s.dun, { best: 1, cur: 1, farm: 0 }); for (const k in s.train) s.train[k] = 0; s.relics = {}; const ks = Object.keys(D.RELICS); for (let i = 0; i < (s.stars.relic || 0); i++) { const k = ks[Math.floor(Math.random() * ks.length)]; s.relics[k] = (s.relics[k] || 0) + 1; } this.calc(); return f; }
+
+  // ── 출석, 광고 보상 ──
+  /** 오늘 출석 다이아를 아직 안 받았나 */
+  daily() { return this.s.day.d !== today(); }
+  attend() { const s = this.s; if (!this.daily()) return 0; const g = D.DAILY[s.day.n % D.DAILY.length]; s.day = { d: today(), n: s.day.n + 1 }; s.gem += g; return g; }
+  adLeft(k) { const a = this.s.ad; return D.AD[k] - (a.d === today() && a[k] || 0); }
+  adUse(k) { if (this.adLeft(k) < 1) return false; if (this.s.ad.d !== today()) this.s.ad = { d: today() }; this.s.ad[k] = (this.s.ad[k] || 0) + 1; return true; }
 
   // ── 원정 ──
   /** 처음에 잠가 둔 탭과 버튼이 열렸는지. 환생해도 다시 잠기지 않는다 */

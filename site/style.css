@@ -9,7 +9,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cu
 button:focus-visible{outline:2px solid #ffdf86;outline-offset:2px}
 img.px,canvas{image-rendering:pixelated}img.px{display:block;flex:none}h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 .num{font-family:Gal,Sun,monospace;letter-spacing:-.02em}
-#app{height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;background:#e9dab6;overflow:hidden}
+#app{height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;background:#e9dab6;overflow:clip}
 @media(min-width:520px){body{background:#241a2b url(./ui/dawn.webp) center/cover}#app{box-shadow:0 0 0 4px var(--ink),0 0 60px #0009}}
 /* 도트 틀 */
 .card,.soft,.dark,.slot,.gr1,.gr2,.gr3,.gr4{border:6px solid transparent;border-image:url(./ui/card.png) 18 fill/6px stretch;image-rendering:pixelated}
@@ -140,3 +140,8 @@ img.px,canvas{image-rendering:pixelated}img.px{display:block;flex:none}h1,h2,h3,
 #lv,.pill{white-space:nowrap}@media(max-width:384px){#lv{padding:2px 3px 3px;min-width:0}#hud .sb{margin-left:3px;width:36px}#purse{gap:2px}#purse .pill{padding:3px 2px 3px 0;gap:3px}#purse .sq{width:32px}}
 
 .lki,#sky .lki{position:static;width:13.5px;height:15px;margin-right:5px;vertical-align:-2px}.btn .lki{margin:0!important}
+/* 광고 자리, 출석 */
+#adv{position:fixed;inset:0;z-index:60;background:#0d0a12;color:#fff;display:grid;place-content:center;justify-items:center;gap:10px;font:26px/1.2 Sun}#adv small{font-size:14px;opacity:.7}#adv .num{font:22px/1 Gal;margin-top:14px}
+.dly{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.dly>div{position:relative;display:grid;justify-items:center;align-content:space-between;gap:4px;min-height:84px;padding:4px 2px;color:#ffe9b0;font:14px/1.1 Gal}.dly>div:last-child{grid-column:span 2}.dly small{font:13px/1 Sun;opacity:.8}.dly .now{outline:3px solid #ffd25e;outline-offset:-3px}.dly .ok>:not(i){opacity:.35}.dly i{position:absolute;inset:0;display:grid;place-items:center;rotate:-12deg}.dly .got i{animation:dlys .32s cubic-bezier(.3,0,.4,1)}@keyframes dlys{0%{scale:2.6;opacity:0}60%{scale:.88;opacity:1}100%{scale:1}}
+.btn .lki+*,.btn span>.lki{margin-right:5px!important}
+.gmr p{display:flex;align-items:center;gap:3px;white-space:pre}

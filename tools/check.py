@@ -33,7 +33,7 @@ at('훈련',()=>{s.q=1;s.gold=9;},'atk');
 at('다음 칸 앞에서 골드가 모임',()=>{s.q=3;s.gold=500;},'atk');at('골드 없음',()=>{s.gold=0;},'-');
 at('총공격, 하나가 덜 참',()=>{s.q=6;s.top=s.best=s.cur=4;B.h[0].cd=5;ui.frame(.03);},'-');at('총공격, 다 참',()=>{B.h[0].cd=0;ui.frame(.03);},'sk');at('자동을 켬',()=>{s.opt.auto=1;},'auto');s.opt.auto=0;
 at('짐, 상자를 안 씀',()=>{s.q=10;s.top=s.best=9;s.cur=8;s.farm=1;B.fails=1;},'quick');at('짐, 상자를 씀',()=>{s.quick.d='x';},'-');at('짐, 골드가 있음',()=>{s.gold=9e3;},'atk');at('짐, 훈련함',()=>{st.train('atk',1);s.gold=0;ui.frame(.03);},'chal');
-at('막힘',()=>{s.q=19;s.farm=0;s.top=s.best=s.cur=22;B.fails=3;},'trip');at('막힘, 원정 탭',()=>{ui.go('trip');},'rebirth');if(document.querySelector('.tab.lk'))bad.push('아직 잠김');
+at('막힘',()=>{s.q=19;s.day.d=new Date().toDateString();s.farm=0;s.top=s.best=s.cur=22;B.fails=3;},'trip');at('막힘, 원정 탭',()=>{ui.go('trip');},'rebirth');if(document.querySelector('.tab.lk'))bad.push('아직 잠김');
 const n=s.party.length;ui.info(s.party[0]);document.querySelector('#modal [data-a=rest]').click();if(s.party.length!==n-1)bad.push('출전 해제가 안 됨');return bad;})()"""
 
 REGIONS = r"""(async()=>{const {st,B,view,ui,D}=G;const s=st.s;const out=[];s.opt.auto=1;s.gem=99999;st.pull(10,true);st.pull(100);s.party=st.best5();s.train.atk=0;s.train.hp=100;s.top=60;st.calc();
@@ -145,7 +145,7 @@ async def main():
             elif name in ('trip', 'dungeon'):
                 T = lambda q, i=0: pg.locator(q).nth(i).click(force=True)
                 w = pg.wait_for_timeout
-                await pg.evaluate("(() => { const s = G.st.s, C = G.st.art.chars; s.top = s.best = s.cur = 46; s.q = 40; s.gem = 5000; Object.keys(C).forEach((i, k) => { if (k % 5) s.mercs[i] = { s: 1 + k % 4, c: 0 }; }); s.train.atk = s.train.hp = 300; s.train.crit = 40; s.train.sc = 30; s.mats = [90, 40, 12]; s.party = G.st.best5(); [0, 3, 8].forEach((i) => G.st.gain('weapon', i, 30)); G.st.gain('ring', 4, 30); s.items.weapon8.l = 7; s.eq.weapon = 8; G.st.calc(); G.B.begin(); G.ui.go('trip'); })()")
+                await pg.evaluate("(() => { const s = G.st.s, C = G.st.art.chars; s.top = s.best = s.cur = 46; s.q = 40; s.day.d = new Date().toDateString(); s.gem = 5000; Object.keys(C).forEach((i, k) => { if (k % 5) s.mercs[i] = { s: 1 + k % 4, c: 0 }; }); s.train.atk = s.train.hp = 300; s.train.crit = 40; s.train.sc = 30; s.mats = [90, 40, 12]; s.party = G.st.best5(); [0, 3, 8].forEach((i) => G.st.gain('weapon', i, 30)); G.st.gain('ring', 4, 30); s.items.weapon8.l = 7; s.eq.weapon = 8; G.st.calc(); G.B.begin(); G.ui.go('trip'); })()")
                 await w(500)
                 if name == 'trip':
                     await shot('0'); await T('[data-a=prep][data-v=tow]', 1); await w(400); await shot('1')

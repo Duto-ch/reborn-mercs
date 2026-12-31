@@ -1,5 +1,5 @@
 // 게임 규칙 숫자와 이름표. 확률·스테이지 구성·방치 한도는 '방치형 게임 기획 데이터 테이블'을 따른다.
-export const GRADES = { 1: { n: '커먼', c: '#9aa7a4', m: 1 }, 2: { n: '언커먼', c: '#4fb06a', m: 1.4 }, 3: { n: '레어', c: '#3f8fe0', m: 2.1 }, 4: { n: '유니크', c: '#f0a92a', m: 3.3 } };
+export const GRADES = { 1: { n: '커먼', c: '#9aa7a4', m: 1 }, 2: { n: '언커먼', c: '#4fb06a', m: 1.6 }, 3: { n: '레어', c: '#3f8fe0', m: 2.8 }, 4: { n: '유니크', c: '#f0a92a', m: 5 } };
 // 등급 색(초록·파랑·금)과 겹치지 않는 세 속성: 짙은 빨강, 자청색, 늪색
 export const ATTR = {
   red: { n: '붉은', c: '#d42a3c', l: [225, 40, 55], hx: '#a3152a' }, blue: { n: '푸른', c: '#7d6bff', l: [112, 92, 255], hx: '#5340c4' }, green: { n: '초록', c: '#7f9a3c', l: [120, 150, 55], hx: '#4b5f22' }
@@ -45,7 +45,7 @@ export const FLY = { bat: 20, ghost: 8, eye: 18, frost: 13, flame: 9, void: 7 },
 // 보스 특성: [이름, 설명]
 export const TRAIT = { b_slime: ['분열', '체력이 줄면 새끼 슬라임 소환'], b_scorpion: ['맹독', '맞은 용병은 6초 동안 중독'], b_treant: ['재생', '계속 회복 · 돌격 중에는 멈춤'], b_dragon: ['빙결', '강공격에 맞으면 재사용 시간 +3초'], b_lava: ['화염 지대', '가까이 선 용병이 불에 탐'], b_lich: ['소환', '해골 병사를 계속 부름'], b_lion: ['보호막', '돌격에 부딪히면 깨짐'], b_abyss: ['침묵', '용병 한 명의 스킬을 봉인'], b_succubus: ['매혹', '용병 한 명의 스킬을 봉인'], b_demon: ['광폭', '체력 40%부터 공격력 1.7배'] };
 
-export const BAL = { h0: 4.4, h: 1.43, a0: .75, a: 1.33, g: 1.215, f0: 20, f: 1.17, fk: 50, f2: 1.05 }; // f 명성이 스테이지마다 느는 배수, fk 번째 칸부터는 f2 (별이 곱해지는 힘이 적 체력 h 를 앞지르면 폭주한다)
+export const BAL = { h0: 4.4, h: 1.43, a0: .75, a: 1.33, g: 1.215, f0: 12, f: 1.16, fk: 50, f2: 1.05, st: 1.6, ro: 1.025 }; // f 명성이 스테이지마다 느는 배수, fk 번째 칸부터는 f2 (별이 곱해지는 힘이 적 체력 h 를 앞지르면 폭주한다). st 별 하나, ro 명부의 별 하나가 곱하는 힘
 // ── 스테이지: 장마다 5칸, 5번째가 보스 ──
 export const STG = {
   ch: (n) => Math.floor((n - 1) / 5) + 1, sub: (n) => (n - 1) % 5 + 1, boss: (n) => n % 5 === 0,
@@ -76,7 +76,9 @@ export const MILE = 25; // 25단계마다 돌파 ×1.7
 export const trainPow = (l) => (1 + l * .09) * 1.7 ** Math.floor(l / MILE);
 export const lvNeed = (l) => Math.floor(18 * 1.17 ** (l - 1) + l * 165);   // 165: 5분에 8레벨
 export const starNeed = (s) => [0, 1, 2, 4, 7, 12, 20, 32, 50, 80][s] ?? 160;
-export const starMul = (s) => 1.38 ** (s - 1);
+export const starMul = (s) => BAL.st ** (s - 1);
+/** 명부 보너스: 가진 용병 모두의 별을 더한 만큼 공격력과 체력에 곱한다. 출전하지 않는 용병도 뽑고 키울 값어치가 있다 */
+export const rosterMul = (M) => BAL.ro ** Object.values(M).reduce((n, o) => n + o.s, 0);
 export const MAX_STAR = 10;
 
 // ── 대장간 (강화 상납의 강화 재미): 단계별 성공 확률, 실패하면 확률이 쌓인다 ──
@@ -95,7 +97,8 @@ export const RELICS = {
   mana_chalice: ['마나 성배', '재사용 시간 -9%', { cool: .09 }], stone_heart: ['돌심장', '체력 +35%', { hp: .35 }], royal_seal_box: ['왕실 인장함', '보스 피해 +35%', { boss: .35 }], star_dust: ['별가루', 'CHAIN 보너스 +15%', { chain: .15 }],
   assassin_mask: ['암살자 가면', '치명 피해 +45%', { cdmg: .45 }], gunner_keg: ['포격수 화약통', '스킬 피해 +35%', { skill: .35 }], hexer_doll: ['저주 인형', '적이 받는 피해 +12%', { vuln: .12 }], support_harp: ['축복의 하프', '초당 체력 1% 회복', { regen: .01 }],
   red_orb: ['붉은 보주', '붉은 용병 피해 +45%', { red: .45 }], blue_orb: ['푸른 보주', '푸른 용병 피해 +45%', { blue: .45 }], green_orb: ['초록 보주', '초록 용병 피해 +45%', { green: .45 }],
-  lucky_coin: ['행운의 동전', '보물 고블린이 자주 나타남', { lucky: .35 }], north_horn: ['북방 뿔피리', '총공격 피해 +50%', { all: .5 }], lake_pearl: ['호수의 진주', '받는 피해 -10%', { guard: .1 }], anvil_charm: ['모루 부적', '강화석 +40%', { stone: .4 }], aegis: ['아이기스', '체력 +20%, 받는 피해 -6%', { hp: .2, guard: .06 }]
+  lucky_coin: ['행운의 동전', '보물 고블린이 자주 나타남', { lucky: .35 }], north_horn: ['북방 뿔피리', '총공격 피해 +50%', { all: .5 }], lake_pearl: ['호수의 진주', '받는 피해 -10%', { guard: .1 }], anvil_charm: ['모루 부적', '강화석 +40%', { stone: .4 }], aegis: ['아이기스', '체력 +20%, 받는 피해 -6%', { hp: .2, guard: .06 }],
+  warrior_banner: ['용병단 깃발', '직업 시너지 효과 +50%', { scls: .5 }], guild_ledger: ['맹세의 명부', '소속 시너지 효과 +50%', { sorg: .5 }]
 };
 // ── 별자리 (환생 명성으로 여는 영구 성장) ──
 // 열 갈래. 지금까지 별에 쓴 명성이 need 를 넘으면 열린다. 첫 갈래의 별은 이름이 옛 저장과 같아야 한다
@@ -132,6 +135,10 @@ export const STARS = [...FIRST.map((n) => ({ ...n, t: 0 })), ...MORE.flatMap((T,
 export const starSpent = (s) => STARS.reduce((a, n) => { for (let l = 0; l < (s[n.id] || 0); l++) a += n.c(l); return a; }, 0);
 export const treesOpen = (s) => { const f = starSpent(s); return TREES.filter((t) => f >= t.need).length; };
 export const fameFor = (n) => n < 15 ? 0 : Math.floor(BAL.f0 * BAL.f ** (Math.min(n, BAL.fk) - 15) * BAL.f2 ** Math.max(0, n - BAL.fk));
+// 출석: 이레치 다이아. 하루를 걸러도 이어서 센다
+export const DAILY = [300, 300, 500, 300, 500, 500, 2700];
+// 광고 보상: 하루 횟수. 광고 제거 상품이 있으면 광고 없이 바로 받는다
+export const AD = { gem: 3, quick: 2, idle: 3 }, AD_GEM = 100, NOAD_WON = 9900;
 // ── 모집: 기획표 07_Gacha 의 확률(2/18/80)과 비용 ──
 export const GACHA = { one: 300, ten: 2700, first: 1350, u: .02, r: .18, pity: 200 };
 export const IDLE_MAX = 12 * 3600; // 기획표 06_IdleReward 기본 12시간

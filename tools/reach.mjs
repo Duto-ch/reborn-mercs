@@ -3,7 +3,7 @@ import fs from 'fs'; import assert from 'assert'; import { State } from '../site
 const art = JSON.parse(fs.readFileSync(new URL('../site/art/art.json', import.meta.url))), P = ['thorsten', 'serena', 'solveig', 'ragnar', 'elva'];
 globalThis.localStorage = { getItem() { return null; }, setItem() {} };
 for (const cur of [1, 34, 35]) for (const vw of [150, 180, 195, 216, 233, 250, 299]) {
-  const st = new State(art), s = st.s; s.top = 60; s.party = P; for (const i of P) s.mercs[i] = { s: 1, c: 0 }; s.train.atk = 5; s.train.hp = 900; s.cur = s.best = cur; s.farm = cur % 5 ? 1 : 0; st.calc();
+  const st = new State(art), s = st.s; s.top = 60; s.party = P; for (const i of P) s.mercs[i] = { s: 1, c: 0 }; s.train.atk = cur > 1 ? 5 : 0; s.train.hp = 900; s.cur = s.best = cur; s.farm = cur % 5 ? 1 : 0; st.calc();
   const B = new Battle(st, {}, () => vw), was = {}, px = {}, dir = {}; let shots = 0, t = 0, turn = 0;
   for (let i = 0; i < 3600; i++) { for (const m of B.m) if (cur > 1) m.hp = m.max; B.step(1 / 60); B.flush?.(); if (B.phase !== 'fight' || B.ram) { for (const h of B.h) { delete px[h.id]; dir[h.id] = 0; } continue; } for (const h of B.h) if (!h.S.melee && !h.dead) { t += 1 / 60; if (h.an > 0 && !was[h.id]) shots++; was[h.id] = h.an > 0;
     const dx = h.x - (px[h.id] ?? h.x), e = dx > .01 ? 1 : dx < -.01 ? -1 : 0; if (e) { if (e > 0 && dir[h.id] < 0) turn++; dir[h.id] = e; } px[h.id] = h.x; } }

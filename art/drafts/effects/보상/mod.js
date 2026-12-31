@@ -1,5 +1,6 @@
 // 보상 받기 시안. window.RW = 'a'|'b'|'c'. 임무 보상은 ui.act('quest'), 모닥불 보상은 ui.reward → ui.act('close') 를 가로챈다
-import { fmt as F } from './js/data.js';
+import * as D from './js/data.js';
+const F = D.fmt;
 const { ui, st } = G, s = st.s, V = window.RW, $ = (q, o = document) => o.querySelector(q), A = ui.art.fr;
 const PC = {}; for (const k in META) { PC[k] = new Image(); PC[k].src = IMGS[k]; }
 const now = () => performance.now() / 1000, R = (a, b) => a + Math.random() * (b - a);
@@ -51,7 +52,7 @@ function claim() {
 let box = null; const KS = ['gold', 'stone', 'exp'];
 const roll = (e, v, d = .4) => { const b = $('span', e), t0 = now(); add({ d() { const u = Math.min(1, (now() - t0) / d); b.textContent = F(Math.round(v * (1 - (1 - u) ** 2))); if (u >= 1) return false; } }); };
 const show = (e, v, d) => { e.classList.remove('off'); e.animate([{ scale: .3, translate: '0 16px' }, { scale: 1.16, translate: '0 -5px', offset: .55 }, { scale: 1, translate: '0 0' }], { duration: 260, easing: 'ease-out' }); roll(e, v, d); };
-const shake = (y = 7) => $('#modal .sh').animate([{ translate: `0 ${y}px` }, { translate: `0 ${-y / 2}px` }, { translate: '0 0' }], { duration: 170 });
+const shake = (y = 7) => $('#modal .sh,#modal .nf')?.animate([{ translate: `0 ${y}px` }, { translate: `0 ${-y / 2}px` }, { translate: '0 0' }], { duration: 170 });
 ui.reward = (t, sub, a, btn) => {
   start(V === 'c' ? 2 : 3); const slots = `<div class="rw3">${a.map(([i, v]) => `<div class="rwi slot off" style="color:#ffe9b0">${ui.img(i, 3)}<span>${F(v)}</span></div>`).join('')}</div><div class="two"><button class="btn" data-a="close">${btn}</button><button class="btn honey"><span>${ui.adm()}2배 받기</span></button></div>`; a.forEach(([, v], i) => pend[KS[i]] = v); box = { a, on: 1 }; const bg = $('#modal');
   if (V !== 'c') ui.modal(`<h2>${t}</h2><p style="text-align:center;color:var(--sub)">${sub}</p><div class="${V === 'a' ? 'box' : 'bin'}"></div>${slots}`, 1, 0);
@@ -77,11 +78,11 @@ ui.reward = (t, sub, a, btn) => {
     a.forEach(([i, v], k) => wait(.55 + k * .24, () => { const e = E[k], to = at(e), x0 = chx, y0 = chy - 20; hop[k] = 0; add({ d(t) { const u = Math.min(1, t / .34); spr(i, x0 + (to.x - x0) * u, y0 + (to.y - y0) * u - 34 * 4 * u * (1 - u), 2.5 - u); if (u >= 1) { show(e, v); fx('hit', to.x, to.y - 3); shake(3); return false; } } }); }));
   }
 };
-function take() {
+let take = function () {
   const { a } = box, S = box.src, E = [...document.querySelectorAll('.rwi')].map((e) => at(e)), P = box.P; const b = box; const done = () => { box = null; $('#modal').innerHTML = ''; };
   const fly = (n, from, base) => a.forEach(([, v], i) => { const N = n[i], k = KS[i]; for (let j = 0; j < N; j++) { const f = from(i); loot({ k, x: f[0] + R(-7, 7), y: f[1], vx: R(-32, 32) * Z, vy: R(-84, -37) * 6 / Z * (Z / 2), go: base + i * .1 + j * .038, dur: .34, v: v / N, last: j === N - 1, tot: v, quiet: j % 2 && j !== N - 1 }); } });
   if (V === 'a') { for (const c of b.C.coins) loot({ k: 'gold', x: c.x, y: c.y, vx: R(-40, 40), vy: R(-190, -90), go: .28 + R(0, .3), dur: .34, v: a[0][1] / 24, quiet: 1 }); done(); fly([8, 5, 3], (i) => i ? [E[i].x, E[i].y] : S, .34); }
   if (V === 'b') { done(); const L2 = P.map((p) => p).sort((x, y) => x.y - y.y), T = { gold: 0, stone: 0, exp: 0 }; L2.forEach((p) => T[p.k]++); const c = { gold: 0, stone: 0, exp: 0 }; L2.forEach((p, i) => { c[p.k]++; loot({ k: p.k, x: p.x, y: p.y, vx: (i % 2 ? 1 : -1) * R(4, 20), vy: R(-60, -20), G: 0, go: .04 + i * .0055, dur: .4, v: a[KS.indexOf(p.k)][1] / T[p.k], last: c[p.k] === T[p.k], tot: a[KS.indexOf(p.k)][1], quiet: c[p.k] % 9 && c[p.k] !== T[p.k] }); }); }
   if (V === 'c') { b.hop.fill(0); b.hop.forEach((_, i) => b.hop[i] = -i * .05); fx('rays', S[0], S[1]); shake(4); wait(.26, () => { done(); }); wait(.02, () => fly([12, 5, 3], (i) => i ? [E[i].x, E[i].y] : S, .34)); }
-}
+};
 ui.act = (x, ...r) => x === 'quest' && ok ? claim() : x === 'close' && box?.on ? (box.on = 0, take()) : act(x, ...r); ui.quest(); ui.live();

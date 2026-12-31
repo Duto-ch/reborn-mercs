@@ -14,4 +14,8 @@ assert(back, '일반 칸에서 한 번도 안 져서 확인이 안 됨'); assert
 run(240); assert(!again && s.farm, '진 보스에 저절로 다시 들어감');
 for (const [at, to] of [[9, 8], [6, 4], [1, 1]]) { s.cur = at; B.lose(0); assert.equal(s.cur, to, `${at} 에서 지면 ${to}`); }
 B.challenge(); assert(s.cur === lost && !s.farm);
+{ // 아무리 세도 소개가 끝나기 전에는 보스가 죽지 않는다
+  let hold = 1; B.fx.intro = () => hold; s.cur = 5; B.begin(); let n = 0; const go = () => { B.step(.05); if (B.boss) B.hurt(B.boss, 1e99, B.h[0], { kind: 'ram' }); for (const m of B.m) if (!m.boss) m.hp = 0; };
+  while (B.phase !== 'meet' && n++ < 4000) go(); assert(B.phase === 'meet', '보스를 못 만남'); for (let i = 0; i < 40; i++) go(); assert(B.boss.hp === B.boss.max && B.phase === 'meet', '소개 중에 맞음');
+  hold = 0; go(); go(); assert(!(B.boss?.hp > 0), '소개가 끝나도 안 맞음'); B.fx.intro = undefined; }
 console.log('OK   boss', '처음 만난 때(초)', JSON.stringify(met), '일반 칸 패배', back);

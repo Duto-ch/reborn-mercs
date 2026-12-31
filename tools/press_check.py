@@ -25,6 +25,7 @@ async def main():
         for t in ('train', 'merc', 'forge', 'gacha', 'trip'):
             await g.locator(f'[data-tab={t}]').click(); await g.wait_for_timeout(420); await g.screenshot(path=f'{R}/shots/press_{t}.png')
             ok(not await g.evaluate("[...document.querySelectorAll('button:not(#ram)')].some(b=>getComputedStyle(b).scale!=='none')"), t + ': 눌린 채 남은 버튼 없음')
+        V=await g.evaluate("(()=>{const u=G.ui,p=document.querySelector('#panel'),b=p.querySelector('[data-hold]'),g=u.guide;u.go('train');u.guide=()=>{};u.guide_=g;g.call(u);const h=u.hand||(u.hand=Object.assign(document.createElement('div'),{id:'hand'}));if(!h.isConnected)document.body.append(h);h.hidden=false;u.ge=p.querySelector('[data-hold]');p.scrollTop=0;u.point();const a=h.style.visibility;p.scrollTop=400;u.point();const c=h.style.visibility;p.scrollTop=0;u.guide=g;return[a,c]})()"); ok(V == ['', 'hidden'], f'목록을 넘기면 손가락이 숨음 {V}')
         for q in ('#grip', '#quest'):   # 눌러서 끄는 동안 손잡이와 임무 줄 사이가 벌어지면 땅이 비친다
             x, y = await g.evaluate("(q)=>{G.ui.lower(false);const r=document.querySelector(q).getBoundingClientRect();return [r.left+r.width*.4,r.top+r.height/2]}", q); await g.mouse.move(x, y); await g.mouse.down(); L = []
             for i in range(1, 9): await g.mouse.move(x, y + i * 22); L.append(await g.evaluate("(()=>{const r=(q)=>document.querySelector(q).getBoundingClientRect();return Math.abs(r('#quest').top-r('#grip').bottom)})()"))

@@ -15,13 +15,13 @@ async def go(b,k):
         await asyncio.sleep(.05); await g.clock.run_for(100)
         if await g.evaluate('!!(window.G&&G.B&&G.B.h&&G.B.h.length&&!document.querySelector("#cover"))'): break
     await g.evaluate(SET,7); await g.evaluate("()=>{const s=G.st.s;s.gold=52400;s.gem=1240;s.day.d=new Date().toDateString();s.party=['arthur','isolde','elias','verona','ragnar'];s.cnt.train=9;const o=G.B.mob.bind(G.B);G.B.mob=(...a)=>{const m=o(...a);m.hp=m.max=1e15;return m};const q=G.st.qProg.bind(G.st);let k=1;G.st.qProg=()=>{const r=q();return k?{...r,v:r.n,ok:true}:{...r,v:0,ok:false}};const n=G.st.qNext.bind(G.st);G.st.qNext=()=>{n();k=0};G.ui.quest()}")
-    if k!='now': await g.evaluate('([m,i,k])=>{window.META=m;window.IMGS=i;window.RW=k}',[META,IM,k]); await g.add_script_tag(type='module',content=open(D+'/mod.js').read())
-    await g.clock.run_for(4200); await g.evaluate("SD=7;document.querySelector('#toasts').innerHTML='';0"); F=[]; q=W=='q'; n,h=(50,760) if q else (100,760)
-    at=[6,7,8,9,10,12,14,16,18,20,22,24,26,28,30,34] if q else [5,8,10,14,20,24,27,30,36,50,63,66,69,72,76,82]
+    if k!='now': await g.evaluate('([m,i,k])=>{window.META=m;window.IMGS=i;window.RW=k}',[META,IM,k]); await g.add_script_tag(type='module',content=open(D+'/mod.js').read()+(open(D+'/mod2.js').read() if k in 'def' else ''))
+    await g.clock.run_for(4200); await g.evaluate("SD=7;document.querySelector('#toasts').innerHTML='';0"); F=[]; q=W=='q'; n,h=(50,760) if q else (108,760)
+    at=[6,7,8,9,10,12,14,16,18,20,22,24,26,28,30,34] if q else [6,10,16,22,28,34,40,46,50,54,60,70,74,79,83,90] if k in 'def' else [5,8,10,14,20,24,27,30,36,50,63,66,69,72,76,82]
     for i in range(n):
         if q and i==6: await g.evaluate("G.ui.act('quest')")
         if not q and i==4: await g.evaluate("(()=>{const s=G.st.s;s.gold+=83500;G.ui.reward('모닥불 보상','3시간 20분',[['x/coin0',83500],['x/stone',46],['i/r_estate_deed',1840]],'받기',()=>0)})()")
-        if not q and i==62: await g.evaluate("G.ui.act('close')")
+        if not q and i==(72 if k in 'def' else 62): await g.evaluate("G.ui.act('close')")
         await g.clock.run_for(1000//FPS); await g.evaluate(f'ANI({1000//FPS})'); F.append(await snap(g,h) if i in at or not os.environ.get('STILL') else None)
     f=[F[j].resize((390,760)) for j in at]; s=Image.new('RGB',(8*390,2*760)); [s.paste(x,(i%8*390,i//8*760)) for i,x in enumerate(f)]; s.save(f'{LAB}/rw_{W}_{k}.png')
     if not os.environ.get('STILL'): F[0].save(f'{D}/{W}_{k}.webp',save_all=True,append_images=F[1:],duration=1000//FPS,loop=0,quality=50,method=3); print(os.path.getsize(f'{D}/{W}_{k}.webp')//1024,'KB')

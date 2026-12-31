@@ -1,11 +1,47 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "rwbox2",
+  "g": "전투 이펙트",
+  "name": "보상 받기: 모닥불 보상 창 2차",
+  "game": "c",
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 780,
+    "h": 1520,
+    "img": "img/rwbox2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "빨리감기: 낮과 밤이 지나는 동안 용병들이 사냥하고 숫자가 차오름",
+    "w": 780,
+    "h": 1520,
+    "img": "img/rwbox2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "귀환: 용병들이 전리품을 이고 와서 차례로 쏟아 놓음",
+    "w": 780,
+    "h": 1520,
+    "img": "img/rwbox2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "창 없이 화면 가운데에 큰 상자가 쿵 떨어져 열림",
+    "w": 780,
+    "h": 1520,
+    "img": "img/rwbox2-c.webp"
+   }
+  ]
+ },
+ {
   "id": "rwbox",
   "g": "전투 이펙트",
   "name": "보상 받기: 모닥불 보상 창",
   "game": "now",
-  "open": 1,
   "rec": "c",
   "o": [
    {
@@ -42,8 +78,7 @@ export default [
   "id": "rwquest",
   "g": "전투 이펙트",
   "name": "보상 받기: 임무 보상",
-  "game": "now",
-  "open": 1,
+  "game": "a",
   "rec": "a",
   "o": [
    {

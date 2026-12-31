@@ -35,5 +35,7 @@ async def main():
           const m=st.m.atk;s.mercs[W[0]].s++;st.calc();const k=st.m.atk/m;return{a,b,t,k,ro:D.BAL.ro};}""")
         ok('깃발 두 개면 직업 시너지 2배',abs(r['b']-r['a']*2)<1e-9 and r['t']=='전사 공격력 +140%, 받는 피해 -30%',r);ok('별 하나마다 명부 보너스',abs(r['k']-r['ro'])<1e-9)
         await E("G.ui.go('merc')");await snap('merc');await E("G.ui.act('syn','warrior')");await snap('syn');await E("G.ui.close();G.st.s.picks=[['warrior_banner','guild_ledger','war_drum']];G.ui.picker()");await g.wait_for_timeout(1500);await snap('relic')
+        await E("()=>{G.ui.close();G.st.s.picks=[];G.ui.got({gem:70,stone:5},document.querySelector('#quest'))}");a=await E("G.ui.pend.gem");await g.wait_for_timeout(5000);ok('보상이 다 꽂히면 숫자가 맞음',a>0 and await E("Object.values(G.ui.pend).every(v=>v===0)&&!document.querySelector('#loot')"),a)
+        await E("()=>{const s=G.st.s;s.gold=1000;s.ad={};G.ui.pend.gold=0;s.gold+=500;G.ui.reward('모닥불 보상','1분',[['x/coin0',500],['x/stone',0],['i/r_estate_deed',9]],'받기',()=>{s.gold+=500})}");held=await E("G.ui.pend.gold");await g.wait_for_timeout(2500);await snap('box');await E("()=>{G.ui.dbl();G.ui.dbl=null;G.ui.take(2);G.ui.act('close')}");dbl=await E("G.ui.pend.gold");await g.wait_for_timeout(4000);ok('모닥불 보상은 받기 전까지 숫자에 안 보탬, 2배도 맞음',held==500 and abs(dbl-1000)<1e-6 and await E("G.ui.pend.gold===0&&!G.ui.rwd"),[held,dbl])
         ok('오류 없음',not er,er[:2]);await b.close()
 asyncio.run(main());print('실패',len(bad));raise SystemExit(bool(bad))

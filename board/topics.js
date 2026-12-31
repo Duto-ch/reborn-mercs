@@ -1,9 +1,52 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "chnext3",
+  "id": "chnext4",
   "open": 1,
-  "rec": "b",
+  "rec": "c",
+  "g": "전투 이펙트",
+  "name": "스테이지 넘어가기 4차: 새로운 장 (3차 A 다듬기)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext4-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "지난번에 고른 A 그대로",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext4-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "땅이 늘어났다가 새 땅으로 튕겨 돌아옴 (1.4초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext4-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "B + 용병이 남아 빛줄기를 끌며 달림 (1.4초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext4-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "B + 달이 지나가고 동이 트며 도착 (2초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext4-d.webp"
+   }
+  ]
+ },
+ {
+  "id": "chnext3",
   "g": "전투 이펙트",
   "name": "스테이지 넘어가기 3차: 새로운 장",
   "game": "now",

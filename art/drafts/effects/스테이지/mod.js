@@ -68,10 +68,12 @@ const CH = {
     if (t > land && !c.p) { c.p = 1; v.shake(8); v.kick(0, 6); for (const h of L) dust(h.x, v.sy(h) + 2); } if (t > .88 && !c.sw) c.swap(); if (t > 1.58 && !c.ti) { c.ti = 1; title(c); } return t > 2.5;
   },
 };
+const DUR = { a: 2.0, b: 1.5, c: 2.0 };
+// == 거는 곳 ==
 if (K !== 'now') {
   ui.clear = (n, first, rw) => { if (rw && first && !STG.boss(n)) S = { n, rw, t: 0 }; };
-  const bio = v.biome.bind(v); v.biome = async (b, now) => { if (!C) return bio(b, now); const im = await v.loadBg(b.id); await bio(b, now); v.trans = 0; C.go = v.swap; if (K === 'b') r.setTexture(3, im, true); };
-  const cr = B.clear.bind(B); B.clear = () => { const n = B.n; if (STG.boss(n)) { C = { n, t: 0, to: STG.bio(n + 1), swap() { this.sw = 1; this.go?.(); for (const h of B.h) { h.x = h.fx; h.y = h.fy; h.an = h.kb = h.hop = 0; } } }; } cr(); if (C) v.stop({ a: 2.0, b: 1.5, c: 2.0 }[K], -9); };
+  const bio = v.biome.bind(v); v.biome = async (b, now) => { if (!C) return bio(b, now); const im = await v.loadBg(b.id); await bio(b, now); v.trans = 0; C.go = v.swap; if ('bd'.includes(K)) r.setTexture(3, im, true); };
+  const cr = B.clear.bind(B); B.clear = () => { const n = B.n; if (STG.boss(n)) { C = { n, t: 0, to: STG.bio(n + 1), swap() { this.sw = 1; this.go?.(); for (const h of B.h) { h.x = h.fx; h.y = h.fy; h.an = h.kb = h.hop = 0; } } }; } cr(); if (C) v.stop(DUR[K], -9); };
   const fr = v.frame.bind(v); v.frame = (b, dt, real) => { v.dreal = real; const h = b.h, hy = v.hy, ly = v.ly, o = C?.off || 0; if (C?.hide) b.h = []; if (o) { v.hy += o; v.ly += o; C.hy0 = hy; } const f = v.hy; fr(b, dt, real); b.h = h; if (o) { v.hy -= o; v.ly -= o; } };
   const nm = v.numbers.bind(v); let ps = B.scroll; v.numbers = (d) => { nm(d); const ds = B.scroll - ps; ps = B.scroll; for (const q of puffs) { q.t += d; q.x -= ds; const i = Math.floor(q.t / .045); if (i > 6) q.end = 1; else cel('dust', i, q.x, q.y); } puffs.splice(0, 1e9, ...puffs.filter((q) => !q.end)); if (S) { S.t += d; if (ST[K](S, S.t, ds)) S = null; } if (C) { const o = C.off || 0, h = B.h; v.hy -= o; v.ly -= o; if (C.all) B.h = C.all; C.t += d; v.hb.length = 0; const e = CH[K](C, C.t); v.hy += o; v.ly += o; if (e) C = null; } };
   const st = v.frame; v.frame = (b, dt, real) => { if (C) C.all = b.h; st(b, dt, real); if (C) C.all = null; };

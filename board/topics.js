@@ -1,9 +1,90 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "stgnext",
+  "id": "stgnext2",
   "open": 1,
   "rec": "a",
+  "g": "전투 이펙트",
+  "name": "스테이지 넘어가기 2차: 일반 칸",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/stgnext2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "번호가 쿵쿵쿵 박히고 들이받아 날림",
+    "w": 390,
+    "h": 377,
+    "img": "img/stgnext2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "앞을 막은 방책을 부수고 돌파",
+    "w": 390,
+    "h": 377,
+    "img": "img/stgnext2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "전원이 튀어 나갔다 미끄러져 들어옴",
+    "w": 390,
+    "h": 377,
+    "img": "img/stgnext2-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "chnext2",
+  "open": 1,
+  "rec": "b",
+  "g": "전투 이펙트",
+  "name": "스테이지 넘어가기 2차: 새로운 장",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "성문이 쾅 닫혔다가 박살 나며 열림",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "용병단이 거대한 깃발을 끌고 가로지름",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "노을을 등진 행군",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext2-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "화면이 조각조각 뒤집힘",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext2-d.webp"
+   }
+  ]
+ },
+ {
+  "id": "stgnext",
   "g": "전투 이펙트",
   "name": "스테이지 넘어가기: 일반 칸",
   "game": "now",
@@ -40,8 +121,6 @@ export default [
  },
  {
   "id": "chnext",
-  "open": 1,
-  "rec": "a",
   "g": "전투 이펙트",
   "name": "스테이지 넘어가기: 새로운 장",
   "game": "now",

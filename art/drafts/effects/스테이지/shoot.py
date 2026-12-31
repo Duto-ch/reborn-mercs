@@ -5,6 +5,7 @@ from PIL import Image
 D=os.path.dirname(os.path.abspath(__file__)); R=os.path.abspath(D+'/../../../../site'); FPS=20; N=int(os.environ.get('N',20)); LAB='/tmp/claude-0/s/732362400762/scratchpad/lab'
 import json,base64
 MOD=os.environ.get('MOD','mod.js'); V2=MOD!='mod.js'; META=json.load(open(D+'/조각/meta.json')); PIECE=[META,{k:'data:image/png;base64,'+base64.b64encode(open(f'{D}/조각/{k}.png','rb').read()).decode() for k in META}]   # MOD=mod2.js 면 2차
+A=open(D+'/mod.js').read(); SRC=A.split('const ST = {')[0]+open(D+'/mod2.js').read()+A.split('// == 거는 곳 ==')[1] if V2 else A   # MOD=mod2.js 면 앞뒤는 mod.js 것을 쓴다
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
 sv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R)); threading.Thread(target=sv.serve_forever,daemon=True).start(); U=f'http://127.0.0.1:{sv.server_port}/index.html'
@@ -12,10 +13,11 @@ SET=r"""(n)=>{const {st,B,ui}=G,s=st.s,P=['arthur','isolde','elias','verona','ra
 window.ANI=(ms)=>{for(const a of document.getAnimations()){if(a.playState!=='paused')a.pause();const e=a.effect.getComputedTiming().endTime,t=(a.currentTime||0)+ms;if(t>=e)a.finish();else a.currentTime=t}};const h=document.querySelector('#hand');if(h)h.remove()}"""
 async def one(b,k):
     c0=await b.new_context(viewport=dict(width=390,height=760),device_scale_factor=1); g=await c0.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e))); await g.clock.install(time=0); await g.goto(U); await g.clock.pause_at(3000)
-    for _ in range(80):
+    for _ in range(200):
+        await asyncio.sleep(.03)
         await g.clock.run_for(100)
         if await g.evaluate('!!(window.G&&G.B&&G.B.h&&G.B.h.length&&!document.querySelector("#cover"))'): break
-    await g.evaluate(SET,N); await g.evaluate(f'window.K="{k}"'); await g.evaluate('([m,i])=>{window.META=m;window.IMGS=i}',PIECE); await g.add_script_tag(type='module',content=open(D+'/'+MOD).read()); [await g.clock.run_for(100) for _ in range(26)]
+    await g.evaluate(SET,N); await g.evaluate(f'window.K="{k}"'); await g.evaluate('([m,i])=>{window.META=m;window.IMGS=i}',PIECE); await g.add_script_tag(type='module',content=SRC); [await g.clock.run_for(100) for _ in range(26)]
     box=await g.evaluate('(()=>{const r=document.querySelector("#field").getBoundingClientRect();return [r.width,r.height]})()')
     async def shot(n):
         F=[]
@@ -23,7 +25,7 @@ async def one(b,k):
             await g.clock.run_for(1000//FPS); await g.evaluate(f'ANI({1000//FPS})'); F.append(Image.open(io.BytesIO(await g.screenshot(clip=dict(x=0,y=0,width=box[0],height=int(box[1])),type='png'))).convert('RGB'))
         return F
     def save(n,F,at):
-        pass
+        n+='2'*V2
         s=Image.new('RGB',(10*F[0].width//2,2*F[0].height//2)); [s.paste(F[min(j,len(F)-1)].resize((F[0].width//2,F[0].height//2)),(i%10*F[0].width//2,i//10*F[0].height//2)) for i,j in enumerate(at)]; s.save(f'{LAB}/{n}_{k}.png')
         if not os.environ.get('STILL'): F[0].save(f'{D}/{n}_{k}.webp',save_all=True,append_images=F[1:],duration=1000//FPS,loop=0,quality=50,method=3); print(n,k,len(F),os.path.getsize(f'{D}/{n}_{k}.webp')//1024,'KB')
     for tag,n,c in (('st',int(os.environ.get('S',7)),46),('ch',int(os.environ.get('C',5)),64)):

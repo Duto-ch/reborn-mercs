@@ -1,6 +1,144 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "sk_ragnar",
+  "g": "전투 이펙트",
+  "name": "라크노 스킬: 종언의 불기둥 (유니크)",
+  "open": 1,
+  "game": "now",
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_ragnar-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "땅이 차례로 터지며 달려가 큰 불기둥이 솟음",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_ragnar-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "운석이 떨어진 자리에서 불기둥이 솟음",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_ragnar-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "불 회오리 셋이 모여 불기둥이 됨",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_ragnar-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "sk_oberon",
+  "g": "전투 이펙트",
+  "name": "오벨린 스킬: 꽃잎 폭풍 (유니크)",
+  "open": 1,
+  "game": "now",
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_oberon-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "꽃잎 회오리와 바람이 적들을 휩쓺",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_oberon-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "적마다 연꽃이 피고 꽃잎이 터짐",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_oberon-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "큰 마법진 위로 꽃잎 칼날이 몰아침",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_oberon-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "sk_greta",
+  "g": "전투 이펙트",
+  "name": "그레치아 스킬: 잿더미 장례 (언커먼, 새 이름)",
+  "open": 1,
+  "game": "now",
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_greta-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "이름 \"재만 남기는 불\": 불타서 재로 흩날림",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_greta-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "이름 \"잿속의 손아귀\": 땅에서 손이 솟아 붙잡음",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_greta-b.webp"
+   }
+  ]
+ },
+ {
+  "id": "sk_einar",
+  "g": "전투 이펙트",
+  "name": "에이델 스킬: 멎지 않는 분노 (언커먼)",
+  "open": 1,
+  "game": "now",
+  "rec": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_einar-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "분노에 휩싸여 할퀴듯 벰",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_einar-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "분노에 휩싸여 핏빛으로 두 번 벰",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_einar-b.webp"
+   }
+  ]
+ },
+ {
   "id": "sk_arthur",
   "g": "전투 이펙트",
   "name": "아르젠 스킬: 잠들지 않는 호수",

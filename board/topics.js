@@ -1,6 +1,44 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "dmgnum",
+  "g": "전투 이펙트",
+  "name": "피해 숫자의 움직임",
+  "open": 1,
+  "rec": "a",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 780,
+    "h": 754,
+    "img": "img/dmgnum-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "하얗게 크게 떠서 쿵 박힘",
+    "w": 780,
+    "h": 754,
+    "img": "img/dmgnum-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "자릿수가 차례로 통통 튀어오름",
+    "w": 780,
+    "h": 754,
+    "img": "img/dmgnum-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "맞은 쪽으로 튕겨 날아가 땅에 튐",
+    "w": 780,
+    "h": 754,
+    "img": "img/dmgnum-c.webp"
+   }
+  ]
+ },
+ {
   "id": "chnext4",
   "g": "전투 이펙트",
   "name": "스테이지 넘어가기 4차: 새로운 장 (3차 A 다듬기)",

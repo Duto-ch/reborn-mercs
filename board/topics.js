@@ -4,8 +4,7 @@ export default [
   "id": "sk_arthur",
   "g": "전투 이펙트",
   "name": "아르젠 스킬: 잠들지 않는 호수",
-  "game": "now",
-  "open": 1,
+  "game": "a",
   "rec": "a",
   "o": [
    {
@@ -35,8 +34,7 @@ export default [
   "id": "sk_thorsten",
   "g": "전투 이펙트",
   "name": "토르칸 스킬: 전열을 깨우는 호령",
-  "game": "now",
-  "open": 1,
+  "game": "a",
   "rec": "a",
   "o": [
    {

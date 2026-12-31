@@ -84,7 +84,7 @@ import { Battle } from './js/battle.js';
 import { View, loadImg } from './js/view.js';
 import * as D from './js/data.js';
 const $ = (q) => document.querySelector(q), el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createElement(tag), o); e.append(...kids); return e; };
-const BAKED = 1798512437433;   // 이때까지 남긴 의견은 게임에 넣었다(tools/picks.py). 다음에 넣으면 이 값도 올린다
+const BAKED = 1798693847674;   // 이때까지 남긴 의견은 게임에 넣었다(tools/picks.py). 다음에 넣으면 이 값도 올린다
 const P = {}, KN = { ok: '그대로', fix: '고치기', sw: '바꾸기', in: '적용함' }, wait = (n) => Promise.resolve(window.claude?.use(n)).catch(() => null);   // P: 용병별 {k, pick, note, t, sent}. pick 은 k 가 sw 일 때 고른 후보
 let C, ids = [], cur = '', flt = 'all', db, com = 0, ready = 0, bad = '', busy = 0, view, B, st, slow = 0, stop = 0, boss = 0, clock = 0, cast = 0;
 const changed = (i) => { const p = P[i], s = p?.sent || {}; return p && (p.note !== (s.note || '') || p.k !== (s.k || '') || (p.pick || '') !== (s.pick || '')); };

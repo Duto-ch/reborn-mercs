@@ -109,6 +109,12 @@ export class View {
   // 그림 하나로 다 보여 주는 스킬. pk: 가장 밝은 순간(초)을 피해에 맞춘다. up: 발밑이 아니라 몸통에(아군은 올릴 도트). fl: 바닥이라 몸 뒤에. 공용 타격 그림은 겹치지 않는다
   castOwn(key, f, h, T, cx, cy, w) {
     const o = { d: Math.max(0, w - f.pk), back: f.fl }, H = this.b.h;
+    if (key === 'arthur_3') { // 호수: 아르젠부터 차례로 발밑에서 물이 튀고 물결이 두 번 퍼진다
+      this.play('lake_cast', h.x, this.sy(h) - 14, { fol: h, up: 14 }); H.filter((q) => !q.dead).sort((a, b) => Math.abs(a.x - h.x) - Math.abs(b.x - h.x)).forEach((q, i) => { const d = .3 + i * .1, u = { fol: q, back: 1 }; this.play(key, q.x, this.sy(q), { d, ...u }); for (const e of [.15, .75]) this.play('lake_ripple', q.x, this.sy(q), { d: d + e, ...u }); }); return;
+    }
+    if (key === 'thorsten_3') { // 호령: 외침이 붉은 파동으로 세 번 퍼져 나간다
+      const x = h.x, y = this.sy(h), z = { o: { sx: 2, sy: 2 } }; this.b.later(.02, () => { h.hop = 1; this.shake(4); }); this.play('roar_wave', x, y, { d: .05, back: 1, ...z }); this.play('roar_lines', x, y - 24, z); for (let i = 0; i < 3; i++) this.play(key, x + 10, y - 12, { d: i * .16, ...z }); return;
+    }
     if (f.kind === 'ally') for (const q of H) this.play(key, q.x, this.sy(q), { ...o, fol: q, up: f.up });
     else if (f.kind === 'party') this.play(key, H.reduce((s, q) => s + q.x, 0) / H.length, Math.max(...H.map((q) => this.sy(q))), o);
     else if (f.kind === 'cast') this.play(key, h.x + 8, this.sy(h) - 10, o);

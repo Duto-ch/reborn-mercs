@@ -7,7 +7,7 @@ from PIL import Image
 G=Path(__file__).resolve().parents[1]; O=G/'art/fx'; K=json.loads((G/'skills/cand.json').read_text()); AR={c['id']:c['skill'] for c in json.loads((G/'build/roster.json').read_text())['ROSTER']}
 # 용병: 고른 이펙트[, 배율]. 배율은 사용자가 메모로 준 값
 PICK={l.split()[0]:(l.split()[1],float((l.split()+['1'])[2])) for l in '''
-adel ice/ice-wall|agnes px-holy/halo|aidan status/fortify-armor|arthur holy/paladin-aura|asta px-lightning/lightning-strike|atle impacts/ground-slam|aud shadow/hex-sigil|bern impacts/stagger-flash
+adel ice/ice-wall|agnes px-holy/halo|aidan status/fortify-armor|asta px-lightning/lightning-strike|atle impacts/ground-slam|aud shadow/hex-sigil|bern impacts/stagger-flash
 bridget fire/meteor-strike|brynhild holy/holy-sword-fall|cecilia fire/phoenix-burst|celeste px-nature/leaf-storm|claire holy/radiant-burst|colin px-impacts/crit-hit|edda arcane/rune-trap|eleanor px-holy/heal-aoe
 elias nature/leaf-storm|elin wind/wind-slash-wave|elva fire/fire-breath|emma crafting/fishing-bobber-splash|fergus telegraphs/meteor-shadow|freya nature/thorn-wall|freydis nature/lotus-bloom|gareth nature/thorn-wall
 gilbert arcane/time-stop|haakon water/tidal-wave|halvard px-nature/boulder|helga fire/ground-flames|henrik lightning/lightning-dash|ingrid ice/frozen-ground|isolde fire/meteor-strike 1.5|ivar px-melee/dagger-flurry 1.5
@@ -82,4 +82,4 @@ if __name__=='__main__':
         if i=='ragnar': L,p=tall(L,p)   # 사용자 메모: 불기둥을 위로 2배, 다시 30% 더(2.6배)
         save(i,L,p,ms,kind=kind,pk=f['pk'],up=round(f['up']*s),gap=0 if a=='single' else max(40,round(w*s*.6)),fl=f['fl'])
     L,p,ms=solveig(); save('solveig',L,p,ms,kind='front',pk=.5)
-    (O/'fx.json').write_text(json.dumps(J,ensure_ascii=False,indent=1)); hit['thorsten_3']=.98; print(len(PICK)+1,'개'); print('SKILL_HIT = {',', '.join(f'{k}: {v}' for k,v in sorted(hit.items())),'}')
+    (O/'fx.json').write_text(json.dumps(J,ensure_ascii=False,indent=1)); print(len(PICK)+1,'개'); print('SKILL_HIT = {',', '.join(f'{k}: {v}' for k,v in sorted(hit.items())),'}')

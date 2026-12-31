@@ -173,7 +173,7 @@ export function fmt(n, d = 0) {
   if (n >= 1e4) return n.toExponential(1).replace('+', ''); return +(n >= 1000 ? Math.floor(n) : n >= 100 ? n.toFixed(1) : n.toFixed(2)) + U[i];
 }
 export const AURA = (t) => { const a = {}; if (!t) return a; if (t.aura) { if (t.aura.dmg) a.atk = t.aura.dmg * 1.3; if (t.aura.rate) a.rate = t.aura.rate * 1.2; if (t.aura.range) a.crit = t.aura.range; } if (t.bounty) a.gold = t.bounty; return a; };
-/** 스킬을 쓰고 나서 피해가 들어가기까지(초). 적지 않은 스킬은 .34. 토르스텐은 빨아들였다가 터지는 장(14번째 × 70ms)에 맞춘다 */
+/** 스킬을 쓰고 나서 피해가 들어가기까지(초). 적지 않은 스킬은 .34. */
 // 스킬 소리의 종류: 용병(스킬 id 앞부분). 소리는 audio.js 의 cast, castHit
 export const SKILL_KIND = {
   fire: 'helga siri greta elva aidan isolde ragnar kaira bjorn',
@@ -191,7 +191,7 @@ export const SKILL_KIND = {
   aid: 'claire rosalind agnes eleanor vivian thea gwen freydis serena'
 };
 export const kindOf = Object.fromEntries(Object.entries(SKILL_KIND).flatMap(([k, v]) => v.split(' ').map((i) => [i, k])));
-export const SKILL_HIT = { asta_3: 0.77, aud_3: 0.56, bridget_3: 0.36, edda_3: 0.39, eleanor_3: 0.7, elias_3: 0.39, fergus_3: 0.78, freya_3: 0.77, gareth_3: 0.77, gilbert_3: 0.66, haakon_3: 0.35, halvard_3: 0.5, isolde_3: 0.36, ivar_3: 0.43, karsten_3: 0.36, oberon_3: 0.8, olaf_3: 0.4, siri_3: 0.48, solveig_3: 0.5, theodore_3: 0.35, thorsten_3: 0.98, verona_3: 0.36 };
+export const SKILL_HIT = { asta_3: 0.77, aud_3: 0.56, bridget_3: 0.36, edda_3: 0.39, eleanor_3: 0.7, elias_3: 0.39, fergus_3: 0.78, freya_3: 0.77, gareth_3: 0.77, gilbert_3: 0.66, haakon_3: 0.35, halvard_3: 0.5, isolde_3: 0.36, ivar_3: 0.43, karsten_3: 0.36, oberon_3: 0.8, olaf_3: 0.4, siri_3: 0.48, solveig_3: 0.5, theodore_3: 0.35, verona_3: 0.36 };
 /** 전투력처럼 100만까지는 줄이지 않고 다 적는 숫자 */
 export const full = (n) => n < 1e6 ? Math.floor(n).toLocaleString('en-US') : fmt(n);
 

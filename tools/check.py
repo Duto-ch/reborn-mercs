@@ -19,10 +19,10 @@ SHOTS = G / 'shots'
 SHOTS.mkdir(exist_ok=True)
 
 OPENING = r"""(async()=>{const {st,B,ui,view}=G,s=st.s,L=[];let q=-1,T=0;const wait=(m)=>new Promise(r=>setTimeout(r,m));
-for(let i=0;i<420&&s.q<14;i++){for(let k=0;k<30;k++){B.step(1/30);B.flush();if(B.gob&&k%5===0)B.tap(B.gob.x,B.gob.y);}T++;for(let z=0;z<12;z++)view.frame(B,.08,.08);ui.frame(.03);ui.live();
+for(let i=0;i<420&&s.q<15;i++){for(let k=0;k<30;k++){B.step(1/30);B.flush();if(B.gob&&k%5===0)B.tap(B.gob.x,B.gob.y);}T++;for(let z=0;z<12;z++)view.frame(B,.08,.08);ui.frame(.03);ui.live();
 if(s.q!==q){q=s.q;L.push([T,s.q,ui.st.qProg()?.t,s.best]);}
 const pk=document.querySelector('.pk');if(pk){pk.click();while(pk.isConnected)await wait(50);continue;}const op=document.querySelector('#open');if(op){for(let w=0;op.isConnected&&w<600;w++){op.firstChild.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));await wait(100);}continue;}
-ui.live();const e=ui.ge;if(e){if(e.dataset.hold){ui.buy('atk',e);ui.buy('hp',e);}else e.click();}else{st.train('atk',1);st.train('hp',1);if(s.q>6){const r=B.h.filter(h=>h.cd<=0).length;if(r>=B.h.length)B.h.forEach((h,i)=>B.cast(i,true));}}}
+ui.live();const e=ui.ge;if(e){if(e.dataset.hold){ui.buy('atk',e);ui.buy('hp',e);}else if(e.id==='ram'&&B.ram)B.flip();else e.click();}else{st.train('atk',1);st.train('hp',1);if(s.q>7){const r=B.h.filter(h=>h.cd<=0).length;if(r>=B.h.length)B.h.forEach((h,i)=>B.cast(i,true));}}}
 return {q:s.q,best:s.best,sec:T,log:L}})()"""
 
 # 손가락이 때에 맞는 곳을 가리키는지, 잠긴 탭이 열리는지, 출전 해제가 되는지
@@ -30,9 +30,10 @@ GUIDE = r"""(()=>{const {st,B,ui}=G,s=st.s,bad=[];const at=(n,f,w)=>{f();ui.go(u
 at('처음',()=>{B.h.forEach(h=>h.cd=0);ui.frame(.03);},'sk');
 if(!document.querySelector('[data-tab=trip]').matches('.lk')||!document.querySelector('#opt').hidden)bad.push('처음부터 열려 있음');document.querySelector('[data-tab=merc]').click();if(ui.tab!=='train')bad.push('잠긴 탭이 열림');
 at('훈련',()=>{s.q=1;s.gold=9;},'atk');
-at('다음 칸 앞에서 골드가 모임',()=>{s.q=3;s.gold=500;},'atk');at('골드 없음',()=>{s.gold=0;},'-');
-at('총공격, 하나가 덜 참',()=>{s.q=6;s.top=s.best=s.cur=4;B.h[0].cd=5;ui.frame(.03);},'-');at('총공격, 다 참',()=>{B.h[0].cd=0;ui.frame(.03);},'sk');at('자동을 켬',()=>{s.opt.auto=1;},'auto');s.opt.auto=0;
-at('짐, 상자를 안 씀',()=>{s.q=10;s.top=s.best=9;s.cur=8;s.farm=1;B.fails=1;},'quick');at('짐, 상자를 씀',()=>{s.quick.d='x';},'-');at('짐, 골드가 있음',()=>{s.gold=9e3;},'atk');at('짐, 훈련함',()=>{st.train('atk',1);s.gold=0;ui.frame(.03);},'chal');
+const nr=B.near;at('되튕기기, 돌격이 참',()=>{s.q=3;s.gold=0;B.combo=30;},'ram');at('돌격 중, 아직 안 빛남',()=>{B.ram={};B.near=()=>[];},'-');at('돌격 중, 빛남',()=>{B.near=()=>[1];},'ram');B.ram=null;B.near=nr;B.combo=0;
+at('다음 칸 앞에서 골드가 모임',()=>{s.q=4;s.gold=500;},'atk');at('골드 없음',()=>{s.gold=0;},'-');
+at('총공격, 하나가 덜 참',()=>{s.q=7;s.top=s.best=s.cur=4;B.h[0].cd=5;ui.frame(.03);},'-');at('총공격, 다 참',()=>{B.h[0].cd=0;ui.frame(.03);},'sk');at('자동을 켬',()=>{s.opt.auto=1;},'auto');s.opt.auto=0;
+at('짐, 상자를 안 씀',()=>{s.q=11;s.top=s.best=9;s.cur=8;s.farm=1;B.fails=1;},'quick');at('짐, 상자를 씀',()=>{s.quick.d='x';},'-');at('짐, 골드가 있음',()=>{s.gold=9e3;},'atk');at('짐, 훈련함',()=>{st.train('atk',1);s.gold=0;ui.frame(.03);},'chal');
 at('막힘',()=>{s.q=19;s.day.d=new Date().toDateString();s.farm=0;s.top=s.best=s.cur=22;B.fails=3;},'trip');at('막힘, 원정 탭',()=>{ui.go('trip');},'rebirth');if(document.querySelector('.tab.lk'))bad.push('아직 잠김');
 const n=s.party.length;ui.info(s.party[0]);document.querySelector('#modal [data-a=rest]').click();if(s.party.length!==n-1)bad.push('출전 해제가 안 됨');return bad;})()"""
 
@@ -77,7 +78,7 @@ async def main():
             if name == 'opening':
                 r = await pg.evaluate(OPENING)
                 for row in r['log']: print('  ', *row)
-                if r['q'] < 14: errs.append(f"임무 {r['q']}에서 막힘")
+                if r['q'] < 15: errs.append(f"임무 {r['q']}에서 막힘")
             elif name == 'guide':
                 errs += await pg.evaluate(GUIDE); await shot('end')
             elif name == 'drag':
@@ -115,7 +116,7 @@ async def main():
                     await shot(tag); res = await label(); await pg.touchscreen.tap(195, 300); await pg.wait_for_timeout(400)
                     if await there(): errs.append(f'{tag}: 닫히지 않음')
                     return res
-                await pg.evaluate("(() => { const s = G.st.s; s.gem = 9999; s.pulls = 1; s.ten = 1; s.q = 13; G.ui.go('gacha'); })()"); await pg.wait_for_timeout(500)
+                await pg.evaluate("(() => { const s = G.st.s; s.gem = 9999; s.pulls = 1; s.ten = 1; s.q = 14; G.ui.go('gacha'); })()"); await pg.wait_for_timeout(500)
                 # 빨리 찍고 바로 넘겨도 한 번만 찍힌다
                 await pg.evaluate("(() => { const f = G.audio.seal, p = G.st.pull; window.HITS = 0; G.audio.seal = (...a) => { HITS++; return f.apply(G.audio, a); }; G.st.pull = () => ['helga', 'bridget', 'karsten', 'siri', 'oscar', 'greta', 'leo', 'bern', 'claire', 'einar'].map((i) => ({ i, g: G.st.art.chars[i].g, nw: 0 })); G.ui.act('pull', '10'); G.st.pull = p; G.undo = () => { G.audio.seal = f; }; })()")
                 await pg.wait_for_timeout(1700); await swipe(300, 760, 6); await skim('fast'); hits = await pg.evaluate('G.undo(), HITS')
@@ -134,7 +135,7 @@ async def main():
                 if await there() or '모집 완료' not in await pg.evaluate("document.querySelector('#toasts').textContent"): errs.append('그림이 없을 때 결과가 안 나옴')
                 errs[:] = [e for e in errs if 'ERR_FAILED' not in e and '[object Event]' not in e and 'Event' != e]
             elif name == 'rebirth':
-                await pg.evaluate("(() => { const s = G.st.s; s.best = s.cur = s.top = 20; s.q = 13; s.train.atk = 40; G.st.calc(); G.B.begin(); window.N = 0; const f = G.B.step.bind(G.B); G.B.step = (d) => { N++; f(d); }; G.ui.go('trip'); G.ui.act('rebirth'); })()"); n = lambda: pg.evaluate('N')
+                await pg.evaluate("(() => { const s = G.st.s; s.best = s.cur = s.top = 20; s.q = 14; s.train.atk = 40; G.st.calc(); G.B.begin(); window.N = 0; const f = G.B.step.bind(G.B); G.B.step = (d) => { N++; f(d); }; G.ui.go('trip'); G.ui.act('rebirth'); })()"); n = lambda: pg.evaluate('N')
                 await pg.wait_for_timeout(300); a = await n(); await pg.locator('[data-a=rb2]').click(); await pg.wait_for_timeout(450); b0 = await n(); await shot('0')
                 await pg.wait_for_selector('#sky'); await shot('1'); await pg.wait_for_timeout(700); await shot('2'); await pg.wait_for_selector('#wht', state='detached'); await shot('3')
                 await pg.keyboard.press('1'); await pg.wait_for_timeout(1200)

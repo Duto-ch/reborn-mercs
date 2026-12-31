@@ -202,11 +202,11 @@ ${row(this.img('i/r_golden_grail', 2.4), '환생', s.best < 15 ? LOCK + '3-5' : 
     for (const b of document.querySelectorAll('.tab')) { const on = !!dots[b.dataset.tab] && this.st.gate(b.dataset.tab); if (on !== !!b.__d) { b.__d = on; if (on) b.append(el('<em>!</em>')); else $('em', b)?.remove(); } } const qf = this.quickFree(), q = $('#hud .sb'); if (qf !== q.__d) { q.__d = qf; $('em', q)?.remove(); if (qf) q.append(el('<em>1</em>')); }
     if (this.st.week() && this.tab === 'trip') this.render(); const wl = $('#wkl'); if (wl) { const n = new Date(), e = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 7 - (n.getDay() + 6) % 7) - n, h = Math.ceil(e / 36e5); set(wl, h > 24 ? `${Math.floor(h / 24)}일 ${h % 24}시간` : `${h}시간`); }
     for (const e of document.querySelectorAll('[data-job]')) { const l = this.st.jobLeft(s.guild.l[e.dataset.job]); if (!l) { this.jobs(); break; } set(e, this.clock(l)); }
-    this.gates(); this.guide(); if (this.qd) { this.qd = 0; this.quest(); } if (s.picks.length && !$('#modal').firstChild && !$('#open') && !this.B.boss && !this.V.dy && !this.V.mv) this.picker(); else if (s.q > 13 && this.st.daily() && this.dayT !== new Date().toDateString() && !$('#modal').firstChild && !$('#open,#sky,#wht') && !this.B.boss) { this.dayT = new Date().toDateString(); this.daily(); } // 하루에 한 번 저절로 뜬다 if (this.lvUp) { this.lvUp = 0; if (s.lv < 4 || s.lv % 5 === 0) this.toast(`용병단 레벨 ${s.lv}`, 'i/r_estate_deed'); if (!this.deal && this.V.rt - this.V.bk > 3) audio.levelUp(); this.B.refresh(); for (const h of this.B.h) this.V.play('levelup', h.x, this.V.sy(h), { fol: h, back: 1 }); }
+    this.gates(); this.guide(); if (this.qd) { this.qd = 0; this.quest(); } if (s.picks.length && !$('#modal').firstChild && !$('#open') && !this.B.boss && !this.V.dy && !this.V.mv) this.picker(); else if (s.q > 14 && this.st.daily() && this.dayT !== new Date().toDateString() && !$('#modal').firstChild && !$('#open,#sky,#wht') && !this.B.boss) { this.dayT = new Date().toDateString(); this.daily(); } // 하루에 한 번 저절로 뜬다 if (this.lvUp) { this.lvUp = 0; if (s.lv < 4 || s.lv % 5 === 0) this.toast(`용병단 레벨 ${s.lv}`, 'i/r_estate_deed'); if (!this.deal && this.V.rt - this.V.bk > 3) audio.levelUp(); this.B.refresh(); for (const h of this.B.h) this.V.play('levelup', h.x, this.V.sy(h), { fol: h, back: 1 }); }
   }
   /** 처음 몇 임무는 눌러야 할 곳을 손가락으로 가리킨다. 임무에 할 일이 없으면 [모인 골드로 훈련 · 진 뒤에는 보물 상자, 훈련, 도전] */
   guide() {
-    const st = this.st, s = st.s, B = this.B, q = s.q < 14 ? st.qProg() : null; let e = null;
+    const st = this.st, s = st.s, B = this.B, q = s.q < 15 ? st.qProg() : null; let e = null;
     if ($('#sky')) {   // 별자리: 첫 별을 밝히고, 둘째 갈래가 처음 열리면 그리로
       const N = Object.keys(s.stars), two = D.treesOpen(s.stars) > 1 && !N.some((k) => k[0] === '1'), t2 = $('#sky .trs [data-v="1"]');
       if (!N.length || two) e = two && !t2.matches('.on') ? t2 : $('#sky [data-a=ndup]:not(.off)');
@@ -220,7 +220,7 @@ ${row(this.img('i/r_golden_grail', 2.4), '환생', s.best < 15 ? LOCK + '3-5' : 
       else if (k === 'pull') { if (ten) e = tab('gacha', '[data-a=pull][data-v="10"]'); }
       else if (k === 'party' || k === 'field') e = tab('merc', '[data-a=best]');
       else if (k === 'skill' || k === 'all') { if (s.opt.auto) e = $('[data-a=auto]'); else if (k === 'skill' || B.chain || up.every((h) => h.cd <= 0)) e = $('.sk.rdy:not(.res)'); }   // 총공격은 모두 찼을 때부터 차례로
-      else if (k === 'ram') { if (B.ramLv > 0 && !B.ram) e = $('#ram'); }
+      else if (k === 'ram' || k === 'flip') { if (B.ram ? k === 'flip' && B.near().length : B.ramLv > 0) e = $('#ram'); }   // 되튕기기는 빛나는 동안에만 가리킨다
       else if (k === 'forge') { if (s.stone >= 3) e = tab('forge', '#fbtn'); }
       else if (k === 'star') { if (Object.values(s.mercs).some((o) => o.s < D.MAX_STAR && o.c >= D.starNeed(o.s))) e = tab('merc', '[data-a=upall]'); else if (ten) e = tab('gacha', '[data-a=pull][data-v="10"]'); }
       if (!e && q && !B.md) { if (s.farm && !s.quick.d && st.gate('quick')) e = $('#hud .sb'); else if (spend) e = tab('train', `[data-hold=${st.trainCost('hp', 1) < c / 2 ? 'hp' : 'atk'}]`); else if (s.farm && (s.cnt.train || 0) > this.gt0) e = $('#chal'); }

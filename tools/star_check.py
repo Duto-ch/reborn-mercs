@@ -7,7 +7,7 @@ class H(http.server.SimpleHTTPRequestHandler):
 sv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=R + '/site')); threading.Thread(target=sv.serve_forever, daemon=True).start()
 def ok(v, n, x=''):
     global bad; bad += not v; print('OK ' if v else 'BAD', n, x)
-SET = """(()=>{const {st,B,ui}=G,s=st.s;for(const i of ['arthur','isolde','elias','verona','ragnar'])s.mercs[i]={s:2,c:1};s.top=45;s.best=42;s.q=12;s.runs=2;s.party=['arthur','isolde','elias','verona','ragnar'];s.train.hp=250;s.train.atk=90;s.fame=300;s.opt.auto=1;s.cnt.flip=9;s.cnt.all=9;st.calc();s.cur=16;s.farm=1;B.begin();ui.render();document.querySelector('#hand')?.remove()})()"""
+SET = """(()=>{const {st,B,ui}=G,s=st.s;for(const i of ['arthur','isolde','elias','verona','ragnar'])s.mercs[i]={s:2,c:1};s.top=45;s.best=42;s.q=13;s.runs=2;s.party=['arthur','isolde','elias','verona','ragnar'];s.train.hp=250;s.train.atk=90;s.fame=300;s.opt.auto=1;s.cnt.flip=9;s.cnt.all=9;st.calc();s.cur=16;s.farm=1;B.begin();ui.render();document.querySelector('#hand')?.remove()})()"""
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None, args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']); er = []

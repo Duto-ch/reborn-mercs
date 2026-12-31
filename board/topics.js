@@ -1,6 +1,82 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "stgnext",
+  "open": 1,
+  "rec": "a",
+  "g": "전투 이펙트",
+  "name": "스테이지 넘어가기: 일반 칸",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/stgnext-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "이정표 깃발이 펴지고 그 곁을 지나감",
+    "w": 390,
+    "h": 377,
+    "img": "img/stgnext-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "질주하며 번호 띠가 가로지름",
+    "w": 390,
+    "h": 377,
+    "img": "img/stgnext-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "문장이 쾅 찍히고 번호가 넘어감",
+    "w": 390,
+    "h": 377,
+    "img": "img/stgnext-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "chnext",
+  "open": 1,
+  "rec": "a",
+  "g": "전투 이펙트",
+  "name": "스테이지 넘어가기: 새로운 장",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "여정 지도에서 다음 땅 속으로 (2.2초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "새 땅이 비스듬한 판으로 밀려듦 (1.9초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "구름 위로 뛰어올라 착지 (2.5초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/chnext-c.webp"
+   }
+  ]
+ },
+ {
   "id": "ult_richard",
   "g": "전투 이펙트",
   "name": "리켈트 필살기: 마지막 사냥감",

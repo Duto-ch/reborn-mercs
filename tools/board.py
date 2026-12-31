@@ -13,6 +13,8 @@ fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('�
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 CUT = [('now', '안 넣음'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')]  # 화면이 잘리는 스킬
 T = [
+  dict(id='stgnext', open=1, rec='a', g=FX, name='스테이지 넘어가기: 일반 칸', game='now', o=[('now', '지금'), ('a', '이정표 깃발이 펴지고 그 곁을 지나감'), ('b', '질주하며 번호 띠가 가로지름'), ('c', '문장이 쾅 찍히고 번호가 넘어감')], src=each(*[D + f'effects/스테이지/st_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='chnext', open=1, rec='a', g=FX, name='스테이지 넘어가기: 새로운 장', game='now', o=[('now', '지금'), ('a', '여정 지도에서 다음 땅 속으로 (2.2초)'), ('b', '새 땅이 비스듬한 판으로 밀려듦 (1.9초)'), ('c', '구름 위로 뛰어올라 착지 (2.5초)')], src=each(*[D + f'effects/스테이지/ch_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='ult_richard', g=FX, name='리켈트 필살기: 마지막 사냥감', game='b', o=[('now', '지금'), ('a', '흑백 반전 → 정적 → 대폭발 (1.1초)'), ('b', '집중선 속 돌진 → A (1.7초)'), ('c', '검에 불이 붙는 클로즈업 → B (2.3초)')], src=each(*[D + f'effects/필살기/richard_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='cut_richard', g=FX, name='화면 잘림: 리켈트 · 마지막 사냥감 (대검으로 크게 한칼)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/richard_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
   dict(id='cut_ivar', g=FX, name='화면 잘림: 이바크 · 칼날 소용돌이 (쌍칼로 여러 번 벰)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/ivar_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),

@@ -13,6 +13,7 @@ fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('�
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 CUT = [('now', '안 넣음'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')]  # 화면이 잘리는 스킬
 T = [
+  dict(id='ult_richard', open=1, rec='b', g=FX, name='리켈트 필살기: 마지막 사냥감', game='now', o=[('now', '지금'), ('a', '흑백 반전 → 정적 → 대폭발 (1.1초)'), ('b', '집중선 속 돌진 → A (1.7초)'), ('c', '검에 불이 붙는 클로즈업 → B (2.3초)')], src=each(*[D + f'effects/필살기/richard_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='cut_richard', g=FX, name='화면 잘림: 리켈트 · 마지막 사냥감 (대검으로 크게 한칼)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/richard_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
   dict(id='cut_ivar', g=FX, name='화면 잘림: 이바크 · 칼날 소용돌이 (쌍칼로 여러 번 벰)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/ivar_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
   dict(id='cut_william', g=FX, name='화면 잘림: 월레인 · 해일 관통 (화살이 일직선으로 뚫음)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/william_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),

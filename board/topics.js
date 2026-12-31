@@ -1,6 +1,44 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "ult_richard",
+  "open": 1,
+  "rec": "b",
+  "g": "전투 이펙트",
+  "name": "리켈트 필살기: 마지막 사냥감",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 390,
+    "h": 377,
+    "img": "img/ult_richard-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "흑백 반전 → 정적 → 대폭발 (1.1초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/ult_richard-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "집중선 속 돌진 → A (1.7초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/ult_richard-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "검에 불이 붙는 클로즈업 → B (2.3초)",
+    "w": 390,
+    "h": 377,
+    "img": "img/ult_richard-c.webp"
+   }
+  ]
+ },
+ {
   "id": "cut_richard",
   "g": "전투 이펙트",
   "name": "화면 잘림: 리켈트 · 마지막 사냥감 (대검으로 크게 한칼)",

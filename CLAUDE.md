@@ -7,7 +7,7 @@
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
 | 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798673505-1597` |
-| 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798677195-9100` |
+| 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798677752-9b06` |
 | 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798673510-a0a2` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
 | 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798673751-2700` |
@@ -15,7 +15,7 @@
 - 저장소(공개): https://github.com/Duto-ch/reborn-mercs . 기본 브랜치에 바로 올리고, PR은 사용자가 말할 때만 만듭니다.
 - 공개 주소는 `pages.yml`이 갱신하고 실패하면 `retry.yml`이 네 번까지 다시 돌립니다. `tools/stamp.sh`가 js, css 주소에 버전을 붙입니다. 저장은 브라우저마다 따로입니다.
 - 몬스터, 보스, 배경 원화: Figma "용병단 키우기 - 게임 아트 원본"(파일 키 `XkBJjrLO45k14KUwSEQ9Sf`).
-- **아티팩트 업데이트는 묻지 않고 알아서 합니다**(2026-12-30 사용자 지시). 게임, 시안, 스킬, 소리, 배경을 고치면 그 파일을 쓰는 페이지를 모두 같이 올립니다.
+- **아티팩트 업데이트는 묻지 않고 알아서 합니다**(2026-12-30 사용자 지시). 게임, 시안, 스킬, 소리, 배경을 고치면 그 파일을 쓰는 페이지를 모두 같이 올립니다. 허락 창이 뜨지 않게 `.claude/settings.json`에 올리기와 고치기 도구 셋을 허용해 두었습니다(사용자가 허락함. 다른 권한은 묻고 넣음).
 - **페이지를 올리기 전에 지금 버전을 봅니다.** 위 표(또는 내가 마지막에 올린 것)와 다르면 누가 고친 것이니 읽어서 합친 뒤 올립니다. 게임 페이지는 그쪽에서도 저장됩니다. 올리면 표를 고칩니다.
 
 ## 남은 일

@@ -33,3 +33,25 @@ save('pic',mirror(['#######','#GGGGGG','#GL####','#G#....','#G#....','#G#....','
 # 별 하나(켜짐, 꺼짐)
 S=['....#....','...#L#...','...#L#...','####G####','#LLGGGGD#','.#LGGGD#.','.#GGGGD#.','#GGD#DGD#','##D#.#D##'][:9]
 save('star1',S);save('star0',[r.replace('L','P').replace('G','p').replace('D','q') for r in S])
+# 2차: 수배서 종이(가장자리가 뜯긴 양피지). 씨앗을 고정해 늘 같은 모양
+import random
+random.seed(7);N=48;edge=[[0]*N for _ in range(4)]
+for e in edge:
+    v=2
+    for i in range(N): v=max(1,min(4,v+random.choice((-1,0,0,0,1))));e[i]=v
+    for i in range(4): e[i]=max(e[i],4-i);e[-1-i]=max(e[-1-i],4-i)
+inside=lambda x,y:0<=x<N and 0<=y<N and y>=edge[0][x] and N-1-y>=edge[1][x] and x>=edge[2][y] and N-1-x>=edge[3][y]
+im=Image.new('RGBA',(N,N))
+for y in range(N):
+    for x in range(N):
+        if not inside(x,y):
+            if any(inside(x+a,y+b) for a,b in((1,0),(-1,0),(0,1),(0,-1))): im.putpixel((x,y),hx('#2b1d2f'))
+            continue
+        d=min(k for k in range(1,9) if k==8 or not all(inside(x+a*k,y+b*k) for a,b in((1,0),(-1,0),(0,1),(0,-1))))
+        im.putpixel((x,y),hx('#a87a44' if d==1 else '#c9a064' if d==2 else '#dcbc82' if d<5 else '#ead3a0'))
+im.save('scroll.png')
+im=Image.new('RGBA',(32,32),hx('#ead3a0'))
+for _ in range(26):
+    x,y,l=random.randrange(32),random.randrange(32),random.randrange(2,6)
+    for i in range(l): im.putpixel(((x+i)%32,y),hx(random.choice(('#e2c88f','#f1dfb4'))))
+im.save('scrollbg.png')

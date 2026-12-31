@@ -1,5 +1,5 @@
-"""[지금 · A · B · C]를 게임에서 찍는다: python3 shoot.py → now.webp, a.webp, b.webp, c.webp (용병 정보와 탑을 나란히)"""
-import asyncio,os,pathlib,functools,threading,http.server,io
+"""[지금 · A · B · C]를 게임에서 찍는다: python3 shoot.py [d e f] → now.webp, a.webp, b.webp, c.webp (용병 정보와 탑을 나란히)"""
+import asyncio,sys,os,pathlib,functools,threading,http.server,io
 from PIL import Image
 from playwright.async_api import async_playwright
 H0=pathlib.Path(__file__).resolve().parent;R=H0.parents[3]
@@ -14,7 +14,7 @@ async def main():
         b=await p.chromium.launch(executable_path='/opt/pw-browsers/chromium',args=['--use-gl=swiftshader','--enable-unsafe-swiftshader']);g=await b.new_page(viewport={'width':360,'height':760},device_scale_factor=2);E=g.evaluate;g.on('pageerror',lambda e:print('오류',e))
         await g.goto(f'http://127.0.0.1:{S.server_port}/index.html');await g.wait_for_function('window.ok',timeout=90000)
         await E("()=>{const s=G.st.s,C=G.st.art.chars;G.st.save=()=>0;G.ui.hold=1;Object.assign(s,{top:46,best:3,runs:1,gem:99,ten:1});s.day.d=new Date().toDateString();for(const i in C)s.mercs[i]={s:1+C[i].g%4,c:1};s.mercs.thorsten={s:4,c:9};G.st.week();s.wk.tow[0]=10;G.st.calc()}")
-        for k in ('now','a','b','c'):
+        for k in (sys.argv[1:] or list('abcdef')+['now']):
             F=[]
             for js in ("G.ui.info('thorsten');G.ui.wid='thorsten'","G.ui.prep('tow',0)"):
                 await E("()=>{document.querySelector('#modal').innerHTML='';document.querySelector('#wst')?.remove()}");await E('()=>{'+js+'}')

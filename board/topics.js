@@ -1,12 +1,55 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "window2",
+  "g": "화면",
+  "name": "창 다듬기 2차: 용병 정보와 탑 입장",
+  "game": "now",
+  "open": 1,
+  "rec": "d",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 1456,
+    "h": 1360,
+    "img": "img/window2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "지난번 B 그대로 (후보)",
+    "w": 1456,
+    "h": 1360,
+    "img": "img/window2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "수배서: 뜯긴 양피지에 도장",
+    "w": 1456,
+    "h": 1360,
+    "img": "img/window2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "수집 카드: 등급 색 테두리에 이름 띠와 메달",
+    "w": 1456,
+    "h": 1360,
+    "img": "img/window2-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "비스듬한 판: 스킬 버튼, 보스 소개와 같은 기울기",
+    "w": 1456,
+    "h": 1360,
+    "img": "img/window2-d.webp"
+   }
+  ]
+ },
+ {
   "id": "window1",
   "g": "화면",
   "name": "창 다듬기: 용병 정보와 탑 입장",
   "game": "now",
-  "open": 1,
-  "rec": "b",
   "o": [
    {
     "k": "now",

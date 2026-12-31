@@ -1,4 +1,4 @@
-"""피해 숫자 시안을 진짜 게임에서 찍는다: python3 shoot.py [now a b c] → <이름>.webp. 난수를 고정해 넷이 같은 싸움이다. STILL=1 이면 사진만, LAB=사진 둘 곳"""
+"""피해 숫자 시안을 진짜 게임에서 찍는다: python3 shoot.py [a b c] → <이름>.webp. now 는 지금 게임(C가 들어감)이라 STILL=1 로만 찍는다. 난수를 고정해 넷이 같은 싸움이다. STILL=1 이면 사진만, LAB=사진 둘 곳"""
 import os,sys,asyncio,io
 D=ME=os.path.dirname(os.path.abspath(__file__)); A=sys.argv[1:]; sys.argv=sys.argv[:1]
 __file__=D+'/../보스/shoot.py'; exec(open(__file__).read().replace('asyncio.run(main())','')); D=ME; LAB=os.environ.get('LAB','/tmp'); Z=2

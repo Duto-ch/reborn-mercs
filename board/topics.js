@@ -4,9 +4,7 @@ export default [
   "id": "dmgnum",
   "g": "전투 이펙트",
   "name": "피해 숫자의 움직임",
-  "open": 1,
-  "rec": "a",
-  "game": "now",
+  "game": "c",
   "o": [
    {
     "k": "now",

@@ -17,7 +17,8 @@ const NIGHT = ['#ffd23a', '#ff6aa8', '#7fd4ff', '#ffffff', '#b98aff'];  // 피�
 const SPOTS = { grass: [], desert: [], autumn: [], snow: [], volcano: [], grave: [], sky: [] };
 /** 걷는 그림이 가만히 서 있어도 어울리는 보스 */
 const CALM = new Set(['b_abyss', 'b_slime', 'b_lich', 'b_treant', 'b_scorpion']);
-const rise = (n) => (1 - (1 - Math.min(1, n.t / n.life * 1.4)) ** 2) * 17; // 피해 숫자가 떠오른 높이
+/** 피해 숫자가 떠난 자리에서 간 거리 [오른쪽, 위]: 맞은 쪽으로 튕겨 날아가 땅에 한 번 튄다 */
+const FT = .46, FB = .24, fly = (n, t) => { const u = cl((t - FT) / FB, 0, 1); return [n.dx * Math.min(t, FT + FB), t < FT ? 4 * n.up * (t / FT) * (1 - t / FT) - t / FT * 7 : 1.2 * n.up * u * (1 - u) - 7]; };
 export class View {
   constructor(cv, art, atlas, walk, fx, fx2) { this.stopT = -9; this.rt = 0; this.bk = -9;
     this.art = art; this.r = new Renderer(cv, art); this.r.setTexture(0, atlas); this.r.setTexture(2, walk); this.r.setTexture(4, fx); if (fx2) this.r.setTexture(6, fx2); this.t = 0; this.p = []; this.fxs = []; this.coins = []; this.nums = []; this.cam = { x: 0, y: 0, z: 1, px: .5, py: .6 }; this.sh = 0; this.fl = 0; this.flc = [1, 1, 1]; this.ca = 0; this.dim = 0; this.dimT = 0; this.ts = 1; this.slowT = 0; this.zoom = 1; this.zoomT = 1; this.trans = 0; this.bios = {}; this.bio = null; this.hud = { x: 20, y: 14 }; this.bumps = {}; this.rings = []; this.lights = []; this.cl = 0; this.cs = 0; this.fk = 0; this.walls = []; this.kx = this.ky = 0; this.links = []; this.orbs = []; this.pc = []; this.rk = []; this.cf = [130, 120]; this.cc = D.ATTR.red; this.amb = Array.from({ length: 26 }, () => ({ x: R() * 260, y: R() * 240, z: .4 + R() * 1.1, ph: R() * 9, c: Math.floor(R() * 3), v: .6 + R() * .8 }));
@@ -49,14 +50,15 @@ export class View {
   part(o) { if (this.p.length < 900) this.p.push({ vx: 0, vy: 0, z: 0, vz: 0, g: 0, t: 0, life: .6, s: 2, c: W, ...o }); }
   spark(x, y, n, c, v = 60, o = {}) { for (let i = 0; i < n; i++) { const a = R() * PI * 2, k = v * (.35 + R() * .8); this.part({ x, y, vx: Math.cos(a) * k, vy: Math.sin(a) * k * .7, c, add: 1, life: .25 + R() * .3, s: R() < .3 ? 2 : 1, drag: 4, ...o }); } }
   ring(x, y, r0, r1, c, life = .4, fol) { this.rings.push({ x, y, r0, r1, c, t: 0, life, fol }); }
-  /** 숫자. 떠 있는 것과 겹치면 위아래 빈 줄로 비키고, 빈 줄이 없으면 작은 숫자는 안 뜨고 큰 숫자는 깔린 것을 지운다. 화면 밖과 스테이지 이름을 피한다 */
+  /** 숫자. 떠 있는 것과 지금 자리나 내려앉을 자리가 겹치면 위아래 빈 줄로 비키고, 빈 줄이 없으면 작은 숫자는 안 뜨고 큰 숫자는 깔린 것을 지운다. 화면 밖, 스테이지 이름, 스킬 버튼, CHAIN 글자를 피한다. dir -1 은 왼쪽으로(맞은 용병), still 은 제자리에서 살짝만 */
   num(x, y, s, c, sc = 1, o = {}) {
-    const G = this.r.art.glyph, h = 12 * sc, w = [...s].reduce((a, k) => a + (G[k] ?? 5), 0) * sc * .44 + 1, vx = (R() - .5) * 6, top = 92 * this.dpr / this.r.S + 25; let q;
-    x = Math.max(w + 2, Math.min(this.vw - w - 2, x + (R() - .5) * 20)); y = Math.max(top, y + (R() - .5) * 5);
-    const hit = (n, Y) => Math.abs(n.x + n.vx * n.t - x) < n.w + w && Y < n.y + (n.h + h) / 2 && Y > n.y - rise(n) - (n.h + h) / 2;
-    for (const k of [0, -1, 1, -2, 2, -3, -4]) if (y + k * h >= top && !this.nums.some((n) => hit(n, y + k * h))) { q = y + k * h; break; }
-    if (q === undefined) { if (sc < 1) return; q = y; this.nums = this.nums.filter((n) => !hit(n, y)); }
-    this.nums.push({ x, y: q, s, c, sc, w, h, t: 0, vx, life: .75, ...o });
+    const G = this.r.art.glyph, k0 = this.dpr / this.r.S, h = 12 * sc, w = [...s].reduce((a, k) => a + (G[k] ?? 5), 0) * sc * .44 + 1, top = 92 * k0 + 25, bot = this.vh - (this.cl > 1 ? 146 : 98) * k0 - h / 2, d = o.dir || 1; let q;
+    x = cl(x + (R() - .5) * 20, w + 2, Math.max(w + 2, this.vw - w - 4)); y = Math.max(top, Math.min(y + (R() - .5) * 5, bot));
+    const n = { s, c, sc, w, h, t: 0, life: .8 * (o.cr > 1 ? 1.25 : 1), up: o.still ? 6 : 11 + sc * 8 + (o.cr || 0) * 5, dx: o.still ? 6 : d * Math.min(26 + R() * 26 + (o.cr || 0) * 12, Math.max(0, (d > 0 ? this.vw - w - 3 - x : x - w - 3) / (FT + FB))), ...o }, E = fly(n, 9);
+    const near = (m, Y, [a, b], u, v) => Math.abs(m.x + a - x - u) < m.w + w && Math.abs(m.y - b - Y + v) < (m.h + h) / 2, hit = (m, Y) => near(m, Y, fly(m, m.t), 0, 0) || near(m, Y, fly(m, 9), ...E);
+    for (const k of [0, -1, 1, -2, 2, -3, -4]) { const Y = y + k * h; if (Y >= top && Y <= bot + 1 && !this.nums.some((m) => hit(m, Y))) { q = Y; break; } }
+    if (q === undefined) { if (sc < 1) return; q = y; this.nums = this.nums.filter((m) => !hit(m, y)); }
+    this.nums.push({ ...n, x, y: q });
   }
   coin(x, y, z, n) { for (let i = 0; i < n && this.coins.length < 70; i++) this.coins.push({ x, y: y + (R() - .5) * 6, z, vx: (R() - .35) * 62, vz: 50 + R() * 62, t: -R() * .06, ph: R() * 4, st: 0, w: .5 + R() * .5 }); }
   sy(e) { return this.ly + e.y; }
@@ -81,15 +83,15 @@ export class View {
       },
       burst: (T, at) => { v.ring(T.x, v.sy(T) - 4, 5, 26, hexc(D.ATTR[at].c, .7), .3); },
       die: (m, g, st) => { if (m.boss) BS.dieStart(v, m, v.b.md && v.b.md.k !== 'dun', (x) => { m.x = x; burst(m, g, st); }); else burst(m, g, st); }, // 보스는 빛이 샌 다음 터진다
-      heal: (h, a) => { v.num(h.x, v.sy(h) - 26, '+' + N(a), hexc('#8ef0a0'), .66); if (!v.fxs.some((f) => f.key === 'heal' && f.fol === h)) v.play('heal', h.x, v.sy(h), { fol: h, back: 1 }); },
-      wound: (h, a, m, hv) => { v.num(h.x, v.sy(h) - 24, N(a), hexc('#ff8a7a'), hv ? 1.05 : .72); v.spark(h.x + 5, v.sy(h) - 10, hv ? 8 : 3, hexc('#ff9a8a'), 60); if (hv) v.flash(.12, [1, .3, .25]); },
+      heal: (h, a) => { v.num(h.x, v.sy(h) - 26, '+' + N(a), hexc('#8ef0a0'), .66, { still: 1 }); if (!v.fxs.some((f) => f.key === 'heal' && f.fol === h)) v.play('heal', h.x, v.sy(h), { fol: h, back: 1 }); },
+      wound: (h, a, m, hv) => { v.num(h.x, v.sy(h) - 24, N(a), hexc('#ff8a7a'), hv ? 1.05 : .72, { dir: -1 }); v.spark(h.x + 5, v.sy(h) - 10, hv ? 8 : 3, hexc('#ff9a8a'), 60); if (hv) v.flash(.12, [1, .3, .25]); },
       fall: (h) => { v.play('death', h.x, v.sy(h)); au.debuff(); }, charge: () => au.debuff(), slam: (m) => { m.sl = SWING[1][1]; v.shake(6); v.flash(.25, [1, .5, .4]); v.ring(m.x - m.w * .5, v.sy(m), 10, 130, hexc('#ff9a6a', .9), .45); au.wallHit(true); for (let i = 0; i < 26; i++) v.part({ x: R() * m.x, y: v.sy({ y: R() * LANE }), vz: 40 + R() * 70, g: 260, c: hexc('#fff0d8', .8), s: 2, life: .7, floor: 1 }); },
       cast: (h, sk, T, pr, ch) => { v.castFx(h, sk, T, pr, ch, ui, au); FN.start(v, h, sk, T, ch); }, chain: (n) => { v.chainUp(n); ui.chain(n); }, all: (L) => v.allFx(L, ui, au),
       boss: (m, b) => { ui.boss(m, b); bgm('boss'); BS.appear(v, ui, au, m, b, v.b.md ? v.b.md.k === 'dun' : !v.b.st.s.farm); },
       clear: (n, first, rw) => { ui.clear(n, first, rw); v.nx = first && rw && D.STG.boss(n) ? n + 1 : null; if (first && rw && !v.nx) GO.start(v, n, rw); if (first && !v.b.boss) au.levelUp(); /* 보스를 잡았을 때는 멜로디 없이 폭발음만 */ if (D.STG.boss(n)) bgm(); }, won: (m, r, go) => { ui.won(m, r, go); if (!v.b.boss) au.levelUp(); bgm(); }, lost: (m, t) => { ui.lost(m, t); bgm(); v.flash(.4, [.1, .05, .1]); }, lose: (t, b) => { ui.lose(t, b); bgm(); v.flash(.4, [.1, .05, .1]); }, offer: () => ui.offer(),
       shield: (m) => { const y = v.sy(m) - m.h * .45; v.spark(m.x, y, 40, hexc('#cfe8ff'), 170, { life: .7 }); v.ring(m.x, y, 20, 100, hexc('#cfe8ff'), .4); v.shake(4); au.itemCombine(); ui.big('<div class="word">보호막 파괴!</div>', 900); },
       summon: (m) => { v.ring(m.x - m.w * .3, v.sy(m), 6, 60, hexc('#b8ff9a', .9), .4); v.shake(2.5); au.debuff(); }, regen: (m) => v.part({ x: m.x + (R() - .5) * m.w * .7, y: v.sy(m), z: R() * m.h * .7, vz: 24, c: hexc('#a6ff8a'), add: 1, life: .8, n: 'x/spark' }),
-      slot: (n) => ui.toast(`${n}번째 편성 자리 열림`, 'i/emblem_knight'), silence: (h) => { v.play('debuff', h.x, v.sy(h), { fol: h }); v.num(h.x, v.sy(h) - 26, '봉인', hexc('#d8a0ff'), .9); au.debuff(); }, burn: (m) => { for (let i = 0; i < 12; i++) v.part({ x: m.x - m.w * .3 - R() * 46, y: v.sy({ y: R() * LANE }), vz: 30 + R() * 30, c: hexc(R() < .5 ? '#ffb03a' : '#ff6a2a'), add: 1, life: .6, s: 2 }); }, rage: (m) => { v.flash(.4, [1, .2, .25]); v.shake(6); v.ring(m.x, v.sy(m) - m.h * .4, 10, 120, hexc('#ff4a5a'), .5); au.bossAppear(); ui.big('<div class="word r">광폭화!</div>', 1000); },
+      slot: (n) => ui.toast(`${n}번째 편성 자리 열림`, 'i/emblem_knight'), silence: (h) => { v.play('debuff', h.x, v.sy(h), { fol: h }); v.num(h.x, v.sy(h) - 26, '봉인', hexc('#d8a0ff'), .9, { still: 1 }); au.debuff(); }, burn: (m) => { for (let i = 0; i < 12; i++) v.part({ x: m.x - m.w * .3 - R() * 46, y: v.sy({ y: R() * LANE }), vz: 30 + R() * 30, c: hexc(R() < .5 ? '#ffb03a' : '#ff6a2a'), add: 1, life: .6, s: 2 }); }, rage: (m) => { v.flash(.4, [1, .2, .25]); v.shake(6); v.ring(m.x, v.sy(m) - m.h * .4, 10, 120, hexc('#ff4a5a'), .5); au.bossAppear(); ui.big('<div class="word r">광폭화!</div>', 1000); },
       ram: (lv, hs) => { ui.ram(); const q = v.btn; if (q) { v.ring(q.x, q.y, 12, 60 + lv * 14, hexc(HOT[lv]), .4, 1); v.spark(q.x, q.y, 16 + lv * 10, hexc('#ffe9a0'), 150 + lv * 40, { life: .5, fol: 1 }); for (const h of hs) v.orbs.push({ a: { x: q.x, y: q.y - v.ly + 12 }, b: h, c: A(h), t: 0 }); } v.slow(.45, .3); v.zoom = 1.05 + lv * .02; v.flash(.1 + lv * .06, [1, .92, .7]); v.shake(1 + lv * 1.5); if (lv > 2) au.ult(); else au.skill(lv + 2, 'red'); for (const h of hs) { v.ring(h.x, v.sy(h) - 6, 34, 6, CC(h), .3); v.spark(h.x, v.sy(h) - 8, 6 * lv, CC(h), 70); } },
       launch: (h) => { const y = v.sy(h); v.ring(h.x, y - 4, 4, 30, W, .25); for (let i = 0; i < 8; i++) v.part({ x: h.x - 4, y, vx: -30 - R() * 60, vz: 10 + R() * 30, c: hexc('#fff3d8', .8), s: 2, life: .4, g: 60 }); au.shoot('brawl'); v.shake(1.5); },
       bounce: (h, s) => { const y = v.sy(h) - h.ball.z - 8, c = A(h).c; v.walls.push({ s, x: h.x, y, c, t: 0 }); v.spark(h.x, y, 6, CC(h), 90); if (s !== 'b') au.wallHit(); const k = 3 + h.ball.p * .4; v.kick(s === 'l' ? -k : s === 'r' ? k : 0, s === 't' ? -k : s === 'b' ? k : 0); },
@@ -295,7 +297,15 @@ export class View {
     const r = this.r, vw = this.vw + 30, vh = this.vh, k = B.pt; for (const p of this.amb) { p.ph += dt; const c = hexc(B.pc[p.c % B.pc.length], k === 'dust' ? .5 : .85); p.x -= (b.sv * .8 * p.z + (k === 'dust' ? 26 : 14)) * dt; if (k === 'ember' || k === 'fly') { p.y -= (k === 'ember' ? 20 : 4) * p.v * dt; p.x += Math.sin(p.ph * 1.7) * 10 * dt; } else p.y += (k === 'dust' ? 2 : 13) * p.v * dt; if (p.x < -15) { p.x += vw; p.y = R() * vh; } if (p.y > vh + 6) { p.y = -6; p.x = R() * vw; } if (p.y < -8) { p.y = vh; p.x = R() * vw; }
       const x = p.x + Math.sin(p.ph * 2) * 4, y = p.y; if (k === 'ember') { r.rect(r.F, Math.round(x), Math.round(y), p.z > 1 ? 2 : 1, p.z > 1 ? 2 : 1, c, 3); } else if (k === 'fly') { const a = .4 + .6 * Math.max(0, Math.sin(p.ph * 1.3)); r.glow(x, y, 5 * p.z, hexc(B.pc[p.c % 2], .55 * a)); r.rect(r.F, Math.round(x), Math.round(y), 1, 1, hexc('#ffffff', a), 3); } else if (k === 'dust') r.rect(r.F, Math.round(x), Math.round(y), p.z > 1 ? 2 : 1, 1, c, 3); else r.spr(r.A, 'x/petal', x, y, c, { rot: Math.floor(p.ph * 3) * PI / 4 }); }
   }
-  numbers(dt) { const r = this.r; this.nums = this.nums.filter((n) => { n.t += dt; const k = n.t / n.life; if (k >= 1) return false; const y = n.y - rise(n), s = n.sc * (n.lo ? 1 : .88) * (n.cr ? 1 + Math.max(0, .14 - n.t) * 6 : 1 + Math.max(0, .08 - n.t) * 4), a = k > .7 ? (1 - k) / .3 : 1; r.text(r.N, n.s, n.x + n.vx * n.t, y - 8, ((n.c & 0xffffff) | (a * 255) << 24) >>> 0, Math.max(n.lo ? 1 : 2, Math.round(s * r.S)) / r.S); return true; }); }
+  /** 치명타와 큰 숫자는 하얗게 크게 떠서 잔상을 끈다 */
+  numbers(dt) {
+    const r = this.r, put = (n, t, px, c, a) => { const [x, y] = fly(n, t), z = px / r.S; r.text(r.N, n.s, n.x + x, n.y - y - 5 * z, ((c & 0xffffff) | Math.round(a * 255) << 24) >>> 0, z); };
+    this.nums = this.nums.filter((n) => {
+      const t = n.t += dt, k = t / n.life, B = !n.lo && (n.cr || n.sc >= .85); if (k >= 1) return false; const p = Math.max(n.lo ? 1 : 2, Math.round(n.sc * (n.lo ? 1 : .88) * r.S));
+      if (B && !n.still && t < .5) for (let q = n.cr > 1 ? 3 : 2; q; q--) if (t > q * .035) put(n, t - q * .035, p, n.c, .42 - q * .1);
+      put(n, t, p + (B && t < .05 ? 1 : 0), t < .04 ? W : n.c, k > .85 ? (1 - k) / .15 : 1); return true;
+    });
+  }
   diamond() { const r = this.r, k = this.trans < .5 ? this.trans * 2 : 2 - this.trans * 2, s = 18, inn = this.trans < .5; for (let y = -1; y <= this.vh / s + 1; y++) for (let x = -1; x <= this.vw / s + 1; x++) { const o = (x / (this.vw / s)) * .55, q = cl((inn ? k * 1.55 - o : k * 1.55 - (.55 - o)), 0, 1) * s * 1.05; if (q <= 0) continue; const cx = x * s + (y & 1 ? s / 2 : 0), cy = y * s; r.poly(r.N, [cx, cy - q, cx + q, cy, cx - q, cy, cx, cy + q], INK); } }
 }
 /** 받아서 blob 으로 읽는다 — 어떤 화면 안에서도 그림 데이터를 꺼낼 수 있게 */

@@ -45,7 +45,7 @@ export const FLY = { bat: 20, ghost: 8, eye: 18, frost: 13, flame: 9, void: 7 },
 // 보스 특성: [이름, 설명]
 export const TRAIT = { b_slime: ['분열', '체력이 줄면 새끼 슬라임 소환'], b_scorpion: ['맹독', '맞은 용병은 6초 동안 중독'], b_treant: ['재생', '계속 회복 · 돌격 중에는 멈춤'], b_dragon: ['빙결', '강공격에 맞으면 재사용 시간 +3초'], b_lava: ['화염 지대', '가까이 선 용병이 불에 탐'], b_lich: ['소환', '해골 병사를 계속 부름'], b_lion: ['보호막', '돌격에 부딪히면 깨짐'], b_abyss: ['침묵', '용병 한 명의 스킬을 봉인'], b_succubus: ['매혹', '용병 한 명의 스킬을 봉인'], b_demon: ['광폭', '체력 40%부터 공격력 1.7배'] };
 
-export const BAL = { h0: 4.4, h: 1.43, a0: .75, a: 1.33, g: 1.215, f0: 7, f: 1.17 };
+export const BAL = { h0: 4.4, h: 1.43, a0: .75, a: 1.33, g: 1.215, f0: 20, f: 1.17, fk: 50, f2: 1.05 }; // f 명성이 스테이지마다 느는 배수, fk 번째 칸부터는 f2 (별이 곱해지는 힘이 적 체력 h 를 앞지르면 폭주한다)
 // ── 스테이지: 장마다 5칸, 5번째가 보스 ──
 export const STG = {
   ch: (n) => Math.floor((n - 1) / 5) + 1, sub: (n) => (n - 1) % 5 + 1, boss: (n) => n % 5 === 0,
@@ -131,7 +131,7 @@ export const STARS = [...FIRST.map((n) => ({ ...n, t: 0 })), ...MORE.flatMap((T,
 /** 지금까지 별에 쓴 명성. 저장하지 않고 별의 단계에서 센다 */
 export const starSpent = (s) => STARS.reduce((a, n) => { for (let l = 0; l < (s[n.id] || 0); l++) a += n.c(l); return a; }, 0);
 export const treesOpen = (s) => { const f = starSpent(s); return TREES.filter((t) => f >= t.need).length; };
-export const fameFor = (n) => n < 15 ? 0 : Math.floor(BAL.f0 * BAL.f ** (n - 15));
+export const fameFor = (n) => n < 15 ? 0 : Math.floor(BAL.f0 * BAL.f ** (Math.min(n, BAL.fk) - 15) * BAL.f2 ** Math.max(0, n - BAL.fk));
 // ── 모집: 기획표 07_Gacha 의 확률(2/18/80)과 비용 ──
 export const GACHA = { one: 300, ten: 2700, first: 1350, u: .02, r: .18, pity: 200 };
 export const IDLE_MAX = 12 * 3600; // 기획표 06_IdleReward 기본 12시간

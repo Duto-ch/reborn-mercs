@@ -15,8 +15,8 @@ export function start(v, h, sk, T, ch) {
   });
 }
 /** 용병을 Z 배로: 게임의 몸, 무기, 손 그대로. mode 2 면 한 색 그림자 */
-function big(v, h, i, X, Y, Z, col = W, mode = 0) {
-  const c = h.c, T = v.art.size, at = (x, y) => [X - x * Z, Y + y * Z], rf = c.rf?.[i], put = (n, g) => { const f = v.r.fr[n]; if (f) v.r.N.quad(...g(f[5], f[6]), ...g(f[5] + f[3], f[6]), ...g(f[5], f[6] + f[4]), ...g(f[5] + f[3], f[6] + f[4]), f[1] / T, f[2] / T, (f[1] + f[3]) / T, (f[2] + f[4]) / T, col, f[0] * 2 << 8 | mode << 16); }, body = () => put(`c/${h.id}/${i}`, at);
+export function big(v, h, i, X, Y, Z, col = W, mode = 0, Q = v.r.N) {
+  const c = h.c, T = v.art.size, at = (x, y) => [X - x * Z, Y + y * Z], rf = c.rf?.[i], put = (n, g) => { const f = v.r.fr[n]; if (f) Q.quad(...g(f[5], f[6]), ...g(f[5] + f[3], f[6]), ...g(f[5], f[6] + f[4]), ...g(f[5] + f[3], f[6] + f[4]), f[1] / T, f[2] / T, (f[1] + f[3]) / T, (f[2] + f[4]) / T, col, f[0] * 2 << 8 | mode << 16); }, body = () => put(`c/${h.id}/${i}`, at);
   if (!rf) return body(); const [wx, wy, d, bh, hs] = rf, a = -d * Math.PI / 180, A = Math.cos(a), S = Math.sin(a), wp = () => put('w/' + h.id, (u, w) => { u = c.wp[0] - u; w -= c.wp[1]; const [x, y] = at(wx, wy); return [x + (u * A - w * S) * Z, y + (u * S + w * A) * Z]; });
   if (bh) wp(); body(); if (!bh) wp(); for (const e of hs) put('h/' + h.id, (x, y) => at(e[0] + 4 - x, e[1] + y));
 }

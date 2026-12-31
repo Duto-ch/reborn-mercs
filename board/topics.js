@@ -2,11 +2,9 @@
 export default [
  {
   "id": "chnext4",
-  "open": 1,
-  "rec": "c",
   "g": "전투 이펙트",
   "name": "스테이지 넘어가기 4차: 새로운 장 (3차 A 다듬기)",
-  "game": "now",
+  "game": "b",
   "o": [
    {
     "k": "now",

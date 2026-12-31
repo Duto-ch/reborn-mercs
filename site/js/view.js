@@ -32,8 +32,9 @@ export class View {
   /** top: 메뉴를 끄는 동안 메뉴 위로 보이는 높이 */
   aim(w, h) { const b = this.sky(w, this.top || h), t = this.tw; if (t && t.b[0] === b[0]) t.b = b; else if (!t && b[0] === this.r.S && (this.top || Math.round(b[1]) === this.hy)) this.put(...b); else this.tw = { k: 0, a: [this.r.S, this.hy], b }; }
   async biome(b, now) {
+    const nx = this.nx; this.nx = this.mv = null;
     this.hb ||= []; this.want = b; if (this.bio === b) { this.swap = () => {}; return; } const w = FLOW[b.id], ex = w?.im || FALL[b.pt], [im, lf] = await Promise.all([this.loadBg(b.id), ex && this.loadBg(ex).catch(() => 0)]); if (this.want !== b) return; const set = () => { if (lf) this.r.setTexture(3, lf, !!w); this.flow = lf && w; this.fxs = []; this.p = []; this.pc = []; this.rk = []; this.fn = this.fb = this.go = null; this.r.setTexture(1, im, true); this.bio = b; this.meta = this.art.bg[b.id]; this.far = lay(b.id, 'far', this.art.props[b.id]); this.near = lay(b.id, 'near', this.art.props[b.id]); this.field = field(b.id, this.meta, this.art.props[b.id]); this.put(this.r.S, this.sky(this.r.W / this.dpr, this.r.H / this.dpr)[1]); };
-    if (now || !this.bio) set(); else { this.trans = this.dy ? Math.min(.001, (this.dy.t - this.dy.len - .88) * 1.25) : this.fxs.some((f) => f.key === 'boss_death') ? -1.1 : .001; this.swap = set; } // 보스 폭발을 보고 나서 넘어간다
+    if (now || !this.bio) set(); else if (nx) GO.depart(this, b, im, set, nx); else { this.trans = this.dy ? Math.min(.001, (this.dy.t - this.dy.len - .88) * 1.25) : this.fxs.some((f) => f.key === 'boss_death') ? -1.1 : .001; this.swap = set; } // 보스 폭발을 보고 나서 넘어간다
   }
   loadBg(id) { return this.bios[id] ||= loadImg(`./bg/${id}.webp`).catch((e) => { delete this.bios[id]; throw e; }); }
   // ── 연출 도우미 ──
@@ -67,6 +68,7 @@ export class View {
         const cy = y - m.fly - m.h * .4; if (!bs) v.play(['death', 'death2', 'death3'][R() * 3 | 0], m.x, y - m.fly); v.ring(m.x, cy, 4, bs ? 90 : 22, hexc('#fff2c8', .9), bs ? .6 : .28); v.coin(m.x, y, m.fly + m.h * .3, bs ? 34 : m.elite ? 12 : 3); if (st) v.loot('x/stone', m.x, y, bs ? 6 : 1); au.kill();
         if (m.elite) v.stop(.09, .5); if (bs) { v.bk = v.rt; v.play('boss_death', m.x, y, { real: 1 }); v.shake(8); v.flash(.75); v.slow(.22, .7); v.ca = .02; au.bossKill(); ui.bossEnd(); }
       };
+    v.land = (n) => ui.land?.(n);
     return {
       stage: (n, keep) => { const b = v.b.bio; if (b.n !== v.want?.n) v.biome(b.n === v.bio?.n ? v.bio : b).catch(() => { v.want = v.bio; }); ui.stage(n, keep); bgm(); }, wave: () => ui.wave(),
       wind: (h, s) => au.shoot(h.c.st, s / v.b.st.s.opt.spd),   // 때리기 s초 전. 소리의 가장 큰 때를 때리는 순간에 맞춘다
@@ -84,7 +86,7 @@ export class View {
       fall: (h) => { v.play('death', h.x, v.sy(h)); au.debuff(); }, charge: () => au.debuff(), slam: (m) => { m.sl = SWING[1][1]; v.shake(6); v.flash(.25, [1, .5, .4]); v.ring(m.x - m.w * .5, v.sy(m), 10, 130, hexc('#ff9a6a', .9), .45); au.wallHit(true); for (let i = 0; i < 26; i++) v.part({ x: R() * m.x, y: v.sy({ y: R() * LANE }), vz: 40 + R() * 70, g: 260, c: hexc('#fff0d8', .8), s: 2, life: .7, floor: 1 }); },
       cast: (h, sk, T, pr, ch) => { v.castFx(h, sk, T, pr, ch, ui, au); FN.start(v, h, sk, T, ch); }, chain: (n) => { v.chainUp(n); ui.chain(n); }, all: (L) => v.allFx(L, ui, au),
       boss: (m, b) => { ui.boss(m, b); bgm('boss'); BS.appear(v, ui, au, m, b, v.b.md ? v.b.md.k === 'dun' : !v.b.st.s.farm); },
-      clear: (n, first, rw) => { ui.clear(n, first, rw); if (first && rw && !D.STG.boss(n)) GO.start(v, n, rw); if (first && !v.b.boss) au.levelUp(); /* 보스를 잡았을 때는 멜로디 없이 폭발음만 */ if (D.STG.boss(n)) bgm(); }, won: (m, r, go) => { ui.won(m, r, go); if (!v.b.boss) au.levelUp(); bgm(); }, lost: (m, t) => { ui.lost(m, t); bgm(); v.flash(.4, [.1, .05, .1]); }, lose: (t, b) => { ui.lose(t, b); bgm(); v.flash(.4, [.1, .05, .1]); }, offer: () => ui.offer(),
+      clear: (n, first, rw) => { ui.clear(n, first, rw); v.nx = first && rw && D.STG.boss(n) ? n + 1 : null; if (first && rw && !v.nx) GO.start(v, n, rw); if (first && !v.b.boss) au.levelUp(); /* 보스를 잡았을 때는 멜로디 없이 폭발음만 */ if (D.STG.boss(n)) bgm(); }, won: (m, r, go) => { ui.won(m, r, go); if (!v.b.boss) au.levelUp(); bgm(); }, lost: (m, t) => { ui.lost(m, t); bgm(); v.flash(.4, [.1, .05, .1]); }, lose: (t, b) => { ui.lose(t, b); bgm(); v.flash(.4, [.1, .05, .1]); }, offer: () => ui.offer(),
       shield: (m) => { const y = v.sy(m) - m.h * .45; v.spark(m.x, y, 40, hexc('#cfe8ff'), 170, { life: .7 }); v.ring(m.x, y, 20, 100, hexc('#cfe8ff'), .4); v.shake(4); au.itemCombine(); ui.big('<div class="word">보호막 파괴!</div>', 900); },
       summon: (m) => { v.ring(m.x - m.w * .3, v.sy(m), 6, 60, hexc('#b8ff9a', .9), .4); v.shake(2.5); au.debuff(); }, regen: (m) => v.part({ x: m.x + (R() - .5) * m.w * .7, y: v.sy(m), z: R() * m.h * .7, vz: 24, c: hexc('#a6ff8a'), add: 1, life: .8, n: 'x/spark' }),
       slot: (n) => ui.toast(`${n}번째 편성 자리 열림`, 'i/emblem_knight'), silence: (h) => { v.play('debuff', h.x, v.sy(h), { fol: h }); v.num(h.x, v.sy(h) - 26, '봉인', hexc('#d8a0ff'), .9); au.debuff(); }, burn: (m) => { for (let i = 0; i < 12; i++) v.part({ x: m.x - m.w * .3 - R() * 46, y: v.sy({ y: R() * LANE }), vz: 30 + R() * 30, c: hexc(R() < .5 ? '#ffb03a' : '#ff6a2a'), add: 1, life: .6, s: 2 }); }, rage: (m) => { v.flash(.4, [1, .2, .25]); v.shake(6); v.ring(m.x, v.sy(m) - m.h * .4, 10, 120, hexc('#ff4a5a'), .5); au.bossAppear(); ui.big('<div class="word r">광폭화!</div>', 1000); },
@@ -174,7 +176,7 @@ export class View {
     v.b.later(.55, () => { if (v.ult) v.ult.T = HIT; v.stop(.15, 0); v.flash(.35); v.shake(11); v.ca = .03; au.allHit(); au.wallHit(true); v.chainUp(0); v.b.later(.22, () => v.shake(6)); });
   }
   // ── 매 프레임 ──
-  frame(b, dt, real) { this.go ? GO.frame(this, b, dt, () => this.draw(b, dt, real)) : this.draw(b, dt, real); }
+  frame(b, dt, real) { this.mv ? GO.travel(this, b, dt, real, (d) => this.draw(b, d, real)) : this.go ? GO.frame(this, b, dt, () => this.draw(b, dt, real)) : this.draw(b, dt, real); }
   draw(b, dt, real) {
     const still = this.stopT > 0; this.stopT -= real; this.rl = still ? 0 : real; this.rt += real;
     this.b = b; this.t += dt; if (this.tw) { const w = this.tw, k = w.k = Math.min(1, w.k + real / .28), e = 1 - (1 - k) ** 3; if (k < 1) { this.put(lerp(w.a[0], w.b[0], e), lerp(w.a[1], w.b[1], e)); this.tw = w; } else this.put(...w.b); } const r = this.r, vw = this.vw, vh = this.vh, t = this.t, B = this.bio; if (!B) return; const ds = b.scroll - (this.ps ?? b.scroll); this.ps = b.scroll; if (ds) for (const l of /* 땅에 붙은 것. fol은 용병이나 버튼을 따라다니는 것, st는 재화 칸으로 날아가는 동전 */ [this.fxs, this.p, this.nums, this.coins, this.rings, this.lights]) for (const e of l) if (!e.fol && !e.st) e.x -= ds; r.begin(); r.lk = cl((1.28 - (B.amb[0] + B.amb[1] + B.amb[2]) / 3) * 1.7, .3, 1);
@@ -183,8 +185,8 @@ export class View {
     this.kx *= Math.exp(-real * 22); this.ky *= Math.exp(-real * 22); this.cam.x = Math.sin(this.rt * 61) * this.sh * .55 - this.kx; this.cam.y = Math.cos(this.rt * 53) * this.sh * .55 - this.ky; this.cam.z = this.zoom * (1 + this.sh * .004);
     this.cs += (this.cl - this.cs) * Math.min(1, real * (this.cl > this.cs ? 10 : 4)); this.cam.z *= 1 + Math.max(0, this.cs - 1) * .016;
     if (this.ult) { const u = this.ult, C = this.cam, at = (p, c, w, q) => (p - c - w * (1 - 1 / C.z) * q) * C.z; if (!u.up) u.wx = (u.wx ?? u.x) - ds; /* 폭발은 따로 겹친 캔버스라 카메라와 땅이 움직인 만큼 옮겨 준다 */ this.ult = u.step(still ? 0 : real, at(u.wx ?? u.x, C.x, vw, C.px) - u.x, at(u.y, C.y, vh, C.py) - u.y); }
-    this.back(b, t, B); this.feverDraw(b, dt); this.rays(); const E = []; for (const h of b.h) E.push([this.sy(h), 0, h]); for (const m of b.m) E.push([this.sy(m), 1, m]); if (b.gob) E.push([this.ly + b.gob.y, 2, b.gob]);
-    for (const q of this.field) if (q.dy < vh - this.hy + 70) { const o = Math.round(b.scroll * q.s * r.S) / r.S; for (let k = Math.floor((o - q.x - 80) / q.P) + 1, x; (x = k * q.P + q.x - o) < vw + 80; k++) E.push([this.hy + q.dy, 3, { q, x }]); } // 필드 소품은 용병, 몬스터와 앞뒤를 맞춰 그린다
+    GO.moving(this) ? GO.land(this, b, t, B) : this.back(b, t, B); this.feverDraw(b, dt); this.rays(); const E = []; for (const h of b.h) E.push([this.sy(h), 0, h]); for (const m of b.m) E.push([this.sy(m), 1, m]); if (b.gob) E.push([this.ly + b.gob.y, 2, b.gob]);
+    if (!(GO.moving(this) && this.mv.t > .3 && this.mv.t < 1.1)) for (const q of this.field) if (q.dy < vh - this.hy + 70) { const o = Math.round(b.scroll * q.s * r.S) / r.S; for (let k = Math.floor((o - q.x - 80) / q.P) + 1, x; (x = k * q.P + q.x - o) < vw + 80; k++) E.push([this.hy + q.dy, 3, { q, x }]); } // 필드 소품은 용병, 몬스터와 앞뒤를 맞춰 그린다
     E.sort((p, q) => p[0] - q[0]);
     for (const [y, k, e] of E) this.shadow(k, e, y); for (const f of this.fxs) if (f.back) this.sheet(f, dt); for (const [y, k, e] of E) k === 0 ? this.hero(e, y, dt, b) : k === 1 ? this.mon(e, y, dt, b) : k === 2 ? this.gobl(e, y) : this.prop(e.q, e.x, y, rgba(248, 248, 252));
     BS.dying(this, ds); BS.pieces(this, this.rl, ds); this.ramDraw(b, dt); this.chainDraw(dt); for (const p of b.pj) this.proj(p, dt); this.fxs = this.fxs.filter((f) => { if (!f.back) this.sheet(f, f.real ? real : dt); return !f.end; }); this.parts(this.dy || this.en ? this.rl : dt); this.coinz(dt, real); this.ambient(real, B, b); FN.under(this, real, ds); this.numbers(real); GO.over(this); FN.over(this, real); if (this.en?.cut >= 0) { this.hb.length = 0; BS.cutin(this); } if (this.dy?.on) BS.leak(this); for (const a of this.hb.splice(0)) this.bar(...a); /* 용병 체력 바는 이펙트와 숫자보다도 위에 */ if (this.trans > 0) this.diamond();
@@ -289,7 +291,7 @@ export class View {
     for (let y = 0; y < this.vh; y += q) for (let x = x0; x < this.vw; x += q) r.layer(r.A, 3, f % 8 * q, (f >> 3) * q, q, q, x, y, 0);
   }
   ambient(dt, B, b) {
-    if (FALL[B.pt]) return this.fall(b);
+    if (FALL[B.pt]) return GO.moving(this) && !this.mv.sw ? 0 : this.fall(b);
     const r = this.r, vw = this.vw + 30, vh = this.vh, k = B.pt; for (const p of this.amb) { p.ph += dt; const c = hexc(B.pc[p.c % B.pc.length], k === 'dust' ? .5 : .85); p.x -= (b.sv * .8 * p.z + (k === 'dust' ? 26 : 14)) * dt; if (k === 'ember' || k === 'fly') { p.y -= (k === 'ember' ? 20 : 4) * p.v * dt; p.x += Math.sin(p.ph * 1.7) * 10 * dt; } else p.y += (k === 'dust' ? 2 : 13) * p.v * dt; if (p.x < -15) { p.x += vw; p.y = R() * vh; } if (p.y > vh + 6) { p.y = -6; p.x = R() * vw; } if (p.y < -8) { p.y = vh; p.x = R() * vw; }
       const x = p.x + Math.sin(p.ph * 2) * 4, y = p.y; if (k === 'ember') { r.rect(r.F, Math.round(x), Math.round(y), p.z > 1 ? 2 : 1, p.z > 1 ? 2 : 1, c, 3); } else if (k === 'fly') { const a = .4 + .6 * Math.max(0, Math.sin(p.ph * 1.3)); r.glow(x, y, 5 * p.z, hexc(B.pc[p.c % 2], .55 * a)); r.rect(r.F, Math.round(x), Math.round(y), 1, 1, hexc('#ffffff', a), 3); } else if (k === 'dust') r.rect(r.F, Math.round(x), Math.round(y), p.z > 1 ? 2 : 1, 1, c, 3); else r.spr(r.A, 'x/petal', x, y, c, { rot: Math.floor(p.ph * 3) * PI / 4 }); }
   }

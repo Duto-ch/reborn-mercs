@@ -66,6 +66,8 @@ export class UI {
   /** 떨어질 때까지 감췄다가 왼쪽부터 켠다 */
   bossBar(on) { const o = $('#bossbar'); o.hidden = !on; o.classList.toggle('in', !!on); }
   bossEnd() { $('#bossbar').hidden = true; }
+  /** 새로운 장에 들어섰을 때 땅 이름 */
+  land(n) { const L = [...STG.bio(n).n]; this.big(`<div class="lnd"><b>${STG.loop(n) ? '악몽 ' : ''}${STG.ch(n)}장</b><em>${L.map((h, i) => `<s style="animation-delay:${(L.length - i) * .025}s">${h === ' ' ? '&nbsp;' : h}</s>`).join('')}</em></div>`, 1500); }
   big(h, t) { const o = $('#big'); o.innerHTML = h; clearTimeout(this.bgT); this.bgT = setTimeout(() => o.innerHTML = '', t); }
   // 스킬 버튼에서 위로 솟는 빛: 직접 쓸 때, 자동으로 나갈 때, 자동 중에 버튼을 누를 때
   glow(i) { const b = $(`#skills .sk[data-v="${i}"]`), h = this.B.h[i]; if (!b || !h) return; $('.up', b)?.remove(); const u = el(`<i class="up" style="--c:${D.ATTR[h.c.at].c}"></i>`); b.append(u); u.onanimationend = () => u.remove(); }
@@ -199,7 +201,7 @@ ${row(this.img('i/r_golden_grail', 2.4), '환생', s.best < 15 ? LOCK + '3-5' : 
     for (const b of document.querySelectorAll('.tab')) { const on = !!dots[b.dataset.tab] && this.st.gate(b.dataset.tab); if (on !== !!b.__d) { b.__d = on; if (on) b.append(el('<em>!</em>')); else $('em', b)?.remove(); } } const qf = this.quickFree(), q = $('#hud .sb'); if (qf !== q.__d) { q.__d = qf; $('em', q)?.remove(); if (qf) q.append(el('<em>1</em>')); }
     if (this.st.week() && this.tab === 'trip') this.render(); const wl = $('#wkl'); if (wl) { const n = new Date(), e = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 7 - (n.getDay() + 6) % 7) - n, h = Math.ceil(e / 36e5); set(wl, h > 24 ? `${Math.floor(h / 24)}일 ${h % 24}시간` : `${h}시간`); }
     for (const e of document.querySelectorAll('[data-job]')) { const l = this.st.jobLeft(s.guild.l[e.dataset.job]); if (!l) { this.jobs(); break; } set(e, this.clock(l)); }
-    this.gates(); this.guide(); if (this.qd) { this.qd = 0; this.quest(); } if (s.picks.length && !$('#modal').firstChild && !$('#open') && !this.B.boss && !this.V.dy) this.picker(); if (this.lvUp) { this.lvUp = 0; if (s.lv < 4 || s.lv % 5 === 0) this.toast(`용병단 레벨 ${s.lv}`, 'i/r_estate_deed'); if (!this.deal && this.V.rt - this.V.bk > 3) audio.levelUp(); this.B.refresh(); for (const h of this.B.h) this.V.play('levelup', h.x, this.V.sy(h), { fol: h, back: 1 }); }
+    this.gates(); this.guide(); if (this.qd) { this.qd = 0; this.quest(); } if (s.picks.length && !$('#modal').firstChild && !$('#open') && !this.B.boss && !this.V.dy && !this.V.mv) this.picker(); if (this.lvUp) { this.lvUp = 0; if (s.lv < 4 || s.lv % 5 === 0) this.toast(`용병단 레벨 ${s.lv}`, 'i/r_estate_deed'); if (!this.deal && this.V.rt - this.V.bk > 3) audio.levelUp(); this.B.refresh(); for (const h of this.B.h) this.V.play('levelup', h.x, this.V.sy(h), { fol: h, back: 1 }); }
   }
   /** 처음 몇 임무는 눌러야 할 곳을 손가락으로 가리킨다. 임무에 할 일이 없으면 [모인 골드로 훈련 · 진 뒤에는 보물 상자, 훈련, 도전] */
   guide() {

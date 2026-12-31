@@ -1,10 +1,189 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "bossin2",
+  "id": "cut_richard",
   "open": 1,
+  "rec": "a",
+  "g": "화면이 잘리는 스킬: 어울리는 용병",
+  "name": "리켈트 · 마지막 사냥감 (대검으로 크게 한칼)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "안 넣음",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_richard-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "한칼에 화면이 두 쪽",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_richard-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "세 번 베어 조각조각",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_richard-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "갈라진 틈에 그 용병이 크게",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_richard-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "유리처럼 깨짐",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_richard-d.webp"
+   }
+  ]
+ },
+ {
+  "id": "cut_ivar",
+  "open": 1,
+  "rec": "b",
+  "g": "화면이 잘리는 스킬: 어울리는 용병",
+  "name": "이바크 · 칼날 소용돌이 (쌍칼로 여러 번 벰)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "안 넣음",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_ivar-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "한칼에 화면이 두 쪽",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_ivar-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "세 번 베어 조각조각",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_ivar-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "갈라진 틈에 그 용병이 크게",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_ivar-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "유리처럼 깨짐",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_ivar-d.webp"
+   }
+  ]
+ },
+ {
+  "id": "cut_william",
+  "open": 1,
+  "rec": "c",
+  "g": "화면이 잘리는 스킬: 어울리는 용병",
+  "name": "월레인 · 해일 관통 (화살이 일직선으로 뚫음)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "안 넣음",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_william-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "한칼에 화면이 두 쪽",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_william-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "세 번 베어 조각조각",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_william-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "갈라진 틈에 그 용병이 크게",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_william-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "유리처럼 깨짐",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_william-d.webp"
+   }
+  ]
+ },
+ {
+  "id": "cut_ragnar",
+  "open": 1,
+  "rec": "a",
+  "g": "화면이 잘리는 스킬: 어울리는 용병",
+  "name": "라크노 · 종언의 불기둥 (도끼)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "안 넣음",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_ragnar-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "한칼에 화면이 두 쪽",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_ragnar-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "세 번 베어 조각조각",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_ragnar-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "갈라진 틈에 그 용병이 크게",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_ragnar-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "유리처럼 깨짐",
+    "w": 390,
+    "h": 377,
+    "img": "img/cut_ragnar-d.webp"
+   }
+  ]
+ },
+ {
+  "id": "bossin2",
   "g": "전투 이펙트",
-  "name": "보스 등장 2차 (A는 게임에 있음)",
+  "name": "보스 등장 2차",
   "game": "a",
   "o": [
    {
@@ -39,8 +218,6 @@ export default [
  },
  {
   "id": "uniqcut",
-  "open": 1,
-  "rec": "c",
   "g": "전투 이펙트",
   "name": "유니크 스킬: 화면이 잘린다",
   "game": "now",

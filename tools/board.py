@@ -13,7 +13,7 @@ fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('�
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 CUT = [('now', '안 넣음'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')]  # 화면이 잘리는 스킬
 T = [
-  dict(id='window2', g=UI, name='창 다듬기 2차: 용병 정보와 탑 입장', game='now', open=1, rec='d', o=[('now', '지금'), ('a', '지난번 B 그대로 (후보)'), ('b', '수배서: 뜯긴 양피지에 도장'), ('c', '수집 카드: 등급 색 테두리에 이름 띠와 메달'), ('d', '비스듬한 판: 스킬 버튼, 보스 소개와 같은 기울기')], src=each(*[D + f'ui/창/{k}.webp' for k in ('now', 'b', 'd', 'e', 'f')])),
+  dict(id='window2', g=UI, name='창 다듬기 2차: 용병 정보와 탑 입장', game='a', rec='d', o=[('now', '지금'), ('a', '지난번 B 그대로 (후보)'), ('b', '수배서: 뜯긴 양피지에 도장'), ('c', '수집 카드: 등급 색 테두리에 이름 띠와 메달'), ('d', '비스듬한 판: 스킬 버튼, 보스 소개와 같은 기울기')], src=each(*[D + f'ui/창/{k}.webp' for k in ('now', 'b', 'd', 'e', 'f')])),
   dict(id='window1', g=UI, name='창 다듬기: 용병 정보와 탑 입장', game='now', o=[('now', '지금'), ('a', '금테 장부: 크림 종이 그대로, 금테와 이름판'), ('b', '큰 그림 카드: 그림이 창 위쪽을 꽉 채움'), ('c', '밤 창: 어두운 보랏빛 바탕에 금테')], src=each(*[D + f'ui/창/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='dmgnum', g=FX, name='피해 숫자의 움직임', game='c', o=[('now', '지금'), ('a', '하얗게 크게 떠서 쿵 박힘'), ('b', '자릿수가 차례로 통통 튀어오름'), ('c', '맞은 쪽으로 튕겨 날아가 땅에 튐')], src=each(*[D + f'effects/피해숫자/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='chnext4', g=FX, name='스테이지 넘어가기 4차: 새로운 장 (3차 A 다듬기)', game='b', o=[('now', '지금'), ('a', '지난번에 고른 A 그대로'), ('b', '땅이 늘어났다가 새 땅으로 튕겨 돌아옴 (1.4초)'), ('c', 'B + 용병이 남아 빛줄기를 끌며 달림 (1.4초)'), ('d', 'B + 달이 지나가고 동이 트며 도착 (2초)')], src=each(D + 'effects/스테이지/ch_now.webp', D + 'effects/스테이지/ch3_a.webp', *[D + f'effects/스테이지/ch4_{k}.webp' for k in 'bcd'])),

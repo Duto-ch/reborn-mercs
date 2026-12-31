@@ -4,8 +4,7 @@ export default [
   "id": "window2",
   "g": "화면",
   "name": "창 다듬기 2차: 용병 정보와 탑 입장",
-  "game": "now",
-  "open": 1,
+  "game": "a",
   "rec": "d",
   "o": [
    {

@@ -18,7 +18,7 @@ async def main():
             if x: bad.append((n,x))
             await g.screenshot(path=str(R/f'shots/words-{n}.png'),timeout=60000)
         for n,js in [('gacha',"G.ui.go('gacha')"),('trip',"G.ui.go('trip')"),('noad',"G.ui.noad()"),('daily',"G.ui.daily()"),('merc',"G.ui.info('thorsten')"),('merc2',"G.ui.info('halvard')"),('rebirth',"G.ui.act('rebirth')"),('menu',"G.ui.act('menu')"),('wipe',"G.ui.act('wipe')"),('items',"G.ui.items('weapon',7)"),('tower',"G.ui.prep('tow',0)"),('jobs',"G.ui.jobs()"),('tip',"G.ui.close();document.querySelector('#tip').textContent='빛날 때 누르세요!'"),('star',"G.ui.sky('start')")]: await see(n,js)
-        r=await E("()=>{const o=[];for(const i in G.st.art.chars){G.ui.info(i);const t=document.querySelector('#modal .soft p').textContent;if(!/\\.$/.test(t)||/undefined|NaN/.test(t))o.push(i+t);}return o}")
+        r=await E("()=>{const o=[];for(const i in G.st.art.chars){G.ui.info(i);const t=document.querySelector('#modal .skd p').textContent;if(!/\\.$/.test(t)||/undefined|NaN/.test(t))o.push(i+t);}return o}")
         if r: bad.append(('스킬 설명',r))
         if er: bad.append(('오류',er))
         await b.close()

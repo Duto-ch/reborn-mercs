@@ -55,3 +55,7 @@ for _ in range(26):
     x,y,l=random.randrange(32),random.randrange(32),random.randrange(2,6)
     for i in range(l): im.putpixel(((x+i)%32,y),hx(random.choice(('#e2c88f','#f1dfb4'))))
 im.save('scrollbg.png')
+# 고른 B 를 게임으로: 테두리와 별(한 칸 10도트)
+import pathlib,shutil
+O=pathlib.Path(__file__).resolve().parents[4]/'site/ui';shutil.copy('frame.png',O/'frame.png')
+for i in (0,1): im=Image.new('RGBA',(10,9));im.paste(Image.open(f'star{i}.png'));im.save(O/f'star{i}.png')

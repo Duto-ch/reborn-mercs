@@ -13,10 +13,10 @@ fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('�
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 CUT = [('now', '안 넣음'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')]  # 화면이 잘리는 스킬
 T = [
-  dict(id='cut_richard', open=1, rec='a', g='화면이 잘리는 스킬: 어울리는 용병', name='리켈트 · 마지막 사냥감 (대검으로 크게 한칼)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/richard_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
-  dict(id='cut_ivar', open=1, rec='b', g='화면이 잘리는 스킬: 어울리는 용병', name='이바크 · 칼날 소용돌이 (쌍칼로 여러 번 벰)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/ivar_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
-  dict(id='cut_william', open=1, rec='c', g='화면이 잘리는 스킬: 어울리는 용병', name='월레인 · 해일 관통 (화살이 일직선으로 뚫음)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/william_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
-  dict(id='cut_ragnar', open=1, rec='a', g='화면이 잘리는 스킬: 어울리는 용병', name='라크노 · 종언의 불기둥 (도끼)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/ragnar_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
+  dict(id='cut_richard', g=FX, name='화면 잘림: 리켈트 · 마지막 사냥감 (대검으로 크게 한칼)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/richard_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
+  dict(id='cut_ivar', g=FX, name='화면 잘림: 이바크 · 칼날 소용돌이 (쌍칼로 여러 번 벰)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/ivar_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
+  dict(id='cut_william', g=FX, name='화면 잘림: 월레인 · 해일 관통 (화살이 일직선으로 뚫음)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/william_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
+  dict(id='cut_ragnar', g=FX, name='화면 잘림: 라크노 · 종언의 불기둥 (도끼)', game='now', o=[*CUT], src=each(*[D + f'effects/화면베기/ragnar_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
   dict(id='bossin2', g=FX, name='보스 등장 2차', game='a', o=[('a', '대각선으로 떨어져 쿵 → 비스듬한 판에 소개'), ('b', '소개를 먼저 하고 불꼬리를 끌며 낙하'), ('c', '떨어지다 멈춰 소개하고 마저 떨어짐'), ('d', '땅을 뚫고 솟구쳐 내려찍고 소개')], src=each(*[D + f'effects/보스/in2_{k}.webp' for k in 'abcd'])),
   dict(id='uniqcut', g=FX, name='유니크 스킬: 화면이 잘린다', game='now', o=[('now', '지금'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')], src=each(*[D + f'effects/화면베기/ragnar_{k}.webp' for k in ('now', 'a', 'b', 'c', 'd')])),
   dict(id='bossin', g=FX, name='보스 등장', game='now', o=abc('지금', '하늘에서 쿵 떨어지며 땅이 갈라짐', '어둠 속 그림자로 걸어 나와 포효', '비스듬한 판에 크게 잡고 등장'), src=each(*[D + f'effects/보스/in_{k}.webp' for k in ('now', 'a', 'b', 'c')])),

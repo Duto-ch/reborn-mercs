@@ -29,7 +29,7 @@ export class UI {
     let sw = null; addEventListener('pointermove', (e) => { if (sw?.id !== e.pointerId) return; const L = [...document.querySelectorAll('#skills .sk')], n = L.findIndex((b) => { const r = b.getBoundingClientRect(); return e.clientX >= r.left && e.clientX < r.right; }); while (n >= 0 && sw.i !== n) { sw.i += Math.sign(n - sw.i); if (!B.use(sw.i) && this.st.s.opt.auto) this.glow(sw.i); } }); for (const k of ['pointerup', 'pointercancel']) addEventListener(k, (e) => { if (sw?.id === e.pointerId) sw = null; }); // 스킬은 누르는 순간 나간다. click 은 두 손가락으로 빨리 누르면 빠진다
     document.addEventListener('click', (e) => { if (swiped) { swiped = 0; return; } const fq = document.activeElement; if (fq?.id === 'fq' && fq !== e.target) fq.blur(); if (!$('#stg').hidden && !e.target.closest('#stg,#where')) this.stages(0); const t = e.target.closest('[data-tab]'); if (t) { const k = t.dataset.tab; if (!this.st.gate(k)) { audio.deny(); this.toast(STG.name(D.GATE[k]), LOCK); return; } audio.click(); return t.dataset.tab === this.tab && !this.shut ? this.lower(true) : this.go(t.dataset.tab); } const a = e.target.closest('[data-a]'); if (a && !(a.dataset.a === 'sk' && e.detail)) { this.act(a.dataset.a, a.dataset.v, a, e); } });
     let gy = null, swiped = 0; for (const i of ['#grip', '#quest', '#tabs']) $(i).addEventListener('pointerdown', (e) => { if (!e.button) gy = { y: e.clientY, id: e.pointerId, n: i === '#grip' ? 4 : 14 }; }); addEventListener('pointerdown', () => { swiped = 0; }, true);
-    addEventListener('pointermove', (e) => { if (!gy || e.pointerId !== gy.id) return; if (!gy.on) { if (Math.abs(e.clientY - gy.y) < gy.n) return; gy.on = 1; this.slide(this.sl ? this.sl.cur : this.st.s.opt.low || 0, !this.sl, true); gy.f = this.sl.cur; gy.y += Math.sign(e.clientY - gy.y) * gy.n; } this.slide(gy.f + e.clientY - gy.y, false, true); });
+    addEventListener('pointermove', (e) => { if (!gy || e.pointerId !== gy.id) return; if (!gy.on) { if (Math.abs(e.clientY - gy.y) < gy.n) return; gy.on = 1; pb?.a.cancel(); pb = null; this.slide(this.sl ? this.sl.cur : this.st.s.opt.low || 0, !this.sl, true); gy.f = this.sl.cur; gy.y += Math.sign(e.clientY - gy.y) * gy.n; } this.slide(gy.f + e.clientY - gy.y, false, true); });
     for (const i of ['pointerup', 'pointercancel']) addEventListener(i, (e) => { if (gy?.on && e.pointerId === gy.id) { this.sl.live = false; swiped = 1; } if (gy?.id === e.pointerId) gy = null; }); addEventListener('resize', () => { if (!this.sl) this.rest(this.st.s.opt.low || 0); }); this.rest(this.st.s.opt.low || 0);
     // 버튼은 눌리면 납작해졌다가 통통 튀고, 금빛 테두리가 퍼진다. 스킬과 돌격 버튼은 저마다의 연출이 있다. scale 만 써서 기울인 카드도 풀리지 않는다
     let pb = null; const wide = (b) => b.offsetWidth > 170 || b.offsetHeight > 80, flat = (b) => wide(b) ? '.98 .94' : '.94 .84', still = this.calm = matchMedia('(prefers-reduced-motion:reduce)');
@@ -111,8 +111,8 @@ export class UI {
   }
   slid(dt) {
     const q = this.sl, d = q.to - q.cur, L = ['#skills', '#fev', '#grip', '#quest', '#panel'].map((i) => $(i).style); q.cur = Math.abs(d) < (q.live ? 26 : 1) ? q.to : q.cur + d * (1 - Math.exp(-dt * 20));
-    if (!q.live && q.cur === q.to) { for (const l of L) l.transform = l.opacity = ''; $('#app').classList.remove('mv'); this.sl = null; this.V.top = 0; return this.rest(q.cur / q.D, q); }
-    for (const l of L) { l.transform = `translateY(${q.cur - q.D}px)`; l.opacity = .999; } // 살짝 비쳐야 크롬이 가린 만큼 캔버스 위쪽을 잘라 먹지 않는다
+    if (!q.live && q.cur === q.to) { for (const l of L) l.translate = l.opacity = ''; $('#app').classList.remove('mv'); this.sl = null; this.V.top = 0; return this.rest(q.cur / q.D, q); }
+    for (const l of L) { l.translate = `0 ${q.cur - q.D}px`; /* transform 으로 옮기면 누르는 연출(scale)이 거리까지 줄여 틈이 생긴다 */ l.opacity = .999; } // 살짝 비쳐야 크롬이 가린 만큼 캔버스 위쪽을 잘라 먹지 않는다
     this.rl = undefined; /* 돌격 버튼 불꽃 자리를 다시 잰다 */ this.V.top = q.h + q.cur; this.V.aim($('#field').clientWidth, 0);
   }
   go(t) { this.tab = t; if (this.shut) this.lower(false); for (const b of document.querySelectorAll('.tab')) b.classList.toggle('on', b.dataset.tab === t); $('#panel').scrollTop = 0; this.render(); }
@@ -226,7 +226,11 @@ ${row(this.img('i/r_golden_grail', 2.4), '환생', s.best < 15 ? LOCK + '3-5' : 
       if (!e && q && !B.md) { if (s.farm && !s.quick.d && st.gate('quick')) e = $('#hud .sb'); else if (spend) e = tab('train', `[data-hold=${st.trainCost('hp', 1) < c / 2 ? 'hp' : 'atk'}]`); else if (s.farm && (s.cnt.train || 0) > this.gt0) e = $('#chal'); }
     }
     let h = this.hand; if (!h) { h = this.hand = el(`<div id="hand"><svg viewBox="0 0 16 16" width="44" height="44" shape-rendering="crispEdges"><path fill="#2b1d2f" d="M5 0h4v5h2v1h2v1h2v5h-1v2h-1v2H5v-2H4v-1H3v-1H2v-1H1V8h3V1h1z"/><path fill="#fff" d="M6 1h2v6h1V6h1v2h1V7h1v2h1V8h1v4h-1v2h-1v1H6v-1H5v-1H4v-1H3v-1H2V9h2v1h1V2h1z"/></svg></div>`); } if (!h.isConnected) document.body.append(h);
-    this.ge = e; if (!e) { h.hidden = true; return; } const r = e.getBoundingClientRect(), a = $('#app').getBoundingClientRect(); h.hidden = false; h.style.left = Math.min(a.right - 54, r.left + r.width * .62) + 'px'; h.style.top = Math.min(a.bottom - 50, r.top + r.height * .5) + 'px';
+    this.ge = e; h.hidden = !e; this.point();
+  }
+  /** 손가락을 가리키는 것에 붙인다. 메뉴를 끌거나 목록을 넘기는 동안에도 매 프레임 따라간다 */
+  point() {
+    const h = this.hand, e = this.ge; if (!e?.isConnected || h.hidden) return; const r = e.getBoundingClientRect(), a = $('#app').getBoundingClientRect(), p = `${Math.min(a.right - 54, r.left + r.width * .62)}px ${Math.min(a.bottom - 50, r.top + r.height * .5)}px`; if (h.__p !== p) h.style.translate = h.__p = p;
   }
   /** 잠긴 탭은 어둡게, 보물 상자와 AUTO는 숨겨 두었다가 열리는 순간 튀어나온다 */
   gates() {
@@ -239,7 +243,7 @@ ${row(this.img('i/r_golden_grail', 2.4), '환생', s.best < 15 ? LOCK + '3-5' : 
     if (on) for (const r of R) { const e = this.sk[this.B.h.indexOf(r.h)]?.ds; if (e) { e.children[0].style.transform = `scaleX(${r.n / top})`; e.children[1].textContent = sum ? pc(r) + '%' : ''; e.classList.toggle('top', r === R[0] && sum > 0); } }
     if (big) big.innerHTML = `<p>최근 ${Math.round(sec)}초 · 초당 <span class="num">${F(sum / sec)}</span></p>${R.map((r) => `<div><b>${this.merc(r.h.id, 1.5)}</b><section><h3>${r.h.c.n}<span class="num">${F(r.n / sec)}/초</span><span class="num">${pc(r)}%</span></h3><i>${r.k.map((v, i) => v ? `<u class="k${i}" style="width:${v / top * 100}%"></u>` : '').join('')}</i></section></div>`).join('')}<footer>${['기본 공격', '스킬', '돌격', '총공격'].map((n, i) => `<span><u class="k${i}"></u>${n}</span>`).join('')}</footer>`;
   }
-  frame(dt) { if (this.sl) this.slid(dt); this.dps(); // 매 프레임: 스킬 재사용, 보스 체력, 강화 눈금
+  frame(dt) { if (this.sl) this.slid(dt); this.point(); this.dps(); // 매 프레임: 스킬 재사용, 보스 체력, 강화 눈금
     const B = this.B; if (this.skn !== B.h.map((h) => h.id).join()) this.skills(); B.h.forEach((h, i) => { const e = this.sk[i]; if (!e) return; const r = h.cd <= 0 && !h.dead, k = Math.max(0, h.cd / h.cdm); if (e.r !== r) { e.r = r; e.el.classList.toggle('rdy', r); e.t.textContent = ''; } const hp = h.dead ? 0 : Math.max(.03, Math.round(h.hp / h.max * 50) / 50), w = B.wait.includes(h); if (e.h !== hp) { e.h = hp; e.hp.style.transform = `scaleX(${hp})`; e.hp.className = hp < .3 ? 'lo' : hp < .6 ? 'mid' : ''; } if (e.w !== w) { e.w = w; e.el.classList.toggle('res', w); } if (e.d !== !!h.dead) { e.d = !!h.dead; e.el.classList.toggle('dead', e.d); } if (!r) { e.cd.style.transform = `scaleY(${k})`; const n = h.dead ? '' : Math.ceil(h.cd); if (e.n !== n) { e.n = n; e.t.textContent = n; } } else if (e.n !== 0) { e.n = 0; e.cd.style.transform = 'scaleY(0)'; } });
     if (B.boss && B.boss.hp > 0) { const m = B.boss, k = m.hp / m.max; $('#bossbar i').style.transform = $('#bossbar em').style.transform = `scaleX(${k})`; const t = Math.max(0, Math.ceil(B.bt)) + '초'; if (this.bt !== t) { this.bt = t; $('#bossbar span').textContent = t; } } const w = B.wave * 2 + (B.phase === 'fight'); if (this.wmark !== w) { this.wmark = w; document.querySelectorAll('#where i').forEach((e, i) => { e.classList.toggle('on', i < B.wave - 1); e.classList.toggle('now', i === B.wave - 1); }); }
     if (B.chain > 1) { const u = $('#chain u'); if (u) u.style.transform = `scaleX(${Math.max(0, 1 - (B.t - B.chainT) / 2.8)})`; }

@@ -29,9 +29,16 @@ async def main():
         await g.click('#grid button:nth-child(3)'); who=await g.evaluate('S.cur'); await g.fill('#note','너무 큼'); await g.click('#fix'); await g.click('#next'); ok(await g.evaluate('S.cur')!=who and await g.input_value('#note')=='','다음 용병으로 가면 메모 칸이 빔')
         await g.click('#ok'); await g.wait_for_timeout(900); ok('보낼 의견 2개' in await g.inner_text('#sum'),'의견 둘이 모임'); await g.click('#send'); await g.wait_for_timeout(500); s=(await g.evaluate('SENT'))[-1]; print(s); ok(f'[{who}]: 고치기 / 너무 큼' in s and '그대로: ' in s and await g.is_hidden('#send') and '2명 확인' in await g.inner_text('#sum'),'보내기')
         await g.click('#chips button:nth-child(3)'); ok(await g.locator('#grid button').count()==1,'고칠 것만 보기'); await g.click('#chips button:nth-child(1)')
+        N=lambda: g.locator('#grid button').count(); T=lambda: g.locator('#grid b.at').all_inner_texts(); await g.click('#ats button:nth-child(1)'); a=set(await T()); r=await N(); await g.fill('#find','라크노'); x=await N(); await g.click('#ats button:nth-child(2)'); y=await N(); await g.click('#ats button:nth-child(2)'); await g.fill('#find','잿속의손'); z=await g.locator('#grid span').all_inner_texts(); await g.fill('#find',''); ok(a=={'붉은'} and 0<r<70 and x==1 and y==0 and z==['그레치아'] and await N()==70,f'속성으로 고르기, 이름과 스킬 검색 {r,x,y,z}')
         await g.reload(); await g.wait_for_function('window.S&&!document.querySelector("#ok").disabled',timeout=60000); await g.click('#grid button:nth-child(3)'); ok(await g.input_value('#note')=='너무 큼','새로고침해도 남음')
         await g.evaluate("i=>{S.go('thorsten')}",0); await g.wait_for_timeout(200); await g.evaluate("()=>{document.querySelector('#stop').click();S.setup();for(let i=0;i<24;i++){S.tick(.05);S.view.frame(S.B,.05,.05)}scrollTo(0,0)}"); await g.screenshot(path=R+'/390.png')
         w=await page(1280,860,'nocom'); await w.wait_for_timeout(1500); ok(await w.evaluate('document.documentElement.scrollWidth')<=1280,'넓은 화면 넘침 없음'); await w.screenshot(path=R+'/1280.png')
+        bad=[]
+        for q in (1280,1000,900,765,640,620,600,480,390):   # 폭을 줄여도 전장이 납작해지거나 넘치지 않는다
+            await w.set_viewport_size(dict(width=q,height=990)); await w.wait_for_timeout(250); z=await w.evaluate("(()=>{const r=document.querySelector('#cv').getBoundingClientRect();return [r.width/r.height,document.documentElement.scrollWidth]})()")
+            if z[0]>1.5 or z[1]>q: bad.append((q,z))
+            if q in (765,600): await w.screenshot(path=R+f'/{q}.png')
+        ok(not bad,f'좁혀도 전장이 다 보임 {bad}')
         v=await page(390,844,'nodb'); await v.wait_for_timeout(300); ok('볼 수만' in await v.inner_text('#sum') and await v.is_disabled('#ok'),'저장소가 없으면 보기만')
         ok(not err,f'오류 없음 {err[:3]}'); await b.close(); print(n[0],'통과',n[1],'실패')
 asyncio.run(main())

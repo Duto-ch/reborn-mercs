@@ -12,7 +12,7 @@ bridget fire/meteor-strike|brynhild holy/holy-sword-fall|cecilia fire/phoenix-bu
 elias nature/leaf-storm|elin wind/wind-slash-wave|elva fire/fire-breath|emma crafting/fishing-bobber-splash|fergus telegraphs/meteor-shadow|freya nature/thorn-wall|freydis nature/lotus-bloom|gareth nature/thorn-wall
 gilbert arcane/time-stop|haakon water/tidal-wave|halvard px-nature/boulder|helga fire/ground-flames|henrik lightning/lightning-dash|ingrid ice/frozen-ground|isolde fire/meteor-strike 1.5|ivar px-melee/dagger-flurry 1.5
 jonathan projectiles/holy-lance-impact|kaira explosions/fire-nova|karsten ui/buff-arrow|kristin ice/glacial-lance-burst|leif explosions/toxic-explosion|leo melee/hammer-smash|liv water/whirlpool|lucy melee/quickdraw-slash
-marit melee/whirlwind-cyclone-slash|nix melee/backstab-flash|nora impacts/perfect-parry-flash|oberon px-nature/healing-bloom|olaf ice/frost-nova|oscar scifi/mech-explosion|ragnar fire/fire-pillar|richard impacts/crit-hit 2.5
+marit melee/whirlwind-cyclone-slash|nix melee/backstab-flash|nora impacts/perfect-parry-flash|olaf ice/frost-nova|oscar scifi/mech-explosion|ragnar fire/fire-pillar|richard impacts/crit-hit 2.5
 rosalind explosions/holy-explosion|rowena nature/poison-cloud|serena status/frozen-chill|sigrid ice/icicle-rain|sigurd impacts/knockout-blast|siri fire/fire-cast|stein explosions/frost-explosion|thea ui/checkpoint-lit
 theodore water/water-whip|thorn nature/spore-burst|ulf melee/shadow-claw|verona fire/meteor-strike|vivian holy/blessing-beam|william water/whirlpool 1.5|winston water/water-splash|ylva px-nature/acid-splash|bjorn fire/phoenix-burst 1.75'''.replace('\n','|').split('|') if l.strip()}
 PG={}; LEAD={'px-nature/healing-bloom':8}   # 피는 순간이 0.8초 안에 오게 앞을 건너뛴다

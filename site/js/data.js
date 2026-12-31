@@ -191,7 +191,7 @@ export const SKILL_KIND = {
   aid: 'claire rosalind agnes eleanor vivian thea gwen freydis serena'
 };
 export const kindOf = Object.fromEntries(Object.entries(SKILL_KIND).flatMap(([k, v]) => v.split(' ').map((i) => [i, k])));
-export const SKILL_HIT = { asta_3: 0.77, aud_3: 0.56, bridget_3: 0.36, edda_3: 0.39, eleanor_3: 0.7, elias_3: 0.39, fergus_3: 0.78, freya_3: 0.77, gareth_3: 0.77, gilbert_3: 0.66, haakon_3: 0.35, halvard_3: 0.5, isolde_3: 0.36, ivar_3: 0.43, karsten_3: 0.36, oberon_3: 0.8, olaf_3: 0.4, siri_3: 0.48, solveig_3: 0.5, theodore_3: 0.35, verona_3: 0.36 };
+export const SKILL_HIT = { asta_3: 0.77, aud_3: 0.56, bridget_3: 0.36, edda_3: 0.39, eleanor_3: 0.7, elias_3: 0.39, fergus_3: 0.78, freya_3: 0.77, gareth_3: 0.77, gilbert_3: 0.66, haakon_3: 0.35, halvard_3: 0.5, isolde_3: 0.36, ivar_3: 0.43, karsten_3: 0.36, oberon_3: 0.7, olaf_3: 0.4, ragnar_3: 0.72, siri_3: 0.48, solveig_3: 0.5, theodore_3: 0.35, verona_3: 0.36 };
 /** 전투력처럼 100만까지는 줄이지 않고 다 적는 숫자 */
 export const full = (n) => n < 1e6 ? Math.floor(n).toLocaleString('en-US') : fmt(n);
 

@@ -4,8 +4,7 @@ export default [
   "id": "sk_ragnar",
   "g": "전투 이펙트",
   "name": "라크노 스킬: 종언의 불기둥 (유니크)",
-  "open": 1,
-  "game": "now",
+  "game": "a",
   "rec": "a",
   "o": [
    {
@@ -42,8 +41,7 @@ export default [
   "id": "sk_oberon",
   "g": "전투 이펙트",
   "name": "오벨린 스킬: 꽃잎 폭풍 (유니크)",
-  "open": 1,
-  "game": "now",
+  "game": "a",
   "rec": "a",
   "o": [
    {
@@ -80,8 +78,7 @@ export default [
   "id": "sk_greta",
   "g": "전투 이펙트",
   "name": "그레치아 스킬: 잿더미 장례 (언커먼, 새 이름)",
-  "open": 1,
-  "game": "now",
+  "game": "b",
   "rec": "a",
   "o": [
    {
@@ -111,8 +108,7 @@ export default [
   "id": "sk_einar",
   "g": "전투 이펙트",
   "name": "에이델 스킬: 멎지 않는 분노 (언커먼)",
-  "open": 1,
-  "game": "now",
+  "game": "a",
   "rec": "b",
   "o": [
    {

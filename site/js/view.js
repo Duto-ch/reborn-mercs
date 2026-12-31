@@ -115,6 +115,16 @@ export class View {
     if (key === 'thorsten_3') { // 호령: 외침이 붉은 파동으로 세 번 퍼져 나간다
       const x = h.x, y = this.sy(h), z = { o: { sx: 2, sy: 2 } }; this.b.later(.02, () => { h.hop = 1; this.shake(4); }); this.play('roar_wave', x, y, { d: .05, back: 1, ...z }); this.play('roar_lines', x, y - 24, z); for (let i = 0; i < 3; i++) this.play(key, x + 10, y - 12, { d: i * .16, ...z }); return;
     }
+    if (key === 'ragnar_3') { // 불기둥: 땅이 차례로 터지며 달려가 적 밑에서 큰 불기둥이 솟는다
+      const X = h.x, Y = this.sy(h), dx = cx - X, dy = cy - Y, n = Math.max(3, Math.min(6, Math.round(Math.abs(dx) / 26))); for (let i = 1; i <= n; i++) this.play('lava_step', X + dx * i / (n + 1), Y + dy * i / (n + 1) + 4, { d: .02 + .45 * i / n }); this.play(key, cx, cy, o); this.play('flame_ring', cx, cy, { d: w - .06, back: 1 }); this.b.later(.1, () => this.shake(3)); return;
+    }
+    if (key === 'oberon_3') { // 꽃잎 폭풍: 꽃잎 회오리와 바람이 적들을 훑는다(vx: 1초에 흐르는 도트)
+      const z = { o: { sx: 2, sy: 2 } }, len = f.ms.reduce((a, b) => a + b, 0) / 1000; this.play('petal_sigil', h.x, this.sy(h), { back: 1 });
+      for (let i = 0; i < 2; i++) this.play(key, cx - 60 + 60 * len * i, cy + 6, { d: .1 + len * i, vx: 60, ...z }); this.play('petal_fly', cx - 50, cy + 10, { d: .1, vx: 50, ...z }); this.play('petal_fly', cx + 10, cy + 10, { d: .6, ...z }); this.play('petal_gust', cx - 40, cy - 14, { d: .35, ...z }); this.play('petal_gust', cx + 10, cy - 30, { d: .7, ...z }); return;
+    }
+    if (key === 'greta_3' || key === 'einar_3') { // 잿속의 손아귀: 적마다 땅에서 손이 솟는다. 멎지 않는 분노: 불길에 휩싸여 적마다 할퀸다
+      const at = [], e = key === 'einar_3'; if (e) this.play('rage_flare', h.x, this.sy(h) + 2, { fol: h, back: 1, up: -2 }); for (const m of new Set(T)) if (at.length < 5 && at.every((q) => Math.hypot(q.x - m.x, this.sy(q) - this.sy(m)) > 26)) { this.play(key, m.x, this.sy(m) + (e ? -12 : 2), { d: (e ? .22 : .1) + at.length * .06 }); at.push(m); } return;
+    }
     if (f.kind === 'ally') for (const q of H) this.play(key, q.x, this.sy(q), { ...o, fol: q, up: f.up });
     else if (f.kind === 'party') this.play(key, H.reduce((s, q) => s + q.x, 0) / H.length, Math.max(...H.map((q) => this.sy(q))), o);
     else if (f.kind === 'cast') this.play(key, h.x + 8, this.sy(h) - 10, o);
@@ -283,7 +293,7 @@ export class View {
   smite(L, n) { const at = []; for (const m of L) if (at.length < n && at.every((x) => Math.abs(x - m.x) > 44)) { this.play('ultimate', m.x, this.sy(m), { d: at.length * .05 }); at.push(m.x); } }
   /** 상태가 이어지는 동안 도는 그림 */
   loop(k, x, y) { const f = this.art.fx[k]; this.r.spr(this.r.N, `f/${k}/${Math.floor(this.t * 1000 / f.ms[0]) % f.n}`, x, y); }
-  sheet(f, dt) { f.t += dt * 1000 * (f.t < 0 ? .001 : 1); if (f.t < 0) return; let e = f.t, i = 0; while (i < f.n && e >= f.ms[i]) { e -= f.ms[i]; i++; } if (i >= f.n) { f.end = 1; return; } if (f.fol) { f.x = f.fol.x; f.y = this.sy(f.fol) - (f.up || 0); } this.r.spr(f.back || f.mat ? this.r.A : this.art.fx[f.key].top ? this.r.N : this.r.F, `f/${f.key}/${i}`, f.x, f.y, f.c || W, f.o); }
+  sheet(f, dt) { f.t += dt * 1000 * (f.t < 0 ? .001 : 1); if (f.t < 0) return; let e = f.t, i = 0; while (i < f.n && e >= f.ms[i]) { e -= f.ms[i]; i++; } if (i >= f.n) { f.end = 1; return; } if (f.vx) f.x += f.vx * dt; if (f.fol) { f.x = f.fol.x; f.y = this.sy(f.fol) - (f.up || 0); } this.r.spr(f.back || f.mat ? this.r.A : this.art.fx[f.key].top ? this.r.N : this.r.F, `f/${f.key}/${i}`, f.x, f.y, f.c || W, f.o); }
   parts(dt) {
     const r = this.r; this.p = this.p.filter((p) => { p.t += dt; const k = 1 - p.t / p.life; if (k <= 0) return false; if (p.drag) { const d = Math.exp(-dt * p.drag); p.vx *= d; p.vy *= d; } p.x += p.vx * dt; p.y += p.vy * dt; p.vz -= p.g * dt; p.z += p.vz * dt; if (p.floor && p.z < 0) { p.z = 0; p.vz *= -.38; p.vx *= .6; p.vy *= .5; } const a = Math.min(1, k * 2.5), al = ((p.c >>> 24) * a) << 24 >>> 0, c = ((p.c & 0xffffff) | al) >>> 0; if (p.n) r.spr(p.add ? r.F : r.A, p.n, p.x, p.y - p.z, c, p.add ? { mode: 3 } : undefined); else r.rect(p.add ? r.F : r.A, Math.round(p.x), Math.round(p.y - p.z - p.s), p.s, p.s, c, p.add ? 3 : 0); return true; });
     this.rings = this.rings.filter((g) => { g.t += dt; const k = g.t / g.life; if (k >= 1) return false; const q = lerp(g.r0, g.r1, 1 - (1 - k) ** 3), f = this.art.fr['x/ring'], T = this.art.size, a = (((g.c >>> 24) * (1 - k)) << 24 | (g.c & 0xffffff)) >>> 0; r.F.quad(g.x - q, g.y - q * .62, g.x + q, g.y - q * .62, g.x - q, g.y + q * .62, g.x + q, g.y + q * .62, f[1] / T, f[2] / T, (f[1] + f[3]) / T, (f[2] + f[4]) / T, a, 3 << 16); return true; });

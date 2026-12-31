@@ -13,6 +13,8 @@ fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('�
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 CUT = [('now', '안 넣음'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')]  # 화면이 잘리는 스킬
 T = [
+  dict(id='rwbox', g=FX, name='보상 받기: 모닥불 보상 창', game='now', open=1, rec='c', o=[('now', '지금'), ('a', '상자가 쿵 떨어져 들썩이다 열리고 동전이 솟음'), ('b', '동전이 비처럼 쏟아져 쌓이고, 받으면 한꺼번에 빨려 올라감'), ('c', '밤 모닥불 곁에 용병들이 모여 상자를 엶')], src=each(*[D + f'effects/보상/m_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='rwquest', g=FX, name='보상 받기: 임무 보상', game='now', open=1, rec='a', o=[('now', '지금'), ('a', '보석이 튀어올라 차례로 위 칸에 꽂힘 (1초)'), ('b', '전장에 쏟아져 튀었다가 빨려 올라감 (1.9초)'), ('c', '인장을 쾅 찍고 임무가 뒤집히며 큰 보석이 날아감 (1.2초)')], src=each(*[D + f'effects/보상/q_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='window2', g=UI, name='창 다듬기 2차: 용병 정보와 탑 입장', game='a', rec='d', o=[('now', '지금'), ('a', '지난번 B 그대로 (후보)'), ('b', '수배서: 뜯긴 양피지에 도장'), ('c', '수집 카드: 등급 색 테두리에 이름 띠와 메달'), ('d', '비스듬한 판: 스킬 버튼, 보스 소개와 같은 기울기')], src=each(*[D + f'ui/창/{k}.webp' for k in ('now', 'b', 'd', 'e', 'f')])),
   dict(id='window1', g=UI, name='창 다듬기: 용병 정보와 탑 입장', game='now', o=[('now', '지금'), ('a', '금테 장부: 크림 종이 그대로, 금테와 이름판'), ('b', '큰 그림 카드: 그림이 창 위쪽을 꽉 채움'), ('c', '밤 창: 어두운 보랏빛 바탕에 금테')], src=each(*[D + f'ui/창/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='dmgnum', g=FX, name='피해 숫자의 움직임', game='c', o=[('now', '지금'), ('a', '하얗게 크게 떠서 쿵 박힘'), ('b', '자릿수가 차례로 통통 튀어오름'), ('c', '맞은 쪽으로 튕겨 날아가 땅에 튐')], src=each(*[D + f'effects/피해숫자/{k}.webp' for k in ('now', 'a', 'b', 'c')])),

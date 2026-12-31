@@ -1,6 +1,44 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "window1",
+  "g": "화면",
+  "name": "창 다듬기: 용병 정보와 탑 입장",
+  "game": "now",
+  "open": 1,
+  "rec": "b",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 1456,
+    "h": 1360,
+    "img": "img/window1-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "금테 장부: 크림 종이 그대로, 금테와 이름판",
+    "w": 1456,
+    "h": 1360,
+    "img": "img/window1-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "큰 그림 카드: 그림이 창 위쪽을 꽉 채움",
+    "w": 1456,
+    "h": 1360,
+    "img": "img/window1-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "밤 창: 어두운 보랏빛 바탕에 금테",
+    "w": 1456,
+    "h": 1360,
+    "img": "img/window1-c.webp"
+   }
+  ]
+ },
+ {
   "id": "dmgnum",
   "g": "전투 이펙트",
   "name": "피해 숫자의 움직임",

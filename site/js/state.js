@@ -5,7 +5,10 @@ export const fresh = () => ({ v: 1, qv: 2, qb: 0, gold: 0, gem: 0, stone: 0, fam
 export class State {
   constructor(art) { this.art = art; this.s = fresh(); this.on = {}; this.calc(); }
   load(o) {
-    const f = fresh(); if (o && o.v === 1) { if (o.slot === undefined) { /* 자리를 보스 보상으로 바꾸기 전 저장: 이미 열린 자리는 두고, 늘어난 임무만큼 번호를 민다 */ o.slot = o.top > 8 ? 5 : o.top > 3 ? 4 : 3; if (o.q > 21) o.q += o.q > 26 ? 2 : 1; } if (o.qv === undefined) o.q = D.QOLD[o.q] ?? o.q; if ((o.qv || 1) < 2) { if (o.q > 2) o.q++; o.qv = 2; } /* 4번째에 되튕기기 임무가 들어오기 전 저장 */ if (o.ten === undefined) o.ten = +(o.pulls >= 10); /* 첫 10회 할인을 썼는지 적기 전 저장 */ for (const k in f) if (o[k] === undefined) o[k] = f[k]; for (const k of ['train', 'gear', 'opt']) o[k] = { ...f[k], ...o[k] }; o.party = o.party.filter((i) => this.art.chars[i] && o.mercs[i]); if (!o.party.length) { o.party = [...D.START]; for (const i of D.START) o.mercs[i] ||= { s: 1, c: 0 }; } this.s = o; } else this.s = f; this.calc();
+    const f = fresh(); if (o && o.v === 1) { if (o.slot === undefined) { /* 자리를 보스 보상으로 바꾸기 전 저장: 이미 열린 자리는 두고, 늘어난 임무만큼 번호를 민다 */ o.slot = o.top > 8 ? 5 : o.top > 3 ? 4 : 3; if (o.q > 21) o.q += o.q > 26 ? 2 : 1; } if (o.qv === undefined) o.q = D.QOLD[o.q] ?? o.q; if ((o.qv || 1) < 2) { if (o.q > 2) o.q++; o.qv = 2; } /* 4번째에 되튕기기 임무가 들어오기 전 저장 */ if (o.ten === undefined) o.ten = +(o.pulls >= 10); /* 첫 10회 할인을 썼는지 적기 전 저장 */ for (const k in f) if (o[k] === undefined) o[k] = f[k]; for (const k of ['train', 'gear', 'opt']) o[k] = { ...f[k], ...o[k] }; o.party = o.party.filter((i) => this.art.chars[i] && o.mercs[i]); if (!o.party.length) { o.party = [...D.START]; for (const i of D.START) o.mercs[i] ||= { s: 1, c: 0 }; } this.s = o;
+      // 직업 전체, 소속 전체를 키우던 유물이 있는 저장: 지금 켜진 시너지의 문장으로 바꾼다(없으면 영웅의 검)
+      const on = this.traits().filter((t) => t.e); for (const [r, G] of [['warrior_banner', D.CLS], ['guild_ledger', D.ORG]]) { const n = o.relics[r], t = on.find((x) => G[x.k]), k = t ? 'syn_' + t.k : 'hero_sword'; delete o.relics[r]; if (n) o.relics[k] = (o.relics[k] || 0) + n; }
+      o.picks = o.picks.map((p) => { const q = p.filter((k) => D.RELICS[k]); for (const k of this.relicPool()) if (q.length < 3 && !q.includes(k)) q.push(k); return q; }); } else this.s = f; this.calc();
   }
   read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
   save() { this.s.last = Date.now(); this.s.t++; try { localStorage.setItem(KEY, JSON.stringify(this.s)); } catch { /* 저장 공간 없음 */ } }
@@ -18,7 +21,8 @@ export class State {
   slots() { return Math.max(this.s.slot, 3 + D.SLOTS.filter((n) => this.s.top > n).length); }
   traits(p = this.s.party) { const n = {}; for (const i of p) { const c = this.art.chars[i]; n[c.cls] = (n[c.cls] || 0) + 1; n[c.org] = (n[c.org] || 0) + 1; } return Object.entries(n).map(([k, v]) => { const t = D.SYN[k]; let l = -1; t.forEach((x, i) => { if (v >= x[0]) l = i; }); return { k, v, l, next: t[Math.min(l + 1, 1)][0], txt: t[Math.max(0, l)][1], e: l >= 0 ? t[l][2] : null }; }).sort((a, b) => b.l - a.l || b.v - a.v); }
   /** 유물이 키운 시너지 k의 효과 배수, 그만큼 숫자를 고친 설명 */
-  synMul(k) { const o = D.CLS[k] ? 'scls' : 'sorg'; let m = 1; for (const r in this.s.relics) m += (D.RELICS[r][2][o] || 0) * this.s.relics[r]; return m; }
+  synMul(k) { return 1 + (this.s.relics['syn_' + k] || 0); }
+  relicPool() { const on = new Set(this.traits().filter((t) => t.e).map((t) => t.k)); return Object.keys(D.RELICS).filter((k) => !D.RELICS[k][3] || on.has(D.RELICS[k][3])); }
   synTxt(k, t) { const m = this.synMul(k); return m === 1 ? t : t.replace(/[\d.]+(?=%)/g, (v) => +(v * m).toFixed(1)); }
   calc() {
     const s = this.s, T = s.train, st = s.stars, b = { atk: 0, hp: 0, crit: 0, cdmg: 0, rate: 0, skill: 0, gold: 0, boss: 0, cool: 0, vuln: 0, regen: 0, guard: 0, chain: 0, stone: 0, lucky: 0, all: 0, red: 0, blue: 0, green: 0, cd: 0 };
@@ -60,7 +64,7 @@ export class State {
   }
   /** 자동 편성. ban 속성은 빼고, weak 시너지가 있으면 세 명까지 먼저 채운다 */
   best5({ ban, weak } = {}) { const C = this.art.chars; const l = Object.keys(this.s.mercs).filter((i) => !this.busy(i) && C[i].at !== ban).sort((a, b) => this.unit(b).cp - this.unit(a).cp); if (weak) { const w = l.filter((i) => C[i].cls === weak || C[i].org === weak).slice(0, 3); if (w.length > 1) return [...w, ...l.filter((i) => !w.includes(i))].slice(0, this.slots()); } return l.slice(0, this.slots()); }
-  rebirth() { const s = this.s, f = D.fameFor(s.best); s.fame += f; s.runs++; s.cur = 1 + (s.stars.start || 0) * 5; s.best = s.cur; s.picks = []; s.farm = 0; s.gold = 0; Object.assign(s.dun, { best: 1, cur: 1, farm: 0 }); for (const k in s.train) s.train[k] = 0; s.relics = {}; const ks = Object.keys(D.RELICS); for (let i = 0; i < (s.stars.relic || 0); i++) { const k = ks[Math.floor(Math.random() * ks.length)]; s.relics[k] = (s.relics[k] || 0) + 1; } this.calc(); return f; }
+  rebirth() { const s = this.s, f = D.fameFor(s.best); s.fame += f; s.runs++; s.cur = 1 + (s.stars.start || 0) * 5; s.best = s.cur; s.picks = []; s.farm = 0; s.gold = 0; Object.assign(s.dun, { best: 1, cur: 1, farm: 0 }); for (const k in s.train) s.train[k] = 0; s.relics = {}; const ks = this.relicPool(); for (let i = 0; i < (s.stars.relic || 0); i++) { const k = ks[Math.floor(Math.random() * ks.length)]; s.relics[k] = (s.relics[k] || 0) + 1; } this.calc(); return f; }
 
   // ── 출석, 광고 보상 ──
   /** 오늘 출석 다이아를 아직 안 받았나 */

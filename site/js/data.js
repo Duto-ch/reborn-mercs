@@ -98,8 +98,10 @@ export const RELICS = {
   assassin_mask: ['암살자 가면', '치명 피해 +45%', { cdmg: .45 }], gunner_keg: ['포격수 화약통', '스킬 피해 +35%', { skill: .35 }], hexer_doll: ['저주 인형', '적이 받는 피해 +12%', { vuln: .12 }], support_harp: ['축복의 하프', '초당 체력 1% 회복', { regen: .01 }],
   red_orb: ['붉은 보주', '붉은 용병 피해 +45%', { red: .45 }], blue_orb: ['푸른 보주', '푸른 용병 피해 +45%', { blue: .45 }], green_orb: ['초록 보주', '초록 용병 피해 +45%', { green: .45 }],
   lucky_coin: ['행운의 동전', '보물 고블린이 자주 나타납니다', { lucky: .35 }], north_horn: ['북방 뿔피리', '총공격 피해 +50%', { all: .5 }], lake_pearl: ['호수의 진주', '받는 피해 -10%', { guard: .1 }], anvil_charm: ['모루 부적', '강화석 +40%', { stone: .4 }], aegis: ['아이기스', '체력 +20%, 받는 피해 -6%', { hp: .2, guard: .06 }],
-  warrior_banner: ['용병단 깃발', '직업 시너지 효과 +50%', { scls: .5 }], guild_ledger: ['맹세의 명부', '소속 시너지 효과 +50%', { sorg: .5 }]
+  // 문장: 넷째 값의 직업이나 소속 시너지만 두 배로. 지금 편성에 켜진 시너지의 것만 나온다(state.js 의 relicPool)
+  ...Object.fromEntries(Object.entries({ ...CLS, ...ORG }).map(([k, [n]]) => ['syn_' + k, [n + '의 문장', '시너지 효과 +100%', {}, k]]))
 };
+export const relicImg = (k) => RELICS[k][3] ? 'i/emblem_' + RELICS[k][3] : 'i/r_' + k;
 // ── 별자리 (환생 명성으로 여는 영구 성장) ──
 // 열 갈래. 지금까지 별에 쓴 명성이 need 를 넘으면 열린다. 첫 갈래의 별은 이름이 옛 저장과 같아야 한다
 const FIRST = [

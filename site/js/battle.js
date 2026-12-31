@@ -193,7 +193,7 @@ export class Battle {
     } else go = 2;   // 싸우는 동안 주가 바뀌었다
     st.count(m.k); this.fx.won?.({ ...m }, rw, go); if (go === 2) this.leave(); else this.begin(!go);
   }
-  offer() { const ks = Object.keys(D.RELICS), o = []; while (o.length < 3) { const k = pick(ks); if (!o.includes(k)) o.push(k); } this.st.s.picks.push(o); this.fx.offer?.(); }
+  offer() { const ks = this.st.relicPool(), o = []; while (o.length < 3) { const k = pick(ks); if (!o.includes(k)) o.push(k); } this.st.s.picks.push(o); this.fx.offer?.(); }
   // 지면 앞 칸으로 물러나(보스 칸은 건너뛴다) 도전 버튼을 누를 때까지 그 칸만 되풀이한다
   lose(time) { if (this.md) return this.lost(time); const s = this.st.s; this.combo = 0; this.fails = (this.fails || 0) + (s.farm ? 0 : 1); this.fx.lose?.(time, STG.boss(s.cur)); s.farm = +(s.best > 1); s.cur = Math.max(1, s.cur - 1); if (STG.boss(s.cur)) s.cur--; this.begin(); }
   /** 원정에서 지면 본편으로 돌아간다. 던전에 다시 들어가면 앞 층부터이고, 도전 버튼으로 진 층에 간다 */

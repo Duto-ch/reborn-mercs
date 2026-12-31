@@ -9,7 +9,7 @@ async def go(b,k):
     for _ in range(80):
         await g.clock.run_for(100)
         if await g.evaluate('!!(window.G&&G.B&&G.B.h&&G.B.h.length&&!document.querySelector("#cover"))'): break
-    await g.evaluate(SET,int(os.environ.get('N',7))); await g.evaluate("async(k)=>{window.CUT=k;const {loadImg}=await import('./js/view.js');window.ATL=await Promise.all([0,1,2].map(i=>loadImg('./art/a'+i+'.webp')));const o=G.B.mob.bind(G.B);G.B.mob=(...a)=>{const m=o(...a);m.hp=m.max=1e15;return m}}",k)
+    await g.evaluate(SET,int(os.environ.get('N',7))); await g.evaluate('G.ui.dayT=new Date().toDateString();G.ui.close()'); await g.evaluate("async(k)=>{window.CUT=k;const {loadImg}=await import('./js/view.js');window.ATL=await Promise.all([0,1,2].map(i=>loadImg('./art/a'+i+'.webp')));const o=G.B.mob.bind(G.B);G.B.mob=(...a)=>{const m=o(...a);m.hp=m.max=1e15;return m}}",k)
     await g.evaluate('([m,i])=>{window.META=m;window.IMGS=i}',PIECE); await g.add_script_tag(type='module',content=open(D+'/mod.js').read()); await g.evaluate('G.B.m=[];G.B.begin()'); await g.evaluate('(a)=>{window.AU=a}',bool(os.environ.get('AUTO')))
     if os.environ.get('BOSS'): await g.evaluate('G.B.m=[];G.B.wave=G.B.waves-1;G.B.phase="march";G.B.pt=.25'); await g.clock.run_for(2500)
     await g.clock.run_for(4200); box=await g.evaluate('(()=>{const r=document.querySelector("#field").getBoundingClientRect();return [r.width,r.height]})()'); F=[]

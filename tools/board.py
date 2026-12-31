@@ -13,6 +13,8 @@ fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('�
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 CUT = [('now', '안 넣음'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')]  # 화면이 잘리는 스킬
 T = [
+  dict(id='sk_arthur', g=FX, name='아르젠 스킬: 잠들지 않는 호수', game='now', open=1, rec='a', o=[('now', '지금 (금빛 오라)'), ('a', '용병마다 발밑에서 물이 튀고 물결이 두 번 퍼짐'), ('b', '물기둥이 아르젠부터 차례로 솟음')], src=each(*[D + f'effects/호수와호령/arthur_{k}.webp' for k in ('now', 'a', 'b')])),
+  dict(id='sk_thorsten', g=FX, name='토르칸 스킬: 전열을 깨우는 호령', game='now', open=1, rec='a', o=[('now', '지금 (검은 구멍)'), ('a', '외침이 붉은 파동으로 세 번 퍼져 나감'), ('b', '발을 굴러 적들의 땅이 차례로 꺼짐'), ('c', '종소리처럼 금빛 고리가 세 번 울림')], src=each(*[D + f'effects/호수와호령/thorsten_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='rwbox2', g=FX, name='보상 받기: 모닥불 보상 창 2차', game='c', rec='a', o=[('now', '지금'), ('a', '빨리감기: 낮과 밤이 지나는 동안 용병들이 사냥하고 숫자가 차오름'), ('b', '귀환: 용병들이 전리품을 이고 와서 차례로 쏟아 놓음'), ('c', '창 없이 화면 가운데에 큰 상자가 쿵 떨어져 열림')], src=each(*[D + f'effects/보상/m_{k}.webp' for k in ('now', 'd', 'e', 'f')])),
   dict(id='rwbox', g=FX, name='보상 받기: 모닥불 보상 창', game='now', rec='c', o=[('now', '지금'), ('a', '상자가 쿵 떨어져 들썩이다 열리고 동전이 솟음'), ('b', '동전이 비처럼 쏟아져 쌓이고, 받으면 한꺼번에 빨려 올라감'), ('c', '밤 모닥불 곁에 용병들이 모여 상자를 엶')], src=each(*[D + f'effects/보상/m_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='rwquest', g=FX, name='보상 받기: 임무 보상', game='a', rec='a', o=[('now', '지금'), ('a', '보석이 튀어올라 차례로 위 칸에 꽂힘 (1초)'), ('b', '전장에 쏟아져 튀었다가 빨려 올라감 (1.9초)'), ('c', '인장을 쾅 찍고 임무가 뒤집히며 큰 보석이 날아감 (1.2초)')], src=each(*[D + f'effects/보상/q_{k}.webp' for k in ('now', 'a', 'b', 'c')])),

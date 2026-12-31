@@ -1,6 +1,75 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "sk_arthur",
+  "g": "전투 이펙트",
+  "name": "아르젠 스킬: 잠들지 않는 호수",
+  "game": "now",
+  "open": 1,
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금 (금빛 오라)",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_arthur-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "용병마다 발밑에서 물이 튀고 물결이 두 번 퍼짐",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_arthur-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "물기둥이 아르젠부터 차례로 솟음",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_arthur-b.webp"
+   }
+  ]
+ },
+ {
+  "id": "sk_thorsten",
+  "g": "전투 이펙트",
+  "name": "토르칸 스킬: 전열을 깨우는 호령",
+  "game": "now",
+  "open": 1,
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금 (검은 구멍)",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_thorsten-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "외침이 붉은 파동으로 세 번 퍼져 나감",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_thorsten-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "발을 굴러 적들의 땅이 차례로 꺼짐",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_thorsten-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "종소리처럼 금빛 고리가 세 번 울림",
+    "w": 390,
+    "h": 377,
+    "img": "img/sk_thorsten-c.webp"
+   }
+  ]
+ },
+ {
   "id": "rwbox2",
   "g": "전투 이펙트",
   "name": "보상 받기: 모닥불 보상 창 2차",

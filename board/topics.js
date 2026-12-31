@@ -2,11 +2,9 @@
 export default [
  {
   "id": "ult_richard",
-  "open": 1,
-  "rec": "b",
   "g": "전투 이펙트",
   "name": "리켈트 필살기: 마지막 사냥감",
-  "game": "now",
+  "game": "b",
   "o": [
    {
     "k": "now",

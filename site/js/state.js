@@ -30,10 +30,10 @@ export class State {
     const P = this.party, tl = this.traits(P); for (const t of tl) if (t.e) add({ ...t.e, cd: 0 }, this.synMul(t.k)); this.warr = (tl.find((t) => t.k === 'warrior' && t.e)?.e.cd || 0) * this.synMul('warrior');
     for (const k in s.relics) add(D.RELICS[k][2], s.relics[k]); for (const k in s.eq) { const i = s.eq[k], o = s.items[k + i]; if (o) add(D.ITEMS[k][i][1], D.itemMul(o.l)); } for (const i of P) add(D.AURA(this.art.chars[i].tr));
     const X = { atk: 1, hp: 1, gold: 1, skill: 1 }; for (const n of D.STARS) if (n.t && st[n.id]) { if (n.pow) X[n.k] *= n.v ** st[n.id]; else add({ [n.k]: n.v }, st[n.id]); }
-    const g = (k) => D.GEAR[k].per ** s.gear[k].p, S = (k) => st[k] || 0, lv = 1.028 ** (s.lv - 1) * D.rosterMul(s.mercs);
+    const g = (k) => D.GEAR[k].per ** s.gear[k].p, S = (k) => st[k] || 0, lv = 1.014 ** (s.lv - 1) * D.rosterMul(s.mercs);
     this.m = {
-      atk: D.trainPow(T.atk) * g('weapon') * 1.35 ** S('atk') * X.atk * (1 + b.atk) * lv, hp: D.trainPow(T.hp) * g('helmet') * g('armor') * 1.35 ** S('hp') * X.hp * (1 + b.hp) * lv,
-      crit: Math.min(1, .05 + T.crit * .005 + b.crit), cdmg: 1.5 + T.cdmg * .02 + b.cdmg + (g('ring') - 1), sc: Math.min(1, T.sc * .005 + (b.sc || 0)), sd: 1.5 + T.sd * .03 + (b.sd || 0), rate: (1 + T.rate * .0075) * g('helmet') * (1 + b.rate), skill: (1 + T.skill * .02) * g('neck') * 1.3 ** S('skill') * X.skill * (1 + b.skill),
+      atk: D.trainPow(T.atk) * g('weapon') * 1.162 ** S('atk') * X.atk * (1 + b.atk) * lv, hp: D.trainPow(T.hp) * g('helmet') * g('armor') * 1.162 ** S('hp') * X.hp * (1 + b.hp) * lv,
+      crit: Math.min(1, .05 + T.crit * .005 + b.crit), cdmg: 1.5 + T.cdmg * .01 + b.cdmg + (g('ring') - 1), sc: Math.min(1, T.sc * .005 + (b.sc || 0)), sd: 1.5 + T.sd * .015 + (b.sd || 0), rate: (1 + T.rate * .0075) * g('helmet') * (1 + b.rate), skill: (1 + T.skill * .01) * g('neck') * 1.14 ** S('skill') * X.skill * (1 + b.skill),
       gold: (1 + T.gold * .015) * g('boots') * 1.3 ** S('gold') * X.gold * (1 + b.gold), stone: 1 + b.stone, boss: 1 + b.boss, cool: Math.max(.35, 1 - b.cool), vuln: 1 + b.vuln, regen: b.regen, guard: Math.max(.3, 1 - b.guard), chain: .3 * (1 + b.chain + S('chain') * .1), all: 1 + b.all, lucky: 1 + b.lucky, red: 1 + b.red, blue: 1 + b.blue, green: 1 + b.green,
       low: b.low || 0, first: b.first || 0, dotx: b.dotx || 0, stunp: b.stunp || 0, dbl: b.dbl || 0, ramx: b.ramx || 0, start: Math.min(1, b.start || 0), weak: Math.min(.5, b.weak || 0), revive: b.revive || 0, thorn: b.thorn || 0, leech: b.leech || 0, fevx: b.fevx || 0
     };
@@ -45,7 +45,7 @@ export class State {
     const c = this.art.chars[i], o = this.s.mercs[i] || { s: 1 }, S = D.STYLES[c.st], m = this.m, k = D.GRADES[c.g].m * D.starMul(o.s), w = c.cls === 'warrior' ? 1 + this.warr : 1, tr = c.tr || {};
     const shape = (1 + .35 * Math.max(0, (tr.targets || 1) - 1)) * (1 + .2 * (tr.chain || 0)) * (tr.dmgMul || 1);
     const atk = S.dmg * k * m.atk * m[c.at] * w * shape, rate = S.rate * m.rate * (tr.rateMul || 1), hp = S.hp * (1 + (k - 1) * .8) * m.hp, crit = Math.min(1, m.crit + (tr.crit || 0));
-    const pw = atk * rate * (1 + crit * (m.cdmg * (1 + m.sc * (m.sd - 1)) - 1)) * 30 + hp * 3.5; return { atk, rate, hp, crit, pw, cp: 30.5 * pw ** .24 /* 보여 주기와 정렬에만 쓴다. 거듭제곱으로 눌러 뒤로 가도 조 단위가 안 된다 */ };
+    const pw = atk * rate * (1 + crit * (m.cdmg * (1 + m.sc * (m.sd - 1)) - 1)) * 30 + hp * 3.5; return { atk, rate, hp, crit, pw, cp: 10.4 * pw ** .484 /* 보여 주기와 정렬에만 쓴다. 거듭제곱으로 눌러 뒤로 가도 조 단위가 안 된다 */ };
   }
   goldRate(n = Math.max(1, this.s.best - 1)) { return D.STG.gold(n) * this.m.gold * 24; } // 분당 방치 골드
   idle(sec) { const h = Math.min(sec, D.IDLE_MAX) / 60, k = 1 + (this.s.stars.idle || 0) * .2, n = Math.max(1, this.s.best - 1); return { sec: Math.min(sec, D.IDLE_MAX), gold: Math.floor(this.goldRate(n) * h * k), exp: Math.floor(D.STG.exp(n) * 14 * h * k), stone: Math.floor(D.STG.stone(n) * .5 * h * k * this.m.stone) }; }

@@ -161,8 +161,9 @@ sp={'k':(0x2b,0x1d,0x2f,255),'a':(178,150,220,255),'A':(236,222,255,255),'b':(12
 add('x/stone',px(['...kkk...','..kAAak..','.kAAaabk.','.kAaaabk.','kAaaabbck','kaaabbcck','.kabbcck.','..kkkkk..'],sp),4,4)
 add('x/ticket',px(['kkkkkkkkkkk','kYYYYYYYYyk','kYkYyyyyyok','.kkyrryyok.','.kkyrryyok.','kYkyyyyyyok','kyyyyyyyook','kkkkkkkkkkk'],{**cp,'r':(214,74,66,255)}),5,4)
 # ── 포장 ──
-walk={v[0] for n,v in names.items() if v and (n[:2]=='m/' and n.count('/')>1 or n[:2]=='c/' and '/w' in n or n[:2]=='f/' and n.split('/')[1] in NEW)} # 걷는 그림은 뒤로 미뤄 둘째 장에 모은다
-items=sorted(pool.items(),key=lambda t:(t[0] in walk,-t[1].shape[0],-t[1].shape[1]));S=2048;pages=[];place={}
+walk={v[0] for n,v in names.items() if v and (n[:2]=='m/' and n.count('/')>1 or n[:2]=='c/' and n.split('/')[2][0]=='w' or n[:2]=='f/' and n.split('/')[1] in NEW)} # 걷는 그림은 뒤로 미뤄 둘째 장에 모은다
+ui={v[0] for n,v in names.items() if v and (n[:2] in ('c/','w/','h/','i/','x/') or n[:3]=='w2/' or n[:2]=='m/' and n.count('/')<2)}-walk # 메뉴(ui.js)는 첫 장만 본다: 먼저 넣는다
+items=sorted(pool.items(),key=lambda t:(t[0] in walk,t[0] not in ui,-t[1].shape[0],-t[1].shape[1]));S=2048;pages=[];place={}
 class Page:
     def __init__(s): s.im=np.zeros((S,S,4),np.uint8);s.sh=[]
     def put(s,w,h):
@@ -181,6 +182,7 @@ for k,c in items:
         q=pages[pi].put(w+2,h+2)
         if q: break
     x,y=q;pages[pi].im[y+1:y+1+h,x+1:x+1+w]=c;place[k]=(pi,x+1,y+1,w,h)
+assert all(place[k][0]==0 for k in ui),'메뉴가 쓰는 그림이 첫 장을 넘침'
 O=G/'site/art';O.mkdir(parents=True,exist_ok=True)
 for i,p in enumerate(pages):
     hh=min(S,p.sh[-1][0]+p.sh[-1][1]) if p.sh else S;print('page',i,hh,len(p.sh));Image.fromarray(p.im).save(O/f'a{i}.webp',lossless=True,quality=100,method=6,exact=False);print((O/f'a{i}.webp').stat().st_size//1024,'KB')

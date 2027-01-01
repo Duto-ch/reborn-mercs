@@ -257,11 +257,11 @@ ${row(this.img('m/chest', 1.15), '빠른 전투', '2시간치', '<button class="
     let h = this.hand; if (!h) { h = this.hand = el(`<div id="hand"><svg viewBox="0 0 16 16" width="44" height="44" shape-rendering="crispEdges"><path fill="#2b1d2f" d="M5 0h4v5h2v1h2v1h2v5h-1v2h-1v2H5v-2H4v-1H3v-1H2v-1H1V8h3V1h1z"/><path fill="#fff" d="M6 1h2v6h1V6h1v2h1V7h1v2h1V8h1v4h-1v2h-1v1H6v-1H5v-1H4v-1H3v-1H2V9h2v1h1V2h1z"/></svg></div>`); } if (!h.isConnected) document.body.append(h);
     this.ge = e; h.hidden = !e; this.point();
   }
-  /** 손가락을 가리키는 것에 붙인다. 메뉴를 끌거나 목록을 넘기는 동안에도 매 프레임 따라간다 */
+  /** 손가락 끝(그림에서 가로 19)을 가리키는 것의 가운데에 붙인다. 메뉴를 끌거나 목록을 넘기는 동안에도 매 프레임 따라간다 */
   point() {
     const h = this.hand, e = this.ge; if (!e?.isConnected || h.hidden) return; const r = e.getBoundingClientRect(), a = $('#app').getBoundingClientRect(), y = r.top + r.height * .5, c = e.closest('#panel')?.getBoundingClientRect();
     h.style.visibility = c && (y < c.top || y > Math.min(c.bottom, $('#tabs').getBoundingClientRect().top)) ? 'hidden' : ''; // 목록을 넘겨 버튼이 가려지면 손가락도 숨는다
-    const p = `${Math.min(a.right - 54, r.left + r.width * .62)}px ${Math.min(a.bottom - 50, r.top + r.height * .5)}px`; if (h.__p !== p) h.style.translate = h.__p = p;
+    const p = `${Math.min(a.right - 44, r.left + r.width / 2 - 19)}px ${Math.min(a.bottom - 40, r.top + r.height * .55)}px`; if (h.__p !== p) h.style.translate = h.__p = p;
   }
   /** 잠긴 탭은 어둡게, 보물 상자와 AUTO는 숨겨 두었다가 열리는 순간 튀어나온다 */
   gates() {

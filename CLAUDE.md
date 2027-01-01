@@ -7,9 +7,9 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798778637-ded7` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798779012-0f5c` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798765757-4311` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798778640-1d7f` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798778923-e5ab` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
 | 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798678414-7dc5` |
 
@@ -308,7 +308,7 @@
 - 유니크 공격 모션 시안은 `art/drafts/mercs_atk/`(시안 `atk2_<id>`). **무기 그림은 바꾸지 않습니다**(사용자가 정함): 스프라이트 젠 pixel-draw에는 무기 없이 몸 동작 일곱 칸만 그리게 하고(`spec/bspec.py`, 결과는 `body/`), `rig.py`가 게임의 무기를 그대로 얹어 자리와 각도만 움직입니다. `_a`는 무기까지 다시 그린 1차라 쓰지 않습니다. **유니크 열두 명의 공격은 모두 지금 것을 그대로 둡니다**(2026-12-30에 사용자가 고름). 궁수가 쏠 때 머리카락이 휘날리는 것은 특히 안 예쁘다고 했습니다. 다시 권하지 않습니다.
 - 몬스터가 때리는 시간은 `battle.js`의 `SWING`(전체, 맞은 뒤 남는 시간)이고 `view.js`의 `swing`이 공격 칸을 고릅니다. 전체를 늘리면 `m.at`을 그만큼 줄여야 난이도가 그대로입니다. 보스가 힘을 모을 때는 준비 자세로 버팁니다(`m.sl`).
 - 섞기는 프리멀티플라이드 하나이고, 더하기는 알파 0으로 합니다. 정점 `misc`는 `flash | tex<<8 | mode<<16 | flip<<24`.
-- 텍스처: 0 아틀라스 `a0`, 1 배경, 2 `a1`(걷고 때리는 그림), 3 단풍·눈·물줄기와 보기 페이지 후보, 4 `a2`, 6 `a3`(2026-12-30에 생김, 932줄까지 참). 다섯째 장이 생기면 `gl.js`에 8번 칸을 더합니다. `a1`은 `r.spr`로만 그리고, 메뉴의 `ui.img`는 `a0`만 봅니다. 그림은 `loadImg`(fetch → blob)로만 읽습니다.
+- 텍스처: 0 아틀라스 `a0`, 1 배경, 2 `a1`(걷고 때리는 그림), 3 단풍·눈·물줄기와 보기 페이지 후보, 4 `a2`, 6 `a3`(2026-12-30에 생김, 932줄까지 참). 다섯째 장이 생기면 `gl.js`에 8번 칸을 더합니다. `a1`은 `r.spr`로만 그리고, 메뉴의 `ui.img`와 `drawMerc`는 `a0`만 봅니다(그래서 `atlas.py`가 메뉴 그림을 첫 장에 먼저 넣고, 넘치면 멈춤). 그림은 `loadImg`(fetch → blob)로만 읽습니다.
 - 비스듬한 카드의 기울기는 `transform:skewX`라 움직임은 `scale`, `translate` 속성으로 줍니다. `transform`으로 주면 기울기가 풀립니다.
 - 저장은 `localStorage`의 `merc-idle-v1`에 5초마다, 게임 페이지에서는 `data/users/<id>/save`에 1분마다. 이름을 바꾸면 진행이 사라집니다.
 - 한글 글꼴은 자주 쓰는 2,350자만 들어 있습니다. 메뉴 글꼴 `Sun`은 카페24 당당해이고 `python3 tools/font.py`가 원본(`art/font/`)에서 굽습니다. 당당해에 없는 `×`, `÷`만 해바라기(`sym.woff2`). 시안, 스킬, 배경 확인 페이지는 아직 `sunflower-*`를 쓰니 지우지 않습니다.

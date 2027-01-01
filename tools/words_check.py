@@ -10,14 +10,14 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=os.environ.get('CHROME') or None,args=['--use-gl=swiftshader','--enable-unsafe-swiftshader']);g=await b.new_page(viewport={'width':360,'height':760});er=[];g.on('pageerror',lambda e:er.append(str(e)));E=g.evaluate
         await g.goto(f'http://127.0.0.1:{S.server_port}/');await g.wait_for_function('window.ok',timeout=90000)
-        await E("()=>{const s=G.st.s,C=G.st.art.chars;G.st.save=()=>0;G.ui.hold=1;Object.assign(s,{top:46,best:20,runs:1,gem:99,ten:1});s.day.d=new Date().toDateString();for(const i in C)s.mercs[i]={s:1,c:0};G.st.calc()}")
+        await E("()=>{const s=G.st.s,C=G.st.art.chars;G.st.save=()=>0;G.ui.hold=1;Object.assign(s,{top:46,best:20,gem:99,ten:1});s.day.d=new Date().toDateString();for(const i in C)s.mercs[i]={s:1,c:0};G.st.calc()}")
         q=await E("()=>{const o=[],s=G.st.s;for(let i=0;i<G.D.QUESTS.length+G.D.QLOOP.length;i++){s.q=i;s.qb=0;G.ui.quest();const e=document.querySelector('#quest .q span');if(e.scrollWidth>e.clientWidth||e.offsetHeight>26)o.push([e.textContent,e.scrollWidth,e.clientWidth,e.offsetHeight]);}return o}")
         if q: bad.append(('임무',q))
         async def see(n,js):
             await E(js);await g.wait_for_timeout(350);x=await E(WIDE)
             if x: bad.append((n,x))
             await g.screenshot(path=str(R/f'shots/words-{n}.png'),timeout=60000)
-        for n,js in [('gacha',"G.ui.go('gacha')"),('trip',"G.ui.go('trip')"),('noad',"G.ui.noad()"),('daily',"G.ui.daily()"),('merc',"G.ui.info('thorsten')"),('merc2',"G.ui.info('halvard')"),('rebirth',"G.ui.act('rebirth')"),('menu',"G.ui.act('menu')"),('wipe',"G.ui.act('wipe')"),('items',"G.ui.items('weapon',7)"),('tower',"G.ui.prep('tow',0)"),('jobs',"G.ui.jobs()"),('tip',"G.ui.close();document.querySelector('#tip').textContent='빛날 때 누르세요!'"),('star',"G.ui.sky('start')")]: await see(n,js)
+        for n,js in [('gacha',"G.ui.go('gacha')"),('trip',"G.ui.go('trip')"),('noad',"G.ui.noad()"),('daily',"G.ui.daily()"),('merc',"G.ui.info('thorsten')"),('merc2',"G.ui.info('halvard')"),('menu',"G.ui.act('menu')"),('wipe',"G.ui.act('wipe')"),('items',"G.ui.items('weapon',7)"),('tower',"G.ui.prep('tow',0)"),('jobs',"G.ui.jobs()"),('tip',"G.ui.close();document.querySelector('#tip').textContent='빛날 때 누르세요!'"),('star',"G.ui.sky('thorsten')")]: await see(n,js)
         r=await E("()=>{const o=[];for(const i in G.st.art.chars){G.ui.info(i);const t=document.querySelector('#modal .skd p').textContent;if(!/\\.$/.test(t)||/undefined|NaN/.test(t))o.push(i+t);}return o}")
         if r: bad.append(('스킬 설명',r))
         if er: bad.append(('오류',er))

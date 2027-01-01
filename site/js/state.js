@@ -1,11 +1,11 @@
 // 저장 상태와 계산된 능력치
 import * as D from './data.js';
 const KEY = 'merc-idle-v1', today = () => new Date().toDateString();
-export const fresh = () => ({ v: 1, qv: 2, qb: 0, gold: 0, gem: 0, stone: 0, fame: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, stars: {}, runs: 0, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, ad: { d: '' }, noad: 0, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
+export const fresh = () => ({ v: 1, qv: 2, kv: 1, qb: 0, gold: 0, gem: 0, stone: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, ad: { d: '' }, noad: 0, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
 export class State {
   constructor(art) { this.art = art; this.s = fresh(); this.on = {}; this.calc(); }
   load(o) {
-    const f = fresh(); if (o && o.v === 1) { if (o.slot === undefined) { /* 자리를 보스 보상으로 바꾸기 전 저장: 이미 열린 자리는 두고, 늘어난 임무만큼 번호를 민다 */ o.slot = o.top > 8 ? 5 : o.top > 3 ? 4 : 3; if (o.q > 21) o.q += o.q > 26 ? 2 : 1; } if (o.qv === undefined) o.q = D.QOLD[o.q] ?? o.q; if ((o.qv || 1) < 2) { if (o.q > 2) o.q++; o.qv = 2; } /* 4번째에 되튕기기 임무가 들어오기 전 저장 */ if (o.ten === undefined) o.ten = +(o.pulls >= 10); /* 첫 10회 할인을 썼는지 적기 전 저장 */ for (const k in f) if (o[k] === undefined) o[k] = f[k]; for (const k of ['train', 'gear', 'opt']) o[k] = { ...f[k], ...o[k] }; o.party = o.party.filter((i) => this.art.chars[i] && o.mercs[i]); if (!o.party.length) { o.party = [...D.START]; for (const i of D.START) o.mercs[i] ||= { s: 1, c: 0 }; } this.s = o;
+    const f = fresh(); if (o && o.v === 1) { if (o.slot === undefined) { /* 자리를 보스 보상으로 바꾸기 전 저장: 이미 열린 자리는 두고, 늘어난 임무만큼 번호를 민다 */ o.slot = o.top > 8 ? 5 : o.top > 3 ? 4 : 3; if (o.q > 21) o.q += o.q > 26 ? 2 : 1; } if (o.qv === undefined) o.q = D.QOLD[o.q] ?? o.q; if ((o.qv || 1) < 2) { if (o.q > 2) o.q++; o.qv = 2; } /* 4번째에 되튕기기 임무가 들어오기 전 저장 */ if (o.ten === undefined) o.ten = +(o.pulls >= 10); /* 첫 10회 할인을 썼는지 적기 전 저장 */ if (!o.kv) { /* 환생이 있던 저장: 가 본 데까지 모두 연다. 명성으로 밝힌 별은 한 단계에 다이아 100으로 바꾼다 */ o.best = o.top = Math.max(o.top || 1, o.best); o.farm = +(o.cur < o.best); o.back = Object.values(o.stars || {}).reduce((a, n) => a + n, 0) * 100 + Math.min(3000, Math.floor((o.fame || 0) / 10)); o.gem += o.back; delete o.stars; delete o.fame; delete o.runs; o.kv = 1; } for (const k in f) if (o[k] === undefined) o[k] = f[k]; for (const k of ['train', 'gear', 'opt']) o[k] = { ...f[k], ...o[k] }; o.party = o.party.filter((i) => this.art.chars[i] && o.mercs[i]); if (!o.party.length) { o.party = [...D.START]; for (const i of D.START) o.mercs[i] ||= { s: 1, c: 0 }; } this.s = o;
       // 직업 전체, 소속 전체를 키우던 유물이 있는 저장: 지금 켜진 시너지의 문장으로 바꾼다(없으면 영웅의 검)
       const on = this.traits().filter((t) => t.e); for (const [r, G] of [['warrior_banner', D.CLS], ['guild_ledger', D.ORG]]) { const n = o.relics[r], t = on.find((x) => G[x.k]), k = t ? 'syn_' + t.k : 'hero_sword'; delete o.relics[r]; if (n) o.relics[k] = (o.relics[k] || 0) + n; }
       o.picks = o.picks.map((p) => { const q = p.filter((k) => D.RELICS[k]); for (const k of this.relicPool()) if (q.length < 3 && !q.includes(k)) q.push(k); return q; }); } else this.s = f; this.calc();
@@ -13,7 +13,7 @@ export class State {
   read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
   save() { this.s.last = Date.now(); this.s.t++; try { localStorage.setItem(KEY, JSON.stringify(this.s)); } catch { /* 저장 공간 없음 */ } }
   count(k, n = 1, max) { const c = this.s.cnt; c[k] = max ? Math.max(c[k] || 0, n) : (c[k] || 0) + n; this.on.quest?.(); }
-  qProg() { const s = this.s, i = s.q - D.QUESTS.length, q = D.QUESTS[s.q] || D.QLOOP[i % D.QLOOP.length], k = q[0]; const v = i >= 0 ? (s.cnt[k] || 0) - s.qb : k === 'stage' ? s.top - 1 : k === 'party' ? s.party.length : k === 'field' ? +s.party.some((i) => !D.START.includes(i)) : k === 'pull' ? s.pulls : k === 'forgelv' ? Math.max(...Object.values(s.gear).map((g) => g.p)) : k === 'rebirth' ? s.runs : s.cnt[k] || 0; return { v: Math.min(v, q[1]), n: q[1], t: q[2], r: q[3], ok: v >= q[1], k }; }
+  qProg() { const s = this.s, i = s.q - D.QUESTS.length, q = D.QUESTS[s.q] || D.QLOOP[i % D.QLOOP.length], k = q[0]; const v = i >= 0 ? (s.cnt[k] || 0) - s.qb : k === 'stage' ? s.top - 1 : k === 'party' ? s.party.length : k === 'field' ? +s.party.some((i) => !D.START.includes(i)) : k === 'pull' ? s.pulls : k === 'forgelv' ? Math.max(...Object.values(s.gear).map((g) => g.p)) : k === 'starlv' ? Math.max(...Object.values(s.mercs).map((o) => o.s)) : s.cnt[k] || 0; return { v: Math.min(v, q[1]), n: q[1], t: q[2], r: q[3], ok: v >= q[1], k }; }
   /** 임무 보상을 받고 다음 임무로 */
   qNext() { const s = this.s, { r } = this.qProg(); s.gem += r.gem || 0; s.stone += r.stone || 0; s.q++; s.qb = s.cnt[this.qProg().k] || 0; }
   /** 지금 싸우는 편성. 원정 중이면 그 원정의 편성(mp) */
@@ -25,30 +25,31 @@ export class State {
   relicPool() { const on = new Set(this.traits().filter((t) => t.e).map((t) => t.k)); return Object.keys(D.RELICS).filter((k) => !D.RELICS[k][3] || on.has(D.RELICS[k][3])); }
   synTxt(k, t) { const m = this.synMul(k); return m === 1 ? t : t.replace(/[\d.]+(?=%)/g, (v) => +(v * m).toFixed(1)); }
   calc() {
-    const s = this.s, T = s.train, st = s.stars, b = { atk: 0, hp: 0, crit: 0, cdmg: 0, rate: 0, skill: 0, gold: 0, boss: 0, cool: 0, vuln: 0, regen: 0, guard: 0, chain: 0, stone: 0, lucky: 0, all: 0, red: 0, blue: 0, green: 0, cd: 0 };
+    const s = this.s, T = s.train, b = { atk: 0, hp: 0, crit: 0, cdmg: 0, rate: 0, skill: 0, gold: 0, boss: 0, cool: 0, vuln: 0, regen: 0, guard: 0, chain: 0, stone: 0, lucky: 0, all: 0, red: 0, blue: 0, green: 0, cd: 0 };
     const add = (e, m = 1) => { for (const k in e) b[k] = (b[k] || 0) + e[k] * m; };
     const P = this.party, tl = this.traits(P); for (const t of tl) if (t.e) add({ ...t.e, cd: 0 }, this.synMul(t.k)); this.warr = (tl.find((t) => t.k === 'warrior' && t.e)?.e.cd || 0) * this.synMul('warrior');
     for (const k in s.relics) add(D.RELICS[k][2], s.relics[k]); for (const k in s.eq) { const i = s.eq[k], o = s.items[k + i]; if (o) add(D.ITEMS[k][i][1], D.itemMul(o.l)); } for (const i of P) add(D.AURA(this.art.chars[i].tr));
-    const X = { atk: 1, hp: 1, gold: 1, skill: 1 }; for (const n of D.STARS) if (n.t && st[n.id]) { if (n.pow) X[n.k] *= n.v ** st[n.id]; else add({ [n.k]: n.v }, st[n.id]); }
-    const g = (k) => D.GEAR[k].per ** s.gear[k].p, S = (k) => st[k] || 0, lv = 1.014 ** (s.lv - 1) * D.rosterMul(s.mercs);
+    const g = (k) => D.GEAR[k].per ** s.gear[k].p, lv = D.BAL.lv ** (s.lv - 1) * D.rosterMul(s.mercs);
     this.m = {
-      atk: D.trainPow(T.atk) * g('weapon') * 1.162 ** S('atk') * X.atk * (1 + b.atk) * lv, hp: D.trainPow(T.hp) * g('helmet') * g('armor') * 1.162 ** S('hp') * X.hp * (1 + b.hp) * lv,
-      crit: Math.min(1, .05 + T.crit * .005 + b.crit), cdmg: 1.5 + T.cdmg * .01 + b.cdmg + (g('ring') - 1), sc: Math.min(1, T.sc * .005 + (b.sc || 0)), sd: 1.5 + T.sd * .015 + (b.sd || 0), rate: (1 + T.rate * .0075) * g('helmet') * (1 + b.rate), skill: (1 + T.skill * .01) * g('neck') * 1.14 ** S('skill') * X.skill * (1 + b.skill),
-      gold: (1 + T.gold * .015) * g('boots') * 1.3 ** S('gold') * X.gold * (1 + b.gold), stone: 1 + b.stone, boss: 1 + b.boss, cool: Math.max(.35, 1 - b.cool), vuln: 1 + b.vuln, regen: b.regen, guard: Math.max(.3, 1 - b.guard), chain: .3 * (1 + b.chain + S('chain') * .1), all: 1 + b.all, lucky: 1 + b.lucky, red: 1 + b.red, blue: 1 + b.blue, green: 1 + b.green,
-      low: b.low || 0, first: b.first || 0, dotx: b.dotx || 0, stunp: b.stunp || 0, dbl: b.dbl || 0, ramx: b.ramx || 0, start: Math.min(1, b.start || 0), weak: Math.min(.5, b.weak || 0), revive: b.revive || 0, thorn: b.thorn || 0, leech: b.leech || 0, fevx: b.fevx || 0
+      atk: D.trainPow(T.atk) * g('weapon') * (1 + b.atk) * lv, hp: D.trainPow(T.hp) * g('helmet') * g('armor') * (1 + b.hp) * lv,
+      crit: Math.min(1, .05 + T.crit * .005 + b.crit), cdmg: 1.5 + T.cdmg * .01 + b.cdmg + (g('ring') - 1), sc: Math.min(1, T.sc * .005 + (b.sc || 0)), sd: 1.5 + T.sd * .015 + (b.sd || 0), rate: (1 + T.rate * .0075) * g('helmet') * (1 + b.rate), skill: (1 + T.skill * .01) * g('neck') * (1 + b.skill),
+      gold: (1 + T.gold * .015) * g('boots') * (1 + b.gold), stone: 1 + b.stone, boss: 1 + b.boss, cool: Math.max(.35, 1 - b.cool), vuln: 1 + b.vuln, regen: b.regen, guard: Math.max(.3, 1 - b.guard), chain: .3 * (1 + b.chain), all: 1 + b.all, lucky: 1 + b.lucky, red: 1 + b.red, blue: 1 + b.blue, green: 1 + b.green,
+      low: b.low || 0, first: b.first || 0, dotx: b.dotx || 0, stunp: b.stunp || 0, dbl: b.dbl || 0, ramx: b.ramx || 0, revive: b.revive || 0, thorn: b.thorn || 0, leech: b.leech || 0, fevx: b.fevx || 0
     };
     this.power = Math.round(P.reduce((a, i) => a + this.unit(i).cp, 0));
   }
-  /** 순수 덱 전투력: 훈련, 장비, 유물, 별자리, 레벨을 빼고 용병의 등급과 별, 시너지만 잰다. 덱끼리 견주는 값이라 누르지 않는다 */
+  /** 순수 덱 전투력: 훈련, 장비, 유물, 레벨을 빼고 용병의 등급과 별, 시너지만 잰다. 덱끼리 견주는 값이라 누르지 않는다 */
   deck() { const d = new State(this.art); d.s = { ...fresh(), mercs: this.s.mercs, party: this.s.party }; d.calc(); return Math.round(d.s.party.reduce((n, i) => n + d.unit(i).pw, 0) * 50); }
+  /** 용병 i가 연 고유 효과의 합 */
+  sky(i) { const e = {}, n = this.s.mercs[i]?.s || 1; for (const [a, k, v] of D.skyOf(i, this.art.chars[i])) if (n >= a) e[k] = (e[k] || 0) + v; return e; }
   unit(i) {
-    const c = this.art.chars[i], o = this.s.mercs[i] || { s: 1 }, S = D.STYLES[c.st], m = this.m, k = D.GRADES[c.g].m * D.starMul(o.s), w = c.cls === 'warrior' ? 1 + this.warr : 1, tr = c.tr || {};
+    const c = this.art.chars[i], o = this.s.mercs[i] || { s: 1 }, S = D.STYLES[c.st], m = this.m, k = D.GRADES[c.g].m * D.starMul(o.s), w = c.cls === 'warrior' ? 1 + this.warr : 1, tr = c.tr || {}, own = this.sky(i), X = (k) => 1 + (own[k] || 0);
     const shape = (1 + .35 * Math.max(0, (tr.targets || 1) - 1)) * (1 + .2 * (tr.chain || 0)) * (tr.dmgMul || 1);
-    const atk = S.dmg * k * m.atk * m[c.at] * w * shape, rate = S.rate * m.rate * (tr.rateMul || 1), hp = S.hp * (1 + (k - 1) * .8) * m.hp, crit = Math.min(1, m.crit + (tr.crit || 0));
-    const pw = atk * rate * (1 + crit * (m.cdmg * (1 + m.sc * (m.sd - 1)) - 1)) * 30 + hp * 3.5; return { atk, rate, hp, crit, pw, cp: 10.4 * pw ** .484 /* 보여 주기와 정렬에만 쓴다. 거듭제곱으로 눌러 뒤로 가도 조 단위가 안 된다 */ };
+    const atk = S.dmg * k * m.atk * m[c.at] * w * shape * X('atk'), rate = S.rate * m.rate * (tr.rateMul || 1) * X('rate'), hp = S.hp * (1 + (k - 1) * .8) * m.hp * X('hp'), crit = Math.min(1, m.crit + (tr.crit || 0) + (own.crit || 0));
+    const pw = atk * rate * (1 + crit * ((m.cdmg + (own.cdmg || 0)) * (1 + m.sc * (m.sd - 1)) - 1)) * 30 + hp * 3.5; return { atk, rate, hp, crit, own, pw, cp: 10.4 * pw ** .484 /* 보여 주기와 정렬에만 쓴다. 거듭제곱으로 눌러 뒤로 가도 조 단위가 안 된다 */ };
   }
   goldRate(n = Math.max(1, this.s.best - 1)) { return D.STG.gold(n) * this.m.gold * 24; } // 분당 방치 골드
-  idle(sec) { const h = Math.min(sec, D.IDLE_MAX) / 60, k = 1 + (this.s.stars.idle || 0) * .2, n = Math.max(1, this.s.best - 1); return { sec: Math.min(sec, D.IDLE_MAX), gold: Math.floor(this.goldRate(n) * h * k), exp: Math.floor(D.STG.exp(n) * 14 * h * k), stone: Math.floor(D.STG.stone(n) * .5 * h * k * this.m.stone) }; }
+  idle(sec) { const h = Math.min(sec, D.IDLE_MAX) / 60, n = Math.max(1, this.s.best - 1); return { sec: Math.min(sec, D.IDLE_MAX), gold: Math.floor(this.goldRate(n) * h), exp: Math.floor(D.STG.exp(n) * 14 * h), stone: Math.floor(D.STG.stone(n) * .5 * h * this.m.stone) }; }
   addExp(e) { const s = this.s; s.exp += e; let up = 0; while (s.exp >= D.lvNeed(s.lv)) { s.exp -= D.lvNeed(s.lv); s.lv++; up++; s.gem += 20; } if (up) { this.calc(); this.on.level?.(up); } }
   trainCost(k, n) { const t = D.TRAIN[k], l = this.s.train[k]; return t.base * t.g ** l * (t.g ** n - 1) / (t.g - 1); }
   trainMax(k) { const t = D.TRAIN[k], l = this.s.train[k]; return Math.max(0, Math.min(t.max - l, Math.floor(Math.log(this.s.gold * (t.g - 1) / (t.base * t.g ** l) + 1) / Math.log(t.g)))); }
@@ -58,13 +59,12 @@ export class State {
   forgeChance(k) { const g = this.s.gear[k]; return Math.min(1, D.forgeRate(g.p) + g.f * D.FORGE_PITY); }
   forge(k, bonus) { const g = this.s.gear[k], c = D.forgeCost(g.p); if (this.s.stone < c) return null; this.s.stone -= c; const ok = Math.random() < this.forgeChance(k) + bonus; this.count('forge'); if (ok) { g.p++; g.f = 0; } else g.f++; this.calc(); return ok; }
   pull(n, first) {
-    const s = this.s, C = this.art.chars, by = { 1: [], 2: [], 3: [], 4: [] }; for (const i in C) by[C[i].g].push(i); const out = [], pu = D.GACHA.u + (s.stars.luck || 0) * .0025;
+    const s = this.s, C = this.art.chars, by = { 1: [], 2: [], 3: [], 4: [] }; for (const i in C) by[C[i].g].push(i); const out = [], pu = D.GACHA.u;
     for (let k = 0; k < n; k++) { s.pity++; let r = Math.random(), g = r < pu || s.pity >= D.GACHA.pity ? 4 : r < pu + D.GACHA.r ? 3 : Math.random() < .4 ? 2 : 1; if (first && k === n - 1 && !out.some((o) => o.g === 4)) g = 4; if (n >= 10 && k === n - 2 && !out.some((o) => o.g >= 3)) g = Math.max(3, g); if (g === 4) s.pity = 0; const i = by[g][Math.floor(Math.random() * by[g].length)]; const nw = !s.mercs[i]; if (nw) s.mercs[i] = { s: 1, c: 0 }; else s.mercs[i].c++; out.push({ i, g, nw }); }
     s.pulls += n; if (n >= 10) s.ten = 1; this.calc(); return out.sort(() => Math.random() - .5);
   }
   /** 자동 편성. ban 속성은 빼고, weak 시너지가 있으면 세 명까지 먼저 채운다 */
   best5({ ban, weak } = {}) { const C = this.art.chars; const l = Object.keys(this.s.mercs).filter((i) => !this.busy(i) && C[i].at !== ban).sort((a, b) => this.unit(b).cp - this.unit(a).cp); if (weak) { const w = l.filter((i) => C[i].cls === weak || C[i].org === weak).slice(0, 3); if (w.length > 1) return [...w, ...l.filter((i) => !w.includes(i))].slice(0, this.slots()); } return l.slice(0, this.slots()); }
-  rebirth() { const s = this.s, f = D.fameFor(s.best); s.fame += f; s.runs++; s.cur = 1 + (s.stars.start || 0) * 5; s.best = s.cur; s.picks = []; s.farm = 0; s.gold = 0; Object.assign(s.dun, { best: 1, cur: 1, farm: 0 }); for (const k in s.train) s.train[k] = 0; s.relics = {}; const ks = this.relicPool(); for (let i = 0; i < (s.stars.relic || 0); i++) { const k = ks[Math.floor(Math.random() * ks.length)]; s.relics[k] = (s.relics[k] || 0) + 1; } this.calc(); return f; }
 
   // ── 출석, 광고 보상 ──
   /** 오늘 출석 다이아를 아직 안 받았나 */
@@ -74,8 +74,8 @@ export class State {
   adUse(k) { if (this.adLeft(k) < 1) return false; if (this.s.ad.d !== today()) this.s.ad = { d: today() }; this.s.ad[k] = (this.s.ad[k] || 0) + 1; return true; }
 
   // ── 원정 ──
-  /** 처음에 잠가 둔 탭과 버튼이 열렸는지. 환생해도 다시 잠기지 않는다 */
-  gate(k) { const s = this.s; return s.runs > 0 || (k === 'opt' ? s.q > 0 : s.top > (D.GATE[k] || 0)); }
+  /** 처음에 잠가 둔 탭과 버튼이 열렸는지 */
+  gate(k) { const s = this.s; return (k === 'opt' ? s.q > 0 : s.top > (D.GATE[k] || 0)); }
   open(k) { return this.s.top > D.OPEN[k]; }
   /** 월요일이 지났으면 콜로세움과 탑을 처음으로 돌린다 */
   week() { const w = D.weekNo(), k = this.s.wk; if (k.w === w) return false; this.s.wk = { w, col: 1, tow: [1, 1, 1] }; return true; }

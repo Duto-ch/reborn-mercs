@@ -1,11 +1,11 @@
-"""실제 브라우저로 하는 검사. python3 tools/check.py [opening|guide|regions|chain|ram|look|drag|deal|rebirth|trip|dungeon] ...  (안 적으면 전부)
+"""실제 브라우저로 하는 검사. python3 tools/check.py [opening|guide|regions|chain|ram|look|drag|deal|save|trip|dungeon] ...  (안 적으면 전부)
 
   opening  새로 시작해서 임무 길잡이만 따라간다. 임무가 막히면 실패
   regions  1~10장 보스와 차례로 싸운다. 오류가 나면 실패
   chain    1~5연계와 총공격을 shots/chain_*.png 로 찍는다
   ram      돌격과 피버를 shots/ram_*.png 로 찍는다. 돌격이 안 끝나거나 못 때리면 실패
   look     메뉴를 차례로 열어 shots/look_*.png 로 찍는다. 메뉴를 내렸다 올려도 전투 화면이 맞게 늘고 줄지 않으면 실패
-  rebirth  환생하면 하얗게 덮였다 걷히며 별자리가 나오고, 닫을 때까지 전투가 멈춘다. shots/rebirth_*.png
+  save     환생이 있던 저장을 열면 별이 다이아로 바뀌고 알림이 한 번 뜬다. shots/save_*.png
   deal     모집 버튼을 눌러 손가락으로 인장을 찍는다. 놓으면 올라가고, 끝까지 끌면 찍히고, 톡톡 넘겨 닫힌다. 그림을 못 받아도 결과는 나온다. shots/deal_*.png
   trip     원정 탭의 창(던전, 콜로세움, 탑, 의뢰)과 대장간 장비 창을 눌러서 쓴다. shots/trip_*.png
   dungeon  던전 다섯 곳, 콜로세움, 탑에서 싸우는 모습과 이긴 뒤, 나가기. shots/dungeon_*.png
@@ -19,10 +19,10 @@ SHOTS = G / 'shots'
 SHOTS.mkdir(exist_ok=True)
 
 OPENING = r"""(async()=>{const {st,B,ui,view}=G,s=st.s,L=[];let q=-1,T=0;const wait=(m)=>new Promise(r=>setTimeout(r,m));
-for(let i=0;i<420&&s.q<15;i++){for(let k=0;k<30;k++){B.step(1/30);B.flush();if(B.gob&&k%5===0)B.tap(B.gob.x,B.gob.y);}T++;for(let z=0;z<12;z++)view.frame(B,.08,.08);ui.frame(.03);ui.live();
+for(let i=0;i<420&&s.q<15;i++){for(let k=0;k<30;k++){B.step(1/30);B.flush();if(B.gob&&k%5===0)B.tap(B.gob.x,B.gob.y);}T++;if(T%20===0)await wait(0);for(let z=0;z<12;z++)view.frame(B,.08,.08);ui.frame(.03);ui.live();
 if(s.q!==q){q=s.q;L.push([T,s.q,ui.st.qProg()?.t,s.best]);}
 const pk=document.querySelector('.pk');if(pk){pk.click();while(pk.isConnected)await wait(50);continue;}const op=document.querySelector('#open');if(op){for(let w=0;op.isConnected&&w<600;w++){op.firstChild.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));await wait(100);}continue;}
-ui.live();const e=ui.ge;if(e){if(e.dataset.hold){ui.buy('atk',e);ui.buy('hp',e);}else if(e.id==='ram'&&B.ram)B.flip();else e.click();}else{st.train('atk',1);st.train('hp',1);if(s.q>7){const r=B.h.filter(h=>h.cd<=0).length;if(r>=B.h.length)B.h.forEach((h,i)=>B.cast(i,true));}}}
+const mb=document.querySelector('#modal .btn.honey');if(mb){mb.click();continue;}ui.live();const e=ui.ge;if(e){if(e.dataset.hold){ui.buy('atk',e);ui.buy('hp',e);}else if(e.id==='ram'&&B.ram)B.flip();else e.click();}else{st.train('atk',1);st.train('hp',1);if(s.q>7){const r=B.h.filter(h=>h.cd<=0).length;if(r>=B.h.length)B.h.forEach((h,i)=>B.cast(i,true));}}}
 return {q:s.q,best:s.best,sec:T,log:L}})()"""
 
 # 손가락이 때에 맞는 곳을 가리키는지, 잠긴 탭이 열리는지, 출전 해제가 되는지
@@ -34,7 +34,7 @@ const nr=B.near;at('되튕기기, 돌격이 참',()=>{s.q=3;s.gold=0;B.combo=30;
 at('다음 칸 앞에서 골드가 모임',()=>{s.q=4;s.gold=500;},'atk');at('골드 없음',()=>{s.gold=0;},'-');
 at('총공격, 하나가 덜 참',()=>{s.q=7;s.top=s.best=s.cur=4;B.h[0].cd=5;ui.frame(.03);},'-');at('총공격, 다 참',()=>{B.h[0].cd=0;ui.frame(.03);},'sk');at('자동을 켬',()=>{s.opt.auto=1;},'auto');s.opt.auto=0;
 at('짐, 상자를 안 씀',()=>{s.q=11;s.top=s.best=9;s.cur=8;s.farm=1;B.fails=1;},'quick');at('짐, 상자를 씀',()=>{s.quick.d='x';},'-');at('짐, 골드가 있음',()=>{s.gold=9e3;},'atk');at('짐, 훈련함',()=>{st.train('atk',1);s.gold=0;ui.frame(.03);},'chal');
-at('막힘',()=>{s.q=19;s.day.d=new Date().toDateString();s.farm=0;s.top=s.best=s.cur=22;B.fails=3;},'trip');at('막힘, 원정 탭',()=>{ui.go('trip');},'rebirth');if(document.querySelector('.tab.lk'))bad.push('아직 잠김');
+at('막힘, 승급할 것',()=>{s.q=19;s.mercs[s.party[0]].c=9;s.day.d=new Date().toDateString();s.farm=0;s.top=s.best=s.cur=22;B.fails=3;},'merc');at('막힘, 용병 탭',()=>{ui.go('merc');},'upall');at('막힘, 다이아만',()=>{s.mercs[s.party[0]].c=0;s.ten=1;s.gem=2700;},'gacha');at('막히지 않음',()=>{B.fails=0;},'-');at('별 임무를 마침',()=>{s.q=14;s.cnt.star=1;},'quest');s.q=19;if(document.querySelector('.tab.lk'))bad.push('아직 잠김');
 const n=s.party.length;ui.info(s.party[0]);document.querySelector('#modal [data-a=rest]').click();if(s.party.length!==n-1)bad.push('출전 해제가 안 됨');return bad;})()"""
 
 REGIONS = r"""(async()=>{const {st,B,view,ui,D}=G;const s=st.s;const out=[];s.opt.auto=1;s.gem=99999;st.pull(10,true);st.pull(100);s.party=st.best5();s.train.atk=0;s.train.hp=100;s.top=60;st.calc();
@@ -56,7 +56,7 @@ def serve():
 
 
 async def main():
-    want = sys.argv[1:] or ['opening', 'guide', 'regions', 'chain', 'ram', 'look', 'drag', 'deal', 'rebirth', 'trip', 'dungeon']
+    want = sys.argv[1:] or ['opening', 'guide', 'regions', 'chain', 'ram', 'look', 'drag', 'deal', 'save', 'trip', 'dungeon']
     url, bad = serve(), []
     css = (G / 'site/style.css').read_text(); lost = set(re.findall(r'animation:([a-z][\w-]*)', css)) - set(re.findall(r'@keyframes ([\w-]+)', css)) - {'none'}
     kf = re.findall(r'@keyframes ([\w-]+)', css); twice = {k for k in kf if kf.count(k) > 1}
@@ -134,15 +134,12 @@ async def main():
                 await pg.route('**/deed_*', lambda q: q.abort()); await pg.reload(); await pg.wait_for_function('window.ok', timeout=60000); await pg.evaluate("G.ui.opening([{ i: 'arthur', g: 4, nw: true }])"); await pg.wait_for_timeout(500)
                 if await there() or '모집 완료' not in await pg.evaluate("document.querySelector('#toasts').textContent"): errs.append('그림이 없을 때 결과가 안 나옴')
                 errs[:] = [e for e in errs if 'ERR_FAILED' not in e and '[object Event]' not in e and 'Event' != e]
-            elif name == 'rebirth':
-                await pg.evaluate("(() => { const s = G.st.s; s.best = s.cur = s.top = 20; s.q = 14; s.train.atk = 40; G.st.calc(); G.B.begin(); window.N = 0; const f = G.B.step.bind(G.B); G.B.step = (d) => { N++; f(d); }; G.ui.go('trip'); G.ui.act('rebirth'); })()"); n = lambda: pg.evaluate('N')
-                await pg.wait_for_timeout(300); a = await n(); await pg.locator('[data-a=rb2]').click(); await pg.wait_for_timeout(450); b0 = await n(); await shot('0')
-                await pg.wait_for_selector('#sky'); await shot('1'); await pg.wait_for_timeout(700); await shot('2'); await pg.wait_for_selector('#wht', state='detached'); await shot('3')
-                await pg.keyboard.press('1'); await pg.wait_for_timeout(1200)
-                if not a or await n() - b0 > 0: errs.append(f'별자리를 닫기 전에 전투가 흐름 {a} {b0} {await n()}')
-                if await pg.evaluate('G.st.s.runs') != 1 or await pg.evaluate('G.st.s.cur') != 1: errs.append('환생이 안 됨')
-                await pg.locator('[data-a=skyx]').click(); await pg.wait_for_timeout(700); await shot('4')
-                if await n() <= b0: errs.append('별자리를 닫았는데 전투가 안 이어짐')
+            elif name == 'save':
+                await pg.evaluate("(() => { const s = JSON.parse(JSON.stringify(G.st.s)); delete s.kv; Object.assign(s, { t: 9, runs: 2, fame: 200, stars: { atk: 10, '1a': 3 }, top: 41, best: 12, cur: 12, q: 21, gem: 0 }); G.st.save = () => 0; localStorage.setItem('merc-idle-v1', JSON.stringify(s)); })()")
+                await pg.reload(); await pg.wait_for_function('window.ok', timeout=60000); await pg.wait_for_selector('#modal .rwi'); await shot('0'); r = await pg.evaluate('[G.st.s.gem, G.st.s.best, G.st.s.farm, G.st.s.back ?? 0]')
+                if r != [1320, 41, 1, 0]: errs.append(f'예전 저장을 잘못 옮김 {r}')
+                await pg.locator('#modal [data-a=close]').last.click(); await pg.wait_for_timeout(700)
+                if await pg.locator('#modal .rwi').count(): errs.append('알림이 다시 뜸')
             elif name in ('trip', 'dungeon'):
                 T = lambda q, i=0: pg.locator(q).nth(i).click(force=True)
                 w = pg.wait_for_timeout

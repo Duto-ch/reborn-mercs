@@ -10,7 +10,7 @@ const run = (sec) => { for (let i = 0; i < sec * 30; i++) { B.step(1 / 30); B.fl
 B.fx.stage = (n) => { if (D.STG.boss(n)) { if (lost === n) again++; met[n] ??= T; } };
 B.fx.lose = () => { if (s.farm) return; if (D.STG.boss(s.cur)) lost = s.cur; else back++; };
 s.party = ['kaira', 'elin', 'agnes']; s.mercs = Object.fromEntries(s.party.map((i) => [i, { s: 1, c: 0 }])); st.calc(); B.begin();   // 지금 처음 용병은 강해서 일반 칸에서 지지 않는다
-while (T < 60 * 40 && !lost) { if (s.farm) { const at = s.cur, to = s.best; run(120); assert(s.farm && s.cur <= at && s.best === to, `${to} 에서 진 뒤 저절로 다시 도전함`); B.challenge(); assert(s.cur === to && !s.farm); } run(1); T++; for (const k of ['atk', 'hp']) while (st.train(k, 1)); while (s.gem >= 1350) { s.gem -= 1350; st.pull(10); } s.picks = []; s.party = st.best5(); st.calc(); B.refresh(); }
+while (T < 60 * 40 && !lost) { if (s.farm) { const at = s.cur, to = s.best; run(120); assert(s.farm && s.cur <= at && s.best === to, `${to} 에서 진 뒤 저절로 다시 도전함`); B.challenge(); assert(s.cur === to && !s.farm); } run(1); T++; if (!back && s.cur > 6 && !D.STG.boss(s.cur) && !s.farm && B.phase === 'fight') B.lose(0); /* 일반 칸에서 지는 일이 드물어 한 번은 일부러 진다 */ for (const k of ['atk', 'hp']) while (st.train(k, 1)); while (s.gem >= 1350) { s.gem -= 1350; st.pull(10); } s.picks = []; s.party = st.best5(); st.calc(); B.refresh(); }
 assert(back, '일반 칸에서 한 번도 안 져서 확인이 안 됨'); assert(lost, '보스에게 질 때까지 못 감'); for (let n = 5; n <= lost; n += 5) assert(met[n], `보스 ${n} 을 건너뜀`);
 run(240); assert(!again && s.farm, '진 보스에 저절로 다시 들어감');
 for (const [at, to] of [[9, 8], [6, 4], [1, 1]]) { s.cur = at; B.lose(0); assert.equal(s.cur, to, `${at} 에서 지면 ${to}`); }

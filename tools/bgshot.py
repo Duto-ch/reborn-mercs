@@ -8,7 +8,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s, *a): pass
 s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=D)); threading.Thread(target=s.serve_forever, daemon=True).start()
 J = """(n)=>(async()=>{const {st,B,view,ui,D}=G,s=st.s;let a=7;Math.random=()=>{a=(a*16807)%2147483647;return a/2147483647};window.requestAnimationFrame=()=>0;
-s.opt.auto=1;s.gem=99999;s.tut={};st.pull(10,true);st.pull(100);s.party=st.best5();s.top=90;s.runs=1;s.q=20;s.train.atk=Math.round(n*5);s.train.hp=100+n*12;s.cur=s.best=n;st.calc();B.begin();await view.biome(D.STG.bio(n),true);
+s.opt.auto=1;s.gem=99999;s.tut={};st.pull(10,true);st.pull(100);s.party=st.best5();s.top=90;s.q=20;s.train.atk=Math.round(n*5);s.train.hp=100+n*12;s.cur=s.best=n;st.calc();B.begin();await view.biome(D.STG.bio(n),true);
 window.R=(t)=>{let k=0;while(k<t){const d=1/60*view.ts;B.step(d);B.flush();view.frame(B,d,1/60);ui.frame(1/60);k+=1/60}};s.cur=s.best=n;R(1.5);ui.live()})()"""
 async def main():
     async with async_playwright() as p:

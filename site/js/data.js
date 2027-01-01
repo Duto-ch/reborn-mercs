@@ -1,5 +1,5 @@
 // 게임 규칙 숫자와 이름표. 확률·스테이지 구성·방치 한도는 '방치형 게임 기획 데이터 테이블'을 따른다.
-export const GRADES = { 1: { n: '커먼', c: '#9aa7a4', m: 1 }, 2: { n: '언커먼', c: '#4fb06a', m: 1.27 }, 3: { n: '레어', c: '#3f8fe0', m: 1.67 }, 4: { n: '유니크', c: '#f0a92a', m: 2.24 } };
+export const GRADES = { 1: { n: '커먼', c: '#9aa7a4', m: 1 }, 2: { n: '언커먼', c: '#4fb06a', m: 1.35 }, 3: { n: '레어', c: '#3f8fe0', m: 1.9 }, 4: { n: '유니크', c: '#f0a92a', m: 2.7 } };
 // 등급 색(초록·파랑·금)과 겹치지 않는 세 속성: 짙은 빨강, 자청색, 늪색
 export const ATTR = {
   red: { n: '잿불', c: '#d42a3c', l: [225, 40, 55], hx: '#a3152a' }, blue: { n: '서리', c: '#7d6bff', l: [112, 92, 255], hx: '#5340c4' }, green: { n: '이끼', c: '#7f9a3c', l: [120, 150, 55], hx: '#4b5f22' }
@@ -45,13 +45,13 @@ export const FLY = { bat: 20, ghost: 8, wraith: 5, eye: 18, frost: 13, flame: 9,
 // 보스 특성: [이름, 설명]
 export const TRAIT = { b_slime: ['분열', '체력이 줄면 새끼 슬라임을 소환합니다'], b_bull: ['출혈', '맞은 용병은 6초 동안 피를 흘립니다'], b_scorpion: ['맹독', '맞은 용병은 6초 동안 중독됩니다'], b_treant: ['재생', '계속 회복합니다. RUSH 중에는 멈춥니다'], b_dragon: ['빙결', '강공격에 맞으면 재사용 시간이 3초 늘어납니다'], b_lava: ['화염 지대', '가까이 선 용병이 불에 탑니다'], b_lich: ['소환', '해골 병사를 계속 부릅니다'], b_lion: ['보호막', 'RUSH에 부딪히면 깨집니다'], b_abyss: ['침묵', '용병 한 명의 스킬을 봉인합니다'], b_succubus: ['매혹', '용병 한 명의 스킬을 봉인합니다'], b_demon: ['광폭', '체력 40%부터 공격력이 1.7배가 됩니다'] };
 
-export const BAL = { h0: 4.4, h: 1.22, a0: .75, a: 1.17, g: 1.215, f0: 12, f: 1.16, fk: 50, f2: 1.05, st: 1.27, ro: 1.0125, e: 2.6, e0: 8, e1: 28 }; // e 초반 일반 몬스터의 체력 배수: 한 방에 죽지 않게 첫 모집 뒤(1-3)부터 곱하고, e0 번째 칸부터 줄어 e1 에서 1. 앞의 두 칸은 1.5, f 명성이 스테이지마다 느는 배수, fk 번째 칸부터는 f2 (별이 곱해지는 힘이 적 체력 h 를 앞지르면 폭주한다). st 별 하나, ro 명부의 별 하나가 곱하는 힘
+export const BAL = { h0: 4.4, h: 1.205, h2: 1.08, a0: .75, a: 1.16, a2: 1.062, k: 50, g: 1.215, gs: 100, gb: 900, tp: .23, lv: 1.01, st: 1.57, ro: 1.0125, e: 2.6, e0: 8, e1: 28 }; // h·a 는 k 번째 칸까지, h2·a2 는 그 뒤로 적이 세지는 배수(처음부터 다시 하는 일이 없어 뒤는 완만하게). gs·gb 처음 깬 칸과 보스의 다이아. tp 훈련, lv 용병단 레벨, st 용병의 별 하나, ro 명부의 별 하나의 힘: 용병이 가장 크게. e 초반 일반 몬스터의 체력 배수: 한 방에 죽지 않게 첫 모집 뒤(1-3)부터 곱하고, e0 번째 칸부터 줄어 e1 에서 1. 앞의 두 칸은 1.5
 // ── 스테이지: 장마다 5칸, 5번째가 보스 ──
 export const STG = {
   ch: (n) => Math.floor((n - 1) / 5) + 1, sub: (n) => (n - 1) % 5 + 1, boss: (n) => n % 5 === 0,
   bio: (n) => BIOMES[Math.floor((n - 1) / 5) % BIOMES.length], loop: (n) => Math.floor((n - 1) / 45),
   name: (n) => `${STG.ch(n)}-${STG.sub(n)}`,
-  hp: (n) => BAL.h0 * BAL.h ** (n - 1), early: (n) => n < 3 ? 1.5 : 1 + (BAL.e - 1) * Math.min(1, Math.max(0, (BAL.e1 - n) / (BAL.e1 - BAL.e0))), atk: (n) => BAL.a0 * BAL.a ** (n - 1), gold: (n) => 5 * BAL.g ** (n - 1), exp: (n) => 4 * 1.09 ** (n - 1), stone: (n) => .5 + n * .07,
+  hp: (n) => BAL.h0 * BAL.h ** (Math.min(n, BAL.k) - 1) * BAL.h2 ** Math.max(0, n - BAL.k), early: (n) => n < 3 ? 1.5 : 1 + (BAL.e - 1) * Math.min(1, Math.max(0, (BAL.e1 - n) / (BAL.e1 - BAL.e0))), atk: (n) => BAL.a0 * BAL.a ** (Math.min(n, BAL.k) - 1) * BAL.a2 ** Math.max(0, n - BAL.k), gold: (n) => 5 * BAL.g ** (n - 1), exp: (n) => 4 * 1.09 ** (n - 1), stone: (n) => .5 + n * .07,
   count: (n, w) => 3 + w + Math.min(2, Math.floor(n / 12))
 };
 export const WAVES = 3, BOSS_TIME = 40;
@@ -73,7 +73,7 @@ export const TRAIN = {
 };
 // 초월 치명: 치명타가 터졌을 때 한 번 더 굴린다. need 는 열리는 데 필요한 치명 확률 단계
 export const MILE = 25; // 25단계마다 돌파 ×1.3
-export const trainPow = (l) => ((1 + l * .09) * 1.7 ** Math.floor(l / MILE)) ** .5;
+export const trainPow = (l) => ((1 + l * .09) * 1.7 ** Math.floor(l / MILE)) ** BAL.tp;
 export const lvNeed = (l) => Math.floor(18 * 1.17 ** (l - 1) + l * 165);   // 165: 5분에 8레벨
 export const starNeed = (s) => [0, 1, 2, 4, 7, 12, 20, 32, 50, 80][s] ?? 160;
 export const starMul = (s) => BAL.st ** (s - 1);
@@ -91,7 +91,7 @@ export const forgeRate = (p) => p < 3 ? 1 : p < 6 ? .85 : p < 9 ? .68 : p < 12 ?
 export const forgeCost = (p) => Math.ceil(3 * 1.23 ** p + p * 2);
 export const FORGE_PITY = .04;
 
-// ── 원정 유물: 보스를 잡을 때마다 셋 중 하나 (환생하면 사라진다) ──
+// ── 원정 유물: 보스를 잡을 때마다 셋 중 하나 (쌓인다) ──
 export const RELICS = {
   hero_sword: ['영웅의 검', '공격력 +25%', { atk: .25 }], war_drum: ['전쟁 북', '공격 속도 +10%', { rate: .1 }], hawk_eye: ['매의 눈', '치명 확률 +7%', { crit: .07 }], golden_grail: ['황금 성배', '골드 +35%', { gold: .35 }],
   mana_chalice: ['마나 성배', '재사용 시간 -9%', { cool: .09 }], stone_heart: ['돌심장', '체력 +35%', { hp: .35 }], royal_seal_box: ['왕실 인장함', '보스 피해 +35%', { boss: .35 }], star_dust: ['별가루', 'CHAIN 보너스 +15%', { chain: .15 }],
@@ -102,41 +102,45 @@ export const RELICS = {
   ...Object.fromEntries(Object.entries({ ...CLS, ...ORG }).map(([k, [n]]) => ['syn_' + k, [n + '의 문장', '시너지 효과 +100%', {}, k]]))
 };
 export const relicImg = (k) => RELICS[k][3] ? 'i/emblem_' + RELICS[k][3] : 'i/r_' + k;
-// ── 별자리 (환생 명성으로 여는 영구 성장) ──
-// 열 갈래. 지금까지 별에 쓴 명성이 need 를 넘으면 열린다. 첫 갈래의 별은 이름이 옛 저장과 같아야 한다
-const FIRST = [
-  { id: 'atk', n: '검의 별', x: 50, y: 82, d: (l) => `공격력 ×${(1.162 ** l).toFixed(2)}`, c: (l) => Math.ceil(2 * 1.55 ** l), max: 40 },
-  { id: 'gold', n: '황금 별', x: 24, y: 68, d: (l) => `골드 ×${(1.3 ** l).toFixed(2)}`, c: (l) => Math.ceil(2 * 1.5 ** l), max: 40, req: 'atk' },
-  { id: 'hp', n: '방패 별', x: 77, y: 69, d: (l) => `체력 ×${(1.162 ** l).toFixed(2)}`, c: (l) => Math.ceil(2 * 1.5 ** l), max: 40, req: 'atk' },
-  { id: 'start', n: '길잡이 별', x: 14, y: 45, d: (l) => `환생 뒤 ${1 + l * 5}번째 스테이지부터 시작합니다`, c: (l) => Math.ceil(5 * 1.8 ** l), max: 12, req: 'gold' },
-  { id: 'chain', n: '연계의 별', x: 50, y: 52, d: (l) => `CHAIN 보너스 +${l * 10}%`, c: (l) => Math.ceil(4 * 1.6 ** l), max: 15, req: 'atk' },
-  { id: 'idle', n: '모닥불 별', x: 85, y: 44, d: (l) => `방치 보상 +${l * 20}%`, c: (l) => Math.ceil(3 * 1.55 ** l), max: 20, req: 'hp' },
-  { id: 'relic', n: '유물의 별', x: 32, y: 27, d: (l) => `시작할 때 유물 ${l}개를 받습니다`, c: (l) => Math.ceil(12 * 2.6 ** l), max: 5, req: 'chain' },
-  { id: 'skill', n: '마도의 별', x: 68, y: 27, d: (l) => `스킬 피해 ×${(1.14 ** l).toFixed(2)}`, c: (l) => Math.ceil(6 * 1.6 ** l), max: 30, req: 'chain' },
-  { id: 'luck', n: '왕관 별', x: 50, y: 10, d: (l) => `모집에서 유니크 확률 ${(2 + l * .25).toFixed(2)}%`, c: (l) => Math.ceil(20 * 2.2 ** l), max: 8, req: 'relic' }
-];
-export const TREES = [['용병단자리', 0, '#5a6ad0'], ['사냥꾼자리', 60, '#c0504a'], ['방패자리', 300, '#3f8fd0'], ['돌격자리', 1200, '#d8842a'], ['마도자리', 5000, '#8a4ad0'], ['상단자리', 2e4, '#c8a02a'], ['세빛자리', 8e4, '#3fa070'], ['폭풍자리', 3e5, '#3fb0c0'], ['용사냥자리', 1.2e6, '#b03a6a'], ['은하수자리', 5e6, '#8f9ae0']].map(([n, need, c]) => ({ n, need, c }));
-const STX = { chain: (v) => `CHAIN 보너스 +${pc(v)}`, lucky: (v) => `황금 고블린이 ${pc(v)} 더 자주 나타납니다`, red: (v) => `붉은 용병 피해 +${pc(v)}`, blue: (v) => `푸른 용병 피해 +${pc(v)}`, green: (v) => `초록 용병 피해 +${pc(v)}` }, POW = { atk: '공격력', hp: '체력', gold: '골드', skill: '스킬 피해' };
-// [이름, 효과, 한 단계, 최대, x, y, 앞 별]. 효과 앞의 * 는 단계마다 곱하는 것. 값은 갈래의 need 에서 나온다: 뿌리는 싸고 갈수록 비싸다
-const MORE = [
-  [['매의 별', 'crit', .01, 20, 50, 84], ['화살촉 별', 'cdmg', .04, 30, 30, 66, 0], ['발자국 별', 'first', .05, 15, 72, 68, 0], ['올가미 별', 'low', .05, 15, 84, 46, 2], ['사냥 별', '*atk', 1.072, 30, 50, 48, 0], ['깃털 별', 'sc', .01, 15, 20, 42, 1], ['달밤 별', 'sd', .03, 20, 38, 20, 5]],
-  [['성문 별', '*hp', 1.095, 30, 50, 82], ['강철 별', 'guard', .01, 15, 22, 72, 0], ['가시 별', 'thorn', .1, 15, 78, 72, 0], ['샘물 별', 'regen', .002, 10, 18, 42, 1], ['성배 별', 'leech', .004, 10, 82, 42, 2], ['깃발 별', 'weak', .01, 15, 50, 52, 0], ['불씨 별', 'revive', .08, 5, 50, 18, 5]],
-  [['뿔피리 별', 'ramx', .04, 25, 18, 80], ['박차 별', 'rate', .01, 20, 38, 66, 0], ['북소리 별', 'chain', .06, 15, 60, 74, 1], ['선봉 별', '*atk', 1.072, 30, 52, 46, 1], ['함성 별', 'all', .05, 25, 80, 56, 3], ['열기 별', 'fevx', .04, 15, 32, 30, 3], ['유성 별', 'ramx', .075, 20, 74, 22, 4]],
-  [['촛불 별', '*skill', 1.072, 30, 50, 82], ['모래시계 별', 'cool', .01, 15, 28, 70, 0], ['두루마리 별', 'start', .06, 10, 72, 70, 0], ['저주 별', 'vuln', .01, 15, 20, 44, 1], ['독 별', 'dotx', .03, 15, 80, 44, 2], ['수정 별', 'skill', .04, 25, 50, 40, 0], ['심안 별', 'crit', .01, 15, 50, 14, 5]],
-  [['금고 별', '*gold', 1.2, 40, 26, 80], ['저울 별', 'stone', .1, 25, 64, 82, 0], ['등짐 별', '*hp', 1.072, 30, 84, 60, 1], ['동전 별', 'lucky', .06, 10, 22, 50, 0], ['장부 별', 'gold', .15, 25, 52, 56, 0], ['금실 별', '*atk', 1.072, 30, 66, 30, 4], ['보물 별', 'stone', .2, 15, 34, 20, 3]],
-  [['새벽 별', '*atk', 1.086, 30, 50, 60], ['붉은 별', 'red', .04, 30, 50, 82, 0], ['푸른 별', 'blue', .04, 30, 20, 44, 0], ['초록 별', 'green', .04, 30, 80, 44, 0], ['노을 별', 'boss', .03, 20, 80, 76, 1], ['물결 별', 'hp', .05, 20, 24, 18, 2], ['새싹 별', 'skill', .04, 20, 76, 18, 3]],
-  [['바람 별', 'rate', .01, 25, 20, 84], ['번개 별', 'dbl', .01, 15, 46, 70, 0], ['천둥 별', 'stunp', .01, 10, 24, 52, 0], ['회오리 별', '*atk', 1.086, 30, 66, 52, 1], ['먹구름 별', 'weak', .01, 15, 40, 34, 2], ['번쩍 별', 'cdmg', .05, 30, 84, 32, 3], ['태풍 별', 'dbl', .015, 10, 62, 14, 5]],
-  [['비늘 별', 'boss', .04, 30, 50, 82], ['송곳니 별', 'sd', .04, 25, 26, 70, 0], ['창끝 별', '*atk', 1.095, 30, 74, 70, 0], ['용혈 별', 'leech', .004, 10, 16, 44, 1], ['심장 별', '*hp', 1.095, 30, 84, 44, 2], ['역린 별', 'low', .06, 20, 50, 48, 0], ['용의 눈', 'sc', .012, 15, 50, 16, 5]],
-  [['첫 별', '*atk', 1.118, 40, 12, 80], ['잔별', '*hp', 1.118, 40, 34, 68, 0], ['꼬리별', '*gold', 1.25, 40, 28, 40, 1], ['큰 별', '*skill', 1.095, 40, 56, 54, 1], ['쌍둥이별', 'all', .075, 30, 60, 26, 3], ['떠돌이별', 'boss', .05, 30, 80, 42, 3], ['마지막 별', 'vuln', .015, 20, 88, 14, 5]]
-];
-export const STARS = [...FIRST.map((n) => ({ ...n, t: 0 })), ...MORE.flatMap((T, k) => T.map(([n, e, v, max, x, y, q], i) => {
-  const t = k + 1, key = e.replace('*', ''), pow = e !== key, c0 = Math.max(6, TREES[t].need / 14) * (1 + (q == null ? 0 : .6) + i * .12), up = pow ? 1.5 : max < 12 ? 1.9 : max < 18 ? 1.6 : 1.42;
-  return { id: `${t}${'abcdefg'[i]}`, t, n, x, y, max, k: key, pow, v, req: q == null ? undefined : `${t}${'abcdefg'[q]}`, d: (l) => pow ? `${POW[key]} ×${(v ** l).toFixed(2)}` : (FXT[key] || STX[key])(v * l), c: (l) => Math.ceil(c0 * up ** l) };
-}))];
-/** 지금까지 별에 쓴 명성. 저장하지 않고 별의 단계에서 센다 */
-export const starSpent = (s) => STARS.reduce((a, n) => { for (let l = 0; l < (s[n.id] || 0); l++) a += n.c(l); return a; }, 0);
-export const treesOpen = (s) => { const f = starSpent(s); return TREES.filter((t) => f >= t.need).length; };
-export const fameFor = (n) => n < 15 ? 0 : Math.floor(BAL.f0 * BAL.f ** (Math.min(n, BAL.fk) - 15) * BAL.f2 ** Math.max(0, n - BAL.fk));
+// ── 별자리: 별을 승급할 때마다 그 용병의 별이 하나씩 켜지고, 3·5·7·10성에서 그 용병만의 효과가 열린다 ──
+export const SKY_AT = [3, 5, 7, 10];
+// 효과: [별 이름, 기본 크기, 설명]. 쓰는 곳은 state.js 의 unit(atk hp rate crit skill cdmg boss), battle.js 의 refresh(cool start), hurt, wound, kill
+export const SKY = {
+  atk: ['검', .25, (v) => `공격력 +${pc(v)}`], hp: ['방패', .35, (v) => `체력 +${pc(v)}`], rate: ['바람', .15, (v) => `공격 속도 +${pc(v)}`], crit: ['매', .1, (v) => `치명 확률 +${pc(v)}`], cdmg: ['송곳니', .4, (v) => `치명 피해 +${pc(v)}`],
+  skill: ['마도', .35, (v) => `스킬 피해 +${pc(v)}`], cool: ['모래시계', .1, (v) => `재사용 시간 -${pc(v)}`], boss: ['용사냥', .3, (v) => `보스 피해 +${pc(v)}`], guard: ['성벽', .12, (v) => `받는 피해 -${pc(v)}`], start: ['두루마리', .4, (v) => `전투를 시작할 때 재사용 시간 -${pc(v)}`],
+  first: ['발자국', .5, (v) => `체력이 가득한 적에게 피해 +${pc(v)}`], low: ['올가미', .4, (v) => `체력 30% 이하인 적에게 피해 +${pc(v)}`], dbl: ['메아리', .15, (v) => `기본 공격이 ${pc(v)} 확률로 한 번 더 나갑니다`], dotx: ['독', .5, (v) => `기본 공격이 3초 동안 공격력 ${pc(v)}의 지속 피해를 줍니다`],
+  stunp: ['천둥', .06, (v) => `기본 공격이 ${pc(v)} 확률로 1초 기절시킵니다`], leech: ['성배', .03, (v) => `적이 쓰러질 때마다 체력 ${pc(v)} 회복`], revive: ['불씨', .4, (v) => `스테이지마다 한 번, 쓰러질 때 체력 ${pc(v)}로 일어섭니다`], thorn: ['가시', .8, (v) => `맞을 때마다 공격력 ${pc(v)} 피해를 돌려줍니다`]
+};
+// 첫 효과는 직업, 둘째는 스킬 종류, 셋째는 소속, 마지막은 속성과 직업에서 나온다. SKY_OWN 에 적은 용병은 제 것
+const SKY1 = { warrior: 'guard', ranger: 'boss', assassin: 'crit', gunner: 'skill', hexer: 'dotx', support: 'cool' };
+const SKY2 = { fire: 'dotx', boom: 'first', ice: 'stunp', water: 'hp', rock: 'thorn', wind: 'rate', leaf: 'leech', cut: 'cdmg', arrow: 'dbl', shot: 'crit', hex: 'low', rush: 'atk', aid: 'start' };
+const SKY3 = { north: 'atk', knight: 'hp', tower: 'skill', grove: 'leech', lake: 'cool', guild: 'cdmg' };
+const SKY4 = { red: { warrior: 'revive', ranger: 'dbl', assassin: 'low', gunner: 'first', hexer: 'skill', support: 'atk' }, blue: { warrior: 'thorn', ranger: 'crit', assassin: 'dbl', gunner: 'stunp', hexer: 'boss', support: 'rate' }, green: { warrior: 'leech', ranger: 'rate', assassin: 'first', gunner: 'dbl', hexer: 'low', support: 'skill' } };
+const SKY_OWN = {
+  ragnar: 'guard dotx atk revive', isolde: 'skill first dotx cool', bjorn: 'boss dotx rate dbl', eleanor: 'hp start guard revive', asta: 'dotx cool stunp boss', arthur: 'guard leech hp thorn',
+  solveig: 'skill stunp cool first', william: 'boss first skill cdmg', ivar: 'crit rate cdmg dbl', richard: 'boss crit low cdmg', oberon: 'skill leech rate start',
+  cecilia: 'boss first rate dotx', brynhild: 'crit cdmg first rate', adel: 'guard atk cdmg hp', thorsten: 'guard atk dbl revive', fergus: 'boss crit low rate', thea: 'cool start leech hp', gwen: 'rate start leech cool', freydis: 'cool revive leech skill'
+};
+const SKY_REST = ['atk', 'low', 'rate', 'hp', 'first', 'cdmg', 'boss', 'crit', 'leech', 'dbl'];
+/** 용병 i의 고유 효과 넷: [열리는 별, 효과, 크기]. 등급이 높을수록, 뒤의 별일수록 크다 */
+const SKY_MEMO = {};
+export function skyOf(i, c) {
+  if (SKY_MEMO[i]) return SKY_MEMO[i];
+  const kind = Object.keys(SKILL_KIND).find((k) => SKILL_KIND[k].split(' ').includes(i)), l = SKY_OWN[i]?.split(' ') || [SKY1[c.cls], SKY2[kind], SKY3[c.org], SKY4[c.at][c.cls]], g = [0, .7, .8, .9, 1.1][c.g];
+  let n = [...i].reduce((a, x) => a + x.charCodeAt(), 0); l.forEach((k, j) => { while (l.indexOf(l[j]) < j || l.lastIndexOf(l[j]) > j) l[j] = SKY_REST[n++ % SKY_REST.length]; }); // 겹친 것은 이름에서 고른 다른 효과로
+  return SKY_MEMO[i] = l.map((k, n) => [SKY_AT[n], k, +(SKY[k][1] * g * [.8, 1, 1.2, 2][n]).toFixed(2)]);
+}
+// 직업마다 별자리의 모양: 별 열 개의 자리(%)와 잇는 선
+export const SKY_MAP = {
+  warrior: [[50, 90], [50, 76], [32, 68], [68, 68], [50, 62], [50, 48], [41, 34], [59, 34], [50, 22], [50, 7]], ranger: [[30, 90], [52, 80], [68, 66], [75, 50], [68, 34], [52, 20], [30, 10], [30, 50], [52, 50], [90, 50]],
+  assassin: [[18, 88], [32, 76], [46, 64], [60, 50], [74, 34], [84, 16], [82, 84], [68, 72], [38, 38], [20, 20]], gunner: [[20, 84], [42, 88], [58, 78], [34, 66], [18, 56], [46, 54], [60, 42], [72, 30], [84, 18], [60, 14]],
+  hexer: [[50, 92], [50, 78], [50, 64], [50, 50], [34, 42], [26, 27], [36, 13], [66, 42], [74, 27], [62, 12]], support: [[50, 90], [32, 80], [20, 62], [22, 42], [34, 24], [68, 80], [80, 62], [78, 42], [66, 24], [50, 10]]
+};
+export const SKY_LINE = {
+  warrior: [[0, 1], [1, 4], [2, 4], [3, 4], [4, 5], [5, 6], [5, 7], [6, 8], [7, 8], [8, 9]], ranger: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [0, 7], [7, 8], [8, 3], [3, 9]],
+  assassin: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [6, 7], [7, 3], [3, 8], [8, 9]], gunner: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [3, 5], [2, 6], [5, 6], [6, 7], [7, 8], [7, 9]],
+  hexer: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [3, 7], [7, 8], [8, 9], [6, 9]], support: [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [4, 9], [8, 9]]
+};
 // 출석: 이레치 다이아. 하루를 걸러도 이어서 센다
 export const DAILY = [300, 300, 500, 300, 500, 500, 2700];
 // 광고 보상: 하루 횟수. 광고 제거 상품이 있으면 광고 없이 바로 받는다
@@ -157,7 +161,7 @@ export const QUESTS = [
   ['pull', 10, '10회 모집을 하세요', { gem: 200 }], ['field', 1, '새 용병을 출전시키세요', { gem: 100 }], ['all', 2, '스킬을 이어 총공격 2번 하세요', { gem: 200 }], ['stage', 5, '슬라임 대왕을 잡으세요', { gem: 300, stone: 30 }], ['forge', 3, '대장간에서 3번 강화하세요', { stone: 40 }],
   ['train', 60, '훈련을 60번 하세요', { gem: 150 }], ['stage', 10, '쇠뿔 족장 우르곤을 잡으세요', { gem: 300, stone: 60 }], ['party', 4, '용병 4명을 편성하세요', { gem: 150 }], ['goblin', 1, '보물 고블린을 잡으세요', { gem: 200 }],
   ['star', 1, '용병의 별을 올리세요', { gem: 200 }], ['stage', 15, '천년 고목을 잡으세요', { gem: 500, stone: 100 }], ['forgelv', 7, '장비를 +7까지 강화하세요', { gem: 300 }],
-  ['kill', 500, '몬스터 500마리를 잡으세요', { gem: 300 }], ['stage', 20, '빙룡 글라키에스를 잡으세요', { gem: 500, stone: 200 }], ['chain', 4, '4 CHAIN을 이으세요', { gem: 300 }], ['rebirth', 1, '환생을 하세요', { gem: 1000 }],
+  ['kill', 500, '몬스터 500마리를 잡으세요', { gem: 300 }], ['stage', 20, '빙룡 글라키에스를 잡으세요', { gem: 500, stone: 200 }], ['chain', 4, '4 CHAIN을 이으세요', { gem: 300 }], ['starlv', 3, '용병 한 명을 3성으로 올리세요', { gem: 1000 }],
   ['stage', 25, '용암 군주를 잡으세요', { gem: 600, stone: 300 }], ['party', 5, '용병 5명을 편성하세요', { gem: 150 }], ['pull', 60, '용병 60명을 모집하세요', { gem: 600 }], ['forgelv', 12, '장비를 +12까지 강화하세요', { gem: 500 }], ['stage', 30, '리치 왕을 잡으세요', { gem: 800, stone: 500 }],
   ['stage', 35, '구름사자 네펠로를 잡으세요', { gem: 1000 }], ['stage', 40, '심연의 군주를 잡으세요', { gem: 1200 }], ['party', 6, '용병 6명을 편성하세요', { gem: 300 }], ['stage', 45, '마왕 발가스를 잡으세요', { gem: 3000 }]
 ];

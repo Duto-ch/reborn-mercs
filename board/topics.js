@@ -1,12 +1,49 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "chibi_goblin3",
+  "g": "몬스터",
+  "name": "치비 몽둥이 고블린 3차: 정면 (픽셀랩 원본 그대로)",
+  "game": "now",
+  "rec": "b",
+  "open": 1,
+  "o": [
+   {
+    "k": "now",
+    "n": "지금 게임 (32x28도트)",
+    "w": 850,
+    "h": 895,
+    "img": "img/chibi_goblin3-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "정면 1 (16x16)",
+    "w": 850,
+    "h": 895,
+    "img": "img/chibi_goblin3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "정면 2 (21x17)",
+    "w": 850,
+    "h": 895,
+    "img": "img/chibi_goblin3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "지난번 2차 B (15x15)",
+    "w": 850,
+    "h": 895,
+    "img": "img/chibi_goblin3-c.webp"
+   }
+  ]
+ },
+ {
   "id": "chibi_goblin2",
   "g": "몬스터",
   "name": "치비 몽둥이 고블린 2차: 용병 크기 (픽셀랩 원본 그대로)",
   "game": "now",
   "rec": "a",
-  "open": 1,
   "o": [
    {
     "k": "now",

@@ -1,6 +1,44 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "starup",
+  "g": "화면",
+  "name": "용병 별 승급",
+  "open": 1,
+  "game": "now",
+  "rec": "a",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금: 금빛 조각만",
+    "w": 382,
+    "h": 222,
+    "img": "img/starup-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "별이 모여 내려와 몸을 뚫고, 새 별이 줄에 박힘",
+    "w": 382,
+    "h": 222,
+    "img": "img/starup-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "떠올라 하얗게 물들었다가 빛이 날개처럼 뻗으며 각성",
+    "w": 382,
+    "h": 222,
+    "img": "img/starup-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "뛰어올라 별을 잡고 쾅 내려옴",
+    "w": 382,
+    "h": 222,
+    "img": "img/starup-c.webp"
+   }
+  ]
+ },
+ {
   "id": "skbtn",
   "live": "skbtn",
   "g": "화면",
@@ -168,7 +206,7 @@ export default [
     "n": "지금 게임 (32x28도트)",
     "w": 850,
     "h": 895,
-    "img": "img/chibi_goblin2-now.webp"
+    "img": "img/chibi_goblin3-now.webp"
    },
    {
     "k": "a",
@@ -182,7 +220,7 @@ export default [
     "n": "2차: 글로만 시킴 (15x15)",
     "w": 850,
     "h": 895,
-    "img": "img/chibi_goblin2-b.webp"
+    "img": "img/chibi_goblin3-c.webp"
    },
    {
     "k": "c",
@@ -510,7 +548,7 @@ export default [
     "n": "지금",
     "w": 780,
     "h": 1520,
-    "img": "img/rwbox-now.webp"
+    "img": "img/rwbox2-now.webp"
    },
    {
     "k": "a",
@@ -627,7 +665,7 @@ export default [
     "n": "지금",
     "w": 1456,
     "h": 1360,
-    "img": "img/window1-now.webp"
+    "img": "img/window2-now.webp"
    },
    {
     "k": "a",
@@ -641,7 +679,7 @@ export default [
     "n": "큰 그림 카드: 그림이 창 위쪽을 꽉 채움",
     "w": 1456,
     "h": 1360,
-    "img": "img/window1-b.webp"
+    "img": "img/window2-a.webp"
    },
    {
     "k": "c",
@@ -742,14 +780,14 @@ export default [
     "n": "지금",
     "w": 390,
     "h": 377,
-    "img": "img/chnext3-now.webp"
+    "img": "img/chnext4-now.webp"
    },
    {
     "k": "a",
     "n": "튀어 나가면 땅이 색 줄기로 번지며 바뀜 (1.4초)",
     "w": 390,
     "h": 377,
-    "img": "img/chnext3-a.webp"
+    "img": "img/chnext4-a.webp"
    },
    {
     "k": "b",
@@ -814,7 +852,7 @@ export default [
     "n": "지금",
     "w": 390,
     "h": 377,
-    "img": "img/chnext2-now.webp"
+    "img": "img/chnext4-now.webp"
    },
    {
     "k": "a",
@@ -857,7 +895,7 @@ export default [
     "n": "지금",
     "w": 390,
     "h": 377,
-    "img": "img/stgnext-now.webp"
+    "img": "img/stgnext2-now.webp"
    },
    {
     "k": "a",
@@ -893,7 +931,7 @@ export default [
     "n": "지금",
     "w": 390,
     "h": 377,
-    "img": "img/chnext-now.webp"
+    "img": "img/chnext4-now.webp"
    },
    {
     "k": "a",
@@ -1173,35 +1211,35 @@ export default [
     "n": "지금",
     "w": 390,
     "h": 377,
-    "img": "img/uniqcut-now.webp"
+    "img": "img/cut_ragnar-now.webp"
    },
    {
     "k": "a",
     "n": "한칼에 화면이 두 쪽",
     "w": 390,
     "h": 377,
-    "img": "img/uniqcut-a.webp"
+    "img": "img/cut_ragnar-a.webp"
    },
    {
     "k": "b",
     "n": "세 번 베어 조각조각",
     "w": 390,
     "h": 377,
-    "img": "img/uniqcut-b.webp"
+    "img": "img/cut_ragnar-b.webp"
    },
    {
     "k": "c",
     "n": "갈라진 틈에 그 용병이 크게",
     "w": 390,
     "h": 377,
-    "img": "img/uniqcut-c.webp"
+    "img": "img/cut_ragnar-c.webp"
    },
    {
     "k": "d",
     "n": "유리처럼 깨짐",
     "w": 390,
     "h": 377,
-    "img": "img/uniqcut-d.webp"
+    "img": "img/cut_ragnar-d.webp"
    }
   ]
  },
@@ -1774,7 +1812,7 @@ export default [
     "n": "오락실 축제",
     "w": 390,
     "h": 377,
-    "img": "img/fever4-a.webp"
+    "img": "img/fevlogo2-now.webp"
    },
    {
     "k": "b",
@@ -1925,7 +1963,7 @@ export default [
     "n": "불만 뺀 것",
     "w": 285,
     "h": 314,
-    "img": "img/rambtn2-now.webp"
+    "img": "img/rambtn3-now.webp"
    },
    {
     "k": "a",
@@ -1961,7 +1999,7 @@ export default [
     "n": "지금",
     "w": 390,
     "h": 377,
-    "img": "img/fever3-now.webp"
+    "img": "img/fever4-now.webp"
    },
    {
     "k": "a",
@@ -2149,7 +2187,7 @@ export default [
     "n": "지금",
     "w": 390,
     "h": 377,
-    "img": "img/fever2-now.webp"
+    "img": "img/fever4-now.webp"
    },
    {
     "k": "a",
@@ -2401,7 +2439,7 @@ export default [
     "n": "지금 보스",
     "w": 750,
     "h": 600,
-    "img": "img/succubus-now.webp"
+    "img": "img/succubus84-now.webp"
    },
    {
     "k": "a",
@@ -2661,7 +2699,7 @@ export default [
     "n": "도끼 내려찍기",
     "w": 720,
     "h": 540,
-    "img": "img/orcmove2-a.webp"
+    "img": "img/orcatk-now.webp"
    }
   ]
  },
@@ -2735,14 +2773,14 @@ export default [
     "n": "지금",
     "w": 750,
     "h": 600,
-    "img": "img/orc2-now.webp"
+    "img": "img/orc3-now.webp"
    },
    {
     "k": "a",
     "n": "원본",
     "w": 750,
     "h": 600,
-    "img": "img/orc2-a.webp"
+    "img": "img/orc3-a.webp"
    },
    {
     "k": "b",
@@ -2771,7 +2809,7 @@ export default [
     "n": "지금",
     "w": 750,
     "h": 600,
-    "img": "img/orc-now.webp"
+    "img": "img/orc3-now.webp"
    },
    {
     "k": "a",
@@ -2807,7 +2845,7 @@ export default [
     "n": "지금",
     "w": 750,
     "h": 600,
-    "img": "img/castlemon2-now.webp"
+    "img": "img/orc3-now.webp"
    },
    {
     "k": "a",
@@ -2843,7 +2881,7 @@ export default [
     "n": "지금",
     "w": 750,
     "h": 600,
-    "img": "img/castlemon-now.webp"
+    "img": "img/orc3-now.webp"
    },
    {
     "k": "a",
@@ -3030,7 +3068,7 @@ export default [
     "n": "지금 게임",
     "w": 390,
     "h": 404,
-    "img": "img/allout4-now.webp"
+    "img": "img/allout5-now.webp"
    },
    {
     "k": "p",
@@ -3044,7 +3082,7 @@ export default [
     "n": "황금 보름달과 뭉게구름",
     "w": 390,
     "h": 404,
-    "img": "img/allout4-a.webp"
+    "img": "img/allout5-p.webp"
    },
    {
     "k": "b",
@@ -3073,7 +3111,7 @@ export default [
     "n": "지금 게임",
     "w": 390,
     "h": 404,
-    "img": "img/allout3-now.webp"
+    "img": "img/allout5-now.webp"
    },
    {
     "k": "p",
@@ -3087,7 +3125,7 @@ export default [
     "n": "황금 보름달과 뭉게구름",
     "w": 390,
     "h": 404,
-    "img": "img/allout3-a.webp"
+    "img": "img/allout4-p.webp"
    },
    {
     "k": "b",
@@ -3116,7 +3154,7 @@ export default [
     "n": "지금",
     "w": 390,
     "h": 404,
-    "img": "img/allout2-now.webp"
+    "img": "img/allout5-now.webp"
    },
    {
     "k": "a",
@@ -3130,7 +3168,7 @@ export default [
     "n": "달을 등지고 연달아 꽂혀 대폭발",
     "w": 390,
     "h": 404,
-    "img": "img/allout2-b.webp"
+    "img": "img/allout3-p.webp"
    },
    {
     "k": "c",
@@ -3152,7 +3190,7 @@ export default [
     "n": "지금",
     "w": 390,
     "h": 404,
-    "img": "img/allout-now.webp"
+    "img": "img/allout5-now.webp"
    },
    {
     "k": "a",
@@ -3296,7 +3334,7 @@ export default [
     "n": "뭉게구름",
     "w": 336,
     "h": 300,
-    "img": "img/death2-now.webp"
+    "img": "img/death3-now.webp"
    },
    {
     "k": "a",
@@ -3399,7 +3437,7 @@ export default [
     "n": "카드팩",
     "w": 376,
     "h": 780,
-    "img": "img/gacha2-now.webp"
+    "img": "img/gacha3-now.webp"
    },
    {
     "k": "a",
@@ -3435,7 +3473,7 @@ export default [
     "n": "카드팩",
     "w": 376,
     "h": 780,
-    "img": "img/gacha-now.webp"
+    "img": "img/gacha3-now.webp"
    },
    {
     "k": "a",

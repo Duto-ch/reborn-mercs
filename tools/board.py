@@ -1,7 +1,7 @@
 """시안 고르기 페이지에 쓸 그림(board/img)과 목록(board/topics.js)을 만든다. 새 시안은 T에 새 id로 한 줄 더한다.
 python3 tools/board.py        바뀐 원본만 다시 굽는다
 game: 지금 게임에 있는 것, open: 고를 차례, rec: 추천, play: 크게 보기에서 직접 해 보는 코드(board/play/<이름>.js), live: 카드 안에서 바로 눌러 보는 코드(같은 폴더). 고른 것은 페이지의 DB picks/<id>에 쌓인다"""
-import json, os, sys
+import hashlib, json, os, sys
 from PIL import Image, ImageSequence
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = ROOT + '/art/drafts/'; O = ROOT + '/board/img/'
 G = 6                                                      # 비교 그림에서 칸 사이 틈
@@ -13,6 +13,7 @@ fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('�
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 CUT = [('now', '안 넣음'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')]  # 화면이 잘리는 스킬
 T = [
+  dict(id='starup', g=UI, name='용병 별 승급', open=1, game='now', rec='a', o=[('now', '지금: 금빛 조각만'), ('a', '별이 모여 내려와 몸을 뚫고, 새 별이 줄에 박힘'), ('b', '떠올라 하얗게 물들었다가 빛이 날개처럼 뻗으며 각성'), ('c', '뛰어올라 별을 잡고 쾅 내려옴')], src=each(*[D + f'ui/승급/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='skbtn', live='skbtn', g=UI, name='스킬 버튼을 누르는 순간', game='a', rec='b', o=[('now', '지금: 속성 빛만'), ('a', '버튼이 펑 커졌다가 통통 돌아옴'), ('b', '용병이 빛살과 함께 튀어나옴'), ('c', '카드가 한 바퀴 돌며 날아올라 쾅, 옆 버튼도 들썩'), ('d', '카드가 베였다가 착 붙음')], src=each(*[D + f'ui/스킬버튼/sk_{k}.png' for k in ('now', 'a', 'b', 'c', 'd')])),
   dict(id='chibi_gobatk', g=MON, name='치비 고블린 공격', game='c', rec='c', o=[('now', '지금 게임'), ('a', '픽셀랩 원본: 글로 지시'), ('b', '픽셀랩 원본: 뼈대 방식'), ('c', 'A에서 몽둥이 크기를 맞추고 하얀 점을 지움')], src=each(*[D + f'monsters/chibi/공격_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='chibi_gobwalk', g=MON, name='치비 고블린 걷기: 팔과 다리는 반대로', game='b', rec='c', o=[('now', '지금 게임'), ('a', '픽셀랩 원본: 글로 지시'), ('b', '픽셀랩 원본: 뼈대 방식'), ('c', 'B의 팔과 몸 + 다리는 직접 찍음')], src=each(*[D + f'monsters/chibi/걷기_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
@@ -131,7 +132,8 @@ def frames(s, k):
     if len(s) == 5: _, c, r, k, top = s; w = (im.width - G * (c - 1)) // c; h = (im.height - G * (r - 1)) // r; box = (k % c * (w + G), k // c * (h + G)); box = (box[0], box[1] + top, box[0] + w, box[1] + h)
     elif len(s) == 2: x, y, w, h = s[1]; box = (x, y, x + w, y + h)
     return [f.convert('RGBA' if im.mode in ('RGBA', 'P') and 'transparency' in im.info or im.mode == 'RGBA' else 'RGB').crop(box) if box else f.copy() for f in ImageSequence.Iterator(im)], ms
-os.makedirs(O, exist_ok=True); out = []; ids = [t['id'] for t in T]; assert len(set(ids)) == len(ids)
+os.makedirs(O, exist_ok=True); same = {}; out = [];   # same: 똑같은 그림은 처음 것 하나만 가리킨다(아티팩트는 파일 512개까지)
+ids = [t['id'] for t in T]; assert len(set(ids)) == len(ids)
 for t in T:
     src = t.pop('src'); keys = [k for k, _ in t['o']]; assert t['game'] in keys and t.get('rec', 'a') in keys + ['a'], t['id']
     for i, (k, n) in enumerate(t['o']):
@@ -140,7 +142,7 @@ for t in T:
             if s[0].endswith('.webp') if isinstance(s[0], str) else 0: open(p, 'wb').write(open(s[0], 'rb').read())
             else:
                 F, ms = frames(s, i); q = dict(quality=90) if t['id'] == 'menu' else dict(lossless=True); F[0].save(p, method=4, **q, **(dict(save_all=True, append_images=F[1:], duration=ms, loop=0) if len(F) > 1 else {}))
-        w, h = Image.open(p).size; t['o'][i] = dict(k=k, n=n, w=w, h=h, img='img/' + fn)
+        w, h = Image.open(p).size; t['o'][i] = dict(k=k, n=n, w=w, h=h, img='img/' + same.setdefault(hashlib.sha1(open(p, 'rb').read()).hexdigest(), fn))
     out.append(t)
 open(ROOT + '/board/topics.js', 'w').write('// tools/board.py가 만든 것\nexport default ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\n')
 print(len(out), '주제', sum(len(t['o']) for t in out), '그림', sum(os.path.getsize(O + f) for f in os.listdir(O)) // 1024, 'KB')

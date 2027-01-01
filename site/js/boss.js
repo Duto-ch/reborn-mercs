@@ -3,7 +3,7 @@ import { rgba, hexc } from './gl.js';
 import { TRAIT } from './data.js';
 const R = Math.random, W = 0xffffffff, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), out = (k) => 1 - (1 - k) ** 3;
 const COL = { b_slime: '#7be05a', b_bull: '#ffa04a', b_scorpion: '#ffc23a', b_treant: '#9ae05a', b_dragon: '#7ad8ff', b_lava: '#ff7a2a', b_lich: '#5affa0', b_lion: '#a8d8ff', b_abyss: '#a06aff', b_demon: '#ff4a4a', b_succubus: '#ff5a9a' };
-const SOIL = { grass: '#efe2c4', desert: '#ffe2ae', autumn: '#f0cfa6', volcano: '#c9a090', grave: '#b9aecb', sky: '#f6f2ff', abyss: '#a99ad8', castle: '#c0a8b8' };
+const SOIL = { grass: '#efe2c4', desert: '#ffe2ae', autumn: '#f0cfa6', volcano: '#c9a090', grave: '#b9aecb', sky: '#f6f2ff', abyss: '#a99ad8', castle: '#c0a8b8', carnival: '#d8b0c8' };
 const FALL = .34, DUR = 1.05, stopX = (v, m) => v.vw - 78 + m.w / 2; // 싸우기 시작하는 자리(battle.js 의 march)
 const cel = (v, Q, k, i, x, y, c = W, s = 1) => v.r.spr(Q, `f/${k}/${i}`, x, y, c, { sx: s, sy: s });
 const rock = (v, o) => v.rk.push({ z: 0, t: 0, b: 0, ...o });

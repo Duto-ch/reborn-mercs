@@ -38,7 +38,8 @@ export const BIOMES = [
   P({ id: 'grave', n: '망자의 묘지', mons: ['ghost', 'wraith', 'skeleton', 'crow', 'spider', 'armor'], boss: 'b_lich', bn: '리치 왕', amb: [.72, .84, .98], rim: [.55, .95, .9], pt: 'fly', pc: ['#9affc8', '#7ad8ff'], sh: .34, bloom: .85, vig: .62 }),
   P({ id: 'sky', n: '천공 성소', mons: ['eye', 'frost', 'armor', 'bat', 'golem', 'hound'], boss: 'b_lion', bn: '구름사자 네펠로', amb: [.95, .93, .97], rim: [1, .95, 1], bloom: .36, pt: 'petal', pc: ['#ffc0dc', '#ffe2f0', '#ffffff'], sh: .26 }),
   P({ id: 'abyss', n: '심연의 균열', mons: ['void', 'eye', 'ghost', 'spider'], boss: 'b_abyss', bn: '심연의 군주', amb: [.86, .74, 1.04], rim: [.5, .35, .6], tint: [1.04, .95, 1.14], pt: 'fly', pc: ['#d08aff', '#8a7aff'], sh: .4, bloom: .6, vig: .7 }),
-  P({ id: 'castle', wall: 1, n: '마왕의 성', mons: ['armor', 'imp', 'void', 'skeleton'], boss: 'b_demon', bn: '마왕 발가스', amb: [.90, .68, .84], rim: [1, .35, .45], tint: [1.06, .84, 1.06], pt: 'ember', pc: ['#ff4a5a', '#ff8a4a'], sh: .42, bloom: .95, vig: .7 })
+  P({ id: 'castle', wall: 1, n: '마왕의 성', mons: ['armor', 'imp', 'void', 'skeleton'], boss: 'b_demon', bn: '마왕 발가스', amb: [.90, .68, .84], rim: [1, .35, .45], tint: [1.06, .84, 1.06], pt: 'ember', pc: ['#ff4a5a', '#ff8a4a'], sh: .42, bloom: .95, vig: .7 }),
+  P({ id: 'carnival', n: '한밤의 태엽 축제', mons: ['clockwork', 'skeleton', 'flame', 'bat'], boss: 'b_succubus', bn: '서큐버스', amb: [.84, .86, 1.0], rim: [1, .8, .5], pt: 'fly', pc: ['#ffd27a', '#ff8ac0'], sh: .36, bloom: .8, vig: .6 })
 ];
 export const MN = { slime: '새싹 슬라임', bat: '보라 박쥐', mushroom: '심술 버섯', goblin: '몽둥이 고블린', boar: '꼬마 멧돼지', mandrake: '성난 만드라고라', scorpion: '모래 전갈', cactus: '꽃선인장', mummy: '사막 미라', beetle: '청동 투구벌레', skeleton: '해골 병사', clockwork: '태엽 기사', wolf: '잿빛 늑대', imp: '불꽃 임프', golem: '바위 골렘', flame: '도깨비불', frost: '서리 요정', yeti: '새끼 설인', penguin: '고드름 기사', ghost: '떠도는 유령', wraith: '소복 귀신', crow: '두건 까마귀', spider: '보라 거미', eye: '날개 눈알', armor: '망령 갑옷', void: '공허 방울', hound: '대리석 수호견' };
 export const FLY = { bat: 20, ghost: 8, wraith: 5, eye: 18, frost: 13, flame: 9, void: 7 }, HOP = { slime: 1, mandrake: 1, cactus: 1, mushroom: 1, penguin: 1 };
@@ -49,7 +50,7 @@ export const BAL = { h0: 4.4, h: 1.205, h2: 1.09, a0: .75, a: 1.16, a2: 1.07, k:
 // ── 스테이지: 장마다 5칸, 5번째가 보스 ──
 export const STG = {
   ch: (n) => Math.floor((n - 1) / 5) + 1, sub: (n) => (n - 1) % 5 + 1, boss: (n) => n % 5 === 0,
-  bio: (n) => BIOMES[Math.floor((n - 1) / 5) % BIOMES.length], loop: (n) => Math.floor((n - 1) / 45),
+  bio: (n) => BIOMES[Math.floor((n - 1) / 5) % BIOMES.length], loop: (n) => Math.floor((n - 1) / 50),
   name: (n) => `${STG.ch(n)}-${STG.sub(n)}`,
   hp: (n) => BAL.h0 * BAL.h ** (Math.min(n, BAL.k) - 1) * BAL.h2 ** Math.max(0, n - BAL.k), early: (n) => n < 3 ? 1.5 : 1 + (BAL.e - 1) * Math.min(1, Math.max(0, (BAL.e1 - n) / (BAL.e1 - BAL.e0))), atk: (n) => BAL.a0 * BAL.a ** (Math.min(n, BAL.k) - 1) * BAL.a2 ** Math.max(0, n - BAL.k), gold: (n) => 5 * BAL.g ** (Math.min(n, BAL.k) - 1) * BAL.g2 ** Math.max(0, n - BAL.k), exp: (n) => 4 * 1.09 ** (n - 1), stone: (n) => .5 + n * .07,
   count: (n, w) => 3 + w + Math.min(2, Math.floor(n / 12))
@@ -213,14 +214,14 @@ export const DUN = [
   P({ id: 'dungeon2', wall: 1, n: '뼈무덤 지하묘', mons: ['skeleton', 'mummy', 'ghost', 'bat'], boss: 'b_scorpion', bn: '묘혈의 전갈', amb: [.96, .86, .74], rim: [1, .75, .4], pt: 'dust', pc: ['#c8a878', '#8a7050'], sh: .4, bloom: .8, vig: .72 }),
   P({ id: 'dungeon3', wall: 1, n: '독안개 하수도', mons: ['slime', 'mushroom', 'spider', 'bat'], boss: 'b_slime', bn: '하수도를 메운 것', amb: [.84, .96, .72], rim: [.7, 1, .4], pt: 'fly', pc: ['#b8e84a', '#7aa83a'], sh: .4, bloom: .8, vig: .7 }),
   P({ id: 'dungeon4', wall: 1, n: '핏빛 용광로', mons: ['imp', 'flame', 'golem', 'armor'], boss: 'b_lava', bn: '용광로의 심장', amb: [1, .76, .72], rim: [1, .4, .25], pt: 'ember', pc: ['#ff6a3a', '#c0302a'], sh: .42, heat: .0014, bloom: .85, vig: .72 }),
-  P({ id: 'dungeon5', wall: 1, n: '금지된 제단', mons: ['void', 'eye', 'ghost', 'imp'], boss: 'b_succubus', bn: '제단의 서큐버스', amb: [.86, .76, 1.04], rim: [.7, .4, 1], pt: 'fly', pc: ['#c07aff', '#7a4ae0'], sh: .42, bloom: .8, vig: .74 })
+  P({ id: 'dungeon5', wall: 1, n: '금지된 제단', mons: ['void', 'eye', 'ghost', 'imp'], boss: 'b_abyss', bn: '제단 아래의 것', amb: [.86, .76, 1.04], rim: [.7, .4, 1], pt: 'fly', pc: ['#c07aff', '#7a4ae0'], sh: .42, bloom: .8, vig: .74 })
 ];
 export const ARENA = P({ id: 'arena', wall: 1, n: '콜로세움', mons: ['armor', 'goblin', 'wolf', 'boar', 'golem', 'skeleton'], amb: [1.02, .98, .92], rim: [1, .88, .6], pt: 'dust', pc: ['#ffe2a8', '#ffcf80'], sh: .32 });
 export const TOWER = ['red', 'blue', 'green'].map((ban, i) => P({ ...DUN[[3, 0, 2][i]], ban, n: ['잿불의 탑', '서리의 탑', '이끼의 탑'][i], mons: [['imp', 'flame', 'beetle', 'golem'], ['frost', 'penguin', 'ghost', 'armor'], ['mandrake', 'mushroom', 'spider', 'slime']][i], boss: ['b_demon', 'b_dragon', 'b_treant'][i], bn: ['불타는 문지기', '얼어붙은 문지기', '뿌리내린 문지기'][i] }));
 export const OPEN = { dun: 20, col: 50, tow: 75, bnt: 100, guild: 10 };   // 이 칸의 보스를 잡으면 열린다
 export const dunE = (f) => 16 + f * 4, colE = (r) => 8 + r * 2, towE = (f) => 10 + f * 3;
 export const COL_MAX = 100, TOW_MAX = 100, WK_KEEP = .7;   // 새 주에는 지난주 기록의 이만큼부터 이어서 한다(건너뛴 보상은 바로 받음)
-// 현상수배: 날마다 아홉 보스가 돌아가며 나온다. 한 단계를 잡을 때마다 용병단 전체의 공격력과 체력이 영구히 는다
+// 현상수배: 날마다 열 보스가 돌아가며 나온다. 한 단계를 잡을 때마다 용병단 전체의 공격력과 체력이 영구히 는다
 export const bntE = (f) => 40 + f * 6, BNT = { up: .01, gem: 30 }, dayNo = (t = Date.now()) => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5), bntOf = (d = dayNo()) => d % BIOMES.length;
 export const colGem = (r) => (r > 50 ? 40 : 20 + r * 4) + (r % 10 ? 0 : r > 50 ? 200 : 300);
 export const towMat = (f) => (3 + f) * (f % 5 ? 1 : 2);

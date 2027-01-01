@@ -6,8 +6,8 @@ from paths import G,RTD,BUILD
 A=G/'art/figma';O=G/'site/bg';O.mkdir(parents=True,exist_ok=True)
 W,H,OV=480,270,96;L=W-OV;J=5
 HZ=dict(grass=187,desert=140,autumn=144,snow=141,volcano=145,grave=142,sky=153,
-    dungeon1=148,dungeon2=145,dungeon3=135,dungeon4=142,dungeon5=143,arena=154,castle=149,abyss=158)
-SRC=dict(grass=RTD/'public/assets/lobby/lobby_key.webp',desert='bg_desert.png',autumn='bg_autumn.png',snow='bg_snow.png',volcano='bg_volcano.png',grave='bg_grave.png',sky='bg_sky.png',**{k:f'bg_{k}.png' for k in ['dungeon1','dungeon2','dungeon3','dungeon4','dungeon5','arena','castle']},abyss=None)
+    dungeon1=148,dungeon2=145,dungeon3=135,dungeon4=142,dungeon5=143,arena=154,castle=149,abyss=158,carnival=128)
+SRC=dict(grass=RTD/'public/assets/lobby/lobby_key.webp',desert='bg_desert.png',autumn='bg_autumn.png',snow='bg_snow.png',volcano='bg_volcano.png',grave='bg_grave.png',sky='bg_sky.png',**{k:f'bg_{k}.png' for k in ['dungeon1','dungeon2','dungeon3','dungeon4','dungeon5','arena','castle','carnival']},abyss=None)
 def small(f):
     im=np.array(Image.open(A/f).convert('RGB')).astype(np.float32)/255
     s=cv2.resize(im**2.2,(W,H),interpolation=cv2.INTER_AREA)**(1/2.2)

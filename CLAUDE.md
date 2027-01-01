@@ -7,9 +7,9 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798841916-6346` |
-| 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798843337-3247` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798782090-7901` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798846096-c3bf` |
+| 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798846108-953a` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798846116-8373` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
 | 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798678414-7dc5` |
 
@@ -78,7 +78,7 @@
 2. `python3 tools/board.py` → `python3 tools/board_check.py`(약 30초) → `board/` 아래를 같은 경로로 올립니다. 글꼴과 틀은 `site/font`, `site/ui`의 것입니다. 손으로 고치는 것은 `board/index.html`과 `board/play/`뿐입니다.
    아티팩트 하나에 파일은 512개까지입니다(2027-01-01에 485개). 똑같은 그림은 `board.py`가 처음 것 하나만 가리키게 하니, `topics.js`에 안 나오는 `board/img` 파일은 올리지 않습니다.
 3. 기능 선언은 `{"db":{"rules":[{"path":"picks","read":"view","write":"owner"}]},"comments":{}}`. 지우면 고른 것이 저장되지 않습니다.
-4. 고른 것은 댓글로 오고, DB `picks/<id>`의 `k`, `note`에도 있습니다(`redo`는 새 시안 요청). 게임에 넣은 뒤 그 줄의 `open`을 지우고 `game`을 고른 것으로 바꿔 다시 올리면 `지난 시안`으로 갑니다.
+4. 고른 것은 댓글로 오고(대화에 알림은 오지 않으니 사용자가 "보냈어"라고 하면 읽음), DB `picks/<id>`의 `k`, `note`에도 있습니다(`redo`는 새 시안 요청). 게임에 넣은 뒤 그 줄의 `open`을 지우고 `game`을 고른 것으로 바꿔 다시 올리면 `지난 시안`으로 갑니다.
 
 ### 스킬 연출 보기 페이지
 

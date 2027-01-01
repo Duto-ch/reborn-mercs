@@ -11,6 +11,8 @@ const FAR = [[0, 0], [1, -1], [1, 0], [0, 0], [-1, 0], [-1, -1], [-1, -1], [0, 0
 const DEG = [-3, -9, -7, -1, 5, 11, 9, 3], TURN = [0, 0, 0, 1, 1, 1, 1, 0], HIP = [0, 1, 1, 0, 0, 0, 0, 0];
 // 다리: [발 왼쪽 칸, 발이 뜬 도트]. 몸통은 3~9칸
 const NL = [[7, 1], [8, 0], [7, 0], [5, 0], [3, 0], [0, 0], [1, 1], [4, 1]], FL = [[3, 0], [2, 0], [3, 1], [5, 1], [7, 1], [8, 0], [7, 0], [5, 0]];   // 디딘 발은 고르게 뒤로 밀리고, 뜬 발은 1도트 들려 앞으로
+// 방패와 다리 사이로 땅이 비치던 곳을 바지 색으로 메운다(사용자 지적): [x, y]
+const FILL = [[[4, 15], [3, 16]], [[2, 16], [3, 16]], [], [], [[6, 15]], [[6, 16]], [[6, 16]], []];
 const px = (b, x, y, c) => b.pset(x + OX, y + GY - 17, c);
 function leg(b, [x, z], up, near) { const hip = near ? 5 : 6; for (let y = 16 - up; y <= 16 - z; y++) { const k = (y - 15 + up) / (2 + up - z), hx = Math.round(hip + (x - hip) * k); for (const i of [0, 1]) px(b, hx + i, y, near ? (i ? F : Q) : B); } for (const i of [0, 1]) px(b, x + i, 17 - z, near ? B : INK); }
 function arm(b, x, y) { for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) if ((i + j) % 2 || i === 1) px(b, x + i, y + j, i === 1 && j === 1 ? R : INK); }
@@ -30,6 +32,7 @@ function cell(i) {
   for (let y = 12; y < 16; y++) row(y, y < 14 ? TURN[i] : HIP[i]).forEach((c, x) => c && px(b, x + 3, y - u, c));   // 어깨와 골반은 반대로 돈다
   head(b, -u, TURN[i], -UP[(i + 7) % 8]); arm(b, 1 + nx, 14 - u + ny);
   for (let y = 0; y < 8; y++) for (let x = 0; x < 7; x++) { const c = shield.get(x, y); if (c) px(b, x - 2 + nx, 11 + y - u + ny, c); }
+  for (const [x, y] of FILL[i]) px(b, x, y, B);
   return { b, hand: [10.5 + fx + OX, 15.5 - u + fy + GY - 17], back: i > 3 && i < 7, deg: DEG[i] };
 }
 /** 게임처럼 큰 화면 픽셀로 돌려 그린다 */
@@ -40,6 +43,10 @@ function big(c, bg) { const o = new P.Buf(W * S, H * S); if (bg) bg(o); const sw
 function now(t, bg) { const b = new P.Buf(W, H); for (let y = 0; y < 18; y++) for (let x = 0; x < 13; x++) { const c = body.get(x, y); if (c) px(b, x, y, c); } for (let y = 0; y < 8; y++) for (let x = 0; x < 7; x++) { const c = shield.get(x, y); if (c) px(b, x - 2, 11 + y, c); } for (let y = 0; y < 11; y++) for (let x = 0; x < 11; x++) { const c = sword.get(x, y); if (c) px(b, x + 8, y + 7, c); } const o = new P.Buf(W * S, H * S); if (bg) bg(o); put(o, b, (OX + 6.5) * S, (GY + 1 - Math.abs(Math.sin(t * 11)) * 3.4) * S, [OX + 6.5, GY + 1], (.07 + Math.sin(t * 11) * .04) * 57.3); return o; }
 const cells = [...Array(8).keys()].map(cell); module.exports = { cells, big, now, P, W, H, S };
 if (require.main === module) {
+  for (const [i, { b }] of cells.entries()) {   // 사방이 막힌 빈 도트가 남으면 멈춘다
+    const seen = new Set(), q = [[0, 0]]; while (q.length) { const [x, y] = q.pop(), k = y * W + x; if (x < 0 || y < 0 || x >= W || y >= H || seen.has(k) || b.get(x, y)) continue; seen.add(k); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!b.get(x, y) && !seen.has(y * W + x)) throw Error(`${i + 1}번 칸에 구멍 ${x - OX},${y - GY + 17}`);
+  }
   const bg = (o) => { o.rect(0, 0, o.w, o.h, WALL); o.rect(0, (GY + 1) * S, o.w, o.h, FLOOR); };
   const go = (i) => (o) => { bg(o); for (const [x, y, w] of [[0, 0, 5], [19, 1, 3], [37, 0, 2]]) { const X = Math.round((((x - i * 6.75) % 54 + 54) % 54 - 8) * S); for (let v = 0; v < S; v++) for (let u = 0; u < w * S; u++) o.pset(X + u, (GY + 1 + y) * S + v, B); }; };   // 게임의 행군 속도: 한 칸 0.08초에 6.75도트
   P.save(P.sheet(cells.map((c, i) => ({ buf: big(c, bg), label: String(i + 1), scale: 1 })), { cols: 4 }), at('칸.png'));

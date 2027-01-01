@@ -2,7 +2,7 @@
 export const GRADES = { 1: { n: '커먼', c: '#9aa7a4', m: 1 }, 2: { n: '언커먼', c: '#4fb06a', m: 1.6 }, 3: { n: '레어', c: '#3f8fe0', m: 2.8 }, 4: { n: '유니크', c: '#f0a92a', m: 5 } };
 // 등급 색(초록·파랑·금)과 겹치지 않는 세 속성: 짙은 빨강, 자청색, 늪색
 export const ATTR = {
-  red: { n: '붉은', c: '#d42a3c', l: [225, 40, 55], hx: '#a3152a' }, blue: { n: '푸른', c: '#7d6bff', l: [112, 92, 255], hx: '#5340c4' }, green: { n: '초록', c: '#7f9a3c', l: [120, 150, 55], hx: '#4b5f22' }
+  red: { n: '잿불', c: '#d42a3c', l: [225, 40, 55], hx: '#a3152a' }, blue: { n: '서리', c: '#7d6bff', l: [112, 92, 255], hx: '#5340c4' }, green: { n: '이끼', c: '#7f9a3c', l: [120, 150, 55], hx: '#4b5f22' }
 };
 // 공격 방식: 피해, 초당 공격, 사거리(도트), 체력
 /** 투사체가 나가는 높이(발밑에서 도트). 활은 가운데 손잡이, 낮게 든 둘은 따로 */
@@ -205,7 +205,7 @@ export const DUN = [
   P({ id: 'dungeon5', wall: 1, n: '금지된 제단', mons: ['void', 'eye', 'ghost', 'imp'], boss: 'b_succubus', bn: '제단의 서큐버스', amb: [.86, .76, 1.04], rim: [.7, .4, 1], pt: 'fly', pc: ['#c07aff', '#7a4ae0'], sh: .42, bloom: .8, vig: .74 })
 ];
 export const ARENA = P({ id: 'arena', wall: 1, n: '콜로세움', mons: ['armor', 'goblin', 'wolf', 'boar', 'golem', 'skeleton'], amb: [1.02, .98, .92], rim: [1, .88, .6], pt: 'dust', pc: ['#ffe2a8', '#ffcf80'], sh: .32 });
-export const TOWER = ['red', 'blue', 'green'].map((ban, i) => P({ ...DUN[[3, 0, 2][i]], ban, n: ['진홍의 탑', '자청의 탑', '늪빛의 탑'][i], mons: [['imp', 'flame', 'beetle', 'golem'], ['frost', 'penguin', 'ghost', 'armor'], ['mandrake', 'mushroom', 'spider', 'slime']][i], boss: ['b_demon', 'b_dragon', 'b_treant'][i], bn: ['불타는 문지기', '얼어붙은 문지기', '뿌리내린 문지기'][i] }));
+export const TOWER = ['red', 'blue', 'green'].map((ban, i) => P({ ...DUN[[3, 0, 2][i]], ban, n: ['잿불의 탑', '서리의 탑', '이끼의 탑'][i], mons: [['imp', 'flame', 'beetle', 'golem'], ['frost', 'penguin', 'ghost', 'armor'], ['mandrake', 'mushroom', 'spider', 'slime']][i], boss: ['b_demon', 'b_dragon', 'b_treant'][i], bn: ['불타는 문지기', '얼어붙은 문지기', '뿌리내린 문지기'][i] }));
 export const OPEN = { dun: 20, col: 15, tow: 15, guild: 10 };   // 이 칸의 보스를 잡으면 열린다
 export const dunE = (f) => 16 + f * 4, colE = (r) => 8 + r * 2, towE = (f) => 10 + f * 3;
 export const COL_MAX = 50, TOW_MAX = 30;

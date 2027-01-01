@@ -6,9 +6,9 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798767526-633a` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798767820-eda0` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798765757-4311` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798767396-3355` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798767828-b151` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
 | 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798678414-7dc5` |
 
@@ -192,6 +192,7 @@
 
 - 이름은 실제 인물이나 소설 인물이 아닌 오리지널로, 이명에 왕 같은 표현은 쓰지 않습니다. id는 저장에 쓰니 옛 이름 그대로입니다. 사용자나 이 문서가 옛 이름(토르스텐, 솔베이그, 라그나르 …)을 쓰면 id로 찾습니다.
 - 처음 용병은 하그나(`helga`), 콜베크(`colin`), 하겔(`stein`)(`START`).
+- 속성 이름은 잿불(`red`), 서리(`blue`), 이끼(`green`)이고 탑 이름도 같습니다(2027-01-01 사용자가 고름).
 - 속성 색은 등급 색과 겹치지 않게 짙은 빨강, 자청색, 짙은 늪색(`ATTR`).
 - 용병단 레벨은 5분에 8레벨(`lvNeed`의 165). 한 시간쯤에 39~45레벨, 치명 확률 65~75단계가 기준입니다.
 - 초월 치명: 치명타가 나면 한 번 더 굴립니다. 훈련 `sc`, `sd`는 비싸고, 치명 확률 30단계에 열립니다.

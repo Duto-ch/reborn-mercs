@@ -31,7 +31,7 @@ export const SYN = {
 const P = (o) => ({ sat: 1.06, vig: .36, bloom: .55, tint: [1, 1, 1], ...o });
 export const BIOMES = [
   P({ id: 'grass', n: '푸른 초원', mons: ['slime', 'mushroom', 'bat', 'goblin', 'boar', 'mandrake'], boss: 'b_slime', bn: '슬라임 대왕', amb: [1.02, 1, .96], rim: [1, .98, .8], pt: 'petal', pc: ['#ffffff', '#ffd0e0', '#fff3a8'], sh: .30 }),
-  P({ id: 'desert', n: '노을 사막', mons: ['scorpion', 'cactus', 'beetle', 'mummy', 'goblin'], boss: 'b_scorpion', bn: '황금 전갈 여왕', amb: [1.02, .96, .90], rim: [1, .86, .55], pt: 'dust', pc: ['#ffe2a8', '#ffcf80'], sh: .32, heat: .0016 }),
+  P({ id: 'desert', n: '노을 사막', mons: ['scorpion', 'cactus', 'beetle', 'mummy', 'goblin'], boss: 'b_bull', bn: '쇠뿔 족장 우르곤', amb: [1.02, .96, .90], rim: [1, .86, .55], pt: 'dust', pc: ['#ffe2a8', '#ffcf80'], sh: .32, heat: .0016 }),
   P({ id: 'autumn', n: '단풍 수도원', mons: ['mandrake', 'wolf', 'crow', 'boar', 'spider', 'mushroom'], boss: 'b_treant', bn: '천년 고목', amb: [1.0, .93, .88], rim: [1, .78, .5], pt: 'leaf', pc: ['#ff8a3a', '#ffbe4a', '#e2502c'], sh: .34 }),
   P({ id: 'snow', n: '오로라 설원', mons: ['frost', 'penguin', 'yeti', 'wolf'], boss: 'b_dragon', bn: '빙룡 글라키에스', amb: [.86, .93, 1.08], rim: [.75, .95, 1], pt: 'snow', pc: ['#ffffff', '#d8ecff'], sh: .26 }),
   P({ id: 'volcano', n: '잿불 화산', mons: ['imp', 'golem', 'flame', 'skeleton'], boss: 'b_lava', bn: '용암 군주', amb: [.92, .78, .74], rim: [1, .55, .28], pt: 'ember', pc: ['#ffb03a', '#ff6a2a'], sh: .36, heat: .0022, bloom: .8 }),
@@ -43,7 +43,7 @@ export const BIOMES = [
 export const MN = { slime: '새싹 슬라임', bat: '보라 박쥐', mushroom: '심술 버섯', goblin: '몽둥이 고블린', boar: '꼬마 멧돼지', mandrake: '성난 만드라고라', scorpion: '모래 전갈', cactus: '꽃선인장', mummy: '사막 미라', beetle: '청동 투구벌레', skeleton: '해골 병사', clockwork: '태엽 기사', wolf: '잿빛 늑대', imp: '불꽃 임프', golem: '바위 골렘', flame: '도깨비불', frost: '서리 요정', yeti: '새끼 설인', penguin: '고드름 기사', ghost: '떠도는 유령', crow: '두건 까마귀', spider: '보라 거미', eye: '날개 눈알', armor: '망령 갑옷', void: '공허 방울', hound: '대리석 수호견' };
 export const FLY = { bat: 20, ghost: 8, eye: 18, frost: 13, flame: 9, void: 7 }, HOP = { slime: 1, mandrake: 1, cactus: 1, mushroom: 1, penguin: 1 };
 // 보스 특성: [이름, 설명]
-export const TRAIT = { b_slime: ['분열', '체력이 줄면 새끼 슬라임을 소환합니다'], b_scorpion: ['맹독', '맞은 용병은 6초 동안 중독됩니다'], b_treant: ['재생', '계속 회복합니다. RUSH 중에는 멈춥니다'], b_dragon: ['빙결', '강공격에 맞으면 재사용 시간이 3초 늘어납니다'], b_lava: ['화염 지대', '가까이 선 용병이 불에 탑니다'], b_lich: ['소환', '해골 병사를 계속 부릅니다'], b_lion: ['보호막', 'RUSH에 부딪히면 깨집니다'], b_abyss: ['침묵', '용병 한 명의 스킬을 봉인합니다'], b_succubus: ['매혹', '용병 한 명의 스킬을 봉인합니다'], b_demon: ['광폭', '체력 40%부터 공격력이 1.7배가 됩니다'] };
+export const TRAIT = { b_slime: ['분열', '체력이 줄면 새끼 슬라임을 소환합니다'], b_bull: ['출혈', '맞은 용병은 6초 동안 피를 흘립니다'], b_scorpion: ['맹독', '맞은 용병은 6초 동안 중독됩니다'], b_treant: ['재생', '계속 회복합니다. RUSH 중에는 멈춥니다'], b_dragon: ['빙결', '강공격에 맞으면 재사용 시간이 3초 늘어납니다'], b_lava: ['화염 지대', '가까이 선 용병이 불에 탑니다'], b_lich: ['소환', '해골 병사를 계속 부릅니다'], b_lion: ['보호막', 'RUSH에 부딪히면 깨집니다'], b_abyss: ['침묵', '용병 한 명의 스킬을 봉인합니다'], b_succubus: ['매혹', '용병 한 명의 스킬을 봉인합니다'], b_demon: ['광폭', '체력 40%부터 공격력이 1.7배가 됩니다'] };
 
 export const BAL = { h0: 4.4, h: 1.43, a0: .75, a: 1.33, g: 1.215, f0: 12, f: 1.16, fk: 50, f2: 1.05, st: 1.6, ro: 1.025, e: 6, e0: 8, e1: 28 }; // e 초반 일반 몬스터의 체력 배수: 한 방에 죽지 않게 첫 모집 뒤(1-3)부터 곱하고, e0 번째 칸부터 줄어 e1 에서 1. 앞의 두 칸은 2, f 명성이 스테이지마다 느는 배수, fk 번째 칸부터는 f2 (별이 곱해지는 힘이 적 체력 h 를 앞지르면 폭주한다). st 별 하나, ro 명부의 별 하나가 곱하는 힘
 // ── 스테이지: 장마다 5칸, 5번째가 보스 ──
@@ -155,7 +155,7 @@ export const GATE = { opt: 0, merc: 2, gacha: 2, forge: 5, quick: 5, trip: 10 };
 export const QUESTS = [
   ['skill', 3, '스킬을 직접 3번 쓰세요', { gem: 100 }], ['train', 5, '훈련을 5번 하세요', { gem: 100 }], ['ram', 1, 'RUSH 버튼을 누르세요', { gem: 200 }], ['flip', 1, '빛날 때 눌러 더 세게 튕기세요', { gem: 100 }], ['stage', 2, '1-3까지 가세요', { gem: 1200 }],
   ['pull', 10, '10회 모집을 하세요', { gem: 200 }], ['field', 1, '새 용병을 출전시키세요', { gem: 100 }], ['all', 2, '스킬을 이어 총공격 2번 하세요', { gem: 200 }], ['stage', 5, '슬라임 대왕을 잡으세요', { gem: 300, stone: 30 }], ['forge', 3, '대장간에서 3번 강화하세요', { stone: 40 }],
-  ['train', 60, '훈련을 60번 하세요', { gem: 150 }], ['stage', 10, '황금 전갈 여왕을 잡으세요', { gem: 300, stone: 60 }], ['party', 4, '용병 4명을 편성하세요', { gem: 150 }], ['goblin', 1, '보물 고블린을 잡으세요', { gem: 200 }],
+  ['train', 60, '훈련을 60번 하세요', { gem: 150 }], ['stage', 10, '쇠뿔 족장 우르곤을 잡으세요', { gem: 300, stone: 60 }], ['party', 4, '용병 4명을 편성하세요', { gem: 150 }], ['goblin', 1, '보물 고블린을 잡으세요', { gem: 200 }],
   ['star', 1, '용병의 별을 올리세요', { gem: 200 }], ['stage', 15, '천년 고목을 잡으세요', { gem: 500, stone: 100 }], ['forgelv', 7, '장비를 +7까지 강화하세요', { gem: 300 }],
   ['kill', 500, '몬스터 500마리를 잡으세요', { gem: 300 }], ['stage', 20, '빙룡 글라키에스를 잡으세요', { gem: 500, stone: 200 }], ['chain', 4, '4 CHAIN을 이으세요', { gem: 300 }], ['rebirth', 1, '환생을 하세요', { gem: 1000 }],
   ['stage', 25, '용암 군주를 잡으세요', { gem: 600, stone: 300 }], ['party', 5, '용병 5명을 편성하세요', { gem: 150 }], ['pull', 60, '용병 60명을 모집하세요', { gem: 600 }], ['forgelv', 12, '장비를 +12까지 강화하세요', { gem: 500 }], ['stage', 30, '리치 왕을 잡으세요', { gem: 800, stone: 500 }],

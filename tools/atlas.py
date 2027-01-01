@@ -19,6 +19,7 @@ def op(p): return Image.open(p).convert('RGBA')
 # ── 용병 ──
 chars={}
 MC=G/'art/mercs';MJ=json.loads((MC/'mercs.json').read_text())   # 사용자가 고친 용병(tools/mercs.py가 PSD에서 만듦). 있으면 RTD 그림 대신 쓴다
+WALK=json.loads((MC/'walk.json').read_text())
 for c in D['ROSTER']:
     i=c['id'];m=man['char_'+i];s=op(CU/m['file']);an=m['animations'];rig=m.get('rig');px,py=m.get('pivotX',28),m.get('pivotY',20)
     H=s.height;f0=np.array(s.crop((0,0,56,H)))[...,3];foot=int(np.where(f0.any(1))[0].max())+1
@@ -39,6 +40,9 @@ for c in D['ROSTER']:
         if 'wq' in v: e['wq']=v['wq']
         # 프레임별 [쥐는 점 x,y(기준점 상대), 각도, 뒤, 손들]
         e['rf']={str(f):[round(r[0]-px,1),round(r[1]-foot,1),round(r[2],1),int(bool(r[3])),[[round(h[0]-px,1),round(h[1]-foot,1)] for h in r[4]]] for f,r in enumerate(rig['frames']) if f in mp}
+    if i in WALK:   # 걷는 여덟 칸(art/drafts/mercs_walk/). 없는 용병은 서 있는 그림으로 뛴다
+        w=WALK[i];s=op(MC/f'{i}_walk.png');e['walk']=8
+        for k in range(8): add(f'c/{i}/w{k}',s.crop((k*s.width//8,0,(k+1)*s.width//8,s.height)),*w['foot']);e['rf'][f'w{k}']=w['rf'][k]
     chars[i]=e
 # ── 몬스터 ──
 mons={}
@@ -157,7 +161,7 @@ sp={'k':(0x2b,0x1d,0x2f,255),'a':(178,150,220,255),'A':(236,222,255,255),'b':(12
 add('x/stone',px(['...kkk...','..kAAak..','.kAAaabk.','.kAaaabk.','kAaaabbck','kaaabbcck','.kabbcck.','..kkkkk..'],sp),4,4)
 add('x/ticket',px(['kkkkkkkkkkk','kYYYYYYYYyk','kYkYyyyyyok','.kkyrryyok.','.kkyrryyok.','kYkyyyyyyok','kyyyyyyyook','kkkkkkkkkkk'],{**cp,'r':(214,74,66,255)}),5,4)
 # ── 포장 ──
-walk={v[0] for n,v in names.items() if v and (n[:2]=='m/' and n.count('/')>1 or n[:2]=='f/' and n.split('/')[1] in NEW)} # 걷는 그림은 뒤로 미뤄 둘째 장에 모은다
+walk={v[0] for n,v in names.items() if v and (n[:2]=='m/' and n.count('/')>1 or n[:2]=='c/' and '/w' in n or n[:2]=='f/' and n.split('/')[1] in NEW)} # 걷는 그림은 뒤로 미뤄 둘째 장에 모은다
 items=sorted(pool.items(),key=lambda t:(t[0] in walk,-t[1].shape[0],-t[1].shape[1]));S=2048;pages=[];place={}
 class Page:
     def __init__(s): s.im=np.zeros((S,S,4),np.uint8);s.sh=[]

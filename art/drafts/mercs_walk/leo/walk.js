@@ -47,6 +47,9 @@ if (require.main === module) {
     const seen = new Set(), q = [[0, 0]]; while (q.length) { const [x, y] = q.pop(), k = y * W + x; if (x < 0 || y < 0 || x >= W || y >= H || seen.has(k) || b.get(x, y)) continue; seen.add(k); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!b.get(x, y) && !seen.has(y * W + x)) throw Error(`${i + 1}번 칸에 구멍 ${x - OX},${y - GY + 17}`);
   }
+  // 게임에 넣는 것: 검을 뺀 몸(왼쪽을 봄)과 쥐는 자리 → art/mercs/. 그다음 python3 tools/atlas.py
+  const o = new P.Buf(W * 8, H), rf = cells.map((c, i) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = c.b.get(x, y); if (q) o.pset(i * W + W - 1 - x, y, q); } const x = W / 2 - c.hand[0], y = c.hand[1] - H + 1; return [x, y, -c.deg, +c.back, [[x - 1.5, y - 2.5]]]; });
+  P.save(o, at('../../../mercs/leo_walk.png')); const J = at('../../../mercs/walk.json'), fs = require('fs'), all = fs.existsSync(J) ? JSON.parse(fs.readFileSync(J)) : {}; all.leo = { foot: [W / 2, H - 1], rf }; fs.writeFileSync(J, JSON.stringify(all));
   const bg = (o) => { o.rect(0, 0, o.w, o.h, WALL); o.rect(0, (GY + 1) * S, o.w, o.h, FLOOR); };
   const go = (i) => (o) => { bg(o); for (const [x, y, w] of [[0, 0, 5], [19, 1, 3], [37, 0, 2]]) { const X = Math.round((((x - i * 6.75) % 54 + 54) % 54 - 8) * S); for (let v = 0; v < S; v++) for (let u = 0; u < w * S; u++) o.pset(X + u, (GY + 1 + y) * S + v, B); }; };   // 게임의 행군 속도: 한 칸 0.08초에 6.75도트
   P.save(P.sheet(cells.map((c, i) => ({ buf: big(c, bg), label: String(i + 1), scale: 1 })), { cols: 4 }), at('칸.png'));

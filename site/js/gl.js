@@ -28,11 +28,11 @@ precision highp float; in vec2 uv; out vec4 o; uniform sampler2D a; uniform vec2
 const BRI = `#version 300 es
 precision highp float; in vec2 uv; out vec4 o; uniform sampler2D a; uniform float th,k; void main(){ vec3 c=texture(a,uv).rgb; float m=max(c.r,max(c.g,c.b)); o=vec4(c*smoothstep(th,th+.22,m)*k,0.); }`;
 const FIN = `#version 300 es
-precision highp float; in vec2 uv; out vec4 o; uniform sampler2D a,b1,b2; uniform vec3 tint,fl; uniform float sat,vig,flash,ca,bloom,dim,time; uniform vec2 heat; uniform vec4 ed;
-void main(){ vec2 u=uv; if(heat.x>0.) u.x+=sin(uv.y*90.+time*3.)*heat.x*smoothstep(heat.y-.16,heat.y,uv.y)*(1.-smoothstep(heat.y,heat.y+.1,uv.y));
+precision highp float; in vec2 uv; out vec4 o; uniform sampler2D a,b1,b2; uniform vec3 tint,fl; uniform float sat,vig,flash,ca,bloom,dim,time,see; uniform vec2 heat; uniform vec4 ed;
+void main(){ vec2 u=uv,w=vec2(uv.x,1.-(1.-uv.y)/see); if(heat.x>0.) u.x+=sin(w.y*90.+time*3.)*heat.x*smoothstep(heat.y-.16,heat.y,w.y)*(1.-smoothstep(heat.y,heat.y+.1,w.y));
  vec3 c; if(ca>0.){ vec2 k=(uv-.5)*ca; c=vec3(texture(a,u+k).r,texture(a,u).g,texture(a,u-k).b);} else c=texture(a,u).rgb;
  vec3 g=texture(b1,u).rgb*.8+texture(b2,u).rgb*1.1; float L=dot(c,vec3(.3,.59,.11));
- c=mix(vec3(L),c,sat)*tint*(1.-dim); c+=g*bloom*(1.-c*.65); vec2 q=uv-vec2(.5,.52); c*=1.-vig*smoothstep(.18,.62,dot(q,q)*1.6); c=mix(c,ed.rgb,ed.a*smoothstep(.12,.55,dot(q,q)*1.6));
+ c=mix(vec3(L),c,sat)*tint*(1.-dim); c+=g*bloom*(1.-c*.65); vec2 q=w-vec2(.5,.52); c*=1.-vig*smoothstep(.18,.62,dot(q,q)*1.6); c=mix(c,ed.rgb,ed.a*smoothstep(.12,.55,dot(q,q)*1.6));
  c=mix(c,fl,flash); o=vec4(c,1.); }`;
 
 class Batch {
@@ -132,7 +132,7 @@ export class Renderer {
     gl.disable(gl.BLEND);
     const bl = (a, b) => { this.full(this.pb, b, { a }, (u) => gl.uniform2f(u.d, 1 / a.w, 0)); this.full(this.pb, a, { a: b }, (u) => gl.uniform2f(u.d, 0, 1 / a.h)); };
     bl(this.b1, this.b1t); this.full(this.pb, this.b2, { a: this.b1 }, (u) => gl.uniform2f(u.d, 1 / this.b1.w, 0)); bl(this.b2, this.b2t); bl(this.b2, this.b2t);
-    this.full(this.pf, null, { a: this.fm, b1: this.b1, b2: this.b2 }, (u) => { gl.uniform3fv(u.tint, g.tint); gl.uniform3fv(u.fl, g.fl || [1, 1, 1]); for (const k of ['sat', 'vig', 'flash', 'ca', 'bloom', 'dim', 'time']) gl.uniform1f(u[k], g[k] || 0); gl.uniform2f(u.heat, g.heat || 0, g.heatY || .5); gl.uniform4fv(u.ed, g.ed || [0, 0, 0, 0]); });
+    this.full(this.pf, null, { a: this.fm, b1: this.b1, b2: this.b2 }, (u) => { gl.uniform3fv(u.tint, g.tint); gl.uniform3fv(u.fl, g.fl || [1, 1, 1]); for (const k of ['sat', 'vig', 'flash', 'ca', 'bloom', 'dim', 'time']) gl.uniform1f(u[k], g[k] || 0); gl.uniform1f(u.see, g.see || 1); gl.uniform2f(u.heat, g.heat || 0, g.heatY || .5); gl.uniform4fv(u.ed, g.ed || [0, 0, 0, 0]); });
     gl.enable(gl.BLEND); use(); this.pass(this.N, V);
   }
 }

@@ -1,4 +1,4 @@
-// 길드 의뢰 창 시안. a 풍경 카드, a2 그것을 다듬은 것(가는 중이면 걷고 배경이 흐름), b 의뢰서 게시판, c 여정 길. 지금 창(ui.jobs)을 연 뒤 dress(k, G.ui, G.D)로 속만 갈아 끼운다.
+// 길드 의뢰 창 시안. a 풍경 카드, a2 그것을 다듬은 것(가는 중이면 걷고 배경이 흐름), a3 a2 카드에 윈도우 창 같은 상단 바, a4 창 전체까지, b 의뢰서 게시판, c 여정 길. 지금 창(ui.jobs)을 연 뒤 dress(k, G.ui, G.D)로 속만 갈아 끼운다.
 const BG = [0, 'grass', 'autumn', 'desert', 'snow', 'dungeon2', 'grave', 'dungeon1', 'dungeon5', 'volcano', 'castle'];
 const CSS = `
 .ja,.jb2,.jc{position:relative;color:#fff;font:14px/1.2 Gal}.q *{box-sizing:border-box}
@@ -55,6 +55,21 @@ const CSS = `
 .jd .e{width:32px;height:36px;margin-right:5px;background:#120a1a66;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px);display:grid;place-content:center;font-size:20px;color:#fffc;box-shadow:inset 0 0 0 2px #ffffff90}.jd.idle .m{bottom:35px}
 .jd .cs{left:6px;bottom:6px;display:flex;gap:4px}.jd .cs span{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 6px;background:#1a1020d0;box-shadow:0 0 0 2px var(--ink);font-size:14px;white-space:nowrap;margin:0;color:#fff}.jd .cs .wt{color:#ffe36b}.jd .wa{left:auto;right:7px;bottom:53px}
 .q .gx{position:relative;height:18px;margin:8px 4px 12px;background:#241829;box-shadow:0 0 0 2px var(--ink);text-align:center;font:14px/18px Gal;color:#fff}.q .gx i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#ffe98a 0 3px,#f3b32c 3px 12px,#c9791a 12px)}.q .gx b{position:relative;font-weight:400;text-shadow:var(--ol)}
+/* a3: 카드의 상단 바 */
+.w3 .jd{height:108px;margin-bottom:12px}
+.w3 .jd .tb{left:0;right:0;top:0;height:27px;z-index:1;background:linear-gradient(90deg,var(--j),color-mix(in srgb,var(--j) 55%,#1a1020) 78%);box-shadow:inset 0 2px #ffffff5c,inset 2px 0 #ffffff38,inset 0 -2px #0005,0 2px var(--ink)}
+.w3 .jd .lv{background:none;clip-path:none;padding:6px 0 0 8px;font-size:15px;height:27px;z-index:2;text-shadow:var(--ol)}
+.w3 .jd h3{left:calc(var(--lw) - 12px);top:4px;font-size:18px;z-index:2}
+.w3 .jd .rw{right:4px;top:4px;height:19px;padding:0 6px;font-size:15px;z-index:2;background:#1a1020;box-shadow:inset 0 0 0 1px #0009,inset 2px 2px #0008,1px 1px #ffffff50}
+.w3 .jd .far{top:27px;height:37px}.w3 .jd .gr{top:64px}.w3 .jd .sh1{background:linear-gradient(#0000 60%,#120a1a80)}.w3 .jd.end .glow{top:29px}
+/* a4: 창 전체 */
+.w4{padding-top:0}.w4>h2{height:36px;margin:0 -2px 11px!important;padding:0 44px 0 38px!important;display:flex!important;align-items:center;font-size:20px;background:linear-gradient(90deg,#3a55b8,#6a8fe0 70%,#8fb4f0);box-shadow:inset 0 2px #ffffff70,inset 0 -3px #0004,0 2px var(--ink);min-height:0}
+.w4 .ic{position:absolute;left:8px;top:8px;z-index:3}.w4 .ic .px{height:20px;width:auto}
+.w4>.x{top:6px!important;right:6px!important;width:26px;height:24px;min-width:0;min-height:0;padding:0;display:grid;place-content:center;background:#d8503f;color:#fff;font:20px/1 Gal;box-shadow:inset 2px 2px #ff9b86,inset -2px -2px #8f2a24,0 0 0 2px var(--ink);z-index:4}
+.w4>.x::after{content:'';position:absolute;inset:-10px}
+.w4 .pg i,.w4 .gx i{background:repeating-linear-gradient(90deg,#f3b32c 0 8px,#241829 8px 10px);box-shadow:inset 0 3px #ffe98a,inset 0 -5px #c9791a88}
+.w4 .pg,.w4 .gx{box-shadow:0 0 0 2px var(--ink),inset 2px 2px #0008,2px 3px #ffffff60}
+.w4 .jd{box-shadow:0 0 0 2px var(--ink),0 0 0 4px #e6dcc8,0 0 0 6px var(--ink),0 9px 0 -1px #0003}
 @media(prefers-reduced-motion:reduce){.jd *{animation:none!important}}
 `;
 /** 배경 그림은 땅이 띠로 나뉘어 있어 한 장으로 이어 붙인다 */
@@ -65,6 +80,7 @@ async function flat(ui, id) {
 }
 export async function dress(k, ui, D) {
   const st = ui.st, l = st.jobs(), P = {}; for (const j of l) P[j.l] ||= await flat(ui, BG[j.l]); document.querySelector('#qst')?.remove(); document.head.insertAdjacentHTML('beforeend', `<style id="qst">${CSS}</style>`);
+  const S = k; if (/a[34]/.test(k)) k = 'a2';
   const card = (j, i) => {
     const J = D.JOBS[j.l], left = j.t && st.jobLeft(j), end = j.t && !left, p = j.t ? 1 - left / (J[1] * 36e5) : 0, w = D.CLS[j.want] || D.ORG[j.want];
     const hz = ui.art.bg[BG[j.l]].hz, base = k === 'a' ? [384, 62] : k === 'b' ? [300, 30] : [190, 26], y = Math.round(base[1] - hz * base[0] / 384);
@@ -75,7 +91,7 @@ export async function dress(k, ui, D) {
     const m = (s) => j.t ? j.p.map((q) => ui.merc(q, s)).join('') : '';
     if (k === 'a2') {
       const lw = j.l > 9 ? 74 : 66, say = (x) => x.replace('즉시 완료', '바로 완료');
-      return `<div class="jd ${end ? 'end' : j.t ? 'go' : 'idle'}" ${v.slice(0, -1)};--f:url(${P[j.l][1]});--g:url(${P[j.l][2]});--lw:${lw}px"><div class="far"></div><div class="gr"></div><div class="sh1"></div>${lv}${h}<div class="rw ${j.b ? 'up' : ''}">${ui.gem(st.jobGem(j))}</div>
+      return `<div class="jd ${end ? 'end' : j.t ? 'go' : 'idle'}" ${v.slice(0, -1)};--f:url(${P[j.l][1]});--g:url(${P[j.l][2]});--lw:${lw}px"><div class="far"></div><div class="gr"></div><div class="sh1"></div>${S === 'a2' ? '' : '<div class="tb"></div>'}${lv}${h}<div class="rw ${j.b ? 'up' : ''}">${ui.gem(st.jobGem(j))}</div>
         <div class="m n${j.n}">${j.t ? j.p.map((q, n) => `<span style="--i:${n}">${ui.merc(q, 2)}</span>`).join('') : Array(j.n).fill('<div class="e">+</div>').join('')}</div>
         ${end ? '<div class="glow"></div>' + [[44, 38, 0], [130, 34, .5], [176, 60, .9], [14, 62, .3]].map(([x, y, d]) => `<div class="sp" style="left:${x}px;top:${y}px;animation-delay:-${d}s"></div>`).join('') : ''}
         ${j.t ? `<div class="pg"><i style="width:${p * 100}%"></i><b>${end ? '완료' : ui.clock(left)}</b></div>` : `<div class="cs"><span>${ui.hrs(J[1])}</span><span>★${j.st}</span></div><div class="cs wa">${want}</div>`}${say(b)}</div>`;
@@ -84,6 +100,6 @@ export async function dress(k, ui, D) {
     if (k === 'b') return `<div class="jb2" ${v}>${lv}${h}<div class="m">${m(1.5)}</div>${end ? '<img class="seal" src="./ui/deed_seal.png" alt="">' : ''}${j.t ? `${end ? '' : bar}${n}` : `${want}<span class="n i">${ui.hrs(J[1])} · ${j.n}명 · ★${j.st}</span>`}${g}${b}</div>`;
     return `<div class="jc" ${v}><div class="h">${lv}${h}${g}</div><div class="w"><div class="rd"><i style="width:${p * 100}%"></i></div><span class="hm">${ui.img('i/emblem_guild', 2)}</span><div class="to"></div>${j.t ? `<div class="m">${m(1.5)}</div>` : ''}</div><div class="f">${n}${j.t ? '' : want + `<span>★${j.st}</span>`}${b}</div></div>`;
   };
-  const sh = document.querySelector('#modal .sh'), gl = st.s.guild; sh.classList.add('q'); sh.querySelectorAll('.job').forEach((e, i) => i ? e.remove() : e.outerHTML = `<div class="${k === 'b' ? 'brd' : k === 'c' ? 'map' : ''}" style="${k[0] === 'a' ? 'padding:6px 4px 0' : 'margin-bottom:8px'}">${l.map(card).join('')}</div>`);
+  const sh = document.querySelector('#modal .sh'), gl = st.s.guild; sh.classList.add('q'); if (S !== 'a2') sh.classList.add(...({ a3: ['w3'], a4: ['w3', 'w4'] }[S] || [])); if (S === 'a4') sh.insertAdjacentHTML('beforeend', `<span class="ic">${ui.img('i/emblem_guild', 2)}</span>`); sh.querySelectorAll('.job').forEach((e, i) => i ? e.remove() : e.outerHTML = `<div class="${k === 'b' ? 'brd' : k === 'c' ? 'map' : ''}" style="${k[0] === 'a' ? 'padding:6px 4px 0' : 'margin-bottom:8px'}">${l.map(card).join('')}</div>`);
   if (k === 'a2') { const nd = D.jobNeed(gl.lv), mx = gl.lv >= D.JOB_MAX; sh.querySelector('.jx').outerHTML = `<div class="gx"><i style="width:${mx ? 100 : gl.xp / nd * 100}%"></i><b>${mx ? 'MAX' : gl.xp + ' / ' + nd}</b></div>`; }
 }

@@ -6,9 +6,9 @@
 | 곳 | 주소 | slug | 마지막으로 올린 버전 |
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
-| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798769560-23fa` |
+| 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798770042-4b09` |
 | 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798765757-4311` |
-| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798769608-cc06` |
+| 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798770062-cfe9` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
 | 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798678414-7dc5` |
 
@@ -24,6 +24,7 @@
 - **창 디자인**(2026-12-31): 2차까지 보고 사용자가 `window2` A(1차의 B, 큰 그림 카드)를 골라 게임의 모든 창에 넣었습니다. 금테 틀 `ui/frame.png`은 `style.css`의 `.sh`, 그림이 위를 채우는 용병 정보와 원정 창은 `.hero`(`ui.js`의 `info`, `prep`), 나머지 창은 제목 줄에 지금 지역의 배경이 깔립니다(`modal`의 `--bg`). 틀과 별은 `art/drafts/ui/창/draw.py`가 굽습니다. 고르지 않은 시안의 코드는 그 옆 `mod.js`(예전 창에 입히는 것이라 지금 게임에서는 돌지 않음).
 - 밸런스 기획자였던 지인의 평(2026-12-30): "좁나깍아야겟다"(많이 다듬어야겠다는 뜻으로 읽음. 어디를 말한 것인지는 못 들음).
 - **10장 만들기**: 사용자가 나중에 10장을 만들어 서큐버스를 그 보스로 옮기기로 했습니다. 그때까지는 던전 다섯째 `금지된 제단`(5, 10, 15층)의 보스 `b_succubus`입니다. 옮기면 제단의 보스를 다시 정합니다(전에는 `b_abyss` '제단 아래의 것'). 특성 `매혹`은 심연의 군주의 침묵과 같은 규칙입니다.
+- **10장 몬스터**(2027-01-01 사용자가 준 그림): 해골 병사(`skeleton`)는 예전 해골 검병을 대신해 나오던 곳 모두에 들어갔고, 태엽 기사(`clockwork`, 42x47도트)는 그림과 이름만 넣어 두고 아직 어느 장에도 나오지 않습니다. 둘 다 공격 그림이 없어 때릴 때 몸만 기울입니다. 굽는 코드와 예전 해골은 `art/drafts/monsters/ch10/`.
 - 서큐버스 그림은 사용자가 고쳐 준 PSD(`art/drafts/monsters/succubus/받은것/서큐버스.psd`)입니다. 그 옆 `parts.py`가 부위를 나누고 `compose.py`가 부위별 픽셀랩 움직임을 겹쳐 `art/figma/b_succubus.png`와 `art/walk/b_succubus*.png`를 만듭니다(공격은 불이 멀리 나가 216도트 칸. 불은 사용자 요청으로 앞줄 용병 쪽으로 기울임: `LEAN`. 뿜은 뒤 땅에서 터지는 불은 사용자가 준 `불폭발.gif`이고, 이펙트 `b_succubus_atk`로 따로 틉니다). 의상은 가슴 앞과 골반이 덮여 있고 자세는 당당한 보스답게 둡니다.
 - **용병 그림은 사용자가 고친 PSD에서 나옵니다**(2027-01-01, `art/drafts/mercs_psd/mercs_70_v2.psd`, 70명 중 48명이 바뀐 1차본). `tools/mercs.py`가 처음 보낸 `mercs_70.psd`와 견주어 바뀐 용병만 `art/mercs/`에 만들고(예전 칸마다 몸의 줄이 밀린 만큼 새 몸을 똑같이 밀고, 마법 고리와 반짝임은 그대로 얹음) `atlas.py`가 RTD 그림 대신 씁니다. 다음 판을 받으면 `NEW`만 바꿔 [`mercs.py` → `atlas.py`]. PSD는 용병 이름 폴더마다 [몸 · 방패 · 반짝임 · 무기 · 활시위] 레이어이고 손이 없으며 오른쪽을 봅니다(게임 아틀라스는 왼쪽). 무기는 손이 아니라 칸 가운데에 놓여 있어 쥐는 곳은 손잡이 끝에서 잽니다. `무기 1`, `무기 2`로 나뉜 이바크, 마리스크, 울카르는 쌍무기입니다(`w2/<id>`, `view.js`의 `puppet`과 `ui.js`의 `drawMerc`가 뒷손에 그림).
 - **용병 걷기**(2027-01-01): 레온딘만 걷는 여덟 칸이 있고(2차를 사용자가 골라 넣음), 나머지는 `view.js`의 `hero`가 몸을 통째로 띄우고 기울입니다. `node art/drafts/mercs_walk/leo/walk.js`가 `art/mercs/leo_walk.png`(검을 뺀 몸)와 `walk.json`(쥐는 자리)을 만들고 `atlas.py`가 `c/leo/w0`~`w7`로 묶습니다. 다른 용병도 `walk.json`에 더하면 저절로 걷습니다. PSD가 바뀌면 그 폴더의 `body`, `shield`, `sword`도 다시 뽑습니다. 손발 자리와 타이밍만 사용자가 준 마네킹 GIF(Otterisk, 조건 모름, 저장소에 넣지 않음)에서 보고 옮겼습니다.

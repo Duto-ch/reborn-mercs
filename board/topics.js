@@ -1,6 +1,68 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "chibi_goblin",
+  "g": "몬스터",
+  "name": "치비 몽둥이 고블린",
+  "game": "now",
+  "rec": "a",
+  "open": 1,
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 850,
+    "h": 525,
+    "img": "img/chibi_goblin-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "용병처럼 머리가 크고 몸이 작음",
+    "w": 850,
+    "h": 525,
+    "img": "img/chibi_goblin-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "키는 그대로, 그림만 단순하게",
+    "w": 850,
+    "h": 525,
+    "img": "img/chibi_goblin-b.webp"
+   }
+  ]
+ },
+ {
+  "id": "chibi_armor",
+  "g": "몬스터",
+  "name": "치비 망령 갑옷",
+  "game": "now",
+  "rec": "a",
+  "open": 1,
+  "o": [
+   {
+    "k": "now",
+    "n": "지금",
+    "w": 850,
+    "h": 525,
+    "img": "img/chibi_armor-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "용병처럼 머리가 크고 몸이 작음",
+    "w": 850,
+    "h": 525,
+    "img": "img/chibi_armor-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "키는 그대로, 그림만 단순하게",
+    "w": 850,
+    "h": 525,
+    "img": "img/chibi_armor-b.webp"
+   }
+  ]
+ },
+ {
   "id": "sk_ragnar",
   "g": "전투 이펙트",
   "name": "라크노 스킬: 종언의 불기둥 (유니크)",

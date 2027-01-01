@@ -13,7 +13,7 @@ fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('�
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 CUT = [('now', '안 넣음'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')]  # 화면이 잘리는 스킬
 T = [
-  dict(id='starup', g=UI, name='용병 별 승급', open=1, game='now', rec='a', o=[('now', '지금: 금빛 조각만'), ('a', '별이 모여 내려와 몸을 뚫고, 새 별이 줄에 박힘'), ('b', '떠올라 하얗게 물들었다가 빛이 날개처럼 뻗으며 각성'), ('c', '뛰어올라 별을 잡고 쾅 내려옴')], src=each(*[D + f'ui/승급/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='starup', g=UI, name='용병 별 승급', game='a', rec='a', o=[('now', '지금: 금빛 조각만'), ('a', '별이 모여 내려와 몸을 뚫고, 새 별이 줄에 박힘'), ('b', '떠올라 하얗게 물들었다가 빛이 날개처럼 뻗으며 각성'), ('c', '뛰어올라 별을 잡고 쾅 내려옴')], src=each(*[D + f'ui/승급/{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='skbtn', live='skbtn', g=UI, name='스킬 버튼을 누르는 순간', game='a', rec='b', o=[('now', '지금: 속성 빛만'), ('a', '버튼이 펑 커졌다가 통통 돌아옴'), ('b', '용병이 빛살과 함께 튀어나옴'), ('c', '카드가 한 바퀴 돌며 날아올라 쾅, 옆 버튼도 들썩'), ('d', '카드가 베였다가 착 붙음')], src=each(*[D + f'ui/스킬버튼/sk_{k}.png' for k in ('now', 'a', 'b', 'c', 'd')])),
   dict(id='chibi_gobatk', g=MON, name='치비 고블린 공격', game='c', rec='c', o=[('now', '지금 게임'), ('a', '픽셀랩 원본: 글로 지시'), ('b', '픽셀랩 원본: 뼈대 방식'), ('c', 'A에서 몽둥이 크기를 맞추고 하얀 점을 지움')], src=each(*[D + f'monsters/chibi/공격_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
   dict(id='chibi_gobwalk', g=MON, name='치비 고블린 걷기: 팔과 다리는 반대로', game='b', rec='c', o=[('now', '지금 게임'), ('a', '픽셀랩 원본: 글로 지시'), ('b', '픽셀랩 원본: 뼈대 방식'), ('c', 'B의 팔과 몸 + 다리는 직접 찍음')], src=each(*[D + f'monsters/chibi/걷기_{k}.webp' for k in ('now', 'a', 'b', 'c')])),

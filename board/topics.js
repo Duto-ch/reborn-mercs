@@ -4,8 +4,7 @@ export default [
   "id": "starup",
   "g": "화면",
   "name": "용병 별 승급",
-  "open": 1,
-  "game": "now",
+  "game": "a",
   "rec": "a",
   "o": [
    {

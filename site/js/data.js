@@ -45,7 +45,7 @@ export const FLY = { bat: 20, ghost: 8, wraith: 5, eye: 18, frost: 13, flame: 9,
 // 보스 특성: [이름, 설명]
 export const TRAIT = { b_slime: ['분열', '체력이 줄면 새끼 슬라임을 소환합니다'], b_bull: ['출혈', '맞은 용병은 6초 동안 피를 흘립니다'], b_scorpion: ['맹독', '맞은 용병은 6초 동안 중독됩니다'], b_treant: ['재생', '계속 회복합니다. RUSH 중에는 멈춥니다'], b_dragon: ['빙결', '강공격에 맞으면 재사용 시간이 3초 늘어납니다'], b_lava: ['화염 지대', '가까이 선 용병이 불에 탑니다'], b_lich: ['소환', '해골 병사를 계속 부릅니다'], b_lion: ['보호막', 'RUSH에 부딪히면 깨집니다'], b_abyss: ['침묵', '용병 한 명의 스킬을 봉인합니다'], b_succubus: ['매혹', '용병 한 명의 스킬을 봉인합니다'], b_demon: ['광폭', '체력 40%부터 공격력이 1.7배가 됩니다'] };
 
-export const BAL = { h0: 4.4, h: 1.19, h2: 1.072, a0: .75, a: 1.148, a2: 1.056, k: 50, g: 1.215, g2: 1.1, gs: 100, gb: 900, tp: .23, lv: 1.01, st: 1.57, ro: 1.0125, e: 2.6, e0: 8, e1: 28 }; // h·a 는 k 번째 칸까지, h2·a2 는 그 뒤로 적이 세지는 배수(처음부터 다시 하는 일이 없어 뒤는 완만하게). gs·gb 처음 깬 칸과 보스의 다이아. tp 훈련, lv 용병단 레벨, st 용병의 별 하나, ro 명부의 별 하나의 힘: 용병이 가장 크게. e 초반 일반 몬스터의 체력 배수: 한 방에 죽지 않게 첫 모집 뒤(1-3)부터 곱하고, e0 번째 칸부터 줄어 e1 에서 1. 앞의 두 칸은 1.5
+export const BAL = { h0: 4.4, h: 1.205, h2: 1.09, a0: .75, a: 1.16, a2: 1.07, k: 50, g: 1.215, g2: 1.1, gs: 100, gb: 900, tp: .23, lv: 1.01, st: 1.57, ro: 1.0125, e: 2.6, e0: 8, e1: 28 }; // h·a 는 k 번째 칸까지, h2·a2 는 그 뒤로 적이 세지는 배수(처음부터 다시 하는 일이 없어 뒤는 완만하게). gs·gb 처음 깬 칸과 보스의 다이아. tp 훈련, lv 용병단 레벨, st 용병의 별 하나, ro 명부의 별 하나의 힘: 용병이 가장 크게. e 초반 일반 몬스터의 체력 배수: 한 방에 죽지 않게 첫 모집 뒤(1-3)부터 곱하고, e0 번째 칸부터 줄어 e1 에서 1. 앞의 두 칸은 1.5
 // ── 스테이지: 장마다 5칸, 5번째가 보스 ──
 export const STG = {
   ch: (n) => Math.floor((n - 1) / 5) + 1, sub: (n) => (n - 1) % 5 + 1, boss: (n) => n % 5 === 0,
@@ -143,6 +143,11 @@ export const SKY_LINE = {
 };
 // 출석: 이레치 다이아. 하루를 걸러도 이어서 센다
 export const DAILY = [300, 300, 500, 300, 500, 500, 2700];
+// 누적 출석 선물(스무여드레마다): [날, 다이아, 천장에 더할 횟수]
+export const MONTH = [[7, 1000, 0], [14, 0, 100], [21, 2000, 0], [28, 0, 200]];
+// 오늘의 임무: 여덟 가지 중 다섯 가지를 하면 상자 다섯을 다 받는다. 연 상자 수가 그 주의 상자를 연다([몇 개, 다이아])
+export const DAYQ = [['kill', 300, '몬스터 300마리를 잡으세요'], ['ram', 10, 'RUSH를 10번 쓰세요'], ['all', 5, '총공격을 5번 하세요'], ['train', 20, '훈련을 20번 하세요'], ['forge', 5, '대장간에서 5번 강화하세요'], ['quick', 1, '빠른 전투를 1번 하세요'], ['trip', 3, '원정에서 3번 이기세요'], ['job', 2, '길드 의뢰를 2번 마치세요']];
+export const DAYB = [50, 50, 100, 100, 200], WEEKB = [[10, 500], [20, 1000], [30, 1500]];
 // 광고 보상: 하루 횟수. 광고 제거 상품이 있으면 광고 없이 바로 받는다
 export const AD = { gem: 3, quick: 2, idle: 3 }, AD_GEM = 100, NOAD_WON = 9900;
 // 다이아로 사는 골드: [이름, 그림, 몇 시간치, 다이아]. 지금 스테이지의 방치 골드로 잰다
@@ -157,7 +162,7 @@ export const SLOTS = [10, 25, 40];
 /** 2026-12-30에 앞쪽 임무의 순서를 바꾸기 전 저장의 번호 → 지금 번호. 14번부터는 그대로 */
 export const QOLD = [0, 3, 4, 5, 6, 7, 8, 9, 9, 10, 11, 12, 13, 14];
 /** 처음에는 숨겨 두는 것: 이 스테이지를 돌파하면 열린다. quick 은 보물 상자. opt(AUTO와 배속)는 첫 임무로 스킬을 눌러 본 뒤 */
-export const GATE = { opt: 0, merc: 2, gacha: 2, forge: 5, quick: 5, trip: 10 };
+export const GATE = { opt: 0, merc: 2, gacha: 2, forge: 5, quick: 5, trip: 10, day: 10 };
 export const QUESTS = [
   ['skill', 3, '스킬을 직접 3번 쓰세요', { gem: 100 }], ['train', 5, '훈련을 5번 하세요', { gem: 100 }], ['ram', 1, 'RUSH 버튼을 누르세요', { gem: 200 }], ['flip', 1, '빛날 때 눌러 더 세게 튕기세요', { gem: 100 }], ['stage', 2, '1-3까지 가세요', { gem: 1200 }],
   ['pull', 10, '10회 모집을 하세요', { gem: 200 }], ['field', 1, '새 용병을 출전시키세요', { gem: 100 }], ['all', 2, '스킬을 이어 총공격 2번 하세요', { gem: 200 }], ['stage', 5, '슬라임 대왕을 잡으세요', { gem: 300, stone: 30 }], ['forge', 3, '대장간에서 3번 강화하세요', { stone: 40 }],
@@ -212,10 +217,12 @@ export const DUN = [
 ];
 export const ARENA = P({ id: 'arena', wall: 1, n: '콜로세움', mons: ['armor', 'goblin', 'wolf', 'boar', 'golem', 'skeleton'], amb: [1.02, .98, .92], rim: [1, .88, .6], pt: 'dust', pc: ['#ffe2a8', '#ffcf80'], sh: .32 });
 export const TOWER = ['red', 'blue', 'green'].map((ban, i) => P({ ...DUN[[3, 0, 2][i]], ban, n: ['잿불의 탑', '서리의 탑', '이끼의 탑'][i], mons: [['imp', 'flame', 'beetle', 'golem'], ['frost', 'penguin', 'ghost', 'armor'], ['mandrake', 'mushroom', 'spider', 'slime']][i], boss: ['b_demon', 'b_dragon', 'b_treant'][i], bn: ['불타는 문지기', '얼어붙은 문지기', '뿌리내린 문지기'][i] }));
-export const OPEN = { dun: 20, col: 15, tow: 15, guild: 10 };   // 이 칸의 보스를 잡으면 열린다
+export const OPEN = { dun: 20, col: 50, tow: 75, bnt: 100, guild: 10 };   // 이 칸의 보스를 잡으면 열린다
 export const dunE = (f) => 16 + f * 4, colE = (r) => 8 + r * 2, towE = (f) => 10 + f * 3;
-export const COL_MAX = 50, TOW_MAX = 30;
-export const colGem = (r) => 20 + r * 4 + (r % 10 ? 0 : 300);
+export const COL_MAX = 100, TOW_MAX = 100, WK_KEEP = .7;   // 새 주에는 지난주 기록의 이만큼부터 이어서 한다(건너뛴 보상은 바로 받음)
+// 현상수배: 날마다 아홉 보스가 돌아가며 나온다. 한 단계를 잡을 때마다 용병단 전체의 공격력과 체력이 영구히 는다
+export const bntE = (f) => 40 + f * 6, BNT = { up: .01, gem: 30 }, dayNo = (t = Date.now()) => Math.floor((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5), bntOf = (d = dayNo()) => d % BIOMES.length;
+export const colGem = (r) => (r > 50 ? 40 : 20 + r * 4) + (r % 10 ? 0 : r > 50 ? 200 : 300);
 export const towMat = (f) => (3 + f) * (f % 5 ? 1 : 2);
 /** 월요일 0시(기기 시각)에 하나씩 오르는 주 번호 */
 export const weekNo = (t = Date.now()) => Math.floor(((t - new Date(t).getTimezoneOffset() * 6e4) / 864e5 + 3) / 7);
@@ -243,7 +250,7 @@ export const FXT = {
   atk: (v) => `공격력 +${pc(v)}`, hp: (v) => `체력 +${pc(v)}`, rate: (v) => `공격 속도 +${pc(v)}`, crit: (v) => `치명 확률 +${pc(v)}`, cdmg: (v) => `치명 피해 +${pc(v)}`, sc: (v) => `초월 치명 확률 +${pc(v)}`, sd: (v) => `초월 치명 피해 +${pc(v)}`, skill: (v) => `스킬 피해 +${pc(v)}`, cool: (v) => `재사용 시간 -${pc(v)}`, boss: (v) => `보스 피해 +${pc(v)}`, gold: (v) => `골드 +${pc(v)}`, stone: (v) => `강화석 +${pc(v)}`, vuln: (v) => `적이 받는 피해 +${pc(v)}`, all: (v) => `총공격 피해 +${pc(v)}`, guard: (v) => `받는 피해 -${pc(v)}`, regen: (v) => `초당 체력 ${pc(v)} 회복`,
   low: (v) => `체력 30% 이하인 적에게 피해 +${pc(v)}`, first: (v) => `체력이 가득 찬 적에게 피해 +${pc(v)}`, dotx: (v) => `기본 공격이 3초 동안 초당 공격력 ${pc(v)} 피해를 줍니다`, stunp: (v) => `기본 공격이 ${pc(v)} 확률로 1초 기절시킵니다`, dbl: (v) => `기본 공격이 ${pc(v)} 확률로 한 번 더 맞습니다`, ramx: (v) => `RUSH 피해 +${pc(v)}`, start: (v) => `전투 시작 때 재사용 시간을 ${pc(v)} 채웁니다`, weak: (v) => `적 공격력 -${pc(v)}`, revive: (v) => `전투마다 한 번, 쓰러질 때 체력 ${pc(v)}로 버팁니다`, thorn: (v) => `맞으면 때린 적에게 공격력 ${pc(v)} 피해를 줍니다`, leech: (v) => `적 처치 때 모두 체력을 ${pc(v)} 회복합니다`, fevx: (v) => `FEVER 시간 +${pc(v)}`
 };
-export const ITEM_MAX = 20, itemCost = (l) => Math.ceil(5 * 1.2 ** l), itemMul = (l) => 1 + l * .05;
+export const ITEM_MAX = 30, itemCost = (l) => Math.ceil(5 * 1.2 ** l), itemMul = (l) => 1 + l * .05;
 /** 던전 f층이 떨구는 장비 [칸, 번호]. 깊을수록 높은 등급이 잘 나온다 */
 export function rollItem(f, R = Math.random) {
   const own = (f - 1) % 5, l = [own, own, 5, 6, 7, 8, 9].map((i) => [i, [0, 6, 5, 2 + f * .12, .5 + f * .08][ITEM_G[i]]]); let r = R() * l.reduce((a, q) => a + q[1], 0), i = own; for (const q of l) if ((r -= q[1]) <= 0) { i = q[0]; break; }

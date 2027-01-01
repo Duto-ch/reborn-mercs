@@ -162,3 +162,12 @@ def flag(name,lo,mid,hi,em):
     m.save(O/f'{name}.png')
 flag('fl_in','#2f5a34','#4f8f45','#86c25c',['w.....w','.w...w.','..w.w..','...w...','.gw.wg.','..g.g..','.b...b.'])
 flag('fl_job','#2c3f7a','#4a66b8','#82a2ea',['wwwwwww','.wwwww.','.wsssw.','.wwwww.','.wssww.','.wwwww.','wwwwwww'])
+# 오늘의 임무 단추: 집게가 달린 명령서
+def day():
+    R=['...oooo....','.oooYYooo..','owwoYYowwo.','owwwwwwwwo.','owgwsssswo.','owwwwwwwwo.','owgwssswwo.','owwwwwwwwo.','owrwsssswo.','owwwwwwwwo.','.oooooooo..']
+    K={'o':'#241829','Y':'#ffc83c','w':'#fff6dc','s':'#b79c72','g':'#6fae52','r':'#d0485a'};m=Image.new('RGBA',(11,11))
+    for y,r in enumerate(R):
+        for x,c in enumerate(r):
+            if c!='.': m.putpixel((x,y),h(K[c]))
+    m.save(O/'day.png')
+day()

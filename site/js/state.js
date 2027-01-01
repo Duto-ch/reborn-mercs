@@ -1,11 +1,11 @@
 // 저장 상태와 계산된 능력치
 import * as D from './data.js';
 const KEY = 'merc-idle-v1', today = () => new Date().toDateString();
-export const fresh = () => ({ v: 1, qv: 2, kv: 2, qb: 0, gold: 0, gem: 0, stone: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, ad: { d: '' }, noad: 0, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
+export const fresh = () => ({ v: 1, qv: 2, kv: 3, had: {}, bnt: {}, dq: { d: '', b: {}, n: 0, w: 0, p: 0, wn: 0 }, qb: 0, gold: 0, gem: 0, stone: 0, best: 1, cur: 1, slot: 3, farm: 0, lv: 1, exp: 0, train: { atk: 0, hp: 0, crit: 0, cdmg: 0, sc: 0, sd: 0, rate: 0, skill: 0, gold: 0 }, mercs: Object.fromEntries(D.START.map((i) => [i, { s: 1, c: 0 }])), party: [...D.START], gear: Object.fromEntries(Object.keys(D.GEAR).map((k) => [k, { p: 0, f: 0 }])), relics: {}, top: 1, picks: [], q: 0, cnt: {}, pity: 0, pulls: 0, ten: 0, last: Date.now(), quick: { d: '', n: 0 }, day: { d: '', n: 0 }, ad: { d: '' }, noad: 0, opt: { auto: 0, spd: 1 }, tut: {}, t: 0, items: {}, eq: {}, mats: [0, 0, 0], dun: { best: 1, cur: 1, farm: 0, top: 0 }, wk: { w: 0, col: 1, tow: [1, 1, 1] }, teams: {}, guild: { lv: 1, xp: 0, d: '', l: [] } });
 export class State {
   constructor(art) { this.art = art; this.s = fresh(); this.on = {}; this.calc(); }
   load(o) {
-    const f = fresh(); if (o && o.v === 1) { if (o.slot === undefined) { /* 자리를 보스 보상으로 바꾸기 전 저장: 이미 열린 자리는 두고, 늘어난 임무만큼 번호를 민다 */ o.slot = o.top > 8 ? 5 : o.top > 3 ? 4 : 3; if (o.q > 21) o.q += o.q > 26 ? 2 : 1; } if (o.qv === undefined) o.q = D.QOLD[o.q] ?? o.q; if ((o.qv || 1) < 2) { if (o.q > 2) o.q++; o.qv = 2; } /* 4번째에 되튕기기 임무가 들어오기 전 저장 */ if (o.ten === undefined) o.ten = +(o.pulls >= 10); /* 첫 10회 할인을 썼는지 적기 전 저장 */ if (!o.kv) { /* 환생이 있던 저장: 가 본 데까지 모두 연다. 명성으로 밝힌 별은 한 단계에 다이아 100으로 바꾼다 */ o.best = o.top = Math.max(o.top || 1, o.best); o.farm = +(o.cur < o.best); o.back = Object.values(o.stars || {}).reduce((a, n) => a + n, 0) * 100 + Math.min(3000, Math.floor((o.fame || 0) / 10)); o.gem += o.back; delete o.stars; delete o.fame; delete o.runs; o.kv = 1; } if (o.kv < 2) { /* 치명 훈련 한 단계의 몫을 절반으로 줄이기 전 저장: 단계를 두 배로 쳐서 세기를 지킨다 */ for (const k of ['crit', 'cdmg', 'sc', 'sd']) if (o.train?.[k]) o.train[k] *= 2; o.kv = 2; } for (const k in f) if (o[k] === undefined) o[k] = f[k]; for (const k of ['train', 'gear', 'opt']) o[k] = { ...f[k], ...o[k] }; o.party = o.party.filter((i) => this.art.chars[i] && o.mercs[i]); if (!o.party.length) { o.party = [...D.START]; for (const i of D.START) o.mercs[i] ||= { s: 1, c: 0 }; } this.s = o;
+    const f = fresh(); if (o && o.v === 1) { if (o.slot === undefined) { /* 자리를 보스 보상으로 바꾸기 전 저장: 이미 열린 자리는 두고, 늘어난 임무만큼 번호를 민다 */ o.slot = o.top > 8 ? 5 : o.top > 3 ? 4 : 3; if (o.q > 21) o.q += o.q > 26 ? 2 : 1; } if (o.qv === undefined) o.q = D.QOLD[o.q] ?? o.q; if ((o.qv || 1) < 2) { if (o.q > 2) o.q++; o.qv = 2; } /* 4번째에 되튕기기 임무가 들어오기 전 저장 */ if (o.ten === undefined) o.ten = +(o.pulls >= 10); /* 첫 10회 할인을 썼는지 적기 전 저장 */ if (!o.kv) { /* 환생이 있던 저장: 가 본 데까지 모두 연다. 명성으로 밝힌 별은 한 단계에 다이아 100으로 바꾼다 */ o.best = o.top = Math.max(o.top || 1, o.best); o.farm = +(o.cur < o.best); o.back = Object.values(o.stars || {}).reduce((a, n) => a + n, 0) * 100 + Math.min(3000, Math.floor((o.fame || 0) / 10)); o.gem += o.back; delete o.stars; delete o.fame; delete o.runs; o.kv = 1; } if (o.kv < 2) { /* 치명 훈련 한 단계의 몫을 절반으로 줄이기 전 저장: 단계를 두 배로 쳐서 세기를 지킨다 */ for (const k of ['crit', 'cdmg', 'sc', 'sd']) if (o.train?.[k]) o.train[k] *= 2; o.kv = 2; } if (o.kv < 3) { /* 콜로세움과 탑을 더 늦게 열기 전 저장: 이미 열린 것은 그대로 둔다 */ o.had = (o.top || o.best) > 15 ? { col: 1, tow: 1 } : {}; o.kv = 3; } for (const k in f) if (o[k] === undefined) o[k] = f[k]; for (const k of ['train', 'gear', 'opt']) o[k] = { ...f[k], ...o[k] }; o.party = o.party.filter((i) => this.art.chars[i] && o.mercs[i]); if (!o.party.length) { o.party = [...D.START]; for (const i of D.START) o.mercs[i] ||= { s: 1, c: 0 }; } this.s = o;
       // 직업 전체, 소속 전체를 키우던 유물이 있는 저장: 지금 켜진 시너지의 문장으로 바꾼다(없으면 영웅의 검)
       const on = this.traits().filter((t) => t.e); for (const [r, G] of [['warrior_banner', D.CLS], ['guild_ledger', D.ORG]]) { const n = o.relics[r], t = on.find((x) => G[x.k]), k = t ? 'syn_' + t.k : 'hero_sword'; delete o.relics[r]; if (n) o.relics[k] = (o.relics[k] || 0) + n; }
       o.picks = o.picks.map((p) => { const q = p.filter((k) => D.RELICS[k]); for (const k of this.relicPool()) if (q.length < 3 && !q.includes(k)) q.push(k); return q; }); } else this.s = f; this.calc();
@@ -28,7 +28,7 @@ export class State {
     const s = this.s, T = s.train, b = { atk: 0, hp: 0, crit: 0, cdmg: 0, rate: 0, skill: 0, gold: 0, boss: 0, cool: 0, vuln: 0, regen: 0, guard: 0, chain: 0, stone: 0, lucky: 0, all: 0, red: 0, blue: 0, green: 0, cd: 0 };
     const add = (e, m = 1) => { for (const k in e) b[k] = (b[k] || 0) + e[k] * m; };
     const P = this.party, tl = this.traits(P); for (const t of tl) if (t.e) add({ ...t.e, cd: 0 }, this.synMul(t.k)); this.warr = (tl.find((t) => t.k === 'warrior' && t.e)?.e.cd || 0) * this.synMul('warrior');
-    for (const k in s.relics) add(D.RELICS[k][2], s.relics[k]); for (const k in s.eq) { const i = s.eq[k], o = s.items[k + i]; if (o) add(D.ITEMS[k][i][1], D.itemMul(o.l)); } for (const i of P) add(D.AURA(this.art.chars[i].tr));
+    for (const k in s.relics) add(D.RELICS[k][2], s.relics[k]); for (const k in s.eq) { const i = s.eq[k], o = s.items[k + i]; if (o) add(D.ITEMS[k][i][1], D.itemMul(o.l)); } for (const i of P) add(D.AURA(this.art.chars[i].tr)); { const v = this.bntSum() * D.BNT.up; add({ atk: v, hp: v }); }
     const g = (k) => D.GEAR[k].per ** s.gear[k].p, lv = D.BAL.lv ** (s.lv - 1) * D.rosterMul(s.mercs);
     this.m = {
       atk: D.trainPow(T.atk) * g('weapon') * (1 + b.atk) * lv, hp: D.trainPow(T.hp) * g('helmet') * g('armor') * (1 + b.hp) * lv,
@@ -74,16 +74,23 @@ export class State {
   // ── 출석, 광고 보상 ──
   /** 오늘 출석 다이아를 아직 안 받았나 */
   daily() { return this.s.day.d !== today(); }
-  attend() { const s = this.s; if (!this.daily()) return 0; const g = D.DAILY[s.day.n % D.DAILY.length]; s.day = { d: today(), n: s.day.n + 1 }; s.gem += g; return g; }
+  attend() { const s = this.s; if (!this.daily()) return 0; const g = D.DAILY[s.day.n % D.DAILY.length]; const m = this.gift = D.MONTH.find(([d]) => d === s.day.n % 28 + 1); if (m) { s.gem += m[1]; s.pity += m[2]; } /* 누적 출석 선물 */ s.day = { d: today(), n: s.day.n + 1 }; s.gem += g; return g; }
   adLeft(k) { const a = this.s.ad; return D.AD[k] - (a.d === today() && a[k] || 0); }
   adUse(k) { if (this.adLeft(k) < 1) return false; if (this.s.ad.d !== today()) this.s.ad = { d: today() }; this.s.ad[k] = (this.s.ad[k] || 0) + 1; return true; }
 
   // ── 원정 ──
   /** 처음에 잠가 둔 탭과 버튼이 열렸는지 */
   gate(k) { const s = this.s; return (k === 'opt' ? s.q > 0 : s.top > (D.GATE[k] || 0)); }
-  open(k) { return this.s.top > D.OPEN[k]; }
+  open(k) { return this.s.top > D.OPEN[k] || !!this.s.had[k]; }
+  /** 현상수배: 잡은 단계를 모두 더한 것 */
+  bntSum() { return Object.values(this.s.bnt).reduce((a, n) => a + n, 0); }
+  // ── 오늘의 임무 ── b 는 오늘 처음 켠 때의 횟수, n 은 오늘 연 상자, p 는 이번 주에 연 상자, wn 은 연 주간 상자
+  dayq() { const s = this.s, q = s.dq, w = D.weekNo(); if (q.w !== w) { q.w = w; q.p = q.wn = 0; } if (q.d !== today()) { q.d = today(); q.n = 0; q.b = {}; for (const [k] of D.DAYQ) q.b[k] = s.cnt[k] || 0; } const l = D.DAYQ.map(([k, n]) => Math.min(n, (s.cnt[k] || 0) - q.b[k])); return { l, n: Math.min(D.DAYB.length, l.filter((v, i) => v >= D.DAYQ[i][1]).length) }; }
+  dayCan() { const { n } = this.dayq(), q = this.s.dq; return n > q.n || D.WEEKB.slice(q.wn).some(([k]) => q.p >= k); }
+  /** 열 수 있는 상자를 모두 연다. 받은 다이아를 돌려준다 */
+  dayGet() { const { n } = this.dayq(), q = this.s.dq; let g = 0; while (q.n < n) { g += D.DAYB[q.n++]; q.p++; } while (D.WEEKB[q.wn] && q.p >= D.WEEKB[q.wn][0]) g += D.WEEKB[q.wn++][1]; this.s.gem += g; return g; }
   /** 월요일이 지났으면 콜로세움과 탑을 처음으로 돌린다 */
-  week() { const w = D.weekNo(), k = this.s.wk; if (k.w === w) return false; this.s.wk = { w, col: 1, tow: [1, 1, 1] }; return true; }
+  week() { const w = D.weekNo(), k = this.s.wk; if (k.w === w) return false; const s = this.s, on = k.w > 0, f = (v) => on ? Math.floor((v - 1) * D.WK_KEEP) : 0, r = { gem: 0, mats: [0, 0, 0] }; for (let i = 1; i <= f(k.col); i++) r.gem += D.colGem(i); k.tow.forEach((t, i) => { for (let j = 1; j <= f(t); j++) r.mats[D.towPair(i, w)] += D.towMat(j); }); s.gem += r.gem; r.mats.forEach((v, i) => s.mats[i] += v); if (r.gem || r.mats.some((v) => v)) s.wkr = r; this.s.wk = { w, col: 1 + f(k.col), tow: k.tow.map((t) => 1 + f(t)) }; return true; }
   /** 그 원정에 저장해 둔 편성에서 지금 못 나가는 용병을 뺀 것. 비면 자동 편성 */
   team(k, rule = {}) { const C = this.art.chars, t = (this.s.teams[k] || []).filter((i) => this.s.mercs[i] && !this.busy(i) && C[i].at !== rule.ban).slice(0, this.slots()); return t.length ? t : this.best5(rule); }
   /** 장비를 얻는다. 이미 있으면 강화석으로 바뀐다 */

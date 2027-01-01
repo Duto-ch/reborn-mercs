@@ -143,7 +143,7 @@ async def main():
             elif name in ('trip', 'dungeon'):
                 T = lambda q, i=0: pg.locator(q).nth(i).click(force=True)
                 w = pg.wait_for_timeout
-                await pg.evaluate("(() => { const s = G.st.s, C = G.st.art.chars; s.top = s.best = s.cur = 46; s.q = 40; s.day.d = new Date().toDateString(); s.gem = 5000; Object.keys(C).forEach((i, k) => { if (k % 5) s.mercs[i] = { s: 1 + k % 4, c: 0 }; }); s.train.atk = s.train.hp = 300; s.train.crit = 40; s.train.sc = 30; s.mats = [90, 40, 12]; s.party = G.st.best5(); [0, 3, 8].forEach((i) => G.st.gain('weapon', i, 30)); G.st.gain('ring', 4, 30); s.items.weapon8.l = 7; s.eq.weapon = 8; G.st.calc(); G.B.begin(); G.ui.go('trip'); })()")
+                await pg.evaluate("(() => { const s = G.st.s, C = G.st.art.chars; s.top = s.best = s.cur = 46; s.had = { col: 1, tow: 1, bnt: 1 }; s.q = 40; s.day.d = new Date().toDateString(); s.gem = 5000; Object.keys(C).forEach((i, k) => { if (k % 5) s.mercs[i] = { s: 1 + k % 4, c: 0 }; }); s.train.atk = s.train.hp = 300; s.train.crit = 40; s.train.sc = 30; s.mats = [90, 40, 12]; s.party = G.st.best5(); [0, 3, 8].forEach((i) => G.st.gain('weapon', i, 30)); G.st.gain('ring', 4, 30); s.items.weapon8.l = 7; s.eq.weapon = 8; G.st.calc(); G.B.begin(); G.ui.go('trip'); })()")
                 await w(500)
                 if name == 'trip':
                     await shot('0'); await T('[data-a=prep][data-v=tow]', 1); await w(400); await shot('1')
@@ -167,7 +167,7 @@ async def main():
                     if await pg.evaluate(l) != k + 1: errs.append('장비 강화가 안 됨')
                     await T('#modal .x'); await T('[data-tab=merc]'); await w(400); await shot('10'); await T('[data-tab=train]'); await w(400); await pg.evaluate("document.querySelector('#panel').scrollTop = 130"); await shot('11')
                 else:
-                    go = "(k, i, f) => { const { B, st } = G, s = st.s; if (B.md) B.leave(); s.dun.cur = s.dun.best = f; s.dun.farm = 0; s.wk.col = f; s.wk.tow[i] = f; if (!B.enter(k, i)) throw Error('입장 안 됨 ' + k); }"
+                    go = "(k, i, f) => { const { B, st } = G, s = st.s; s.had = { col: 1, tow: 1 }; if (B.md) B.leave(); s.dun.cur = s.dun.best = f; s.dun.farm = 0; s.wk.col = f; s.wk.tow[i] = f; if (!B.enter(k, i)) throw Error('입장 안 됨 ' + k); }"
                     step = "(t) => { const { B } = G; for (let k = 0; k < t; k += 1 / 30) { B.step(1 / 30); B.flush(); } }"
                     for tag, k, i, f in [('d1', 'dun', 0, 6), ('d2', 'dun', 0, 7), ('d3', 'dun', 0, 3), ('d4', 'dun', 0, 4), ('d5', 'dun', 0, 5), ('col', 'col', 0, 14), ('t0', 'tow', 0, 5), ('t1', 'tow', 1, 2), ('t2', 'tow', 2, 3)]:
                         await pg.evaluate('([a, b, c]) => (' + go + ')(a, b, c)', [k, i, f]); await w(900)

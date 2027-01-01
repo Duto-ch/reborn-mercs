@@ -8,17 +8,17 @@ export class Battle {
   constructor(st, fx, vw = () => 226) { this.st = st; this.fx = fx; this.vw = vw; this.h = []; this.m = []; this.pj = []; this.scroll = 0; this.sv = 0; this.t = 0; this.chain = 0; this.chainT = -9; this.gobT = 45 + R() * 30; this.gob = null; this.tapT = 0; this.combo = 0; this.comboT = 0; this.fev = 0; this.fevT = 0; this.ram = null; this.wait = []; this.waitT = 0; this.begin(); }
   // ── 원정 ── md 가 있으면 본편 대신 그 원정을 싸운다. { k: 'dun' | 'col' | 'tow', i: 탑 번호, f: 층이나 판, w: 주 번호 }
   /** 몬스터 세기가 본편 몇 번째 칸만큼인가 */
-  get n() { const m = this.md; return !m ? this.st.s.cur : m.k === 'dun' ? D.dunE(m.f) : m.k === 'col' ? D.colE(m.f) : D.towE(m.f); }
+  get n() { const m = this.md; return !m ? this.st.s.cur : m.k === 'dun' ? D.dunE(m.f) : m.k === 'col' ? D.colE(m.f) : m.k === 'bnt' ? D.bntE(m.f) : D.towE(m.f); }
   /** 골드, 경험치, 강화석을 어느 칸 기준으로 주나. 원정에서 본편보다 앞서 벌지는 못한다 */
   get rn() { return this.md ? Math.min(this.n, this.st.s.best + (this.md.k === 'dun' ? 2 : 0)) : this.n; }
   get rk() { return this.md?.k === 'dun' ? 1.5 : 1; }
-  get bio() { const m = this.md; return !m ? STG.bio(this.n) : m.k === 'dun' ? D.DUN[(m.f - 1) % 5] : m.k === 'col' ? { ...D.ARENA, ...(({ boss, bn, weak }) => ({ boss, bn, weak }))(D.colFoe(m.f, m.w)) } : D.TOWER[m.i]; }
+  get bio() { const m = this.md; return !m ? STG.bio(this.n) : m.k === 'dun' ? D.DUN[(m.f - 1) % 5] : m.k === 'col' ? { ...D.ARENA, ...(({ boss, bn, weak }) => ({ boss, bn, weak }))(D.colFoe(m.f, m.w)) } : m.k === 'bnt' ? D.BIOMES[m.i] : D.TOWER[m.i]; }
   get hasB() { const m = this.md; return !m ? STG.boss(this.n) : m.k !== 'tow' || m.f % 5 === 0; }
-  get waves() { return this.md?.k === 'tow' && !this.hasB ? 2 : D.WAVES; }
+  get waves() { return this.md?.k === 'bnt' ? 1 : this.md?.k === 'tow' && !this.hasB ? 2 : D.WAVES; }
   /** 이번 원정의 편성 조건 */
   rule(m = this.md) { return !m ? {} : m.k === 'tow' ? { ban: D.TOWER[m.i].ban } : m.k === 'col' ? { weak: D.colFoe(m.f, m.w).weak } : {}; }
   enter(k, i = 0) {
-    const s = this.st.s; this.st.week(); const f = k === 'dun' ? s.dun.cur : k === 'col' ? s.wk.col : s.wk.tow[i]; if (!this.st.open(k) || f > (k === 'col' ? D.COL_MAX : k === 'tow' ? D.TOW_MAX : 1e9)) return false;
+    const s = this.st.s; this.st.week(); const f = k === 'dun' ? s.dun.cur : k === 'col' ? s.wk.col : k === 'bnt' ? (s.bnt[i = D.bntOf()] || 0) + 1 : s.wk.tow[i]; if (!this.st.open(k) || f > (k === 'col' ? D.COL_MAX : k === 'tow' ? D.TOW_MAX : 1e9)) return false;
     this.md = { k, i, f, w: s.wk.w }; this.combo = 0; this.gob = null; this.lineup(); this.begin(); return true;
   }
   lineup() { this.st.mp = this.st.team(this.md.k + (this.md.k === 'tow' ? this.md.i : ''), this.rule()); this.st.calc(); }
@@ -186,12 +186,13 @@ export class Battle {
     if (m.k === 'dun') {
       const d = s.dun, first = !d.farm && m.f >= d.best; if (first) { d.best = d.cur = m.f + 1; rw.stone = Math.round(STG.stone(this.rn) * 20 * st.m.stone); s.stone += rw.stone; if (m.f > d.top) { d.top = m.f; rw.gem = 30 + (m.f % 5 ? 0 : 120); s.gem += rw.gem; } }
       if (first || R() < .06) rw.item = st.gain(...D.rollItem(m.f), this.rn); m.f = d.cur; go = !first ? 0 : 1;
+    } else if (m.k === 'bnt') { s.bnt[m.i] = m.f++; rw.gem = D.BNT.gem; s.gem += rw.gem; st.calc();
     } else if (m.w === s.wk.w) {
       if (m.k === 'col') { rw.gem = D.colGem(m.f); s.gem += rw.gem; s.wk.col = m.f + 1; } else { rw.mat = [D.towPair(m.i, m.w), D.towMat(m.f)]; s.mats[rw.mat[0]] += rw.mat[1]; s.wk.tow[m.i] = m.f + 1; }
       const w = this.rule().weak, same = w && st.party.join() === st.best5({ weak: w }).join(), end = m.f >= (m.k === 'col' ? D.COL_MAX : D.TOW_MAX);
       if (!end) { m.f++; const q = this.rule().weak; if (same && q !== w) { st.mp = st.best5({ weak: q }); st.calc(); } } else go = 2;
     } else go = 2;   // 싸우는 동안 주가 바뀌었다
-    st.count(m.k); this.fx.won?.({ ...m }, rw, go); if (go === 2) this.leave(); else this.begin(!go);
+    st.count(m.k); st.count('trip'); this.fx.won?.({ ...m }, rw, go); if (go === 2) this.leave(); else this.begin(!go);
   }
   offer() { const ks = this.st.relicPool(), o = []; while (o.length < 3) { const k = pick(ks); if (!o.includes(k)) o.push(k); } this.st.s.picks.push(o); this.fx.offer?.(); }
   // 지면 앞 칸으로 물러나(보스 칸은 건너뛴다) 도전 버튼을 누를 때까지 그 칸만 되풀이한다

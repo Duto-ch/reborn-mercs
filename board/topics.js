@@ -1,12 +1,49 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "chibi_gobwalk",
+  "id": "chibi_gobatk",
   "g": "몬스터",
-  "name": "치비 고블린 걷기: 팔과 다리는 반대로",
+  "name": "치비 고블린 공격",
   "game": "now",
   "rec": "c",
   "open": 1,
+  "o": [
+   {
+    "k": "now",
+    "n": "지금 게임",
+    "w": 800,
+    "h": 500,
+    "img": "img/chibi_gobatk-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "픽셀랩 원본: 글로 지시",
+    "w": 800,
+    "h": 500,
+    "img": "img/chibi_gobatk-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "픽셀랩 원본: 뼈대 방식",
+    "w": 800,
+    "h": 500,
+    "img": "img/chibi_gobatk-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "A에서 몽둥이 크기를 맞추고 하얀 점을 지움",
+    "w": 800,
+    "h": 500,
+    "img": "img/chibi_gobatk-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "chibi_gobwalk",
+  "g": "몬스터",
+  "name": "치비 고블린 걷기: 팔과 다리는 반대로",
+  "game": "b",
+  "rec": "c",
   "o": [
    {
     "k": "now",
@@ -155,7 +192,6 @@ export default [
   "name": "치비 망령 갑옷",
   "game": "now",
   "rec": "a",
-  "open": 1,
   "o": [
    {
     "k": "now",

@@ -5,9 +5,8 @@ export default [
   "live": "skbtn",
   "g": "화면",
   "name": "스킬 버튼을 누르는 순간",
-  "game": "now",
+  "game": "a",
   "rec": "b",
-  "open": 1,
   "o": [
    {
     "k": "now",

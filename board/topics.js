@@ -4,9 +4,8 @@ export default [
   "id": "chibi_gobatk",
   "g": "몬스터",
   "name": "치비 고블린 공격",
-  "game": "now",
+  "game": "c",
   "rec": "c",
-  "open": 1,
   "o": [
    {
     "k": "now",

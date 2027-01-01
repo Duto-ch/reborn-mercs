@@ -18,20 +18,25 @@ def add(name,im,px=0,py=0):
 def op(p): return Image.open(p).convert('RGBA')
 # ── 용병 ──
 chars={}
+MC=G/'art/mercs';MJ=json.loads((MC/'mercs.json').read_text())   # 사용자가 고친 용병(tools/mercs.py가 PSD에서 만듦). 있으면 RTD 그림 대신 쓴다
 for c in D['ROSTER']:
     i=c['id'];m=man['char_'+i];s=op(CU/m['file']);an=m['animations'];rig=m.get('rig');px,py=m.get('pivotX',28),m.get('pivotY',20)
     H=s.height;f0=np.array(s.crop((0,0,56,H)))[...,3];foot=int(np.where(f0.any(1))[0].max())+1
     if rig: # 무기 뺀 몸의 발
         pass
+    v=MJ.get(i,{})
+    if 'px' in v: s=op(MC/f'{i}.png');H=s.height;px,foot=v['px'],v['foot']
     use=sorted(set(an['idle']['frames']+an['attack']['frames']));mp={}
     for f in use: add(f'c/{i}/{f}',s.crop((f*56,0,f*56+56,H)),px,foot);mp[f]=1
     nm=NAMES[i];e=dict(n=nm[0],t=nm[1],g=c['grade'],cls=c['cls'],org=c['origin'],st=c['style'],at=c['attr'],tr=c['trait'],
         idle=an['idle']['frames'],ims=an['idle'].get('ms') or [125],atk=an['attack']['frames'],ams=an['attack'].get('ms') or [60],hit=an['attack'].get('hit',len(an['attack']['frames'])//2))
     sk=c['skill'];e['sk']=dict(n=nm[2],id=sk['id'],cd=sk['cd'],area=sk.get('area'),fx=sk.get('fx'),buff=sk.get('buff'),sig=sk['id'] in D['FX_SIG'] or sk['id'] in NEW)
     if rig:
-        add(f'w/{i}',op(CU/man[rig['weapon']]['file']),0,0)
+        add(f'w/{i}',op(MC/f'{i}_w.png' if 'wp' in v else CU/man[rig['weapon']]['file']),0,0)
+        if 'wq' in v: add(f'w2/{i}',op(MC/f'{i}_w2.png'),0,0)   # 쌍무기
         if rig.get('hand'): add(f'h/{i}',op(CU/man[rig['hand']]['file']),0,0)
-        w=op(CU/man[rig['weapon']]['file']);e['wp']=rig['pivot']
+        e['wp']=v.get('wp',rig['pivot'])
+        if 'wq' in v: e['wq']=v['wq']
         # 프레임별 [쥐는 점 x,y(기준점 상대), 각도, 뒤, 손들]
         e['rf']={str(f):[round(r[0]-px,1),round(r[1]-foot,1),round(r[2],1),int(bool(r[3])),[[round(h[0]-px,1),round(h[1]-foot,1)] for h in r[4]]] for f,r in enumerate(rig['frames']) if f in mp}
     chars[i]=e

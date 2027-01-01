@@ -16,6 +16,8 @@ async def main():
         async def snap(n):
             await g.wait_for_timeout(450);x=await E("[...document.querySelectorAll('*')].filter(e=>e.scrollLeft>0&&e.id!=='stg').map(e=>(e.id||e.tagName)+e.scrollLeft+'/'+e.scrollWidth)")
             if x: ok('옆으로 밀리지 않음 '+n,0,x)
+            x=await E("[...document.querySelectorAll('.sh')].filter(e=>e.scrollWidth>e.clientWidth&&/auto|scroll/.test(getComputedStyle(e).overflowX)).length")
+            if x: ok('창에 가로 막대 없음 '+n,0,x)
             await g.screenshot(path=str(R/f'shots/shop-{n}.png'),timeout=60000)
         await g.goto(U);await g.wait_for_function('window.ok',timeout=90000)
         # 한 시간 비운 저장으로 다시 켠다

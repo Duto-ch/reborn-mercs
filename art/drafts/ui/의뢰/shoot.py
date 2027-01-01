@@ -17,9 +17,18 @@ async def main():
         await E("""()=>{const g=G.st.s.guild,t=Date.now(),J=G.D.JOBS;g.lv=5;g.xp=8;g.d=new Date().toDateString();const c=Object.keys(G.st.art.chars),w=['warrior','ranger','assassin','gunner','hexer','warrior','ranger','ranger','assassin','gunner'],on=(l,i,n,o,p)=>({l,i,n:p.length,st:n,want:w[l],p,t:t-J[l][1]*36e5*o-500,b:0});
           g.l=[on(2,1,1,.3,['elias','verona']),on(6,0,2,.72,['leo','marit','helga']),on(4,0,1,1.1,['colin','stein']),{l:9,i:0,n:3,st:2,want:w[0],p:null,t:0}]}""")
         F=[]
-        for k in ['now','a','b','c']:
+        for k in ['now','a','b','c','a2']:
             await E("async k=>{document.querySelector('#modal').innerHTML='';G.ui.jobs();if(k!='now'){const m=await import('/art/drafts/ui/의뢰/mod.js');await m.dress(k,G.ui,G.D)}}",k)
-            await g.wait_for_timeout(600);im=Image.open(io.BytesIO(await g.screenshot(timeout=60000))).convert('RGB');im.save(H0/f'{k}.webp',quality=92);F.append(im)
+            await g.wait_for_timeout(600);im=Image.open(io.BytesIO(await g.screenshot(timeout=60000))).convert('RGB');im.save(H0/f'{k}.webp',quality=92);F.append(im) if k!='a2' else None
+        if 'narrow' in sys.argv:   # 좁은 화면과 가장 긴 이름
+            await g.set_viewport_size({'width':330,'height':760});await E("async()=>{const l=G.st.s.guild.l;l[1]={...l[3],n:4,want:'lake',l:10};l[0]={...l[0],n:4,p:['elias','verona','marit','leo']};l[3].want='knight';document.querySelector('#modal').innerHTML='';G.ui.jobs();const m=await import('/art/drafts/ui/의뢰/mod.js');await m.dress('a2',G.ui,G.D)}")
+            await g.wait_for_timeout(700);await g.screenshot(path='/tmp/claude-0/s/732362400762/scratchpad/q_nar.png');await b.close();return
+        # a2 는 움직이므로 CSS 시간을 손으로 돌려 GIF 로 뽑는다
+        G2=[]
+        for n in range(44):
+            await E("t=>document.getAnimations().forEach(a=>{const e=a.effect?.target;if(e?.closest?.('.jd')){a.pause();a.currentTime=3000+t}})",n*90)
+            G2.append(Image.open(io.BytesIO(await g.screenshot(timeout=60000,clip={'x':0,'y':130,'width':360,'height':630}))).convert('RGB').resize((540,945),Image.LANCZOS).quantize(256,method=1,dither=0))
+        G2[0].save(H0/'a2.gif',save_all=True,append_images=G2[1:],duration=90,loop=0)
         o=Image.new('RGB',(4*736,1520),'#241a2b')
         for i,im in enumerate(F):o.paste(im,(i*736,0))
         o.save(H0/'비교.webp',quality=90)

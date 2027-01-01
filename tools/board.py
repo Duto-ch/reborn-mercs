@@ -13,7 +13,8 @@ fx = lambda id, nm, f, game, *n: dict(id=id, g=FX, name=nm, game=game, o=abc('�
 R1 = ('굵은 만화풍', '그림풍', '빛 입자풍')
 CUT = [('now', '안 넣음'), ('a', '한칼에 화면이 두 쪽'), ('b', '세 번 베어 조각조각'), ('c', '갈라진 틈에 그 용병이 크게'), ('d', '유리처럼 깨짐')]  # 화면이 잘리는 스킬
 T = [
-  dict(id='chibi_goblin3', g=MON, name='치비 몽둥이 고블린 3차: 정면 (픽셀랩 원본 그대로)', game='now', rec='b', open=1, o=[('now', '지금 게임 (32x28도트)'), ('a', '정면 1 (16x16)'), ('b', '정면 2 (21x17)'), ('c', '지난번 2차 B (15x15)')], src=each(*[D + f'monsters/chibi/고블린3_{k}.png' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='chibi_gobwalk', g=MON, name='치비 고블린 걷기: 팔과 다리는 반대로', game='now', rec='c', open=1, o=[('now', '지금 게임'), ('a', '픽셀랩 원본: 글로 지시'), ('b', '픽셀랩 원본: 뼈대 방식'), ('c', 'B의 팔과 몸 + 다리는 직접 찍음')], src=each(*[D + f'monsters/chibi/걷기_{k}.webp' for k in ('now', 'a', 'b', 'c')])),
+  dict(id='chibi_goblin3', g=MON, name='치비 몽둥이 고블린 3차: 정면 (픽셀랩 원본 그대로)', game='now', rec='b', o=[('now', '지금 게임 (32x28도트)'), ('a', '정면 1 (16x16)'), ('b', '정면 2 (21x17)'), ('c', '지난번 2차 B (15x15)')], src=each(*[D + f'monsters/chibi/고블린3_{k}.png' for k in ('now', 'a', 'b', 'c')])),
   dict(id='chibi_goblin2', g=MON, name='치비 몽둥이 고블린 2차: 용병 크기 (픽셀랩 원본 그대로)', game='now', rec='a', o=[('now', '지금 게임 (32x28도트)'), ('a', '2차: 밑그림을 주고 다시 그림 (22x16)'), ('b', '2차: 글로만 시킴 (15x15)'), ('c', '1차 원본: 밑그림 (32x24)'), ('d', '1차 원본: 글 (33x29)')], src=each(*[D + f'monsters/chibi/고블린2_{k}.png' for k in ('now', 'a', 'b', 'c', 'd')])),
   dict(id='chibi_goblin', g=MON, name='치비 몽둥이 고블린 1차 (너무 큼)', game='now', rec='a', o=abc('지금', '용병처럼 머리가 크고 몸이 작음', '키는 그대로, 그림만 단순하게'), src=each(*[D + f'monsters/chibi/고블린_비교_{k}.png' for k in ('now', 'a', 'b')])),
   dict(id='chibi_armor', g=MON, name='치비 망령 갑옷', game='now', rec='a', open=1, o=abc('지금', '용병처럼 머리가 크고 몸이 작음', '키는 그대로, 그림만 단순하게'), src=each(*[D + f'monsters/chibi/망령갑옷_비교_{k}.png' for k in ('now', 'a', 'b')])),

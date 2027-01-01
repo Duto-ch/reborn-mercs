@@ -1,12 +1,49 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "chibi_gobwalk",
+  "g": "몬스터",
+  "name": "치비 고블린 걷기: 팔과 다리는 반대로",
+  "game": "now",
+  "rec": "c",
+  "open": 1,
+  "o": [
+   {
+    "k": "now",
+    "n": "지금 게임",
+    "w": 800,
+    "h": 440,
+    "img": "img/chibi_gobwalk-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "픽셀랩 원본: 글로 지시",
+    "w": 800,
+    "h": 440,
+    "img": "img/chibi_gobwalk-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "픽셀랩 원본: 뼈대 방식",
+    "w": 800,
+    "h": 440,
+    "img": "img/chibi_gobwalk-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "B의 팔과 몸 + 다리는 직접 찍음",
+    "w": 800,
+    "h": 440,
+    "img": "img/chibi_gobwalk-c.webp"
+   }
+  ]
+ },
+ {
   "id": "chibi_goblin3",
   "g": "몬스터",
   "name": "치비 몽둥이 고블린 3차: 정면 (픽셀랩 원본 그대로)",
   "game": "now",
   "rec": "b",
-  "open": 1,
   "o": [
    {
     "k": "now",

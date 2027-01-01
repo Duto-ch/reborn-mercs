@@ -29,7 +29,7 @@ return {q:s.q,best:s.best,sec:T,log:L}})()"""
 GUIDE = r"""(()=>{const {st,B,ui}=G,s=st.s,bad=[];const at=(n,f,w)=>{f();ui.go(ui.tab);ui.live();const e=ui.ge,g=e?e.id||e.dataset.hold||e.dataset.tab||e.dataset.a||e.classList[0]:'-';if(g!==w)bad.push(n+': '+g+', 기대 '+w);};B.step=()=>{};
 at('처음',()=>{B.h.forEach(h=>h.cd=0);ui.frame(.03);},'sk');
 if(!document.querySelector('[data-tab=trip]').matches('.lk')||!document.querySelector('#opt').hidden)bad.push('처음부터 열려 있음');document.querySelector('[data-tab=merc]').click();if(ui.tab!=='train')bad.push('잠긴 탭이 열림');
-at('훈련',()=>{s.q=1;s.gold=9;},'atk');
+at('훈련',()=>{s.q=1;s.gold=12;},'atk');
 const nr=B.near;at('되튕기기, 돌격이 참',()=>{s.q=3;s.gold=0;B.combo=30;},'ram');at('돌격 중, 아직 안 빛남',()=>{B.ram={};B.near=()=>[];},'-');at('돌격 중, 빛남',()=>{B.near=()=>[1];},'ram');B.ram=null;B.near=nr;B.combo=0;
 at('다음 칸 앞에서 골드가 모임',()=>{s.q=4;s.gold=500;},'atk');at('골드 없음',()=>{s.gold=0;},'-');
 at('총공격, 하나가 덜 참',()=>{s.q=7;s.top=s.best=s.cur=4;B.h[0].cd=5;ui.frame(.03);},'-');at('총공격, 다 참',()=>{B.h[0].cd=0;ui.frame(.03);},'sk');at('자동을 켬',()=>{s.opt.auto=1;},'auto');s.opt.auto=0;

@@ -45,13 +45,13 @@ export const FLY = { bat: 20, ghost: 8, wraith: 5, eye: 18, frost: 13, flame: 9,
 // 보스 특성: [이름, 설명]
 export const TRAIT = { b_slime: ['분열', '체력이 줄면 새끼 슬라임을 소환합니다'], b_bull: ['출혈', '맞은 용병은 6초 동안 피를 흘립니다'], b_scorpion: ['맹독', '맞은 용병은 6초 동안 중독됩니다'], b_treant: ['재생', '계속 회복합니다. RUSH 중에는 멈춥니다'], b_dragon: ['빙결', '강공격에 맞으면 재사용 시간이 3초 늘어납니다'], b_lava: ['화염 지대', '가까이 선 용병이 불에 탑니다'], b_lich: ['소환', '해골 병사를 계속 부릅니다'], b_lion: ['보호막', 'RUSH에 부딪히면 깨집니다'], b_abyss: ['침묵', '용병 한 명의 스킬을 봉인합니다'], b_succubus: ['매혹', '용병 한 명의 스킬을 봉인합니다'], b_demon: ['광폭', '체력 40%부터 공격력이 1.7배가 됩니다'] };
 
-export const BAL = { h0: 4.4, h: 1.205, h2: 1.08, a0: .75, a: 1.16, a2: 1.062, k: 50, g: 1.215, gs: 100, gb: 900, tp: .23, lv: 1.01, st: 1.57, ro: 1.0125, e: 2.6, e0: 8, e1: 28 }; // h·a 는 k 번째 칸까지, h2·a2 는 그 뒤로 적이 세지는 배수(처음부터 다시 하는 일이 없어 뒤는 완만하게). gs·gb 처음 깬 칸과 보스의 다이아. tp 훈련, lv 용병단 레벨, st 용병의 별 하나, ro 명부의 별 하나의 힘: 용병이 가장 크게. e 초반 일반 몬스터의 체력 배수: 한 방에 죽지 않게 첫 모집 뒤(1-3)부터 곱하고, e0 번째 칸부터 줄어 e1 에서 1. 앞의 두 칸은 1.5
+export const BAL = { h0: 4.4, h: 1.19, h2: 1.072, a0: .75, a: 1.148, a2: 1.056, k: 50, g: 1.215, g2: 1.1, gs: 100, gb: 900, tp: .23, lv: 1.01, st: 1.57, ro: 1.0125, e: 2.6, e0: 8, e1: 28 }; // h·a 는 k 번째 칸까지, h2·a2 는 그 뒤로 적이 세지는 배수(처음부터 다시 하는 일이 없어 뒤는 완만하게). gs·gb 처음 깬 칸과 보스의 다이아. tp 훈련, lv 용병단 레벨, st 용병의 별 하나, ro 명부의 별 하나의 힘: 용병이 가장 크게. e 초반 일반 몬스터의 체력 배수: 한 방에 죽지 않게 첫 모집 뒤(1-3)부터 곱하고, e0 번째 칸부터 줄어 e1 에서 1. 앞의 두 칸은 1.5
 // ── 스테이지: 장마다 5칸, 5번째가 보스 ──
 export const STG = {
   ch: (n) => Math.floor((n - 1) / 5) + 1, sub: (n) => (n - 1) % 5 + 1, boss: (n) => n % 5 === 0,
   bio: (n) => BIOMES[Math.floor((n - 1) / 5) % BIOMES.length], loop: (n) => Math.floor((n - 1) / 45),
   name: (n) => `${STG.ch(n)}-${STG.sub(n)}`,
-  hp: (n) => BAL.h0 * BAL.h ** (Math.min(n, BAL.k) - 1) * BAL.h2 ** Math.max(0, n - BAL.k), early: (n) => n < 3 ? 1.5 : 1 + (BAL.e - 1) * Math.min(1, Math.max(0, (BAL.e1 - n) / (BAL.e1 - BAL.e0))), atk: (n) => BAL.a0 * BAL.a ** (Math.min(n, BAL.k) - 1) * BAL.a2 ** Math.max(0, n - BAL.k), gold: (n) => 5 * BAL.g ** (n - 1), exp: (n) => 4 * 1.09 ** (n - 1), stone: (n) => .5 + n * .07,
+  hp: (n) => BAL.h0 * BAL.h ** (Math.min(n, BAL.k) - 1) * BAL.h2 ** Math.max(0, n - BAL.k), early: (n) => n < 3 ? 1.5 : 1 + (BAL.e - 1) * Math.min(1, Math.max(0, (BAL.e1 - n) / (BAL.e1 - BAL.e0))), atk: (n) => BAL.a0 * BAL.a ** (Math.min(n, BAL.k) - 1) * BAL.a2 ** Math.max(0, n - BAL.k), gold: (n) => 5 * BAL.g ** (Math.min(n, BAL.k) - 1) * BAL.g2 ** Math.max(0, n - BAL.k), exp: (n) => 4 * 1.09 ** (n - 1), stone: (n) => .5 + n * .07,
   count: (n, w) => 3 + w + Math.min(2, Math.floor(n / 12))
 };
 export const WAVES = 3, BOSS_TIME = 40;
@@ -61,15 +61,15 @@ export const RAM = { need: [25, 60, 100], dur: [2.2, 2.8, 3.5], dmg: [1.6, 2.2, 
 // 피버: 게이지가 차면 잠시 공격 속도·골드·콤보가 오른다 (hit/ram/flip/skill 은 게이지가 차는 양)
 export const FEVER = { dur: 9, rate: .6, gold: 2, hit: .0022, ram: .01, flip: .03, skill: .012 };
 export const TRAIN = {
-  atk: { n: '공격력', i: 'i/giant_sword', base: 8, g: 1.078, max: 1e9, txt: (l) => `×${fmt(trainPow(l), 2)}` },
-  hp: { n: '체력', i: 'i/r_stone_heart', base: 8, g: 1.078, max: 1e9, txt: (l) => `×${fmt(trainPow(l), 2)}` },
-  crit: { n: '치명 확률', i: 'i/eagle_scope', base: 400, g: 1.24, max: 90, txt: (l) => `${(2 + l * .5).toFixed(1)}%` },
-  cdmg: { n: '치명 피해', i: 'i/whet', base: 300, g: 1.135, max: 300, txt: (l) => `${130 + l}%` },
-  sc: { n: '초월 치명 확률', i: 'i/star_scope', base: 1e7, g: 1.4, max: 100, need: 30, txt: (l) => `${(l * .5).toFixed(1)}%` },
-  sd: { n: '초월 치명 피해', i: 'i/rune_sword', base: 8e6, g: 1.38, max: 100, need: 30, txt: (l) => `×${(1.5 + l * .015).toFixed(2)}` },
-  rate: { n: '공격 속도', i: 'i/gale_boots', base: 90, g: 1.15, max: 80, txt: (l) => `+${(l * .75).toFixed(1)}%` },
-  skill: { n: '스킬 피해', i: 'i/mad_grimoire', base: 60, g: 1.095, max: 300, txt: (l) => `+${l}%` },
-  gold: { n: '골드 획득', i: 'i/coin', base: 40, g: 1.115, max: 200, txt: (l) => `+${(l * 1.5).toFixed(1)}%` }
+  atk: { n: '공격력', i: 'i/giant_sword', base: 10, g: 1.085, max: 1e9, txt: (l) => `×${fmt(trainPow(l), 2)}` },
+  hp: { n: '체력', i: 'i/r_stone_heart', base: 10, g: 1.085, max: 1e9, txt: (l) => `×${fmt(trainPow(l), 2)}` },
+  crit: { n: '치명 확률', i: 'i/eagle_scope', base: 800, g: 1.17, max: 180, txt: (l) => `${(2 + l * .25).toFixed(2)}%` },
+  cdmg: { n: '치명 피해', i: 'i/whet', base: 600, g: 1.105, max: 600, txt: (l) => `${(130 + l * .5).toFixed(1)}%` },
+  sc: { n: '초월 치명 확률', i: 'i/star_scope', base: 5e7, g: 1.25, max: 200, need: 60, txt: (l) => `${(l * .25).toFixed(2)}%` },
+  sd: { n: '초월 치명 피해', i: 'i/rune_sword', base: 4e7, g: 1.24, max: 200, need: 60, txt: (l) => `×${(1.5 + l * .0075).toFixed(3)}` },
+  rate: { n: '공격 속도', i: 'i/gale_boots', base: 300, g: 1.2, max: 80, txt: (l) => `+${(l * .75).toFixed(1)}%` },
+  skill: { n: '스킬 피해', i: 'i/mad_grimoire', base: 120, g: 1.105, max: 300, txt: (l) => `+${l}%` },
+  gold: { n: '골드 획득', i: 'i/coin', base: 100, g: 1.125, max: 200, txt: (l) => `+${(l * 1.5).toFixed(1)}%` }
 };
 // 초월 치명: 치명타가 터졌을 때 한 번 더 굴린다. need 는 열리는 데 필요한 치명 확률 단계
 export const MILE = 25; // 25단계마다 돌파 ×1.3
@@ -145,6 +145,8 @@ export const SKY_LINE = {
 export const DAILY = [300, 300, 500, 300, 500, 500, 2700];
 // 광고 보상: 하루 횟수. 광고 제거 상품이 있으면 광고 없이 바로 받는다
 export const AD = { gem: 3, quick: 2, idle: 3 }, AD_GEM = 100, NOAD_WON = 9900;
+// 다이아로 사는 골드: [이름, 그림, 몇 시간치, 다이아]. 지금 스테이지의 방치 골드로 잰다
+export const GOLD_SHOP = [['골드 주머니', 'x/coin0', 4, 300], ['골드 상자', 'm/chest', 12, 800], ['골드 금고', 'i/guild_vault', 24, 1500]];
 // ── 모집: 기획표 07_Gacha 의 확률(2/18/80)과 비용 ──
 export const GACHA = { one: 300, ten: 2700, first: 1350, u: .02, r: .18, pity: 200 };
 export const IDLE_MAX = 12 * 3600; // 기획표 06_IdleReward 기본 12시간

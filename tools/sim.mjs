@@ -2,6 +2,7 @@
 import fs from 'fs'; import { State } from '../site/js/state.js'; import { Battle } from '../site/js/battle.js'; import * as D from '../site/js/data.js';
 const art = JSON.parse(fs.readFileSync(new URL('../site/art/art.json', import.meta.url))), MIN = +process.argv[2] || 60, MAN = process.argv[3] !== '0', V = process.argv[4] === 'v';
 if (process.env.BAL) { Object.assign(D.BAL, JSON.parse(process.env.BAL)); if (D.BAL.gr) D.BAL.gr.forEach((m, i) => D.GRADES[i + 1].m = m); }
+if (process.env.TR) { const t = JSON.parse(process.env.TR); for (const k in t) Object.assign(D.TRAIN[k], t[k]); }
 globalThis.localStorage = { getItem() { return null; }, setItem() {} };
 const st = new State(art), B = new Battle(st, {}), s = st.s; s.opt.auto = MAN ? 0 : 1; if (!MAN) s.cnt.skill = 3, s.cnt.flip = 1; /* AUTO는 스킬을 세 번 눌러 본 뒤에 나온다 */ if (process.env.PAY) s.gem += process.env.PAY * 270; let T = 0, lastN = 0, lastF = 0, sumDt = 1 / 30, log = [], fails = 0, stuck = 0; B.fx.lose = () => fails++; const ts = {};
 const shop = () => {
@@ -19,6 +20,6 @@ while (T < MIN * 60) {
   if (MAN && B.phase === 'fight') { if (B.ram) { if (Math.random() < .08) B.flip(); } else if (B.ramLv > 1 && Math.random() < .03) B.charge(true); }
   if (s.farm && T - lastN > 25) { lastN = T; B.challenge(); }
   if (s.best !== prev) { if (s.best > prev) { if (V || D.STG.boss(prev)) log.push(`${(T / 60).toFixed(1)}분 ${D.STG.name(prev)} 클리어 Lv${s.lv} atk${s.train.atk} hp${s.train.hp} 무기+${s.gear.weapon.p} 모집${s.pulls} 실패${fails} 전투력${D.fmt(st.power)}`); pt = T; } prev = s.best; }
-  if (process.env.TL && T >= tl * 60) { log.push(`${tl}분 ${D.STG.name(s.top)} 뽑${s.pulls}`); tl += +process.env.TL; }
+  if (process.env.TL && T >= tl * 60) { log.push(`${tl}분 ${D.STG.name(s.top)} 뽑${s.pulls} 공${s.train.atk} 치${s.train.crit}/${s.train.cdmg} 초${s.train.sc}/${s.train.sd} 속${s.train.rate} 스${s.train.skill}`); tl += +process.env.TL; }
 }
 if (process.env.TL) console.log(log.filter((l) => /^\d+분 \d/.test(l)).join(' | ')); else if (!process.env.Q) console.log(log.join('\n')); else console.log(log.filter((l) => /-5 /.test(l)).map((l) => l.replace(/ 클리어 Lv(\d+).*무기(\+\d+) 모집(\d+) 실패(\d+)/, ' Lv$1 $2 뽑$3 패$4')).join(' | ')); { const u = st.party[0], x = st.sky(u), L = { 용병: D.GRADES[art.chars[u].g].m * D.starMul(s.mercs[u].s) * D.rosterMul(s.mercs) * (1 + (x.atk || 0)) * (1 + (x.rate || 0)) * (1 + (x.skill || 0) / 2) * (1 + (x.cdmg || 0) / 2), 훈련: D.trainPow(s.train.atk), 대장간: D.GEAR.weapon.per ** s.gear.weapon.p, 레벨: D.BAL.lv ** (s.lv - 1) }, A = Object.values(L).reduce((a, v) => a + Math.log(v), 0); console.log('공격력 비중', Object.entries(L).map(([k, v]) => `${k} ${Math.round(Math.log(v) / A * 100)}%(×${D.fmt(v, 1)})`).join(' '), '편성의 별', s.party.map((i) => s.mercs[i].s).join()); } console.log('끝', D.STG.name(s.best), '최고', D.STG.name(s.top), 'gem', s.gem, 'stone', s.stone, JSON.stringify(s.train), 'q', s.q, 'mercs', Object.keys(s.mercs).length, s.party.join());

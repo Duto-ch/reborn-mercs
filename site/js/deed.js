@@ -1,7 +1,7 @@
 // 모집 연출: 계약서에 사자 인장을 직접 찍으면 용병이 나온다. 188×390도트가 무대이고, 화면이 더 넓으면 책상이 그만큼 더 보인다
 const W = 188, H = 390; let pics = null;
 /** 그림은 한 번만 받는다. 모집 탭을 그릴 때 미리 부른다 */
-export const ready = () => pics ||= Promise.all(['desk', 'paper', 'seal', 'stamp'].map((k) => new Promise((r, no) => { const i = new Image(); i.onload = () => r([k, i]); i.onerror = no; i.src = `./ui/deed_${k}.png`; }))).then(Object.fromEntries).catch((e) => { pics = null; throw e; });
+export const ready = () => pics ||= Promise.all(['desk', 'paper', 'seal', 'stamp', 'new'].map((k) => new Promise((r, no) => { const i = new Image(); i.onload = () => r([k, i]); i.onerror = no; i.src = `./ui/deed_${k}.png`; }))).then(Object.fromEntries).catch((e) => { pics = null; throw e; });
 /** 한 번의 모집. ui: 용병을 그린다, res: [{ i, g, nw }] 1명이나 10명, A: 소리. step(dt, { x, y, down, tap }), draw(ctx, k), size(w, h), over */
 export function deed(I, ui, res, A) {
 const cv = document.createElement('canvas'), g0 = cv.getContext('2d', { willReadFrequently: true }), MERC = ui.art.chars;
@@ -54,7 +54,7 @@ const SX = 94, SY = 257, HOME = 128, LOCK = 1.62;          // 밀랍 자리, 인
   // 좋은 것일수록 나중에 뒤집고, 유니크는 맨 끝에 한 명씩 크게 나온다. 한 명 모집은 계약서 하나를 크게 쓴다
   const N = res.length, one = N === 1, ID = res.map((q) => q.i), grade = (q) => MERC[q].g, ORD = [...ID.keys()].sort((a, b) => grade(ID[a]) - grade(ID[b])), POS = one ? [[94, 182]] : [3, 4, 3].flatMap((n, j) => Array.from({ length: n }, (_, i) => [W / 2 + (i - (n - 1) / 2) * 45, 118 + j * 66]));
   const top = grade(ID[ORD[N - 1]]), uni = top === 4, M = ORD.filter((n) => grade(ID[n]) < 4).length, Z0 = one ? 1 : .373;
-  const nameOf = (n, x, y, z = 13, c = '#3a2418') => { say(MERC[ID[n]].n, x, y, z, c, null); if (res[n].nw) one || z > 13 ? say('NEW', x - 38, y - 118, 22, '#fff', '#a8243a') : say('NEW', x - 9, y - 41.9, 12, '#fff', '#a8243a'); };
+  const nameOf = (n, x, y, z = 13, c = '#3a2418') => { say(MERC[ID[n]].n, x, y, z, c, null); if (res[n].nw) { const q = one || z > 13, k = q ? 2 : 1; const sm = g.imageSmoothingEnabled; g.imageSmoothingEnabled = false; g.drawImage(I.new, R(x - (q ? 56 : 21)), R(y - (q ? 132 : 49)), 18 * k, 13 * k); g.imageSmoothingEnabled = sm; } };
   let t = 0, y = -40, x = SX, u = 0, vy = 0, auto = 0, lk = -1, ts = -1, lean = 0, last = null, beat = 0, grab = 0;
   const T0 = 1.25, s = ORD.map((n, i) => 2 + i * .2 + (i > 6 ? (i - 6) * .26 : 0)), B = ORD.slice(M).map((n, j) => (M ? s[M - 1] + .8 : 2) + j * (LAND + .8)), END = uni ? B.at(-1) + LAND + .8 : s[N - 1] + .8;   // B: 유니크마다 시작하는 때
   const hit = () => { ts = t; navigator.vibrate?.(uni ? 90 : 45); A.seal(uni); };

@@ -32,6 +32,7 @@ async def main():
         n=await E('G.st.s.gem');await g.click('[data-a=noad]');await snap('noad');await g.click('[data-a=noad2]');await g.click('#modal .x')
         for _ in range(3): await g.click('[data-a=adgem]')
         ok('광고 제거면 바로, 하루 3번까지',await E('G.st.s.gem')-n>=300 and await E('G.st.adLeft("gem")')==0 and not await g.query_selector('#adv'));ok('다 받으면 꺼짐',await E("document.querySelector('[data-a=adgem]').matches('.off')"))
+        n=await E("[G.st.s.gold,G.st.shopGold(0),(G.st.s.gem=300)]");await snap('gold');await g.click('[data-a=buygold][data-v="0"]');ok('다이아로 골드 사기',await E('G.st.s.gold')>=n[0]+n[1] and await E('G.st.s.gem')<300 and await E("document.querySelectorAll('[data-a=buygold].off').length")==3)
         await E("G.st.s.quick={d:new Date().toDateString(),n:1}");await g.click('#hud .sb');await snap('quick');await g.click('[data-a=quickad]');ok('빠른 전투 추가',await E('G.st.adLeft("quick")')==1 and await E('G.st.s.quick.n')==1)
         r=await E("""()=>{const {st,D}=G,s=st.s;s.relics={};st.calc();const q=st.traits().filter(t=>t.e).map(t=>t.k);const C=st.art.chars,W=Object.keys(C).filter(i=>C[i].cls==='warrior').slice(0,3);for(const i of W)s.mercs[i]??={s:1,c:0};const P=s.party;s.party=W;st.calc();const a=st.warr;s.relics={syn_warrior:1,syn_north:1};st.calc();const b=st.warr,t=st.synTxt('warrior','전사 공격력 +70%, 받는 피해 -15%');
           const m=st.m.atk;s.mercs[W[0]].s++;st.calc();const k=st.m.atk/m;return{a,b,t,k,ro:D.BAL.ro};}""")

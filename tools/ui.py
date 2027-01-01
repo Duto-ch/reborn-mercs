@@ -129,3 +129,36 @@ for nm,r in (('dot',4),('dotn',6)):
             d=abs(x-r)+abs(y-r)
             if d<=r: m.putpixel((x,y),h('#1b1220' if d==r else '#ff7d92' if d==r-1 and x+y<2*r and y<r else '#d1003c' if d==r-1 and y>r else '#ff1744'))
     m.save(O/f'{nm}.png')
+# 새 용병 글자 NEW: 계단처럼 올라가는 금빛 글자 위로 빛이 훑고 지나간다(여덟 칸, 빛은 앞의 다섯 칸). 모집 카드는 deed_new 한 칸
+def news():
+    L=(('#..#','##.#','####','#.##','#..#','#..#'),('###','#..','##.','#..','#..','###'),('#...#','#...#','#.#.#','#.#.#','##.##','#...#'))
+    C=['#fffbe0','#fff0a0','#ffdc5a','#ffc033','#ff9d2b','#f5762a'];W,H=18,13;sh=Image.new('RGBA',(W*8,H))
+    for f in range(8):
+        m=Image.new('RGBA',(W,H));p=m.load();x=2;ink=[]
+        for n,g in enumerate(L):
+            for j,r in enumerate(g):
+                for i,v in enumerate(r):
+                    if v=='#': ink.append((x+i,4-n*1+j,C[j]))
+            x+=len(g[0])+1
+        for X,Y,_ in ink:
+            for a in (-1,0,1):
+                for b in (-1,0,1,2): p[X+a,Y+b]=h('#3a1222')
+        for X,Y,_ in ink: p[X,Y+1]=h('#a8243a')
+        for X,Y,c in ink: p[X,Y]=h('#ffffff' if f<5 and 0<=X+Y//2-f*4+1<3 else c)
+        sh.paste(m,(f*W,0))
+        if f==7: m.save(O/'deed_new.png')
+    sh.save(O/'new.png')
+news()
+# 출전과 의뢰: 금빛 봉에 걸린 제비꼬리 깃발. 문장은 엇갈린 검과 두루마리
+def flag(name,lo,mid,hi,em):
+    R=['.ooooooooooo.','oYyyyyyyyyyYo','.ooooooooooo.']+['..oHmmmmmlo..']*9+['..oHmmommlo..','..oHmo.omlo..','..oHo...olo..','..oo.....oo..']
+    K={'o':'#241829','Y':'#fff0a0','y':'#e0a232','H':hi,'m':mid,'l':lo};m=Image.new('RGBA',(13,len(R)));p=m.load()
+    for y,r in enumerate(R):
+        for x,c in enumerate(r):
+            if c!='.': p[x,y]=h(lo if y==3 and c in 'Hm' else K[c])
+    for y,r in enumerate(em):
+        for x,c in enumerate(r):
+            if c!='.': p[3+x,4+y]=h({'w':'#fff6dc','s':'#cdb98e','g':'#ffc83c','b':'#8a5a2c'}[c])
+    m.save(O/f'{name}.png')
+flag('fl_in','#2f5a34','#4f8f45','#86c25c',['w.....w','.w...w.','..w.w..','...w...','.gw.wg.','..g.g..','.b...b.'])
+flag('fl_job','#2c3f7a','#4a66b8','#82a2ea',['wwwwwww','.wwwww.','.wsssw.','.wwwww.','.wssww.','.wwwww.','wwwwwww'])

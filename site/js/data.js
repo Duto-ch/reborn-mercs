@@ -45,13 +45,13 @@ export const FLY = { bat: 20, ghost: 8, eye: 18, frost: 13, flame: 9, void: 7 },
 // 보스 특성: [이름, 설명]
 export const TRAIT = { b_slime: ['분열', '체력이 줄면 새끼 슬라임을 소환합니다'], b_scorpion: ['맹독', '맞은 용병은 6초 동안 중독됩니다'], b_treant: ['재생', '계속 회복합니다. 돌격 중에는 멈춥니다'], b_dragon: ['빙결', '강공격에 맞으면 재사용 시간이 3초 늘어납니다'], b_lava: ['화염 지대', '가까이 선 용병이 불에 탑니다'], b_lich: ['소환', '해골 병사를 계속 부릅니다'], b_lion: ['보호막', '돌격에 부딪히면 깨집니다'], b_abyss: ['침묵', '용병 한 명의 스킬을 봉인합니다'], b_succubus: ['매혹', '용병 한 명의 스킬을 봉인합니다'], b_demon: ['광폭', '체력 40%부터 공격력이 1.7배가 됩니다'] };
 
-export const BAL = { h0: 4.4, h: 1.43, a0: .75, a: 1.33, g: 1.215, f0: 12, f: 1.16, fk: 50, f2: 1.05, st: 1.6, ro: 1.025 }; // f 명성이 스테이지마다 느는 배수, fk 번째 칸부터는 f2 (별이 곱해지는 힘이 적 체력 h 를 앞지르면 폭주한다). st 별 하나, ro 명부의 별 하나가 곱하는 힘
+export const BAL = { h0: 4.4, h: 1.43, a0: .75, a: 1.33, g: 1.215, f0: 12, f: 1.16, fk: 50, f2: 1.05, st: 1.6, ro: 1.025, e: 6, e0: 8, e1: 28 }; // e 초반 일반 몬스터의 체력 배수: 한 방에 죽지 않게 첫 모집 뒤(1-3)부터 곱하고, e0 번째 칸부터 줄어 e1 에서 1. 앞의 두 칸은 2, f 명성이 스테이지마다 느는 배수, fk 번째 칸부터는 f2 (별이 곱해지는 힘이 적 체력 h 를 앞지르면 폭주한다). st 별 하나, ro 명부의 별 하나가 곱하는 힘
 // ── 스테이지: 장마다 5칸, 5번째가 보스 ──
 export const STG = {
   ch: (n) => Math.floor((n - 1) / 5) + 1, sub: (n) => (n - 1) % 5 + 1, boss: (n) => n % 5 === 0,
   bio: (n) => BIOMES[Math.floor((n - 1) / 5) % BIOMES.length], loop: (n) => Math.floor((n - 1) / 45),
   name: (n) => `${STG.ch(n)}-${STG.sub(n)}`,
-  hp: (n) => BAL.h0 * BAL.h ** (n - 1), atk: (n) => BAL.a0 * BAL.a ** (n - 1), gold: (n) => 5 * BAL.g ** (n - 1), exp: (n) => 4 * 1.09 ** (n - 1), stone: (n) => .5 + n * .07,
+  hp: (n) => BAL.h0 * BAL.h ** (n - 1), early: (n) => n < 3 ? 2 : 1 + (BAL.e - 1) * Math.min(1, Math.max(0, (BAL.e1 - n) / (BAL.e1 - BAL.e0))), atk: (n) => BAL.a0 * BAL.a ** (n - 1), gold: (n) => 5 * BAL.g ** (n - 1), exp: (n) => 4 * 1.09 ** (n - 1), stone: (n) => .5 + n * .07,
   count: (n, w) => 3 + w + Math.min(2, Math.floor(n / 12))
 };
 export const WAVES = 3, BOSS_TIME = 40;

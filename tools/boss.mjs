@@ -3,6 +3,7 @@
 import fs from 'fs'; import assert from 'assert'; 
 let sd = 7; Math.random = () => (sd = sd * 16807 % 2147483647) / 2147483647;   // 운에 따라 결과가 갈리지 않게. battle.js가 난수를 붙잡기 전에 바꾼다
 const { State } = await import('../site/js/state.js'), { Battle } = await import('../site/js/battle.js'), D = await import('../site/js/data.js');
+D.BAL.e = 1;   // 규칙 검사라 초반 체력 배수는 끈다. 켜면 싸움이 길어진 사이 강해져 일반 칸에서 지지 않는다
 const art = JSON.parse(fs.readFileSync(new URL('../site/art/art.json', import.meta.url))); globalThis.localStorage = { getItem() { return null; }, setItem() {} };
 const st = new State(art), B = new Battle(st, {}), s = st.s; s.opt.auto = 1; let T = 0, met = {}, lost = 0, again = 0, back = 0;
 const run = (sec) => { for (let i = 0; i < sec * 30; i++) { B.step(1 / 30); B.flush(); } };

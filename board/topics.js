@@ -1,6 +1,52 @@
 // tools/board.py가 만든 것
 export default [
  {
+  "id": "skbtn",
+  "live": "skbtn",
+  "g": "화면",
+  "name": "스킬 버튼을 누르는 순간",
+  "game": "now",
+  "rec": "b",
+  "open": 1,
+  "o": [
+   {
+    "k": "now",
+    "n": "지금: 속성 빛만",
+    "w": 376,
+    "h": 320,
+    "img": "img/skbtn-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "버튼이 펑 커졌다가 통통 돌아옴",
+    "w": 376,
+    "h": 320,
+    "img": "img/skbtn-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "용병이 빛살과 함께 튀어나옴",
+    "w": 376,
+    "h": 320,
+    "img": "img/skbtn-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "카드가 한 바퀴 돌며 날아올라 쾅, 옆 버튼도 들썩",
+    "w": 376,
+    "h": 320,
+    "img": "img/skbtn-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "카드가 베였다가 착 붙음",
+    "w": 376,
+    "h": 320,
+    "img": "img/skbtn-d.webp"
+   }
+  ]
+ },
+ {
   "id": "chibi_gobatk",
   "g": "몬스터",
   "name": "치비 고블린 공격",

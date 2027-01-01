@@ -32,7 +32,7 @@ export class State {
     const g = (k) => D.GEAR[k].per ** s.gear[k].p, lv = D.BAL.lv ** (s.lv - 1) * D.rosterMul(s.mercs);
     this.m = {
       atk: D.trainPow(T.atk) * g('weapon') * (1 + b.atk) * lv, hp: D.trainPow(T.hp) * g('helmet') * g('armor') * (1 + b.hp) * lv,
-      crit: Math.min(1, .05 + T.crit * .005 + b.crit), cdmg: 1.5 + T.cdmg * .01 + b.cdmg + (g('ring') - 1), sc: Math.min(1, T.sc * .005 + (b.sc || 0)), sd: 1.5 + T.sd * .015 + (b.sd || 0), rate: (1 + T.rate * .0075) * g('helmet') * (1 + b.rate), skill: (1 + T.skill * .01) * g('neck') * (1 + b.skill),
+      crit: Math.min(1, .02 + T.crit * .005 + b.crit), cdmg: 1.3 + T.cdmg * .01 + b.cdmg + (g('ring') - 1), sc: Math.min(1, T.sc * .005 + (b.sc || 0)), sd: 1.5 + T.sd * .015 + (b.sd || 0), rate: (1 + T.rate * .0075) * g('helmet') * (1 + b.rate), skill: (1 + T.skill * .01) * g('neck') * (1 + b.skill),
       gold: (1 + T.gold * .015) * g('boots') * (1 + b.gold), stone: 1 + b.stone, boss: 1 + b.boss, cool: Math.max(.35, 1 - b.cool), vuln: 1 + b.vuln, regen: b.regen, guard: Math.max(.3, 1 - b.guard), chain: .3 * (1 + b.chain), all: 1 + b.all, lucky: 1 + b.lucky, red: 1 + b.red, blue: 1 + b.blue, green: 1 + b.green,
       low: b.low || 0, first: b.first || 0, dotx: b.dotx || 0, stunp: b.stunp || 0, dbl: b.dbl || 0, ramx: b.ramx || 0, revive: b.revive || 0, thorn: b.thorn || 0, leech: b.leech || 0, fevx: b.fevx || 0
     };
@@ -60,7 +60,7 @@ export class State {
   forge(k, bonus) { const g = this.s.gear[k], c = D.forgeCost(g.p); if (this.s.stone < c) return null; this.s.stone -= c; const ok = Math.random() < this.forgeChance(k) + bonus; this.count('forge'); if (ok) { g.p++; g.f = 0; } else g.f++; this.calc(); return ok; }
   pull(n, first) {
     const s = this.s, C = this.art.chars, by = { 1: [], 2: [], 3: [], 4: [] }; for (const i in C) by[C[i].g].push(i); const out = [], pu = D.GACHA.u;
-    for (let k = 0; k < n; k++) { s.pity++; let r = Math.random(), g = r < pu || s.pity >= D.GACHA.pity ? 4 : r < pu + D.GACHA.r ? 3 : Math.random() < .4 ? 2 : 1; if (first && k === n - 1 && !out.some((o) => o.g === 4)) g = 4; if (n >= 10 && k === n - 2 && !out.some((o) => o.g >= 3)) g = Math.max(3, g); if (g === 4) s.pity = 0; const i = by[g][Math.floor(Math.random() * by[g].length)]; const nw = !s.mercs[i]; if (nw) s.mercs[i] = { s: 1, c: 0 }; else s.mercs[i].c++; out.push({ i, g, nw }); }
+    for (let k = 0; k < n; k++) { s.pity++; let r = Math.random(), g = r < pu || s.pity >= D.GACHA.pity ? 4 : r < pu + D.GACHA.r ? 3 : Math.random() < .4 ? 2 : 1; if (first && k === n - 1 && !out.some((o) => o.g === 4)) g = 4; if (n >= 10 && k === n - 2 && !out.some((o) => o.g >= 3)) g = Math.max(3, g); if (g === 4) s.pity = 0; const i = by[g][Math.floor(Math.random() * by[g].length)]; const nw = !s.mercs[i]; if (nw) s.mercs[i] = { s: 1, c: 0, nw: 1 }; /* nw: 아직 들여다보지 않은 새 용병 */ else s.mercs[i].c++; out.push({ i, g, nw }); }
     s.pulls += n; if (n >= 10) s.ten = 1; this.calc(); return out.sort(() => Math.random() - .5);
   }
   /** 자동 편성. ban 속성은 빼고, weak 시너지가 있으면 세 명까지 먼저 채운다 */

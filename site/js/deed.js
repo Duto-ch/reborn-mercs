@@ -54,7 +54,7 @@ const SX = 94, SY = 257, HOME = 128, LOCK = 1.62;          // 밀랍 자리, 인
   // 좋은 것일수록 나중에 뒤집고, 유니크는 맨 끝에 한 명씩 크게 나온다. 한 명 모집은 계약서 하나를 크게 쓴다
   const N = res.length, one = N === 1, ID = res.map((q) => q.i), grade = (q) => MERC[q].g, ORD = [...ID.keys()].sort((a, b) => grade(ID[a]) - grade(ID[b])), POS = one ? [[94, 182]] : [3, 4, 3].flatMap((n, j) => Array.from({ length: n }, (_, i) => [W / 2 + (i - (n - 1) / 2) * 45, 118 + j * 66]));
   const top = grade(ID[ORD[N - 1]]), uni = top === 4, M = ORD.filter((n) => grade(ID[n]) < 4).length, Z0 = one ? 1 : .373;
-  const nameOf = (n, x, y, z = 13, c = '#3a2418') => { say(MERC[ID[n]].n, x, y, z, c, null); if (res[n].nw) one || z > 13 ? say('신규', x - 38, y - 118, 22, '#fff', '#a8243a') : say('신규', x - 9, y - 41.9, 12, '#fff', '#a8243a'); };
+  const nameOf = (n, x, y, z = 13, c = '#3a2418') => { say(MERC[ID[n]].n, x, y, z, c, null); if (res[n].nw) one || z > 13 ? say('NEW', x - 38, y - 118, 22, '#fff', '#a8243a') : say('NEW', x - 9, y - 41.9, 12, '#fff', '#a8243a'); };
   let t = 0, y = -40, x = SX, u = 0, vy = 0, auto = 0, lk = -1, ts = -1, lean = 0, last = null, beat = 0, grab = 0;
   const T0 = 1.25, s = ORD.map((n, i) => 2 + i * .2 + (i > 6 ? (i - 6) * .26 : 0)), B = ORD.slice(M).map((n, j) => (M ? s[M - 1] + .8 : 2) + j * (LAND + .8)), END = uni ? B.at(-1) + LAND + .8 : s[N - 1] + .8;   // B: 유니크마다 시작하는 때
   const hit = () => { ts = t; navigator.vibrate?.(uni ? 90 : 45); A.seal(uni); };

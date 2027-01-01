@@ -1,12 +1,56 @@
 // tools/board.py가 만든 것
 export default [
  {
-  "id": "chibi_goblin",
+  "id": "chibi_goblin2",
   "g": "몬스터",
-  "name": "치비 몽둥이 고블린",
+  "name": "치비 몽둥이 고블린 2차: 용병 크기 (픽셀랩 원본 그대로)",
   "game": "now",
   "rec": "a",
   "open": 1,
+  "o": [
+   {
+    "k": "now",
+    "n": "지금 게임 (32x28도트)",
+    "w": 850,
+    "h": 895,
+    "img": "img/chibi_goblin2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "2차: 밑그림을 주고 다시 그림 (22x16)",
+    "w": 850,
+    "h": 895,
+    "img": "img/chibi_goblin2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "2차: 글로만 시킴 (15x15)",
+    "w": 850,
+    "h": 895,
+    "img": "img/chibi_goblin2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "1차 원본: 밑그림 (32x24)",
+    "w": 850,
+    "h": 895,
+    "img": "img/chibi_goblin2-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "1차 원본: 글 (33x29)",
+    "w": 850,
+    "h": 895,
+    "img": "img/chibi_goblin2-d.webp"
+   }
+  ]
+ },
+ {
+  "id": "chibi_goblin",
+  "g": "몬스터",
+  "name": "치비 몽둥이 고블린 1차 (너무 큼)",
+  "game": "now",
+  "rec": "a",
   "o": [
    {
     "k": "now",

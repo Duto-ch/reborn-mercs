@@ -7,7 +7,7 @@
 |---|---|---|---|
 | 공개 주소 | https://duto-ch.github.io/reborn-mercs/ | | main에 `site/`가 올라가면 자동 |
 | 게임 페이지(비공개) | https://claude.ai/artifact/UEUUkkYa8CqQiYfEFwCF1z | `dc8858d9-a674-4120-b704-aa7f05b63d49` | `1798734457-02a1` |
-| 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798762331-dfc8` |
+| 시안 고르기(비공개) | https://claude.ai/artifact/Uq9bjRhbmkcosM5yUtY8Ms | `e15fbe76-2051-4f60-9d47-5f99b9aedd9e` | `1798762759-ff4a` |
 | 스킬 연출 보기(비공개) | https://claude.ai/artifact/KUvXU9oWWxCEH7XyJrFFdM | `95aa9056-3a7a-452c-802a-4a712059b914` | `1798740148-78ec` |
 | 소리 고르기(비공개) | https://claude.ai/artifact/7UPoRvgsexEFobzQLwxpzv | `3469f70e-850c-4958-afde-0ef665b1f5d3` | `1798558322-9803` |
 | 배경 확인(비공개) | https://claude.ai/artifact/1UsucNB5WemWaWYTJN9Gtb | `03e47452-750f-4662-8292-c396cf1bc6fc` | `1798678414-7dc5` |
@@ -146,9 +146,9 @@
 - 게임 크기로 뽑기: "42x42"라고만 하면 듣지 않습니다. 같은 몬스터 아홉 마리를 3x3 시트, 1024x1024로 시키면 한 마리가 42x44칸쯤입니다. 잘라서 [Perfect Pixel](https://github.com/theamusing/perfectPixel)(`pip install perfect-pixel`)로 격자를 맞추고, 색은 자동으로 묶지 말고 재질마다 원본 색에 대응시킵니다. 지시문과 처리는 `art/drafts/monsters/orc/`의 `axe_42.txt`, `make42.py`.
 - 보스 크기로 바로 뽑기(2026-12-30): "84x84의 한 칸이 1x1도트"를 절대 규칙으로 맨 앞에 적으면 제미나이는 거의 지켜(그림 전체 100칸, 몸 높이 90~96) 줄일 필요가 없고, GPT는 여전히 160칸이 넘습니다. 지시문은 `art/drafts/monsters/succubus/84/prompt.txt`.
 - 픽셀랩 `create_image_pro_flash`는 84x84를 정확히 지킵니다(한 장에 5회, 투명 배경, 지금 보스를 `style_image`로 줄 수 있음). 비율은 말로 해도 듣지 않으니, 머리를 키운 거친 밑그림을 만들어 `edit_image_pro_flash`로 다시 그리게 합니다(색이 60~80가지로 늘어 넣을 때 줄여야 함. `use_color_palette_correction`은 금색을 살색으로 바꿔 쓰지 않음).
-- **화풍 본보기는 사용자가 정리해 준 PSD입니다**(2027-01-01, `art/drafts/monsters/chibi/받은것/화풍관련.psd`. 유니크 열두 명의 몸과 무기가 레이어로 나뉨). 몬스터를 새로 뽑을 때 여기서 몸 넷을 모은 `원본/본보기.png`(40x40)를 참고 그림으로 줍니다. 머리를 키운 밑그림(`밑그림.py`)을 이 본보기와 함께 `edit_image_pro_flash`(`method=reference`)에 주면 용병 비율이 나오고, 몸의 부스러기는 손으로 다시 찍습니다(`손질.py`). 글로만 시키면 키가 29~34도트로 커집니다. 몽둥이 고블린과 망령 갑옷의 치비 시안(`chibi_goblin`, `chibi_armor`)은 사용자가 고르기를 기다립니다. 고르면 걷기와 공격도 다시 뽑아야 합니다.
+- **화풍 본보기는 사용자가 정리해 준 PSD입니다**(2027-01-01, `art/drafts/monsters/chibi/받은것/화풍관련.psd`. 유니크 열두 명의 몸과 무기가 레이어로 나뉨). 몬스터를 새로 뽑을 때 여기서 몸 넷을 모은 `원본/본보기.png`(40x40)를 참고 그림으로 줍니다. 머리를 키운 밑그림(`밑그림.py`)을 이 본보기와 함께 `edit_image_pro_flash`(`method=reference`)에 주면 용병 비율이 나오고, 몸의 부스러기는 손으로 다시 찍습니다(`손질.py`). 글로만 시키면 키가 29~34도트로 커집니다. **크기는 용병 몸(약 16x17도트)에 맞춥니다**: 1차(24~26도트)는 용병보다 두 배 넘게 커 보인다고 사용자가 지적했습니다. 캔버스를 24~32도트로 줄이고 밑그림을 그 크기로 만들면(`밑그림2.py`) 지킵니다(`create`는 24x24도 되고 `edit`는 32x32부터). **픽셀랩이 준 시안은 고르거나 손대지 말고 전부 보여 줍니다**(사용자가 직접 확인함). 고블린 2차 `chibi_goblin2`가 고르기를 기다리고, 망령 갑옷은 그 뒤에 합니다. 고르면 걷기와 공격도 다시 뽑아야 합니다.
 - **원본을 도형으로 새로 그리지 않습니다.** 큰 원본을 먼저 고르게 하고, 고른 한 장만 윤곽, 색, 명암을 지키며 옮긴 뒤 원본과 나란히 봅니다. 큰 그림을 바로 절반으로 줄이면 선이 끊깁니다. GPT의 `--transparent`는 분홍빛 부분까지 지우니 `.raw.png`를 씁니다.
-- 움직임은 고른 뒤 PixelLab `animate_image`로만 만듭니다(56도트 칸, 발밑 6도트 비움, 8칸, 첫 칸과 끝 칸을 같은 그림으로. GPT 시트는 어색해서 안 됨). 픽셀랩은 아껴 씁니다: 2027-01-01에 508회 남음, 2027-01-27에 2,000회로 채워짐, 몬스터 하나에 4회쯤.
+- 움직임은 고른 뒤 PixelLab `animate_image`로만 만듭니다(56도트 칸, 발밑 6도트 비움, 8칸, 첫 칸과 끝 칸을 같은 그림으로. GPT 시트는 어색해서 안 됨). 픽셀랩은 아껴 씁니다: 2027-01-01에 498회 남음, 2027-01-27에 2,000회로 채워짐, 몬스터 하나에 4회쯤.
 - 픽셀랩은 레이어를 받지 않습니다. 날개나 불꽃처럼 겹치는 부위는 레이어마다 따로 움직임을 뽑아 다시 겹치면 다리와 팔이 덜 뭉개집니다. 때리는 방향은 "그림의 왼쪽 끝에 적이 있다, 돌아서지 않는다"까지 적어야 반대로 때리지 않습니다.
 - 넣기: 게임 크기 그림을 `art/figma/<이름>.png`에, `sprites.py`에 한 줄, 움직임은 `art/walk/`에(굽는 예 `art/drafts/monsters/sky1/motion/bake.py`), `data.js`의 지역 `mons`와 이름 `MN`에 적고 `atlas.py`.
 - 땅을 딛는 몬스터는 때릴 때 발이 제자리입니다. `view.js`의 `mon`에서 몸만 기울이고, 앞으로 나가는 것은 날거나 뛰는 몬스터(`FLY`, `HOP`)뿐입니다.

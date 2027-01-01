@@ -100,5 +100,8 @@ export class State {
   jobLeft(j, now = Date.now()) { return Math.max(0, j.t + D.JOBS[j.l][1] * 36e5 - now); }
   jobGem(j, b = j.b) { return Math.round(D.JOBS[j.l][2] * (b ? D.JOB_BONUS : 1)); }
   /** 끝난 의뢰의 보상을 받는다. 오른 의뢰 레벨 수를 함께 준다 */
+  jobCost(j, now = Date.now()) { return Math.ceil(D.JOB_RUSH * this.jobGem(j) * Math.min(1, this.jobLeft(j, now) / (D.JOBS[j.l][1] * 36e5))); }
+  /** 다이아를 내고 바로 끝낸다. 보상은 jobEnd 로 받는다 */
+  jobRush(j, now = Date.now()) { const c = j?.t ? this.jobCost(j, now) : 0; if (!c || this.s.gem < c) return false; this.s.gem -= c; j.t = now - D.JOBS[j.l][1] * 36e5; return true; }
   jobEnd(j, now = Date.now()) { const g = this.s.guild, i = g.l.indexOf(j); if (i < 0 || !j.t || this.jobLeft(j, now)) return null; const gem = this.jobGem(j); this.s.gem += gem; g.xp += j.l; let up = 0; while (g.lv < D.JOB_MAX && g.xp >= D.jobNeed(g.lv)) { g.xp -= D.jobNeed(g.lv); g.lv++; up++; } g.l[i] = D.rollJob(g.lv); this.count('job'); return { gem, up }; }
 }

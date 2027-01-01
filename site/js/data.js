@@ -246,7 +246,7 @@ export function rollItem(f, R = Math.random) {
 
 // ── 길드 의뢰: [이름 둘], 걸리는 시간(시간), 다이아. 번호가 의뢰 레벨 ──
 export const JOBS = [null, [['우물 청소', '밀밭 멧돼지 쫓기'], .5, 6], [['약초 캐기', '잃어버린 인장 찾기'], 1, 9], [['상단 호위', '국경 서신 전달'], 2, 15], [['산적 소굴 정찰', '등대 불침번'], 3, 21], [['폐광 수색', '귀족 연회 경호'], 4, 27], [['유령 저택 조사', '해적선 추적'], 5, 33], [['고대 지하도 측량', '봉인석 운반'], 6, 39], [['마탑 실험 보조', '사라진 마을 조사'], 8, 50], [['용 둥지 정찰', '심연의 문 감시'], 10, 62], [['용의 알 회수', '무너진 성채 탈환'], 12, 75]];
-export const JOB_MAX = 10, jobNeed = (L) => 3 + L * 3, jobSlots = (L) => L >= 8 ? 5 : L >= 4 ? 4 : 3, JOB_BONUS = 1.5;
+export const JOB_MAX = 10, jobNeed = (L) => 3 + L * 3, jobSlots = (L) => L >= 8 ? 5 : L >= 4 ? 4 : 3, JOB_BONUS = 1.5, JOB_RUSH = 2;   // 바로 완료의 값: 받을 다이아의 배수(막 보냈을 때. 남은 시간만큼 준다). 1 아래면 보내고 끝내기를 되풀이해 다이아가 불어난다
 /** 의뢰 레벨 L 에서 나오는 새 의뢰. L 이 오를수록 높은 레벨이 잘 나온다. n 명, 별 합 st, want 가 끼면 보상 1.5배 */
 export function rollJob(L, R = Math.random) {
   const w = Array.from({ length: L }, (_, i) => (i + 1) ** (L / 5)); let r = R() * w.reduce((a, b) => a + b, 0), l = 1; for (; l < L && (r -= w[l - 1]) > 0; l++); const n = Math.min(4, 1 + Math.floor(R() * 1.5 + l / 3)), S = Object.keys(SYN);

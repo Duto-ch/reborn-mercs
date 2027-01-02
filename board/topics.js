@@ -39,19 +39,55 @@ export default [
   ]
  },
  {
-  "id": "forgehit3",
+  "id": "forgehit4",
   "g": "화면",
-  "name": "대장간 강화 3차: 이펙트를 모두 새로 그림 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "name": "대장간 강화 4차: 네모 칸 안에서만, 다섯 단계째만 밖으로 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
   "open": 1,
   "game": "now",
-  "rec": "c",
+  "rec": "a",
   "o": [
    {
     "k": "now",
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit3-now.webp"
+    "img": "img/forgehit4-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "망치질. 실패하면 망치가 튕김. 다섯 단계째는 세 번 두드리고 월계수가 칸을 두름",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit4-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "숫돌에 갈아 날을 세움. 실패하면 돌이 걸려 멈춤. 다섯 단계째는 훈장 리본이 칸을 두름",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit4-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "톱니바퀴가 맞물려 딸깍. 실패하면 헛돌다 빠짐. 다섯 단계째는 큰 톱니가 칸 밖까지 돎",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit4-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "forgehit3",
+  "g": "화면",
+  "name": "대장간 강화 3차: 이펙트를 모두 새로 그림 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금: 커졌다 돌아오고 조각",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit4-now.webp"
    },
    {
     "k": "a",
@@ -87,7 +123,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit3-now.webp"
+    "img": "img/forgehit4-now.webp"
    },
    {
     "k": "a",
@@ -123,7 +159,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit3-now.webp"
+    "img": "img/forgehit4-now.webp"
    },
    {
     "k": "a",

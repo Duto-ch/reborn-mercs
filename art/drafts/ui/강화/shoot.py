@@ -1,10 +1,10 @@
-"""강화 연출 시안을 게임의 대장간에서 찍는다: python3 shoot.py [2|3] [now a b c] (숫자는 몇 차: mod2.js → 2차/) → {now,a,b,c}.webp(성공 → 실패 → 다섯 단계째 성공)와 확인용 film_*.png"""
+"""강화 연출 시안을 게임의 대장간에서 찍는다: python3 shoot.py [2|3|4] [now a b c] (숫자는 몇 차: mod2.js → 2차/) → {now,a,b,c}.webp(성공 → 실패 → 다섯 단계째 성공)와 확인용 film_*.png"""
 import asyncio, functools, http.server, io, os, sys, threading
 from urllib.parse import unquote
 from playwright.async_api import async_playwright
 from PIL import Image
 O = os.path.dirname(os.path.abspath(__file__)) + '/'; G = os.path.abspath(O + '../../../..')
-V = sys.argv[1] if sys.argv[1:] and sys.argv[1] in '23' else ''; P = O + (V + '차/' if V else ''); os.makedirs(P, exist_ok=True)
+V = sys.argv[1] if sys.argv[1:] and sys.argv[1] in '234' else ''; P = O + (V + '차/' if V else ''); os.makedirs(P, exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
     def translate_path(s, p): p = unquote(p.split('?')[0]); return O + f'mod{V}.js' if V and p == '/mod.js' else O + p[1:] if p == '/mod.js' or p.startswith('/조각/') else G + '/site' + p
     def log_message(s, *a): pass

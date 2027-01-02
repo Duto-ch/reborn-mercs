@@ -39,19 +39,76 @@ export default [
   ]
  },
  {
-  "id": "forgehit6",
+  "id": "forgehit7",
   "g": "화면",
-  "name": "대장간 강화 6차: 5차 B를 기준으로 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "name": "대장간 강화 7차: 6차 A와 C에서 테두리만 바꿈 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
   "open": 1,
   "game": "now",
-  "rec": "e",
+  "rec": "a",
   "o": [
    {
     "k": "now",
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit6-now.webp"
+    "img": "img/forgehit7-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "6차 A + 꼬인 금밧줄이 칸을 한 바퀴 감음",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit7-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "6차 A + 모서리에서 덩굴 장식이 자라남",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit7-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "6차 A + 붉은 테에 금구슬. 불빛이 돎",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit7-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "6차 C + 꼬인 금밧줄이 칸을 한 바퀴 감음",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit7-d.webp"
+   },
+   {
+    "k": "e",
+    "n": "6차 C + 모서리에서 덩굴 장식이 자라남",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit7-e.webp"
+   },
+   {
+    "k": "f",
+    "n": "6차 C + 붉은 테에 금구슬. 불빛이 돎",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit7-f.webp"
+   }
+  ]
+ },
+ {
+  "id": "forgehit6",
+  "g": "화면",
+  "name": "대장간 강화 6차: 5차 B를 기준으로 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금: 커졌다 돌아오고 조각",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit7-now.webp"
    },
    {
     "k": "a",
@@ -101,7 +158,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit6-now.webp"
+    "img": "img/forgehit7-now.webp"
    },
    {
     "k": "a",
@@ -137,7 +194,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit6-now.webp"
+    "img": "img/forgehit7-now.webp"
    },
    {
     "k": "a",
@@ -173,7 +230,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit6-now.webp"
+    "img": "img/forgehit7-now.webp"
    },
    {
     "k": "a",
@@ -209,7 +266,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit6-now.webp"
+    "img": "img/forgehit7-now.webp"
    },
    {
     "k": "a",
@@ -245,7 +302,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit6-now.webp"
+    "img": "img/forgehit7-now.webp"
    },
    {
     "k": "a",

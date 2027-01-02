@@ -70,7 +70,7 @@ export const TRAIN = {
   sd: { n: '초월 치명 피해', i: 'i/rune_sword', base: 4e7, g: 1.24, max: 200, need: 60, txt: (l) => `×${(1.5 + l * .0075).toFixed(3)}` },
   rate: { n: '공격 속도', i: 'i/gale_boots', base: 300, g: 1.2, max: 80, txt: (l) => `+${(l * .75).toFixed(1)}%` },
   skill: { n: '스킬 피해', i: 'i/mad_grimoire', base: 120, g: 1.105, max: 300, txt: (l) => `+${l}%` },
-  gold: { n: '골드 획득', i: 'i/coin', base: 100, g: 1.125, max: 200, txt: (l) => `+${(l * 1.5).toFixed(1)}%` }
+  gold: { n: '골드 획득', i: 'i/coin', base: 800, g: 1.17, max: 200, txt: (l) => `+${(l * 1.5).toFixed(1)}%` }
 };
 // 초월 치명: 치명타가 터졌을 때 한 번 더 굴린다. need 는 열리는 데 필요한 치명 확률 단계
 export const MILE = 25; // 25단계마다 돌파 ×1.3
@@ -91,6 +91,8 @@ export const GEAR = {
 export const forgeRate = (p) => p < 3 ? 1 : p < 6 ? .85 : p < 9 ? .68 : p < 12 ? .5 : p < 15 ? .38 : p < 20 ? .27 : p < 25 ? .18 : .12;
 export const forgeCost = (p) => Math.ceil(3 * 1.23 ** p + p * 2);
 export const FORGE_PITY = .04;
+/** 실패했을 때 한 단계 떨어질 확률. 10단계까지와 다섯 단계째(15, 20 …)는 떨어지지 않는다 */
+export const forgeDrop = (p) => p > 10 && p % 5 ? .1 : 0;
 
 // ── 원정 유물: 보스를 잡을 때마다 셋 중 하나 (쌓인다) ──
 export const RELICS = {
@@ -252,6 +254,12 @@ export const FXT = {
   low: (v) => `체력 30% 이하인 적에게 피해 +${pc(v)}`, first: (v) => `체력이 가득 찬 적에게 피해 +${pc(v)}`, dotx: (v) => `기본 공격이 3초 동안 초당 공격력 ${pc(v)} 피해를 줍니다`, stunp: (v) => `기본 공격이 ${pc(v)} 확률로 1초 기절시킵니다`, dbl: (v) => `기본 공격이 ${pc(v)} 확률로 한 번 더 맞습니다`, ramx: (v) => `RUSH 피해 +${pc(v)}`, start: (v) => `전투 시작 때 재사용 시간을 ${pc(v)} 채웁니다`, weak: (v) => `적 공격력 -${pc(v)}`, revive: (v) => `전투마다 한 번, 쓰러질 때 체력 ${pc(v)}로 버팁니다`, thorn: (v) => `맞으면 때린 적에게 공격력 ${pc(v)} 피해를 줍니다`, leech: (v) => `적 처치 때 모두 체력을 ${pc(v)} 회복합니다`, fevx: (v) => `FEVER 시간 +${pc(v)}`
 };
 export const ITEM_MAX = 30, itemCost = (l) => Math.ceil(5 * 1.2 ** l), itemMul = (l) => 1 + l * .05;
+/** 본편의 몬스터가 장비를 떨굴 확률 [일반, 정예, 보스]. 나오는 것은 어디서나 나오는 다섯뿐이고 던전 것은 던전에서만 */
+export const DROP = [.002, .03, .1];
+export function rollDrop(n, R = Math.random) {
+  const l = [[5, 6], [6, 6], [7, n * .03], [8, n * .008], [9, n * .008]]; let r = R() * l.reduce((a, q) => a + q[1], 0), i = 5; for (const q of l) if ((r -= q[1]) <= 0) { i = q[0]; break; }
+  const K = Object.keys(ITEMS); return [K[Math.floor(R() * K.length)], i];
+}
 /** 던전 f층이 떨구는 장비 [칸, 번호]. 깊을수록 높은 등급이 잘 나온다 */
 export function rollItem(f, R = Math.random) {
   const own = (f - 1) % 5, l = [own, own, 5, 6, 7, 8, 9].map((i) => [i, [0, 6, 5, 2 + f * .12, .5 + f * .08][ITEM_G[i]]]); let r = R() * l.reduce((a, q) => a + q[1], 0), i = own; for (const q of l) if ((r -= q[1]) <= 0) { i = q[0]; break; }

@@ -42,13 +42,12 @@ export default [
   "id": "forgehit7",
   "g": "화면",
   "name": "대장간 강화 7차: 6차 A와 C에서 테두리만 바꿈 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
-  "open": 1,
-  "game": "now",
+  "game": "a",
   "rec": "a",
   "o": [
    {
     "k": "now",
-    "n": "지금: 커졌다 돌아오고 조각",
+    "n": "전: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
     "img": "img/forgehit7-now.webp"

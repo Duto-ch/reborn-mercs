@@ -59,7 +59,7 @@ export class State {
   locked(k) { return (D.TRAIN[k].need || 0) > this.s.train.crit; }
   starUp(i) { const o = this.s.mercs[i], n = D.starNeed(o.s); if (o.s >= D.MAX_STAR || o.c < n) return false; o.c -= n; o.s++; this.count('star'); this.calc(); return true; }
   forgeChance(k) { const g = this.s.gear[k]; return Math.min(1, D.forgeRate(g.p) + g.f * D.FORGE_PITY); }
-  forge(k, bonus) { const g = this.s.gear[k], c = D.forgeCost(g.p); if (this.s.stone < c) return null; this.s.stone -= c; const ok = Math.random() < this.forgeChance(k) + bonus; this.count('forge'); if (ok) { g.p++; g.f = 0; } else g.f++; this.calc(); return ok; }
+  forge(k, bonus) { const g = this.s.gear[k], c = D.forgeCost(g.p); if (this.s.stone < c) return null; this.s.stone -= c; const ok = Math.random() < this.forgeChance(k) + bonus; this.count('forge'); if (ok) { g.p++; g.f = 0; } else { if (Math.random() < D.forgeDrop(g.p)) g.p--; g.f++; } this.calc(); return ok; }
   hire(i) { const o = this.s.mercs[i], nw = !o; if (nw) this.s.mercs[i] = { s: 1, c: 0, nw: 1 }; /* nw: 아직 들여다보지 않은 새 용병 */ else o.c++; return { i, g: this.art.chars[i].g, nw }; }
   // 천장: 모집한 횟수가 쌓여(유니크가 나와도 줄지 않음) 차면 원하는 유니크를 고른다
   pick4(i) { const s = this.s; if (s.pity < D.GACHA.pity || this.art.chars[i]?.g !== 4) return null; s.pity -= D.GACHA.pity; const r = this.hire(i); this.calc(); return [r]; }

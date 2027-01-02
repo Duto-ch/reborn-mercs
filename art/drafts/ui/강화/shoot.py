@@ -1,14 +1,15 @@
-"""강화 연출 시안을 게임의 대장간에서 찍는다: python3 shoot.py [now a b c] → {now,a,b,c}.webp(성공 → 실패 → 다섯 단계째 성공)와 확인용 film_*.png"""
+"""강화 연출 시안을 게임의 대장간에서 찍는다: python3 shoot.py [2] [now a b c] (2 는 2차: mod2.js → 2차/) → {now,a,b,c}.webp(성공 → 실패 → 다섯 단계째 성공)와 확인용 film_*.png"""
 import asyncio, functools, http.server, io, os, sys, threading
 from urllib.parse import unquote
 from playwright.async_api import async_playwright
 from PIL import Image
 O = os.path.dirname(os.path.abspath(__file__)) + '/'; G = os.path.abspath(O + '../../../..')
+V = sys.argv[1:2] == ['2']; P = O + ('2차/' if V else ''); os.makedirs(P, exist_ok=True)
 class H(http.server.SimpleHTTPRequestHandler):
-    def translate_path(s, p): p = unquote(p.split('?')[0]); return O + p[1:] if p == '/mod.js' or p.startswith('/조각/') else G + '/site' + p
+    def translate_path(s, p): p = unquote(p.split('?')[0]); return O + 'mod2.js' if V and p == '/mod.js' else O + p[1:] if p == '/mod.js' or p.startswith('/조각/') else G + '/site' + p
     def log_message(s, *a): pass
 sv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H)); threading.Thread(target=sv.serve_forever, daemon=True).start()
-SC = [('ok', 3, 1), ('ng', 6, 0), ('up', 9, 1)]; FPS = 25; KS = sys.argv[1:] or ['now', 'a', 'b', 'c']
+SC = [('ok', 3, 1), ('ng', 6, 0), ('up', 9, 1)]; FPS = 25; KS = sys.argv[1 + V:] or ['now', 'a', 'b', 'c']
 SET = """(p)=>{const {ui,st}=G,s=st.s;s.gear[ui.gsel].p=p;s.gear[ui.gsel].f=0;s.stone=9999;ui.render();ui.live0.call(ui);ui.dial(9)}"""
 async def main():
     async with async_playwright() as p:
@@ -28,12 +29,12 @@ async def main():
                     await g.evaluate("(t)=>AN.forEach(a=>a.currentTime=t*1000)" if k == 'now' else '(t)=>E.draw(t)', i / FPS); F.append(Image.open(io.BytesIO(await g.screenshot(clip=clip))).convert('RGB')); L.append((kind, i / FPS, F[-1]))
                 if k != 'now': await g.evaluate('E.end()')
                 F += [F[-1]] * 8
-            F[0].save(O + k + '.webp', save_all=True, append_images=F[1:], duration=1000 // FPS, loop=0, quality=80, method=3); await g.close()
+            F[0].save(P + k + '.webp', save_all=True, append_images=F[1:], duration=1000 // FPS, loop=0, quality=80, method=3); await g.close()
             if k != 'now':
                 w, h = F[0].size; film = Image.new('RGB', (w * 6, h * 6))
                 for r, (kind, *_) in enumerate(SC):
                     A = [f for q, _, f in L if q == kind]; n = len(A) - 8
                     for i in range(12): film.paste(A[min(len(A) - 1, int(i * n / 11) if kind == 'up' else i * 2)], (i % 6 * w, (r * 2 + i // 6) * h))
-                film.resize((w * 4, h * 4), 1).save(O + f'film_{k}.png')
+                film.resize((w * 4, h * 4), 1).save(P + f'film_{k}.png')
         await asyncio.gather(*[one(k) for k in KS]); await b.close()
 asyncio.run(main())

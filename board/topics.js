@@ -39,19 +39,55 @@ export default [
   ]
  },
  {
-  "id": "forgehit",
+  "id": "forgehit2",
   "g": "화면",
-  "name": "대장간 강화 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "name": "대장간 강화 2차: 폭발 없이 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
   "open": 1,
   "game": "now",
-  "rec": "a",
+  "rec": "b",
   "o": [
    {
     "k": "now",
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit-now.webp"
+    "img": "img/forgehit2-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "망치로 땅. 달아올랐다 식음. 다섯 단계째는 세 번 두드리고 빛줄기",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit2-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "불에 달궜다가 물에 담가 식힘. 실패하면 김만 샘",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit2-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "강화석이 스며들어 공중제비 뒤 착지. 실패하면 돌이 튕겨 나옴",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit2-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "forgehit",
+  "g": "화면",
+  "name": "대장간 강화 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금: 커졌다 돌아오고 조각",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit2-now.webp"
    },
    {
     "k": "a",

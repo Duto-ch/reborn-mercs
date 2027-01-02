@@ -39,19 +39,55 @@ export default [
   ]
  },
  {
-  "id": "forgehit4",
+  "id": "forgehit5",
   "g": "화면",
-  "name": "대장간 강화 4차: 네모 칸 안에서만, 다섯 단계째만 밖으로 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "name": "대장간 강화 5차: 도구 없이 장비와 칸만 움직임 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
   "open": 1,
   "game": "now",
-  "rec": "a",
+  "rec": "b",
   "o": [
    {
     "k": "now",
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit4-now.webp"
+    "img": "img/forgehit5-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "장비가 뛰어올라 한 바퀴 돌고 착지. 실패하면 풀썩 기움. 다섯 단계째는 칸 밖으로 크게 솟아 세 바퀴",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit5-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "칸이 아래부터 금빛으로 딱딱 차오르고 숫자가 굴러 바뀜. 실패하면 차다가 내려감. 다섯 단계째는 금테가 칸을 두름",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit5-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "장비 모양의 밝은 판이 겹겹이 모여 하나가 됨. 실패하면 어긋나 흩어짐. 다섯 단계째는 칸 밖에서부터 모임",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit5-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "forgehit4",
+  "g": "화면",
+  "name": "대장간 강화 4차: 네모 칸 안에서만, 다섯 단계째만 밖으로 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금: 커졌다 돌아오고 조각",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit5-now.webp"
    },
    {
     "k": "a",
@@ -87,7 +123,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit4-now.webp"
+    "img": "img/forgehit5-now.webp"
    },
    {
     "k": "a",
@@ -123,7 +159,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit4-now.webp"
+    "img": "img/forgehit5-now.webp"
    },
    {
     "k": "a",
@@ -159,7 +195,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit4-now.webp"
+    "img": "img/forgehit5-now.webp"
    },
    {
     "k": "a",

@@ -39,19 +39,55 @@ export default [
   ]
  },
  {
-  "id": "forgehit2",
+  "id": "forgehit3",
   "g": "화면",
-  "name": "대장간 강화 2차: 폭발 없이 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "name": "대장간 강화 3차: 이펙트를 모두 새로 그림 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
   "open": 1,
   "game": "now",
-  "rec": "b",
+  "rec": "c",
   "o": [
    {
     "k": "now",
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit2-now.webp"
+    "img": "img/forgehit3-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "망치에 쇳물 방울이 튐. 다섯 단계째는 금빛 띠와 월계수",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit3-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "불에 달군 장비를 물 띠가 감아 식힘. 다섯 단계째는 물꽃이 핌",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit3-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "강화석에서 수정이 자라 장비를 감쌌다가 벌어짐. 실패하면 잿빛으로 무너짐",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit3-c.webp"
+   }
+  ]
+ },
+ {
+  "id": "forgehit2",
+  "g": "화면",
+  "name": "대장간 강화 2차: 폭발 없이 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금: 커졌다 돌아오고 조각",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit3-now.webp"
    },
    {
     "k": "a",
@@ -87,7 +123,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit2-now.webp"
+    "img": "img/forgehit3-now.webp"
    },
    {
     "k": "a",

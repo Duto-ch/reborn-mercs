@@ -39,19 +39,69 @@ export default [
   ]
  },
  {
-  "id": "forgehit5",
+  "id": "forgehit6",
   "g": "화면",
-  "name": "대장간 강화 5차: 도구 없이 장비와 칸만 움직임 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "name": "대장간 강화 6차: 5차 B를 기준으로 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
   "open": 1,
   "game": "now",
-  "rec": "b",
+  "rec": "e",
   "o": [
    {
     "k": "now",
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit5-now.webp"
+    "img": "img/forgehit6-now.webp"
+   },
+   {
+    "k": "a",
+    "n": "기준: 5차 B 그대로",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit6-a.webp"
+   },
+   {
+    "k": "b",
+    "n": "타일이 대각선으로 뒤집히며 참. 실패하면 타일이 떨어짐. 다섯 단계째는 타일이 칸을 한 바퀴 두름",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit6-b.webp"
+   },
+   {
+    "k": "c",
+    "n": "네모가 바깥에서 안으로 조여 옴. 실패하면 튕겨 열림. 다섯 단계째는 두 겹 금테와 마름모 징",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit6-c.webp"
+   },
+   {
+    "k": "d",
+    "n": "테두리만 한 바퀴 참. 장비가 안 가려짐. 다섯 단계째는 금테에 왕관",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit6-d.webp"
+   },
+   {
+    "k": "e",
+    "n": "단마다 구리, 은, 금으로 바뀌며 참. 실패하면 은에서 내려감. 다섯 단계째는 세 겹 테",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit6-e.webp"
+   }
+  ]
+ },
+ {
+  "id": "forgehit5",
+  "g": "화면",
+  "name": "대장간 강화 5차: 도구 없이 장비와 칸만 움직임 (성공 → 실패 → 다섯 단계째 성공 차례로 나옴)",
+  "game": "now",
+  "o": [
+   {
+    "k": "now",
+    "n": "지금: 커졌다 돌아오고 조각",
+    "w": 382,
+    "h": 275,
+    "img": "img/forgehit6-now.webp"
    },
    {
     "k": "a",
@@ -65,7 +115,7 @@ export default [
     "n": "칸이 아래부터 금빛으로 딱딱 차오르고 숫자가 굴러 바뀜. 실패하면 차다가 내려감. 다섯 단계째는 금테가 칸을 두름",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit5-b.webp"
+    "img": "img/forgehit6-a.webp"
    },
    {
     "k": "c",
@@ -87,7 +137,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit5-now.webp"
+    "img": "img/forgehit6-now.webp"
    },
    {
     "k": "a",
@@ -123,7 +173,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit5-now.webp"
+    "img": "img/forgehit6-now.webp"
    },
    {
     "k": "a",
@@ -159,7 +209,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit5-now.webp"
+    "img": "img/forgehit6-now.webp"
    },
    {
     "k": "a",
@@ -195,7 +245,7 @@ export default [
     "n": "지금: 커졌다 돌아오고 조각",
     "w": 382,
     "h": 275,
-    "img": "img/forgehit5-now.webp"
+    "img": "img/forgehit6-now.webp"
    },
    {
     "k": "a",
